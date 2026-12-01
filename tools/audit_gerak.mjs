@@ -17,6 +17,18 @@ const issues = new Map(); const add = (id, msg, t) => { const k = id + '|' + msg
 const ang = (a, b) => { const d = (x) => { const l = Math.hypot(...x); return x.map((v) => v / l); }; const u = d(a), v = d(b); return Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))) * 180 / Math.PI; };
 const arm = (o, s) => (o.arms && o.arms[s]) || [8, 6];
 const propKey = (p) => (p ? (typeof p === 'function' ? p.name || 'fn' : JSON.stringify(p).slice(0, 40)) : '');
+// same talking ramp + gesture layer as web/main.js act(), without the camera-dependent listener turn
+const isTalk = (a) => a.kind !== 'hen' && (a.o.talk || 0) > 0;
+function actSim(a, i, f, kT) {
+  const o = { ...a.o }, ph = i * 2.1; let tilt = (o.headTilt || (o.expr === 'doubt' ? 6 : 0)) + Math.sin(f * 0.045 + ph) * 2.2, bob = 0;
+  const arms = { L: [...((o.arms && o.arms.L) || [8, 6])], R: [...((o.arms && o.arms.R) || [8, 6])] };
+  if (kT > 0) {
+    tilt += Math.sin(f * 0.21 + ph) * 3.5 * kT; bob = Math.abs(Math.sin(f * 0.21 + ph)) * 0.012 * kT; const beat = Math.max(0, Math.sin(f * 0.11 + ph)) * kT;
+    const k = Math.max(0, Math.min(1, (125 - arms.R[0]) / 30)); arms.R[0] += beat * 22 * k; arms.R[1] += beat * 30 * k + Math.sin(f * 0.16 + ph) * 10 * (1 - k) * kT;
+    if (!o.propL) { const kl = Math.max(0, Math.min(1, (75 - arms.L[0]) / 30)); arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12 * kl * kT; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20 * kl * kT; }
+  }
+  return { ...a, o: { ...o, arms, headTilt: tilt }, bob: bob + (a.bob || 0) };
+}
 let t0 = 0, total = 0; const seen = {};
 for (const s of tl.shots) {
   seen[s.id] = (seen[s.id] || 0) + 1; const id = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id;
@@ -24,7 +36,9 @@ for (const s of tl.shots) {
   const plan = COVER[id]; let prev = null, seg = -1, hist = [];
   for (let lf = 0; lf < n; lf++) {
     const t = lf / (n - 1), sg = plan ? Math.min(plan.length - 1, Math.floor(t * plan.length)) : 0;
-    const st = CV.applyCoverage({ ...SH[s.id](t, lf), key: s.id }, t, plan); total++;
+    const raw = (g) => { g = Math.max(0, Math.min(n - 1, g)); const tt = g / (n - 1); return CV.applyCoverage({ ...SH[s.id](tt, g), key: s.id }, tt, plan); };
+    const st = raw(lf); total++;
+    if (st.actors) { const near = [-6, -3, 3, 6].map((d) => raw(lf + d).actors || []); const F = Math.round(t0 * fps) + lf; st.actors = st.actors.map((a, i) => { if (a.kind === 'hen') return a; let c = isTalk(a) ? 1 : 0; near.forEach((ac) => { if (ac[i] && isTalk(ac[i])) c++; }); return actSim(a, i, F, c / 5); }); }
     if (sg !== seg) { seg = sg; prev = null; hist = []; }
     const at = (t0 + lf / fps).toFixed(1);
     const acts = (st.actors || []).filter((a) => a.kind !== 'hen');

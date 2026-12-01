@@ -64,24 +64,24 @@ const keyOf = (a) => (a.kind || 'p') + JSON.stringify(a.o, (k, v) => (typeof v =
 
 // ---------- acting layer: idle sway, talking gestures, listeners turn to the speaker ----------
 const isTalk = (a) => a.kind !== 'hen' && (a.o.talk || 0) > 0;
-function act(a, i, f, all) {
+function act(a, i, f, all, talkK) {
   if (a.kind === 'hen') return a;
-  const o = { ...a.o }, talking = isTalk(a), ph = i * 2.1;
+  const o = { ...a.o }, kT = talkK ? talkK[i] : (isTalk(a) ? 1 : 0), talking = kT > 0, ph = i * 2.1;
   const baseTilt = o.headTilt || (o.expr === 'doubt' ? 6 : 0);
   let tilt = baseTilt + Math.sin(f * 0.045 + ph) * 2.2, bob = 0;
   const arms = { L: [...((o.arms && o.arms.L) || [8, 6])], R: [...((o.arms && o.arms.R) || [8, 6])] };
   arms.L[0] += Math.sin(f * 0.05 + ph) * 3; arms.L[1] += Math.sin(f * 0.07 + ph) * 4;
   arms.R[0] += Math.sin(f * 0.055 + ph + 1) * 3; arms.R[1] += Math.sin(f * 0.075 + ph) * 4;
   if (talking) {
-    tilt += Math.sin(f * 0.21 + ph) * 3.5; bob = Math.abs(Math.sin(f * 0.21 + ph)) * 0.012;
-    const beat = Math.max(0, Math.sin(f * 0.11 + ph));
-    const k = Math.max(0, Math.min(1, (125 - arms.R[0]) / 30)); arms.R[0] += beat * 22 * k; arms.R[1] += beat * 30 * k + Math.sin(f * 0.16 + ph) * 10 * (1 - k);
-    if (!o.propL) { const kl = Math.max(0, Math.min(1, (75 - arms.L[0]) / 30)); arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12 * kl; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20 * kl; }
+    tilt += Math.sin(f * 0.21 + ph) * 3.5 * kT; bob = Math.abs(Math.sin(f * 0.21 + ph)) * 0.012 * kT;
+    const beat = Math.max(0, Math.sin(f * 0.11 + ph)) * kT;
+    const k = Math.max(0, Math.min(1, (125 - arms.R[0]) / 30)); arms.R[0] += beat * 22 * k; arms.R[1] += beat * 30 * k + Math.sin(f * 0.16 + ph) * 10 * (1 - k) * kT;
+    if (!o.propL) { const kl = Math.max(0, Math.min(1, (75 - arms.L[0]) / 30)); arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12 * kl * kT; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20 * kl * kT; }
   } else {
-    const sp = all.findIndex((b) => b !== a && isTalk(b));
+    let sp = -1, ks = 0; all.forEach((b, j) => { const kb = talkK ? talkK[j] : (isTalk(b) ? 1 : 0); if (b !== a && kb > ks) { ks = kb; sp = j; } });
     if (sp >= 0) {
-      const b = all[sp], v = new THREE.Vector3(b.x - a.x, 0, b.z - a.z).applyQuaternion(camera.quaternion.clone().invert());
-      o.look = Math.sign(v.x || 1) * 0.75; tilt += Math.sin(f * 0.09 + ph) * 2.5 - Math.sign(v.x || 1) * 3;
+      const b = all[sp], v = new THREE.Vector3(b.x - a.x, 0, b.z - a.z).applyQuaternion(camera.quaternion.clone().invert()), sg = Math.sign(v.x || 1);
+      o.look = (o.look || 0) + (sg * 0.75 - (o.look || 0)) * ks; tilt += (Math.sin(f * 0.09 + ph) * 2.5 - sg * 3) * ks;
     }
   }
   o.headTilt = tilt; o.arms = arms;
@@ -132,7 +132,7 @@ function renderState(st, f, target) {
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
   sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
-  const acts = (st.actors || []).map((a, i) => act(a, i, f, st.actors));
+  const acts = (st.actors || []).map((a, i) => act(a, i, f, st.actors, st.talkK));
   acts.forEach((a, i) => {
     const cd = cards[i] || (cards[i] = new Card());
     cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s * (1 + 0.009 * Math.sin(f * 0.085 + i * 1.7)), s); // idle breathing
@@ -177,7 +177,14 @@ async function loadTimeline() {
   SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const key = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id; const o = { id: s.id, key, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
   window.TOTAL = f; window.FPS = fps;
 }
-function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); const st = (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); st.key = sh.id; return applyCoverage(st, t, COVER[sh.key]); }
+function rawState(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); const st = (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); st.key = sh.id; return applyCoverage(st, t, COVER[sh.key]); }
+// talking ramps in and out over ~8 frames (looked up from neighbouring frames), so gestures never switch on in one frame
+function stateAt(sh, f) {
+  const st = rawState(sh, f); if (!st.actors || !st.actors.length) return st;
+  const near = [-6, -3, 3, 6].map((d) => Math.min(sh.a + sh.n - 1, Math.max(sh.a, f + d))).map((g) => rawState(sh, g).actors || []);
+  st.talkK = st.actors.map((a, i) => { let n = isTalk(a) ? 1 : 0; near.forEach((ac) => { if (ac[i] && isTalk(ac[i])) n++; }); return n / 5; });
+  return st;
+}
 
 window.renderFrame = (f) => {
   let i = SHOTS.findIndex((s) => f >= s.a && f < s.a + s.n); if (i < 0) i = SHOTS.length - 1;
