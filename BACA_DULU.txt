@@ -11,7 +11,7 @@ PERTAMA KALI (sekali saja):
 
 PERINTAH (urutan yang disarankan):
   CEK_GPU.bat      -> pastikan yang dipakai RTX 4050
-  CEK_GLITCH.bat   -> 1 gambar per shot (72 shot) -> out\cek_glitch.jpg, kirim ke Claude dulu
+  CEK_GLITCH.bat   -> 1 gambar per shot (72 shot), otomatis di-push ke GitHub (qa\cek_glitch.jpg) untuk dicek Claude
   PREVIEW.bat      -> render cepat 15fps untuk cek gerakan   -> out\preview.mp4
   RENDER_FULL.bat  -> render penuh 1920x1080 30fps          -> out\video_full.mp4
 
