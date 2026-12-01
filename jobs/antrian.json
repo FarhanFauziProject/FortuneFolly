@@ -1,5 +1,5 @@
 {
- "id": "2026-12-01-suara-1",
+ "id": "2026-12-01-suara-2",
  "job": "suara",
- "catatan": "Tempel VO + SFX ke video_full lalu kirim video kecil"
+ "catatan": "Tempel ulang suara: akhir video (end screen 10 dtk) tidak terpotong"
 }
