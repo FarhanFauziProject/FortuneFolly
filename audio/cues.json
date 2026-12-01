@@ -98,10 +98,10 @@
    "gain": 0.3
   },
   {
-   "from": "cr8#2",
-   "to": "cr8#2",
-   "sfx": "amb-pengadilan",
-   "gain": 0.13
+   "from": "st7",
+   "to": "st7",
+   "sfx": "amb-toko",
+   "gain": 0.15
   },
   {
    "from": "en2",
@@ -350,12 +350,6 @@
    "at": 0.85,
    "sfx": "ding",
    "gain": 0.18
-  },
-  {
-   "shot": "cr8#2",
-   "at": 0.12,
-   "sfx": "buzzer",
-   "gain": 0.15
   },
   {
    "shot": "en2",

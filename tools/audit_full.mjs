@@ -8,7 +8,8 @@ globalThis.window = globalThis;
 const WEB = new URL('../web/', import.meta.url);
 const THREE = await import(new URL('lib/three.module.js', WEB));
 const S = await import(new URL('sets.js', WEB)); const C = await import(new URL('cast.js', WEB)); const D = await import(new URL('dress.js', WEB));
-const { buildShots } = await import(new URL('shots.js', WEB));
+const { buildShots } = await import(new URL('shots.js', WEB)); const CV = await import(new URL('coverage.js', WEB));
+let COVER = {}; try { COVER = JSON.parse(readFileSync(new URL('coverage.json', WEB))); } catch (e) {}
 const tl = JSON.parse(readFileSync(new URL('timeline.json', WEB)));
 const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() }; D.dressAll(SETS);
 const fps = 30, STEP = 3, SH = buildShots(C, fps), cam = new THREE.PerspectiveCamera(36, 16 / 9, 0.05, 800), rc = new THREE.Raycaster();
@@ -20,9 +21,10 @@ const issues = new Map(); const add = (id, msg) => { const k = id + '|' + msg; i
 let f0 = 0, frames = 0; const seen = {};
 for (const s of tl.shots) {
   const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const id = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id;
-  let prevCam = null, prevAct = null;
+  let prevCam = null, prevAct = null; globalThis.__seg = 0;
   for (let lf = 0; lf < n; lf += STEP) {
-    const t = lf / Math.max(1, n - 1), st = SH[s.id](t, lf), G = SETS[st.set]; frames++;
+    const t = lf / Math.max(1, n - 1), plan = COVER[id], st = CV.applyCoverage(SH[s.id](t, lf), t, plan), G = SETS[st.set]; frames++;
+    const segi = plan ? Math.min(plan.length - 1, Math.floor(t * plan.length)) : 0; if (segi !== (globalThis.__seg ?? segi)) { prevCam = null; prevAct = null; } globalThis.__seg = segi;
     for (const k in SETS) SETS[k].visible = k === st.set;
     if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true);
     const c = st.cam; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.fov = c.fov || 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld();

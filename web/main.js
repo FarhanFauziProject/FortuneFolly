@@ -3,6 +3,7 @@ import * as P from './paint.js';
 import * as C from './cast.js';
 import * as S from './sets.js';
 import { buildShots } from './shots.js';
+import { applyCoverage } from './coverage.js';
 import * as D from './dress.js';
 
 const W = 1920, H = 1080;
@@ -165,16 +166,18 @@ function drawCaption(c) {
 }
 
 // ---------- timeline ----------
-let SHOTS = [], BUILD = {};
+let SHOTS = [], BUILD = {}, COVER = {};
 const XF = 8; // dissolve frames between shots
 async function loadTimeline() {
   const tl = await (await fetch('./timeline.json', { cache: 'no-store' })).json();
   const fps = tl.fps || 30; let f = 0;
   BUILD = buildShots(C, fps);
-  SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); const o = { id: s.id, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
+  try { COVER = await (await fetch('./coverage.json', { cache: 'no-store' })).json(); } catch (e) { COVER = {}; }
+  const seen = {};
+  SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const key = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id; const o = { id: s.id, key, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
   window.TOTAL = f; window.FPS = fps;
 }
-function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); return (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); }
+function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); return applyCoverage((BUILD[sh.id] || BUILD._missing)(t, f - sh.a), t, COVER[sh.key]); }
 
 window.renderFrame = (f) => {
   let i = SHOTS.findIndex((s) => f >= s.a && f < s.a + s.n); if (i < 0) i = SHOTS.length - 1;

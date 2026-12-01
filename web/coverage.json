@@ -1,0 +1,174 @@
+{
+ "co2": [
+  "orig",
+  "wide"
+ ],
+ "co4": [
+  "orig",
+  "orbitL"
+ ],
+ "co5": [
+  "orig",
+  "wide",
+  "high"
+ ],
+ "co7": [
+  "orig",
+  "high"
+ ],
+ "ws1": [
+  "orig",
+  "wide"
+ ],
+ "ws3": [
+  "orig",
+  "high",
+  "orbitL",
+  "orbitR"
+ ],
+ "ws4": [
+  "orig",
+  "close",
+  "wide"
+ ],
+ "ws5": [
+  "orig",
+  "orbitL"
+ ],
+ "ws6": [
+  "orig",
+  "wide"
+ ],
+ "ge1": [
+  "orig",
+  "wide"
+ ],
+ "ge2": [
+  "orig",
+  "orbitR",
+  "close"
+ ],
+ "ge3": [
+  "orig",
+  "high"
+ ],
+ "ge6": [
+  "orig",
+  "wide"
+ ],
+ "ge5": [
+  "orig",
+  "orbitL"
+ ],
+ "ge8": [
+  "orig",
+  "high"
+ ],
+ "ws11": [
+  "orig",
+  "orbitL",
+  "orbitR"
+ ],
+ "ki1": [
+  "orig",
+  "close"
+ ],
+ "ki2": [
+  "orig",
+  "orbitL",
+  "orbitR"
+ ],
+ "ki6": [
+  "orig",
+  "close"
+ ],
+ "ki3": [
+  "orig",
+  "wide",
+  "high"
+ ],
+ "ki7": [
+  "orig",
+  "orbitL",
+  "orbitR"
+ ],
+ "ki8": [
+  "orig",
+  "wide"
+ ],
+ "ki9": [
+  "orig",
+  "orbitR"
+ ],
+ "ap5": [
+  "orig",
+  "orbitL",
+  "orbitR"
+ ],
+ "ap6": [
+  "orig",
+  "wide"
+ ],
+ "ap7": [
+  "orig",
+  "orbitR"
+ ],
+ "ap8": [
+  "orig",
+  "high"
+ ],
+ "cr3": [
+  "orig",
+  "orbitR"
+ ],
+ "cr4": [
+  "orig",
+  "high",
+  "orbitL"
+ ],
+ "cr5": [
+  "orig",
+  "close",
+  "wide",
+  "high"
+ ],
+ "cr7": [
+  "orig",
+  "wide",
+  "high"
+ ],
+ "cr8": [
+  "orig",
+  "orbitR"
+ ],
+ "ws12": [
+  "orig",
+  "wide",
+  "high",
+  "orbitL"
+ ],
+ "st2": [
+  "orig",
+  "close",
+  "wide"
+ ],
+ "st6": [
+  "orig",
+  "high"
+ ],
+ "ki11": [
+  "orig",
+  "high",
+  "wide"
+ ],
+ "st7": [
+  "orig",
+  "close",
+  "wide"
+ ],
+ "en4": [
+  "orig",
+  "wide",
+  "high"
+ ]
+}

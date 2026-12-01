@@ -1,0 +1,53 @@
+// Plans the coverage cuts: for every long timeline entry choose, per ~4 s piece, a camera variant that
+// stays in the room, keeps characters visible and does not stare into a prop. Writes web/coverage.json.
+import { readFileSync, writeFileSync } from 'fs';
+const stub = () => new Proxy(function () {}, { get: (t, k) => k === 'width' ? 10 : stub(), apply: () => stub(), set: () => true });
+globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => { const g = stub(); return new Proxy({}, { get: (t, k) => k === 'measureText' ? () => ({ width: 10 }) : (k === 'createRadialGradient' || k === 'createLinearGradient') ? () => ({ addColorStop() {} }) : g[k], set: () => true }); } }) };
+globalThis.window = globalThis;
+const WEB = new URL('../web/', import.meta.url);
+const THREE = await import(new URL('lib/three.module.js', WEB));
+const S = await import(new URL('sets.js', WEB)); const C = await import(new URL('cast.js', WEB)); const D = await import(new URL('dress.js', WEB));
+const { buildShots } = await import(new URL('shots.js', WEB)); const CV = await import(new URL('coverage.js', WEB));
+const tl = JSON.parse(readFileSync(new URL('timeline.json', WEB)));
+const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() }; D.dressAll(SETS);
+const SH = buildShots(C, 30), cam = new THREE.PerspectiveCamera(36, 16 / 9, 0.05, 800), rc = new THREE.Raycaster();
+const vis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+const occ = {}, walls = {}, boxes = {};
+for (const k in SETS) { occ[k] = []; SETS[k].traverse((o) => { if (o.isMesh && !o.userData.ndSkip && !(o.material?.transparent && o.material.opacity < 0.5) && !(o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 100)) occ[k].push(o); });
+  walls[k] = occ[k].filter((o) => o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.height > 2.5 && Math.abs(o.rotation.x) < 0.01); }
+const SKIP = new Set(['co1', 'en1', 'ap1', 'ap1#2', 'en6', 'ws10', 'co8', 'ws7', 'ge4', 'ki5', 'ap4', 'cr9', 'st4', 'en5']);
+const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k].visible = k === st.set; if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true); const c = st.cam; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.fov = c.fov || 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); D.faceCamera(G, cam); G.updateMatrixWorld(true); return G; };
+const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
+function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
+function ok(st) {
+  const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
+  if (cam.position.y < 0.15) return false;
+  { const dir = cam.position.clone().sub(L), d = dir.length(); rc.set(L, dir.normalize()); rc.far = d; if (rc.intersectObjects(walls[st.set].filter(vis), false)[0]) return false; }
+  { const dir = L.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d; const h = rc.intersectObjects(O, false)[0]; if (h && h.distance < Math.min(0.5, d * 0.5)) return false; }
+  for (const o of O) { if (o.isInstancedMesh || o.geometry.type === 'PlaneGeometry') continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); const s = b.getSize(new THREE.Vector3()); if (s.x < 10 && s.z < 10 && b.expandByScalar(0.08).containsPoint(cam.position)) return false; }
+  return true;
+}
+const out = {}, cnt = {}; let pieces = 0, cut = 0;
+for (const e of tl.shots) {
+  cnt[e.id] = (cnt[e.id] || 0) + 1; const key = cnt[e.id] > 1 ? `${e.id}#${cnt[e.id]}` : e.id;
+  const nseg = CV.segCount(e.dur); if (nseg < 2 || SKIP.has(key) || SKIP.has(e.id)) continue;
+  const n = Math.round(e.dur * 30), plan = ['orig'], order = ['close', 'orbitL', 'wide', 'orbitR', 'high'], h = [...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  for (let i = 1; i < nseg; i++) {
+    let pick = 'orig';
+    for (let j = 0; j <= order.length; j++) {
+      const v = j < order.length ? order[(h + i * 2 + j) % order.length] : 'low'; if (v === plan[i - 1] || plan.includes(v) && plan.length < 4) continue;
+      let good = true;
+      for (let lf = Math.floor(n * i / nseg); lf < Math.floor(n * (i + 1) / nseg) && good; lf += 3) {
+        const t = lf / (n - 1), st = SH[e.id](t, lf), want = (() => { place(st, lf); return seen(st); })();
+        const vs = { ...st, cam: CV.variantCam(st.cam, v) }; place(vs, lf);
+        if (!ok(vs) || (want > 0 && seen(vs) === 0)) good = false;
+      }
+      if (good) { pick = v; break; }
+    }
+    plan.push(pick); pieces++; if (pick !== 'orig') cut++;
+  }
+  out[key] = plan;
+}
+writeFileSync(new URL('coverage.json', WEB), JSON.stringify(out, null, 1));
+for (const k in out) console.log(k.padEnd(6), out[k].join(' → '));
+console.log(`\n${Object.keys(out).length} shot dipecah, ${cut}/${pieces} potongan dapat angle baru`);
