@@ -3,6 +3,7 @@ import * as P from './paint.js';
 import * as C from './cast.js';
 import * as S from './sets.js';
 import { buildShots } from './shots.js';
+import * as D from './dress.js';
 
 const W = 1920, H = 1080;
 const canvas = document.getElementById('c');
@@ -15,6 +16,7 @@ const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 800);
 
 // ---------- sets ----------
 const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() };
+D.dressAll(SETS);
 for (const k in SETS) { SETS[k].visible = false; scene.add(SETS[k]); }
 const hemi = new THREE.HemisphereLight('#ffffff', '#444444', 1); scene.add(hemi);
 scene.fog = new THREE.Fog('#c9b9a6', 22, 70);
@@ -99,7 +101,7 @@ function renderState(st, f, target) {
   scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky;
   if (set.update) set.update(st.state || {}, f);
   const c = st.cam; camera.position.set(...c.pos); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
-  camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
   sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
   (st.actors || []).forEach((a, i) => {

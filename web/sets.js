@@ -141,7 +141,7 @@ export function warehouse() {
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; G.add(sun, sun.target);
   const lamp = new THREE.PointLight('#ffd89a', 18, 22, 1.6); lamp.position.set(0, HH - 4.2, -2); G.add(lamp);
   for (let i = 0; i < 3; i++) { const sh = add(new THREE.PlaneGeometry(4, 16), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), HW - 5, 3.5, -14 - i * 4, G, false); sh.rotation.set(0, Math.PI / 2, 1.0); sh.userData.ndSkip = true; }
-  G.userData = { look: { hemi: ['#ffe9c8', '#6d6a78', 1.15], fog: ['#c9b9a6', 22, 70], sky: true, sat: 1.12, gain: '#ffffff' }, deskBulb, cargoDoor };
+  G.userData = { look: { hemi: ['#ffe9c8', '#6d6a78', 1.15], fog: ['#c9b9a6', 22, 70], sky: true, sat: 1.12, gain: '#ffffff' }, deskBulb, cargoDoor, oldFork: fork, planeGroup: pl };
   G.update = (st) => { deskBulb.setLit(!!st.deskLit); };
   return G;
 }
@@ -357,7 +357,7 @@ export function firestation() {
   // equipment: hoses, helmets on wall
   for (let i = 0; i < 4; i++) { add(new THREE.TorusGeometry(0.28, 0.07, 8, 20), toon({ color: '#d8c79a' }), 4.3, 1.4, -2 - i * 1.0, G).rotation.y = Math.PI / 2; add(new THREE.SphereGeometry(0.18, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), red, 5.9, 2.3, -2 - i * 1.0, G); }
   const moon = new THREE.DirectionalLight('#6f8cc0', 0.6); moon.position.set(-4, 6, -12); G.add(moon);
-  G.userData = { look: { hemi: ['#3a4a6a', '#1a140f', 0.55], fog: ['#0f131c', 10, 28], sat: 1.0, gain: '#fff0dc' }, cb, cbl };
+  G.userData = { look: { hemi: ['#3a4a6a', '#1a140f', 0.55], fog: ['#0f131c', 10, 28], sat: 1.0, gain: '#fff0dc' }, cb, cbl, oldEngine: fe };
   G.update = (st, f) => { const fl = 1 + Math.sin(f * 0.23) * 0.03; cbl.intensity = 5 * fl; };
   return G;
 }
