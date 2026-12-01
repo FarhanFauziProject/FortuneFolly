@@ -20,9 +20,10 @@ const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k
 const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
 const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court: 4.7, store: 3.8, firestation: 4.6 };
-const BAN = { ws4: ['close', 'high'] };
+const BAN = { ws4: ['close', 'high', 'orbitR'], co2: ['wide'] };
 // pieces that must show the laptop screen up close (the order counter is the joke)
-const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' } };
+// 'orig' = the shot authors that piece itself (part() in shots.js)
+const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig', 2: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' } };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
   if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;

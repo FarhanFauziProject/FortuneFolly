@@ -2,7 +2,7 @@
  "co2": [
   "orig",
   "face0",
-  "wide"
+  "face1"
  ],
  "co4": [
   "orig",
@@ -11,8 +11,8 @@
  ],
  "co5": [
   "orig",
-  "wide",
-  "high"
+  "orig",
+  "orig"
  ],
  "co6": [
   "orig",
@@ -42,7 +42,7 @@
  "ws4": [
   "orig",
   "wide",
-  "orbitR"
+  "orbitL"
  ],
  "ws5": [
   "orig",
@@ -51,7 +51,7 @@
  ],
  "ws6": [
   "orig",
-  "wide",
+  "orig",
   "orig"
  ],
  "ws8": [
@@ -105,8 +105,8 @@
  ],
  "ki2": [
   "orig",
-  "wide",
-  "high",
+  "orig",
+  "orig",
   "orig"
  ],
  "ki6": [
@@ -155,7 +155,7 @@
   "orig",
   "orbitL",
   "orbitR",
-  "wide"
+  "close"
  ],
  "ap6": [
   "orig",
@@ -204,7 +204,7 @@
  "cr8": [
   "orig",
   "orbitR",
-  "close"
+  "orig"
  ],
  "ws12": [
   "orig",
