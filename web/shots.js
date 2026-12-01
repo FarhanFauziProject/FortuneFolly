@@ -103,8 +103,8 @@ export function buildShots(C, fps) {
     actors: [P({ ...OFF, expr: 'doubt', propR: C.bulbProp(false), arms: { R: [lerp(30, 140, outE(seg(t, 0.2, 0.5))), 30], L: [8, 6] }, look: -0.5, blink: blink(lf, 1) }, -0.3, 2.3)], dof: { focus: 1.5, cinf: 8 } });
   SH.ap3 = (t, lf) => ({ set: 'warehouse', cam: mv([0.0, 1.62, 5.4], [0.0, 1.62, 5.0], [0.0, 1.5, 2.4], [0.0, 1.5, 2.4], t, { lf, fov: 32 }),
     actors: [P({ ...SIEG, expr: t < 0.5 ? 'smile' : 'smug', propR: C.bulbProp(false), arms: { R: [140, 20], L: [8, 6] }, look: 0.6, talk: flap(lf, t < 0.5), blink: blink(lf, 3) }, -0.7, 2.5), P({ ...OFF, expr: 'smug', propL: C.clipboardProp, arms: { L: [30, 60], R: [6, 4] }, look: -0.6, talk: flap(lf, t > 0.55), blink: blink(lf, 1) }, 0.7, 2.3)], dof: { focus: 2.9, cinf: 7 } });
-  SH.ap4 = (t, lf) => ({ set: 'warehouse', cam: mv([10.9, 1.6, -7.7], [10.7, 1.55, -8.1], [9.5, 1.1, -10], [9.5, 1.1, -10], t, { lf, fov: 34 }),
-    actors: [P({ ...OFF2, expr: t > 0.5 ? 'smug' : 'neutral', arms: { R: [lerp(20, 80, sm(seg(t, 0.1, 0.4))), 60], L: [8, 6] }, look: t > 0.6 ? 0 : 0.6, blink: blink(lf, 2) }, 9.2, -10.9)], state: {}, deskLit: t > 0.4, dof: { focus: 2.6, cinf: 7 } });
+  SH.ap4 = (t, lf) => ({ set: 'warehouse', cam: mv([1.3, 1.6, -0.9], [1.55, 1.55, -1.4], [2.8, 1.1, -3.5], [2.8, 1.1, -3.5], t, { lf, fov: 34 }),
+    actors: [P({ ...OFF2, expr: t > 0.5 ? 'smug' : 'neutral', arms: { R: [lerp(20, 80, sm(seg(t, 0.1, 0.4))), 60], L: [8, 6] }, look: t > 0.6 ? 0 : 0.6, blink: blink(lf, 2) }, 2.5, -4.35)], state: {}, deskLit: t > 0.4, dof: { focus: 2.6, cinf: 7 } });
   SH.ap5 = (t, lf) => ({ set: 'warehouse', cam: mv([-1, 2.4, 9], [0.5, 2.2, 8], [1, 1.5, -2], [1, 1.5, -3], t, { lf, fov: 44, ease: sm }),
     actors: [P({ ...OFF, expr: 'stern', propR: C.clipboardProp, arms: { R: [40, 70], L: [6, 4] }, look: 0.3, talk: flap(lf, t > 0.3 && t < 0.8), blink: blink(lf, 1) }, 0.6, 3.4), P({ ...LAWYER, expr: 'stern', propL: C.docProp, arms: { L: [40, 60], R: [8, 6] }, look: -0.4, blink: blink(lf, 8) }, 1.8, 2.8)], dof: { focus: 6.5, cinf: 4 } });
   SH.ap6 = (t, lf) => ({ set: 'warehouse', cam: mv([-6.5, 1.3, 2.5], [-5.5, 1.4, 2.0], [-6.4, 1.2, -1], [-6.4, 1.2, -1], t, { lf, fov: 34, r0: 2, r1: -1 }), dof: { focus: 3.4, cinf: 6 } });
@@ -141,7 +141,7 @@ export function buildShots(C, fps) {
     actors: [P({ ...SIEG, expr: 'grin', propR: C.bulbProp(true), arms: { R: [165, 10], L: [8, 6] }, look: 0, blink: blink(lf, 3) }, -0.7, -1.95), P({ ...RUDI, expr: 'grin', arms: { R: [165, 10], L: [8, 6] }, look: 0, blink: blink(lf, 5) }, 0.7, -1.95)], dof: { focus: 3.8, cinf: 5 } });
 
   // ================= ENDING =================
-  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, cam: mv([0, 3.2, 6], [10, 4.5, -16], [4, 1.8, -10], [30, 3, -20], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
+  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, cam: mv([0, 5.5, 6], [11.5, 5.0, -18], [4, 2.5, -12], [40, 4, -20], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
   SH.en2 = (t, lf) => ({ set: 'geneva', cutIn: true, cam: mv([0, 2.4, 2.6], [0, 2.2, 1.6], [0, 1.4, -2], [0, 1.4, -2], t, { lf, fov: 40 }), actors: cartel(t, lf), state: { coins: 1 }, dof: { focus: 4.5, cinf: 3 } });
   SH.en3 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([1.3, 1.25, 0.2], [1.25, 1.15, -0.2], [1.25, 0.85, -1.25], [1.25, 0.85, -1.25], t, { lf, fov: 34 }), state: { stamp: 1 }, dof: { focus: 1.1, cinf: 10 } });
   SH.en4 = (t, lf) => ({ set: 'firestation', cutIn: true, cam: mv([3.5, 1.7, 2.5], [2.6, 2.2, 1.2], [0, 2.2, -4.5], [1.0, 3.0, -3], t, { lf, fov: 44, ease: sm }),

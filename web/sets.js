@@ -126,7 +126,7 @@ export function warehouse() {
   for (let i = 0; i < 6; i++) { const b = add(new THREE.SphereGeometry(0.05, 12, 10), M.bulbOff, -0.2 + (i % 3) * 0.2, BY - 0.03, -0.08 + Math.floor(i / 3) * 0.16, ob); b.scale.y = 1.25; }
   const hs = plane(0.42, 0.13, M.seal, 0, BY * 0.22, BZ / 2 + 0.004, ob); hs.rotation.z = 0.08;
   // customs desk near the door with a desk lamp (lamp gag)
-  const desk = new THREE.Group(); desk.position.set(9.5, 0, -10); desk.rotation.y = -0.5; G.add(desk);
+  const desk = new THREE.Group(); desk.position.set(2.8, 0, -3.5); desk.rotation.y = -0.4; G.add(desk);
   table(desk, 0, 0, 1.6, 0.8, 0.76, M.metal, M.dark);
   add(box(0.12, 0.04, 0.12), M.dark, 0.5, 0.8, -0.1, desk); const arm = add(box(0.03, 0.45, 0.03), M.dark, 0.5, 1.02, -0.1, desk); arm.rotation.z = 0.3;
   const shade = add(new THREE.ConeGeometry(0.12, 0.14, 16, 1, true), M.green, 0.42, 1.23, -0.1, desk, false); shade.rotation.z = 2.6;
