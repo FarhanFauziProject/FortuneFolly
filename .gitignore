@@ -1,7 +1,7 @@
 out/
 __pycache__/
-vo.mp3
-vo.wav
-vo.m4a
+/vo.mp3
+/vo.wav
+/vo.m4a
 audio/vo1.mp3
 audio/vo2.mp3

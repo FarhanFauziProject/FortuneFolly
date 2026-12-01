@@ -1,5 +1,5 @@
 {
- "id": "2026-12-01-full-1",
- "job": "full",
- "catatan": "Render penuh dengan VO + SFX, lalu kirim video kecil"
+ "id": "2026-12-01-suara-1",
+ "job": "suara",
+ "catatan": "Tempel VO + SFX ke video_full lalu kirim video kecil"
 }
