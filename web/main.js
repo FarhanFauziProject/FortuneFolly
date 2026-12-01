@@ -88,8 +88,8 @@ const mixScene = fs(new THREE.ShaderMaterial({ uniforms: mixU, vertexShader: VS,
 mixScene.children[0].material.toneMapped = false;
 
 const swapForNd = (on) => scene.traverse((o) => {
-  if (!o.isMesh && !o.isPoints) return;
-  if (on) { o.userData.mat0 = o.material; if (o.userData.ndSkip || o.userData.sky || o.isPoints) { o.userData.vis0 = o.visible; o.visible = false; return; } o.material = o.userData.nd || (o.userData.noInk ? noInkNd : ndMat); }
+  if (!o.isMesh && !o.isPoints && !o.isLine) return;
+  if (on) { o.userData.mat0 = o.material; if (o.userData.ndSkip || o.userData.sky || o.isPoints || o.isLine) { o.userData.vis0 = o.visible; o.visible = false; return; } o.material = o.userData.nd || (o.userData.noInk ? noInkNd : ndMat); }
   else { o.material = o.userData.mat0; if (o.userData.vis0 !== undefined) { o.visible = o.userData.vis0; delete o.userData.vis0; } }
 });
 

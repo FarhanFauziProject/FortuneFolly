@@ -317,7 +317,46 @@ function dressFirestation(G) {
   anim(G, (f) => moths.forEach((m, i) => { const a = f * (0.08 + i * 0.02) + i * 1.6; m.position.set(1.4 + Math.cos(a) * (0.18 + i * 0.03), 3.78 + Math.sin(a * 1.7) * 0.08, -2.6 + Math.sin(a) * (0.18 + i * 0.02)); }));
 }
 
+
+// ---------- workshop: real 3D tools on the pegboard, detailed test rigs ----------
+function workshopTools(G) {
+  const pb = grp(G, -1.2, 2.1, -4.94); const steel = col('#a9b0b6'), dark = col('#2b2f33');
+  const hook = (x, y) => { R(cyl(0.006, 0.006, 0.06, 6), steel, x, y, 0.03, pb, Math.PI / 2); };
+  // hammer
+  { const t = grp(pb, -1.2, 0.05, 0.05); add(rbox(0.04, 0.34, 0.03, 0.012), col('#b0743c'), 0, -0.1, 0, t); add(rbox(0.16, 0.05, 0.05, 0.012), dark, 0, 0.08, 0, t); hook(-1.2, 0.17); }
+  // wrenches (three sizes)
+  for (let i = 0; i < 3; i++) { const t = grp(pb, -0.85 + i * 0.12, 0.0, 0.04, 0); const L = 0.26 + i * 0.06; add(rbox(0.025, L, 0.01, 0.006), steel, 0, -L / 2 + 0.1, 0, t); R(new THREE.TorusGeometry(0.022 + i * 0.004, 0.008, 6, 14, Math.PI * 1.5), steel, 0, 0.12, 0, t, 0, 0, Math.PI * 0.75); R(new THREE.TorusGeometry(0.018 + i * 0.003, 0.007, 6, 14), steel, 0, -L + 0.08, 0, t); hook(-0.85 + i * 0.12, 0.17); }
+  // screwdrivers
+  for (let i = 0; i < 4; i++) { const t = grp(pb, -0.35 + i * 0.08, 0.1, 0.04); add(rbox(0.03, 0.1, 0.03, 0.012), col(['#c42b22', '#e0b02a', '#2f5d7a', '#3d6b4a'][i]), 0, 0, 0, t); add(cyl(0.004, 0.004, 0.14, 6), steel, 0, -0.12, 0, t); }
+  add(rbox(0.36, 0.03, 0.06, 0.01), dark, -0.23, 0.17, 0.03, pb);
+  // saw
+  { const t = grp(pb, 0.3, 0.0, 0.03); add(rbox(0.5, 0.14, 0.006, 0.004), steel, 0.1, 0, 0, t); add(rbox(0.13, 0.12, 0.03, 0.03), col('#7a1e2a'), -0.2, 0.02, 0, t); hook(0.12, 0.1); }
+  // pliers + tape measure + coil of wire
+  { const t = grp(pb, 0.75, 0.0, 0.04); for (const s of [-1, 1]) { const a = add(rbox(0.02, 0.22, 0.015, 0.008), col('#c42b22'), s * 0.02, -0.08, 0, t); a.rotation.z = s * 0.12; } add(rbox(0.05, 0.08, 0.02, 0.01), steel, 0, 0.06, 0, t); hook(0.75, 0.14); }
+  { const t = grp(pb, 1.05, 0.05, 0.05); add(cyl(0.05, 0.05, 0.035, 20), col('#e0b02a'), 0, 0, 0, t).rotation.x = Math.PI / 2; hook(1.05, 0.13); }
+  { const t = grp(pb, 1.3, -0.05, 0.05); R(new THREE.TorusGeometry(0.08, 0.012, 6, 24), col('#c4672a'), 0, 0, 0, t); R(new THREE.TorusGeometry(0.07, 0.012, 6, 24), col('#c4672a'), 0.005, -0.005, 0.01, t); hook(1.3, 0.06); }
+}
+function workshopRigs(G) {
+  const steel = col('#a9b0b6'), dark = col('#22262a');
+  for (let i = 0; i < 3; i++) {
+    const rig = grp(G, 2.2 + i * 0.85, 0, -4.4), fz = 0.355;
+    poster(rig, 0, 1.56, fz + 0.002, 0.5, 0.1, 0, (c, w, h) => { c.fillStyle = '#e9e5da'; c.fillRect(0, 0, w, h); c.fillStyle = '#1c120e'; c.font = 'bold 34px Arial'; c.textAlign = 'center'; c.fillText(`PRÜFSTAND ${i + 1}`, w / 2, h / 2 + 12); });
+    for (let k = 0; k < 4; k++) { add(rbox(0.035, 0.07, 0.03, 0.01), dark, -0.24 + k * 0.08, 1.02, fz + 0.01, rig); add(rbox(0.012, 0.045, 0.04, 0.005), steel, -0.24 + k * 0.08, 1.05, fz + 0.03, rig).rotation.x = (k + i) % 2 ? 0.4 : -0.4; }
+    const kn = add(cyl(0.035, 0.035, 0.03, 16), dark, 0.25, 1.05, fz + 0.015, rig); kn.rotation.x = Math.PI / 2;
+    for (let k = 0; k < 6; k++) add(box(0.4, 0.012, 0.01), dark, 0, 0.25 + k * 0.035, fz + 0.002, rig, false);
+    const scr = poster(rig, -0.08, 0.68, fz + 0.003, 0.36, 0.18, 0, (c, w, h) => { c.fillStyle = '#0f2a1c'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(90,255,150,.25)'; c.lineWidth = 1; for (let x = 0; x < w; x += 16) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } });
+    scr.material = new THREE.MeshBasicMaterial({ map: scr.material.map }); scr.userData.noInk = true;
+    // live trace on the scope
+    const pts = []; for (let n = 0; n < 40; n++) pts.push(new THREE.Vector3(-0.17 + n * 0.34 / 39, 0, 0)); const tg = new THREE.BufferGeometry().setFromPoints(pts);
+    const trace = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: '#5aff96' })); trace.position.set(-0.08, 0.68, fz + 0.006); trace.userData.ndSkip = true; rig.add(trace);
+    anim(G, (f) => { const p = tg.attributes.position.array; for (let n = 0; n < 40; n++) p[n * 3 + 1] = Math.sin(n * 0.5 + f * 0.15 + i) * 0.05 * (0.6 + 0.4 * Math.sin(f * 0.03 + i)); tg.attributes.position.needsUpdate = true; });
+    for (const s of [-1, 1]) add(rbox(0.05, 0.05, 0.05, 0.01), dark, s * 0.3, 0.03, 0.3, rig);
+    add(rbox(0.77, 0.04, 0.72, 0.015), steel, 0, 1.71, 0, rig);
+  }
+}
+
 export function dressAll(SETS) {
+  workshopTools(SETS.workshop); workshopRigs(SETS.workshop);
   finishAll(SETS); sunShafts(SETS);
   dressWarehouse(SETS.warehouse); dressWorkshop(SETS.workshop); dressGeneva(SETS.geneva); dressKitchen(SETS.kitchen); dressCourt(SETS.court); dressStore(SETS.store); dressFirestation(SETS.firestation);
   for (const k in SETS) { const G = SETS[k], u0 = G.update, an = G.userData.anims || []; G.update = (st, f) => { if (u0) u0(st, f); for (const a of an) a(f || 0); }; }
