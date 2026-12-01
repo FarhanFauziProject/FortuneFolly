@@ -41,6 +41,13 @@ export function person(g, o) {
   const step = o.step || 0;
   for (const s of [-1, 1]) {
     const lx = cx + s * 38 + s * step * 12, sw = s * step * 8;
+    if (o.walk !== undefined) {
+      // walk cycle: legs swing from the hip in opposite phase, the forward foot lifts
+      const ph = o.walk + (s > 0 ? Math.PI : 0), ang = Math.sin(ph) * 0.32, lift = Math.max(0, Math.cos(ph)) * 22;
+      g.save(); g.translate(lx, 705); g.rotate(ang); g.translate(0, -lift * 0.3);
+      shape(g, pants, (g) => rr(g, -30, -5, 60, 250, 22)); shape(g, shoes, (g) => g.ellipse(s * 12, 253 - lift * 0.4, 50, 24, 0, 0, Math.PI * 2));
+      g.restore(); continue;
+    }
     shape(g, pants, (g) => rr(g, lx - 30 + sw, 700, 60, 250, 22));
     shape(g, shoes, (g) => g.ellipse(lx + s * 12 + sw, 958, 50, 24, 0, 0, Math.PI * 2));
   }
@@ -123,7 +130,8 @@ export const capCustoms = (g, cx, hy) => {
 };
 
 // ---------- props ----------
-export const bulbProp = (lit) => (g, x, y) => {
+export const bulbProp = (lit, heat = 0) => (g, x, y) => {
+  if (heat) { g.lineWidth = 7; g.lineCap = 'round'; g.strokeStyle = `rgba(255,140,60,${0.55 * heat})`; for (let i = -1; i <= 1; i++) { g.beginPath(); for (let k = 0; k <= 12; k++) { const yy = y - 150 - k * 10, xx = x + i * 30 + Math.sin(k * 0.9 + i + heat * 6) * 9; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); } }
   if (lit) { const gr = g.createRadialGradient(x, y - 70, 6, x, y - 70, 120); gr.addColorStop(0, 'rgba(255,236,160,0.95)'); gr.addColorStop(1, 'rgba(255,200,90,0)'); g.fillStyle = gr; g.beginPath(); g.arc(x, y - 70, 120, 0, Math.PI * 2); g.fill(); }
   shape(g, '#a9a9a2', (g) => rr(g, x - 16, y - 30, 32, 34, 6), 7);
   shape(g, lit ? '#fff3b8' : '#e9f0f2', (g) => { g.moveTo(x - 16, y - 30); g.bezierCurveTo(x - 20, y - 50, x - 52, y - 70, x - 44, y - 104); g.bezierCurveTo(x - 36, y - 140, x + 36, y - 140, x + 44, y - 104); g.bezierCurveTo(x + 52, y - 70, x + 20, y - 50, x + 16, y - 30); g.closePath(); }, 8);
@@ -163,3 +171,10 @@ export function hen(g, o = {}) {
   g.fillStyle = INK; g.beginPath(); g.arc(cx + 182 + look * 6, by - 416, 10, 0, Math.PI * 2); g.fill();
   if (o.happy) { g.beginPath(); g.moveTo(cx + 160, by - 410); g.quadraticCurveTo(cx + 180, by - 430, cx + 200, by - 410); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
 }
+
+// sticky note held up: the whole defence in three words
+export const stickyProp = (txt = "IT'S A HEATER!") => (g, x, y) => {
+  g.save(); g.translate(x, y - 90); g.rotate(-0.08); shape(g, '#ffe14a', (g) => rr(g, -95, -80, 190, 160, 6), 8);
+  g.fillStyle = '#1c120e'; g.font = 'bold 40px Comic Sans MS, Arial'; g.textAlign = 'center'; const w = txt.split(' ');
+  g.fillText(w.slice(0, 2).join(' '), 0, -12); g.fillText(w.slice(2).join(' '), 0, 34); g.restore();
+};

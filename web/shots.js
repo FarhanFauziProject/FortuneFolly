@@ -28,6 +28,9 @@ export function buildShots(C, fps) {
   const CAMM = { skin: '#8d5a3c', top: '#2f3d4f', pants: '#2c3440', hair: C.hairShort('#1a120e') };
   const FIRE = { skin: '#c48a64', top: '#2f3a4f', pants: '#2c3440', hat: C.helmetFire, belt: true };
   const P = (o, x, z, extra = {}) => ({ o, x, z, ...extra });
+  // walk from p0 to p1 between t=a and t=b: position, leg cycle and a small bounce
+  const walk = (t, a, b, p0, p1) => { const k = sm(seg(t, a, b)), x = lerp(p0[0], p1[0], k), z = lerp(p0[1], p1[1], k), moving = t > a && t < b, d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * k; return { x, z, walk: moving ? d * 7 : undefined, bob: moving ? Math.abs(Math.sin(d * 7)) * 0.03 : 0 }; };
+  const W = (o, w, extra = {}) => ({ o: { ...o, walk: w.walk }, x: w.x, z: w.z, bob: w.bob, ...extra });
   const hen = (x, z, s, happy, lf) => ({ kind: 'hen', o: { happy, look: Math.sin(lf * 0.05) }, x, z, s });
 
   const SH = {};
@@ -37,18 +40,18 @@ export function buildShots(C, fps) {
   SH.co1 = (t, lf) => ({ set: 'warehouse', cutIn: true, cam: mv([-1.05, 2.15, 2.6], [-0.2, 2.3, 7.8], [-1.25, 1.62, 1.7], [0, 1.6, -4], t, { lf, fov0: 30, fov1: 42, r0: -2, r1: 1 }),
     actors: [P({ ...OFF, expr: 'stern', propR: C.cutterProp, arms: { R: [lerp(120, 30, outE(t * 2)), 60], L: [8, 6] }, look: -0.4, blink: blink(lf, 1) }, -0.55, 2.4)], dof: { focus: lerp(1.2, 6, outE(t)), cinf: lerp(10, 4, t) } });
   SH.co2 = (t, lf) => ({ set: 'warehouse', cam: mv([-3.5, 3.6, 9.5], [-1.5, 3.0, 8.5], [2, 1.5, -12], [3, 1.4, -14], t, { lf, fov: 50, r0: 2, r1: -1, ease: sm }),
-    actors: [P({ ...OFF, expr: 'neutral', propR: C.clipboardProp, arms: { R: [40, 70], L: [6, 4] }, look: 0.3, blink: blink(lf, 1) }, 0.6, 3.4), P({ ...OFF2, expr: 'doubt', arms: { L: [6, 4], R: [10, 8] }, look: -0.5, blink: blink(lf, 2) }, 1.7, 2.6)], dof: { focus: 8, cinf: 3 } });
+    actors: [P({ ...OFF, expr: t > 0.55 ? 'doubt' : 'neutral', propR: C.bulbProp(false), arms: { R: [lerp(40, 150, sm(seg(t, 0.35, 0.55))), 20], L: [6, 4] }, look: t > 0.5 ? -0.2 : 0.4, blink: blink(lf, 1) }, 0.6, 3.4), W({ ...OFF2, expr: 'doubt', propL: C.clipboardProp, arms: { L: [30, 60], R: [10 + Math.sin(lf * 0.3) * 12 * (t < 0.5), 8] }, look: -0.6, blink: blink(lf, 2) }, walk(t, 0.0, 0.5, [3.6, 1.8], [1.7, 2.6]))], dof: { focus: 8, cinf: 3 } });
   SH.co3 = (t, lf) => ({ set: 'warehouse', cam: mv([0.2, 1.8, 5.6], [0.15, 1.8, 5.2], [0.5, 1.75, 2.6], [0.5, 1.8, 2.6], t, { lf, fov: 34 }),
-    actors: [P({ ...OFF, expr: t > 0.55 ? 'smug' : 'doubt', propR: C.bulbProp(t > 0.3), arms: { R: [lerp(30, 155, outE(t * 3)), 20], L: [6, 4] }, look: t > 0.55 ? 0 : 0.6, blink: blink(lf, 1) }, 0.5, 2.6)], dof: { focus: 2.8, cinf: 8 } });
-  SH.co4 = (t, lf) => ({ set: 'warehouse', cam: mv([-0.5, 1.62, 5.8], [0.1, 1.62, 5.1], [-0.2, 1.45, 1.6], [-0.4, 1.5, 1.6], t, { lf, fov: 34, r0: 1, r1: -1 }),
-    actors: [P({ ...SIEG, expr: 'smile', propR: C.bulbProp(true), arms: { R: [150, 20], L: [8, 6] }, look: 0.5, talk: 0, blink: blink(lf, 3) }, -0.9, 2.5), P({ ...OFF, expr: 'doubt', propL: C.clipboardProp, arms: { L: [30, 60], R: [6, 4] }, look: -0.6, blink: blink(lf, 1) }, 0.55, 2.2)], dof: { focus: 3.4, cinf: 8 } });
-  SH.co5 = (t, lf) => ({ set: 'warehouse', cam: mv([-1.1, 2.05, 2.8], [-1.15, 1.95, 2.55], [-1.25, 1.55, 1.65], [-1.25, 1.52, 1.65], t, { lf, fov: 30 }), dof: { focus: 1.05, cinf: 10 } });
+    actors: [P({ ...OFF, expr: t < 0.3 ? 'doubt' : t < 0.6 ? 'shock' : 'smug', shockLines: t > 0.3 && t < 0.6 ? 1 : 0, headTilt: t > 0.3 && t < 0.36 ? -10 : 0, propR: C.bulbProp(t > 0.3), arms: { R: [lerp(30, 155, outE(t * 3)), 20], L: t > 0.3 && t < 0.6 ? [60, 80] : [6, 4] }, look: t > 0.6 ? 0 : 0.6, blink: blink(lf, 1) }, 0.5, 2.6, { bob: t > 0.3 && t < 0.34 ? 0.05 : 0 })], dof: { focus: 2.8, cinf: 8 } });
+  SH.co4 = (t, lf) => ({ set: 'warehouse', cam: mv([-0.5, 1.62, 5.8], [0.1, 1.62, 5.1], [-0.6, 1.45, 1.8], [-0.4, 1.55, 1.6], t, { lf, fov: 36, r0: 1, r1: -1 }),
+    actors: [W({ ...SIEG, expr: t < 0.4 ? 'smile' : 'smug', propL: C.bulbProp(true), propR: t > 0.4 ? C.stickyProp() : null, arms: { L: [lerp(8, 60, sm(seg(t, 0.3, 0.45))), 40], R: [t > 0.4 ? lerp(20, 160, outE(seg(t, 0.4, 0.55))) : 10 + Math.sin(lf * 0.3) * 14 * (t < 0.32), 8] }, look: 0.5, blink: blink(lf, 3) }, walk(t, 0.0, 0.32, [-2.9, 3.0], [-0.9, 2.5])), P({ ...OFF, expr: t < 0.55 ? 'doubt' : 'shock', mark: t > 0.6 ? '?' : null, markK: Math.min(1, (t - 0.6) / 0.08), propL: C.clipboardProp, arms: { L: [30, 60], R: [6, 4] }, look: -0.6, blink: blink(lf, 1) }, 0.55, 2.2)], dof: { focus: 3.4, cinf: 8 } });
+  SH.co5 = (t, lf) => ({ set: 'warehouse', cam: mv([-1.1, 2.05, 2.8], [-1.15, 1.95, 2.55], [-1.2, 1.55, 1.65], [-1.15, 1.52, 1.65], t, { lf, fov: 30 }), state: { sticky: Math.min(1, t * 6) }, dof: { focus: 1.05, cinf: 10 } });
   SH.co6 = (t, lf) => ({ set: 'warehouse', cam: mv([-0.9, 1.75, 4.3], [-0.9, 1.72, 3.9], [-0.9, 1.6, 2.5], [-0.9, 1.6, 2.5], t, { lf, fov: 30, r0: -2, r1: 1 }),
-    actors: [P({ ...SIEG, expr: 'smug', propR: C.bulbProp(true), arms: { R: [150, 20], L: [8, 6] }, look: 0.1, blink: blink(lf, 3) }, -0.9, 2.5)], dof: { focus: 1.8, cinf: 10 } });
+    actors: [P({ ...SIEG, expr: t < 0.45 ? 'smile' : 'grin', blink: t > 0.15 && t < 0.5, propR: C.bulbProp(true, 0.6 + 0.4 * Math.sin(lf * 0.2)), arms: { R: [95, 45], L: [85 + Math.sin(lf * 0.4) * 6, 70] }, headTilt: 6 + Math.sin(lf * 0.1) * 3, look: 0.1 }, -0.9, 2.5)], dof: { focus: 1.8, cinf: 10 } });
   SH.co7 = (t, lf) => ({ set: 'court', cutIn: true, cam: mv([0, 2.2, 3.5], [0, 2.4, 1.5], [0, 2, -5.5], [0, 2.2, -5.8], t, { lf, fov: 40 }), state: { placard: 'VERWALTUNGSGERICHT AACHEN', score: [3, 0] },
     actors: [P({ ...JUDGE, expr: 'stern', propR: C.gavelProp, arms: { R: [lerp(60, 140, sm(seg(t, 0.4, 0.6))), 30], L: [10, 6] }, blink: blink(lf, 4) }, 0, -6.1, { y: 0.75 })], dof: { focus: 7, cinf: 3 } });
   SH.co8 = (t, lf) => ({ set: 'store', cam: mv([0, 1.4, 1.2], [0, 1.35, 0.6], [0, 1.15, -1.2], [0, 1.12, -1.2], t, { lf, fov: 30 }), state: { relabel: t > 0.4 ? 1 : 0 },
-    actors: [P({ ...SIEG, expr: 'grin', look: 0.2, blink: blink(lf, 3) }, 0.75, -2.1)], dof: { focus: 1.8, cinf: 8 } });
+    actors: [P({ ...SIEG, expr: t < 0.4 ? 'smug' : 'grin', arms: { R: [t < 0.45 ? lerp(10, 75, sm(seg(t, 0.15, 0.38))) : lerp(75, 165, outE(seg(t, 0.45, 0.6))), t < 0.45 ? 40 : 10], L: [8, 6] }, look: t < 0.4 ? -0.6 : 0.2, blink: blink(lf, 3) }, 0.75, -2.1)], dof: { focus: 1.8, cinf: 8 } });
 
   // ================= CH1 workshop =================
   SH.ws1 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([-2.5, 2.6, 2.8], [-1, 2.0, 2.4], [1.5, 1.2, -3.5], [1.2, 1.2, -3], t, { lf, fov: 44, ease: sm }),

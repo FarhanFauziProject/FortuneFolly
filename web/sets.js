@@ -149,6 +149,7 @@ export function warehouse() {
   for (const s of [-1, 1]) { const hg = new THREE.Group(); hg.position.set(0, BY, s * BZ / 2); hg.rotation.x = s * 2.3; ob.add(hg); add(box(BX, 0.015, BZ / 2), M.boxTop, 0, 0, -s * BZ / 4, hg); }
   for (let i = 0; i < 6; i++) { const b = add(new THREE.SphereGeometry(0.05, 12, 10), M.bulbOff, -0.2 + (i % 3) * 0.2, BY - 0.03, -0.08 + Math.floor(i / 3) * 0.16, ob); b.scale.y = 1.25; }
   const hs = plane(0.42, 0.13, M.seal, 0, BY * 0.22, BZ / 2 + 0.004, ob); hs.rotation.z = 0.08;
+  const sticky = plane(0.16, 0.14, toon({ map: ctex(256, 224, (g, w, h) => { g.fillStyle = '#ffe14a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, 0, w, 26); g.fillStyle = '#1c120e'; g.font = 'bold 54px Comic Sans MS, Arial'; g.textAlign = 'center'; g.fillText("IT'S A", w / 2, 100); g.fillText('HEATER!', w / 2, 168); }) }), 0.17, BY * 0.62, BZ / 2 + 0.006, ob); sticky.rotation.z = -0.12; sticky.visible = false;
   // customs desk near the door with a desk lamp (lamp gag)
   const desk = new THREE.Group(); desk.position.set(2.8, 0, -3.5); desk.rotation.y = -0.4; G.add(desk);
   table(desk, 0, 0, 1.6, 0.8, 0.76, M.metal, M.dark);
@@ -167,7 +168,7 @@ export function warehouse() {
   const shafts = [];
   for (let i = 0; i < 3; i++) { const sh = add(new THREE.PlaneGeometry(4, 16), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), HW - 5, 3.5, -14 - i * 4, G, false); sh.rotation.set(0, Math.PI / 2, 1.0); sh.userData.ndSkip = true; shafts.push(sh); }
   G.userData = { look: { hemi: ['#ffe9c8', '#6d6a78', 1.15], fog: ['#c9b9a6', 22, 70], sky: true, sat: 1.12, gain: '#ffffff' }, deskBulb, cargoDoor, oldFork: fork, planeGroup: pl };
-  G.update = (st) => { deskBulb.setLit(!!st.deskLit); shafts.forEach((s) => { s.visible = !st.noShafts; }); };
+  G.update = (st) => { deskBulb.setLit(!!st.deskLit); sticky.visible = !!st.sticky; if (st.sticky) sticky.scale.setScalar(Math.min(1, 0.4 + st.sticky * 0.6)); shafts.forEach((s) => { s.visible = !st.noShafts; }); };
   return G;
 }
 

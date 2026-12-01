@@ -85,7 +85,7 @@ function act(a, i, f, all) {
     }
   }
   o.headTilt = tilt; o.arms = arms;
-  return { ...a, o, bob };
+  return { ...a, o, bob: bob + (a.bob || 0) };
 }
 
 // ---------- post (ink + grade + lens + dissolve), adapted from the MIT kit ----------
