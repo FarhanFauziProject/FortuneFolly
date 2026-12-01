@@ -120,7 +120,7 @@ export function buildShots(C, fps) {
   SH.ki3 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smug')], dof: { focus: 0.6, cinf: 9 } });
   SH.ki4 = (t, lf) => ({ set: 'kitchen', cam: mv([2.1, 0.8, -0.6], [2.2, 0.75, -1.0], [2.6, 0.55, -2.5], [2.6, 0.6, -2.5], t, { lf, fov: 34 }), actors: [hen(2.55, -2.35, 0.36, t > 0.4, lf)], dof: { focus: 1.6, cinf: 8 } });
   SH.ki5 = (t, lf) => ({ set: 'kitchen', cam: mv([0.6, 1.45, 0.9], [0.4, 1.5, 0.7], [0.2, 1.3, -1.8], [0.2, 1.3, -1.8], t, { lf, fov: 34 }), state: { relabel: 1 }, actors: kitchenDuo(t, lf, 'smug', 'smile', true), dof: { focus: 2.8, cinf: 6 } });
-  SH.ki6 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smile')], dof: { focus: 0.6, cinf: 10 } });
+  SH.ki6 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: 0, warn: t > 0.3 }, actors: [typist(t, lf, t > 0.66 ? 'smug' : 'smile')], dof: { focus: 0.6, cinf: 10 } });
   SH.ki7 = (t, lf) => ({ set: 'kitchen', cam: mv([0.0, 1.7, 1.2], [0.0, 1.66, 0.8], [0.0, 1.55, -2.1], [0.0, 1.55, -2.1], t, { lf, fov: 30, r0: 1, r1: -1 }), state: { relabel: 1 },
     actors: [P({ ...SIEG, expr: 'smile', propR: C.bulbProp(true), arms: t > 0.35 ? { R: [150, 20], L: [lerp(30, 140, sm(seg(t, 0.35, 0.5))), 60] } : { R: [150, 20], L: [30, 50] }, headTilt: t > 0.35 ? 8 : 0, look: 0, talk: flap(lf), blink: blink(lf, 3) }, 0.0, -2.1)], dof: { focus: 3, cinf: 7 } });
   SH.ki8 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: lerp(0, 4000, sm(seg(t, 0.05, 0.75))), sold: t > 0.78 }, actors: [t < 0.4 ? typist(t, lf, 'smile') : { ...typist(t, lf, t < 0.75 ? 'shock' : 'grin', t > 0.75 ? 0.8 : 0), bob: t > 0.4 && t < 0.45 ? 0.06 : 0 }], dof: { focus: 0.6, cinf: 9 } });
@@ -209,6 +209,7 @@ export function buildShots(C, fps) {
   fx('co5', (s, t) => { s.caption = cap(t, 0.3, 0.95, '95% HEAT', { sub: 'ONLY 5% LIGHT' }); });
   fx('co7', (s, t) => { s.shake = hit(t, 0.6); });
   fx('ws3', (s, t) => { s.shake = hit(t, 0.58, 0.1) * 1.4; s.caption = cap(t, 0.6, 0.98, 'BANNED', { bg: '#c42b22', col: '#ffffff', sub: 'EU REGULATION 244/2009', top: true }); });
+  fx('ki6', (s, t) => { s.caption = cap(t, 0.7, 0.98, 'NOT SUITABLE FOR LIGHTING', { sub: 'THE HEATBALL WARNING LABEL', size: 72 }); });
   fx('ws9', (s, t) => { if (t > 0.3) A(s, 0, { mark: '!', markK: Math.min(1, (t - 0.3) / 0.08), expr: 'grin' }); });
   fx('ge3', (s, t) => { s.caption = cap(t, 0.15, 0.95, '2,500 h', { sub: 'A GOOD BULB IN 1924', top: true }); });
   fx('ge4', (s, t) => { [0, 1, 3, 4].forEach((i) => A(s, i, { shockLines: Math.min(1, t * 3), expr: 'shock' })); });

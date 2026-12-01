@@ -279,10 +279,11 @@ export function kitchen() {
   relabel.set('LAMP', 0);
   const rb = add(box(0.4, 0.26, 0.28), [M.boxTop, M.boxTop, M.boxTop, M.boxTop, new THREE.MeshToonMaterial({ gradientMap: grad, map: relabel }), M.boxTop], 0.2, 0.92, -1.0, G); rb.rotation.y = -0.3;
   // laptop with website
-  const site = liveTex(800, 500, (g, w, h, orders, sold) => {
+  const site = liveTex(800, 500, (g, w, h, orders, sold, warn) => {
     g.fillStyle = '#f4f6f8'; g.fillRect(0, 0, w, h); g.fillStyle = '#c0281f'; g.fillRect(0, 0, w, 90); g.fillStyle = '#fff'; g.font = 'bold 60px Arial Black, Arial'; g.fillText('HEATBALL', 30, 66);
     g.fillStyle = '#2a1c14'; g.font = 'bold 40px Arial'; g.fillText('Kleinheizgerät · 100 W', 30, 160); g.font = 'bold 72px Arial'; g.fillStyle = '#c0281f'; g.fillText('€1,69', 30, 250);
     g.fillStyle = '#2a1c14'; g.font = '34px Arial'; g.fillText('Bestellungen:', 30, 330); g.font = 'bold 72px Arial'; g.fillText(Math.round(orders).toLocaleString('de-DE'), 30, 410);
+    if (warn) { g.fillStyle = '#ffd23a'; g.fillRect(380, 120, 400, 190); g.strokeStyle = '#2a1c14'; g.lineWidth = 6; g.strokeRect(380, 120, 400, 190); g.fillStyle = '#2a1c14'; g.font = 'bold 40px Arial'; g.fillText('WARNUNG!', 400, 170); g.font = '27px Arial'; ['Wegen geringer Lichtausbeute', 'nicht zur Beleuchtung', 'geeignet.'].forEach((l, i) => g.fillText(l, 400, 215 + i * 34)); }
     if (sold) { g.save(); g.translate(560, 330); g.rotate(-0.25); g.strokeStyle = '#c0281f'; g.lineWidth = 10; g.strokeRect(-200, -60, 400, 110); g.fillStyle = '#c0281f'; g.font = 'bold 56px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('AUSVERKAUFT', 0, 15); g.restore(); }
   });
   site.set('0', 0, false);
@@ -297,7 +298,7 @@ export function kitchen() {
   const light = new THREE.DirectionalLight('#fff3e0', 1.5); light.position.set(1, 5, -8); light.castShadow = true; light.shadow.mapSize.set(2048, 2048); Object.assign(light.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 }); G.add(light);
   const fill = new THREE.PointLight('#ffe7c2', 6, 10, 1.6); fill.position.set(0, 2.7, 0); G.add(fill);
   G.userData = { look: { hemi: ['#fff1dc', '#6a5a4a', 1.1], fog: ['#4a3a30', 12, 30], sat: 1.1, gain: '#ffffff' }, relabel, site, hb };
-  G.update = (st) => { relabel.set(st.relabel > 0.5 ? 'H' : 'L', st.relabel || 0); const o = Math.round(st.orders || 0); site.set(`${o}|${!!st.sold}`, o, !!st.sold); };
+  G.update = (st) => { relabel.set(st.relabel > 0.5 ? 'H' : 'L', st.relabel || 0); const o = Math.round(st.orders || 0); site.set(`${o}|${!!st.sold}|${!!st.warn}`, o, !!st.sold, !!st.warn); };
   return G;
 }
 
