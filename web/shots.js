@@ -31,6 +31,7 @@ export function buildShots(C, fps) {
   // walk from p0 to p1 between t=a and t=b: position, leg cycle and a small bounce
   const walk = (t, a, b, p0, p1) => { const k = sm(seg(t, a, b)), x = lerp(p0[0], p1[0], k), z = lerp(p0[1], p1[1], k), moving = t > a && t < b, d = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) * k; return { x, z, walk: moving ? d * 7 : undefined, bob: moving ? Math.abs(Math.sin(d * 7)) * 0.03 : 0 }; };
   // authored cut inside a shot: piece index and local 0..1 time (pieces match coverage pieces; see FORCE in tools/coverage.mjs)
+  const mixHex = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
   const part = (t, n) => { const i = Math.min(n - 1, Math.floor(t * n)); return [i, clamp(t * n - i)]; };
   const W = (o, w, extra = {}) => ({ o: { ...o, walk: w.walk }, x: w.x, z: w.z, bob: w.bob, ...extra });
   const hen = (x, z, s, happy, lf) => ({ kind: 'hen', o: { happy, look: Math.sin(lf * 0.05) }, x, z, s });
@@ -141,7 +142,10 @@ export function buildShots(C, fps) {
       W({ skin: '#e2a982', top: '#f2f2ea', pants: '#3a3f4a', coat: true, glasses: true, hair: C.hairShort('#8d8a86'), expr: t > 0.55 ? 'smug' : 'neutral', propR: C.bulbProp(t > 0.55), arms: { R: [t > 0.5 ? lerp(40, 160, outE(seg(t, 0.5, 0.6))) : 30, 20], L: [8, 6] }, look: -0.5, blink: blink(lf, 9) }, walk(t, 0.05, 0.45, [-2.4, 1.6], [-0.6, 2.9]))], dof: { focus: 6.5, cinf: 4 } });
   SH.ap6 = (t, lf) => ({ set: 'warehouse', cam: mv([-6.5, 1.3, 2.5], [-5.5, 1.4, 2.0], [-6.4, 1.2, -1], [-6.4, 1.2, -1], t, { lf, fov: 38, r0: 2, r1: -1 }), shake: t > 0.5 && t < 0.55 ? 1 : 0,
     actors: [P({ ...OFF2, expr: 'stern', propR: C.stickyProp('SEIZED'), arms: { R: [t < 0.4 ? 40 : t < 0.5 ? lerp(40, 150, sm(seg(t, 0.4, 0.5))) : lerp(150, 85, outE(seg(t, 0.5, 0.58))), 20], L: [8, 6] }, look: -0.4, blink: blink(lf, 2) }, -5.5, 0.25)], dof: { focus: 3.4, cinf: 6 } });
-  SH.ap7 = (t, lf) => ({ set: 'warehouse', cam: mv([3.0, 3.0, -16], [2.5, 3.6, -18], [8, 1.5, -26], [8, 1.2, -28], t, { lf, fov: 46, ease: sm }), dof: { focus: 9, cinf: 2 }, gain: '#c8c0b8' });
+  SH.ap7 = (t, lf) => { const [i, u] = part(t, 2);
+    if (i === 0) return { set: 'warehouse', cam: mv([3.0, 3.0, -16], [2.7, 3.3, -17], [8, 1.5, -26], [8, 1.3, -27], u, { lf, fov: 46, ease: sm }), dof: { focus: 9, cinf: 2 }, gain: mixHex('#c8c0b8', '#8e8790', u) };
+    // callback to the cold open: the "IT'S A HEATER!" box, left in the dark
+    return { set: 'warehouse', cam: mv([-0.55, 1.9, 3.7], [-0.75, 1.82, 3.15], [-1.2, 1.5, 1.65], [-1.2, 1.5, 1.65], u, { lf, fov: 34 }), state: { sticky: 1 }, dof: { focus: 1.6, cinf: 8 }, gain: u < 0.62 ? mixHex('#8e8790', '#76707c', u) : '#4a4652' }; };
   SH.ap8 = (t, lf) => { const w = walk(t, 0.72, 1.0, [-0.4, 2.5], [-2.6, 2.2]); return { set: 'warehouse', cam: mv([0, 1.62, 4.6], [0, 1.62, 4.2], [-0.4, 1.5, 2.4], [-0.7, 1.5, 2.4], t, { lf, fov: 32 }),
     actors: [W({ ...SIEG, expr: t > 0.4 ? 'stern' : 'doubt', propR: t > 0.55 ? C.docProp : null, arms: { R: [lerp(8, 70, sm(seg(t, 0.4, 0.6))), 60], L: [8 + Math.sin(lf * 0.3) * 14 * (t > 0.72), 6] }, look: t > 0.7 ? -0.8 : 0, blink: blink(lf, 3) }, w)], dof: { focus: 2.2, cinf: 8 } }; };
 
@@ -182,7 +186,7 @@ export function buildShots(C, fps) {
     actors: [P({ ...SIEG, expr: 'grin', propR: C.bulbProp(true), arms: { R: [165, 10], L: [lerp(8, 140, sm(seg(t, 0.3, 0.45))), 30] }, look: 0.4, blink: blink(lf, 3) }, -0.7, -1.95, { bob: Math.abs(Math.sin(lf * 0.22)) * 0.04 }), P({ ...RUDI, expr: 'grin', arms: { R: [165, 10], L: [lerp(8, 140, sm(seg(t, 0.35, 0.5))), 30] }, look: -0.4, blink: blink(lf, 5) }, 0.7, -1.95, { bob: Math.abs(Math.sin(lf * 0.22 + 1.2)) * 0.04 })], dof: { focus: 3.8, cinf: 5 } });
 
   // ================= ENDING =================
-  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, state: { noShafts: true }, cam: mv([0, 5.5, 6], [8, 4.6, -19], [2, 2.5, -16], [40, 4, -19], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
+  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, state: { noShafts: true }, cam: mv([8.5, 3.0, -17.6], [21, 3.8, -18.4], [30, 2.8, -18], [42, 3.4, -20], t, { lf, fov: 44, ease: sm }), dof: { focus: 14, cinf: 2 }, gain: '#f2e6d6' });
   SH.en2 = (t, lf) => ({ set: 'geneva', cutIn: true, cam: mv([0, 2.4, 2.6], [0, 2.2, 1.6], [0, 1.4, -2], [0, 1.4, -2], t, { lf, fov: 40 }), actors: cartel(t, lf), state: { coins: 1 }, dof: { focus: 4.5, cinf: 3 } });
   SH.en3 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([1.3, 1.25, 0.2], [1.25, 1.15, -0.2], [1.25, 0.85, -1.25], [1.25, 0.85, -1.25], t, { lf, fov: 34 }), state: { stamp: 1 }, dof: { focus: 1.1, cinf: 10 } });
   SH.en4 = (t, lf) => ({ set: 'firestation', cutIn: true, cam: mv([3.5, 1.7, 2.5], [2.9, 1.75, -0.4], [0, 2.0, -4.5], [2.3, 1.5, -3.6], t, { lf, fov: 44, ease: sm }),
