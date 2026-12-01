@@ -1,0 +1,33 @@
+FORTUNE FOLLY - MESIN RENDER (Heatball)
+
+AMBIL & UPDATE PROYEK (via CMD):
+  Pertama kali : git clone https://github.com/FarhanFauziProject/FortuneFolly
+  Setiap update: double-click UPDATE.bat  (atau: git pull)
+
+PERTAMA KALI (sekali saja):
+- Pastikan Python terpasang (python.org, centang "Add python.exe to PATH").
+- Semua alat lain (Playwright, Chromium, FFmpeg) terpasang otomatis saat .bat pertama dijalankan.
+- Wajib di-Extract dulu, jangan jalankan dari dalam zip.
+
+PERINTAH (urutan yang disarankan):
+  CEK_GPU.bat      -> pastikan yang dipakai RTX 4050
+  CEK_GLITCH.bat   -> 1 gambar per shot (72 shot) -> out\cek_glitch.jpg, kirim ke Claude dulu
+  PREVIEW.bat      -> render cepat 15fps untuk cek gerakan   -> out\preview.mp4
+  RENDER_FULL.bat  -> render penuh 1920x1080 30fps          -> out\video_full.mp4
+
+  Atau dari CMD di folder ini:
+    python render_local.py preview
+    python render_local.py full
+    python render_local.py stills 45 150 225
+
+VOICE OVER:
+  Taruh file VO ElevenLabs di folder ini dengan nama vo.mp3
+  -> otomatis digabung ke video saat render. Tanpa vo.mp3 = video tanpa suara.
+
+TIMING:
+  web\timeline.json = daftar shot + durasi (detik). Ubah "dur" supaya pas dengan VO.
+  Berisi 72 shot (~8 menit), tiap shot ada catatan "vo" = kalimat naskah yang dibacakan saat itu.
+  Begitu VO jadi, sesuaikan "dur" tiap shot dengan waktu kalimatnya.
+
+Isi folder web\: main.js (engine), sets.js (7 lokasi), shots.js (semua shot & kamera), cast.js (karakter), timeline.json (urutan & durasi),
+paint.js + lib\ (pendukung). paint.js dan pipeline garis tinta diadaptasi dari kit MIT (LICENSE-kit.txt).

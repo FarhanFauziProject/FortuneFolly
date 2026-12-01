@@ -1,0 +1,123 @@
+"""Fortune Folly renderer - runs on your own computer (uses your GPU through Chrome).
+
+  python render_local.py full              -> out/video_full.mp4  (1920x1080, all frames, + vo.mp3 if present)
+  python render_local.py preview           -> out/preview.mp4     (every 2nd frame, 15 fps, quick check)
+  python render_local.py stills 45 150 225 -> out/still_0045.jpg ...
+  python render_local.py gpu               -> cek GPU yang dipakai (harus NVIDIA RTX)
+  python render_local.py sheet             -> out/cek_glitch.jpg  (one still per shot, to check for glitches)
+
+Timing lives in web/timeline.json (one entry per shot, duration in seconds).
+Put the ElevenLabs voice-over in this folder as vo.mp3 and it is mixed in automatically.
+"""
+import sys, os, base64, time, functools, threading, subprocess, http.server, shutil
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+WEB = os.path.join(ROOT, 'web')
+OUT = os.path.join(ROOT, 'out')
+os.makedirs(OUT, exist_ok=True)
+
+
+def ffmpeg_exe():
+    exe = shutil.which('ffmpeg')
+    if exe:
+        return exe
+    import imageio_ffmpeg  # pip install imageio-ffmpeg (ships its own ffmpeg)
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def find_vo():
+    for name in ('vo.mp3', 'vo.wav', 'vo.m4a'):
+        p = os.path.join(ROOT, name)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=WEB)
+handler.log_message = lambda *a: None
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f'http://127.0.0.1:{srv.server_address[1]}/index.html'
+GRAB = "(f)=>{window.renderFrame(f);return document.getElementById('c').toDataURL('image/jpeg',0.95)}"
+
+
+def main():
+    from playwright.sync_api import sync_playwright
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'full'
+    with sync_playwright() as p:
+        # Real window (not headless) + ANGLE on Direct3D 11 so Chrome uses the GPU, placed off-screen.
+        args = ['--ignore-gpu-blocklist', '--enable-gpu', '--enable-gpu-rasterization', '--use-angle=d3d11',
+                '--force_high_performance_gpu', '--window-position=-2400,0', '--window-size=1940,1150']
+        try:
+            browser = p.chromium.launch(channel='chrome', headless=False, args=args)
+        except Exception:
+            browser = p.chromium.launch(headless=False, args=args)
+        page = browser.new_page(viewport={'width': 1920, 'height': 1080})
+        gpu = page.evaluate("""() => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return 'NO WEBGL';
+            const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : g.getParameter(g.RENDERER); }""")
+        print('GPU yang dipakai:', gpu)
+        if 'NVIDIA' not in gpu.upper() and 'RTX' not in gpu.upper():
+            print('!! BUKAN RTX. Buka Settings > System > Display > Graphics, tambahkan Google Chrome,')
+            print('!! pilih Options > High performance (NVIDIA), simpan, lalu jalankan lagi.')
+            if mode == 'gpu':
+                browser.close(); return
+        elif mode == 'gpu':
+            print('OK, render akan memakai RTX.'); browser.close(); return
+        page.on('pageerror', lambda e: print('PAGE ERROR:', e))
+        page.goto(URL)
+        page.wait_for_function('window.ready || window.err', timeout=300000)
+        if page.evaluate('window.err'):
+            print('Error:', page.evaluate('window.err')); sys.exit(1)
+        total, fps = page.evaluate('window.TOTAL'), page.evaluate('window.FPS || 30')
+
+        if mode == 'sheet':
+            import io, json
+            from PIL import Image, ImageDraw
+            tl = json.load(open(os.path.join(WEB, 'timeline.json'))); f0 = 0; tiles = []
+            for k, sh in enumerate(tl['shots']):
+                n = max(2, round(sh['dur'] * fps)); fr = f0 + n // 2; f0 += n
+                data = page.evaluate(GRAB, fr)
+                im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).resize((480, 270))
+                d = ImageDraw.Draw(im); d.rectangle([0, 0, 150, 22], fill='#000'); d.text((4, 4), f"{k + 1}. {sh['id']}  f{fr}", fill='#ff0')
+                tiles.append(im); print(f'shot {k + 1}/{len(tl["shots"])}', flush=True)
+            cols = 6; rows = (len(tiles) + cols - 1) // cols; sheet = Image.new('RGB', (cols * 480, rows * 270), '#000')
+            for k, im in enumerate(tiles): sheet.paste(im, ((k % cols) * 480, (k // cols) * 270))
+            out = os.path.join(OUT, 'cek_glitch.jpg'); sheet.save(out, quality=85); print('Selesai:', out)
+            browser.close(); return
+
+        if mode == 'stills':
+            for f in [int(x) for x in sys.argv[2:]] or [0, total // 2, total - 1]:
+                data = page.evaluate(GRAB, f)
+                open(os.path.join(OUT, f'still_{f:04d}.jpg'), 'wb').write(base64.b64decode(data.split(',')[1]))
+                print('still', f)
+            browser.close(); return
+
+        step = 2 if mode == 'preview' else 1
+        out_fps = fps // step
+        silent = os.path.join(OUT, '_video_noaudio.mp4')
+        ff = subprocess.Popen([ffmpeg_exe(), '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(out_fps), '-c:v', 'mjpeg', '-i', '-',
+                               '-c:v', 'libx264', '-crf', '17' if step == 1 else '24', '-preset', 'medium' if step == 1 else 'veryfast',
+                               '-pix_fmt', 'yuv420p', silent], stdin=subprocess.PIPE)
+        frames = list(range(0, total, step)); t0 = time.time()
+        for i, f in enumerate(frames):
+            data = page.evaluate(GRAB, f)
+            ff.stdin.write(base64.b64decode(data.split(',')[1]))
+            if i % 30 == 0:
+                el = time.time() - t0; left = el / (i + 1) * (len(frames) - i - 1)
+                print(f'frame {i + 1}/{len(frames)}  ~{left / 60:.1f} menit lagi', flush=True)
+        ff.stdin.close(); ff.wait(); browser.close()
+
+    target = os.path.join(OUT, 'video_full.mp4' if step == 1 else 'preview.mp4')
+    vo = find_vo()
+    if vo:
+        subprocess.run([ffmpeg_exe(), '-v', 'error', '-y', '-i', silent, '-i', vo, '-map', '0:v', '-map', '1:a',
+                        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', target], check=True)
+        os.remove(silent); print('VO digabung:', os.path.basename(vo))
+    else:
+        os.replace(silent, target); print('Belum ada vo.mp3 - video tanpa suara.')
+    print('Selesai:', target, f'({total / fps:.1f} detik)')
+
+
+if __name__ == '__main__':
+    main()
+    srv.shutdown()

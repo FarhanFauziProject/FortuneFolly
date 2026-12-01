@@ -1,0 +1,147 @@
+import * as THREE from './lib/three.module.js';
+import * as P from './paint.js';
+import * as C from './cast.js';
+import * as S from './sets.js';
+import { buildShots } from './shots.js';
+
+const W = 1920, H = 1080;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 800);
+
+// ---------- sets ----------
+const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() };
+for (const k in SETS) { SETS[k].visible = false; scene.add(SETS[k]); }
+const hemi = new THREE.HemisphereLight('#ffffff', '#444444', 1); scene.add(hemi);
+scene.fog = new THREE.Fog('#c9b9a6', 22, 70);
+const sky = S.add(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+  vertexShader: `varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec3 vP; void main(){ vec3 a=vec3(.98,.72,.45), b=vec3(.36,.52,.82); gl_FragColor=vec4(pow(mix(a,b,smoothstep(-.02,.35,vP.y)),vec3(2.2)),1.); }` }), 0, 0, 0, scene, false);
+sky.userData.sky = true; sky.renderOrder = -1;
+// dust motes (visible in every set, subtle)
+const dustGeo = new THREE.BufferGeometry(); const dp = []; for (let i = 0; i < 700; i++) dp.push((S.rnd() - 0.5) * 14, S.rnd() * 5, 3 - S.rnd() * 14); dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#fff1cf', size: 0.03, transparent: true, opacity: 0.55, depthWrite: false })); dust.userData.ndSkip = true; scene.add(dust);
+
+// ---------- ink normal-depth ----------
+const ndMat = new THREE.ShaderMaterial({
+  vertexShader: `varying vec3 vN; varying float vD; void main(){ vec4 p = vec4(position,1.); vec3 nn = normal;
+    #ifdef USE_INSTANCING
+      p = instanceMatrix * p; nn = mat3(instanceMatrix) * nn;
+    #endif
+    vN = normalize(normalMatrix*nn); vec4 mv = modelViewMatrix*p; vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec3 vN; varying float vD; void main(){ vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; gl_FragColor = vec4(n*.5+.5, vD); }`, side: THREE.DoubleSide });
+const cardNd = (map) => new THREE.ShaderMaterial({ uniforms: { map: { value: map } },
+  vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
+  fragmentShader: `uniform sampler2D map; varying vec2 vUv; varying float vD; void main(){ if(texture2D(map,vUv).a<.5) discard; gl_FragColor=vec4(0.,0.,0.,vD); }`, side: THREE.DoubleSide });
+const solid = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); solid.needsUpdate = true; const noInkNd = cardNd(solid);
+
+// ---------- character cards ----------
+const CW = 900, CH = 1500, CM = 1.85;
+const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.02, 0);
+const blobTex = P.tex(P.radial('20,14,30', 0.55));
+class Card {
+  constructor() {
+    this.c = document.createElement('canvas'); this.c.width = CW; this.c.height = CH; this.g = this.c.getContext('2d');
+    this.t = new THREE.CanvasTexture(this.c); this.t.colorSpace = THREE.SRGBColorSpace; this.t.anisotropy = 8;
+    this.mat = new THREE.MeshBasicMaterial({ map: this.t, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, fog: false });
+    this.mesh = new THREE.Mesh(cardGeo, this.mat); this.mesh.userData.nd = cardNd(this.t); this.mesh.castShadow = true;
+    this.mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: this.t, alphaTest: 0.5 });
+    this.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+    this.blob.rotation.x = -Math.PI / 2; this.blob.userData.ndSkip = true; scene.add(this.mesh, this.blob); this.key = '';
+  }
+  draw(key, a) { if (key === this.key) return; this.key = key; const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(CW / 600, 0, 0, CH / 1000, 0, 0); if (a.kind === 'hen') C.hen(g, a.o); else C.person(g, a.o); this.t.needsUpdate = true; }
+}
+const cards = [];
+const keyOf = (a) => (a.kind || 'p') + JSON.stringify(a.o, (k, v) => (typeof v === 'function' ? (v.id || v.name || String(v).length) : typeof v === 'number' ? Math.round(v * 50) / 50 : v));
+
+// ---------- post (ink + grade + lens + dissolve), adapted from the MIT kit ----------
+const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const rtNd = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+const rtInk = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+const rtA = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }), rtB = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsGeo = new THREE.PlaneGeometry(2, 2);
+const fs = (mat) => { const s = new THREE.Scene(); s.add(new THREE.Mesh(fsGeo, mat)); return s; };
+const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+const inkU = { col: { value: rtColor.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, px: { value: 2.2 }, sat: { value: 1.1 }, vig: { value: 0.25 }, gain: { value: new THREE.Color('#ffffff') }, fade: { value: 0 } };
+const inkScene = fs(new THREE.ShaderMaterial({ uniforms: inkU, vertexShader: VS, fragmentShader: `uniform sampler2D col, nd; uniform vec2 res; uniform float px, sat, vig, fade; uniform vec3 gain; varying vec2 vUv;
+  float edgeAt(vec2 uv, float r){ vec4 c = texture2D(nd, uv); if (dot(c.rgb,c.rgb) < .01) return 0.; float d = c.a; vec3 n = c.rgb*2.-1.; float e = 0.; float rr = r*clamp(7./d,.6,1.3);
+    for (int i=0;i<16;i++){ float a = float(i)*.785398 + (i>7?.39:0.); float k = i>7?.5:1.; vec2 o = vec2(cos(a),sin(a))*rr*k/res; vec4 s = texture2D(nd, uv+o); float ds = s.a; bool card = dot(s.rgb,s.rgb) < .01;
+      if (card && ds > 0.) continue; if (card) ds = 1e4; vec3 ns = s.rgb*2.-1.;
+      e = max(e, smoothstep(.006,.02,(ds-d)/d)); if (!card && abs(ds-d)/d < .06) e = max(e, smoothstep(.88,.72,dot(n,ns))*.9); }
+    return e*(1.-smoothstep(60.,200.,d)*.8); }
+  void main(){ vec3 c = texture2D(col, vUv).rgb; float e = edgeAt(vUv, px); c = mix(c, vec3(.014,.01,.012), e);
+    float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat); c *= gain; vec2 q = vUv-.5; c *= 1. - vig*dot(q,q)*2.4; c *= 1. - fade; gl_FragColor = vec4(c,1.); }` }));
+const dofU = { src: { value: rtInk.texture }, nd: { value: rtNd.texture }, res: { value: new THREE.Vector2(W, H) }, focus: { value: 5 }, cinf: { value: 0 } };
+const dofScene = fs(new THREE.ShaderMaterial({ uniforms: dofU, vertexShader: VS, fragmentShader: `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, cinf; varying vec2 vUv;
+  float coc(vec2 uv){ float d = texture2D(nd, uv).a; if (d <= 0.) d = 2000.; float k = 1.-focus/d; return k>0. ? cinf*k : min(-k*cinf, cinf*1.4); }
+  void main(){ float c0 = coc(vUv); if (cinf < .5 || c0 < .6) { gl_FragColor = vec4(texture2D(src, vUv).rgb,1.); return; }
+    vec3 acc = vec3(0.); float ws = 0.; for (int i=0;i<48;i++){ float fi=float(i); float r = sqrt((fi+.5)/48.); float a = fi*2.39996; vec2 o = vec2(cos(a),sin(a))*r*c0/res; float cs = coc(vUv+o); float w = smoothstep(r*c0-1.5, r*c0+.5, cs+.5); acc += texture2D(src, vUv+o).rgb*w; ws += w; }
+    gl_FragColor = vec4(acc/max(ws,1e-3),1.); }` }));
+const mixU = { a: { value: rtA.texture }, b: { value: rtB.texture }, k: { value: 0 } };
+const mixScene = fs(new THREE.ShaderMaterial({ uniforms: mixU, vertexShader: VS, fragmentShader: `uniform sampler2D a, b; uniform float k; varying vec2 vUv; void main(){ gl_FragColor = linearToOutputTexel(vec4(mix(texture2D(a,vUv).rgb, texture2D(b,vUv).rgb, k),1.)); }` }));
+mixScene.children[0].material.toneMapped = false;
+
+const swapForNd = (on) => scene.traverse((o) => {
+  if (!o.isMesh && !o.isPoints) return;
+  if (on) { o.userData.mat0 = o.material; if (o.userData.ndSkip || o.userData.sky || o.isPoints) { o.userData.vis0 = o.visible; o.visible = false; return; } o.material = o.userData.nd || (o.userData.noInk ? noInkNd : ndMat); }
+  else { o.material = o.userData.mat0; if (o.userData.vis0 !== undefined) { o.visible = o.userData.vis0; delete o.userData.vis0; } }
+});
+
+// ---------- render one shot state into a target ----------
+function renderState(st, f, target) {
+  for (const k in SETS) SETS[k].visible = k === st.set;
+  const set = SETS[st.set], L = set.userData.look;
+  hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
+  scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky;
+  if (set.update) set.update(st.state || {}, f);
+  const c = st.cam; camera.position.set(...c.pos); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
+  camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
+  cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
+  (st.actors || []).forEach((a, i) => {
+    const cd = cards[i] || (cards[i] = new Card());
+    cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
+    cd.mesh.position.set(a.x, a.y || 0, a.z); cd.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), 0);
+    cd.blob.visible = !a.y; cd.blob.position.set(a.x, 0.015, a.z); cd.blob.scale.set(0.9 * s, 0.5 * s, 1);
+  });
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
+  const fog = scene.fog; scene.fog = null; renderer.shadowMap.autoUpdate = false;
+  swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
+  scene.fog = fog; renderer.shadowMap.autoUpdate = true;
+  inkU.sat.value = L.sat; inkU.gain.value.set(st.gain || L.gain); inkU.fade.value = st.fade || 0;
+  renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
+  dofU.focus.value = st.dof?.focus ?? 5; dofU.cinf.value = st.dof?.cinf ?? 0;
+  renderer.setRenderTarget(target); renderer.render(dofScene, fsCam);
+}
+
+// ---------- timeline ----------
+let SHOTS = [], BUILD = {};
+const XF = 8; // dissolve frames between shots
+async function loadTimeline() {
+  const tl = await (await fetch('./timeline.json', { cache: 'no-store' })).json();
+  const fps = tl.fps || 30; let f = 0;
+  BUILD = buildShots(C, fps);
+  SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); const o = { id: s.id, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
+  window.TOTAL = f; window.FPS = fps;
+}
+function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); return (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); }
+
+window.renderFrame = (f) => {
+  let i = SHOTS.findIndex((s) => f >= s.a && f < s.a + s.n); if (i < 0) i = SHOTS.length - 1;
+  const sh = SHOTS[i], st = stateAt(sh, f), end = sh.a + sh.n;
+  let other = null, k = 0;
+  if (SHOTS[i + 1] && f >= end - XF / 2) { other = SHOTS[i + 1]; k = (f - (end - XF / 2) + 0.5) / XF; }
+  else if (SHOTS[i - 1] && f < sh.a + XF / 2) { other = SHOTS[i - 1]; k = 0.5 - (f - sh.a + 0.5) / XF; }
+  let ost = other ? stateAt(other, f) : null;
+  if (ost && (st.cut || ost.cut || (other === SHOTS[i + 1] ? ost.cutIn : st.cutIn))) ost = null;
+  renderState(st, f, rtA);
+  if (ost) renderState(ost, f, rtB);
+  mixU.k.value = ost ? Math.min(0.5, Math.max(0, k)) : 0;
+  renderer.setRenderTarget(null); renderer.render(mixScene, fsCam);
+  return true;
+};
+loadTimeline().then(() => { window.ready = true; }).catch((e) => { window.err = 'timeline: ' + e.message; console.log(e.stack); });
