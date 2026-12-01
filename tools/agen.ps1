@@ -10,7 +10,9 @@ function Log($m) { $l = '[{0}] {1}' -f (Get-Date -Format 'HH:mm:ss'), $m; Write-
 function Kirim($msg, $files) {
   git add -- $files
   git -c user.name=Farhan -c user.email=farhan@users.noreply.github.com commit -q -m $msg
+  git pull --rebase --quiet origin main
   git push --quiet
+  if (-not $?) { Log 'Push gagal, coba lagi...'; git pull --rebase --quiet origin main; git push --quiet }
 }
 function Status($id, $job, $state) {
   [ordered]@{ id = $id; job = $job; status = $state; waktu = (Get-Date -Format s) } | ConvertTo-Json | Set-Content 'qa\agen_status.json' -Encoding UTF8
