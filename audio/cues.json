@@ -132,6 +132,36 @@
    "to": "en6",
    "sfx": "amb-malam",
    "gain": 0.14
+  },
+  {
+   "from": "co1",
+   "to": "co6",
+   "sfx": "forklift",
+   "gain": 0.07
+  },
+  {
+   "from": "ge1",
+   "to": "ge2",
+   "sfx": "gumam-ruang",
+   "gain": 0.05
+  },
+  {
+   "from": "cr1",
+   "to": "cr2",
+   "sfx": "gumam-ruang",
+   "gain": 0.05
+  },
+  {
+   "from": "st1",
+   "to": "st5",
+   "sfx": "amb-kasir",
+   "gain": 0.06
+  },
+  {
+   "from": "ap2",
+   "to": "ap6",
+   "sfx": "forklift",
+   "gain": 0.06
   }
  ],
  "cues": [
@@ -368,6 +398,216 @@
    "at": 0.0,
    "sfx": "whoosh",
    "gain": 0.25
+  },
+  {
+   "shot": "co2",
+   "at": 0.02,
+   "sfx": "langkah-beton",
+   "gain": 0.3
+  },
+  {
+   "shot": "co3",
+   "at": 0.28,
+   "sfx": "kaca-meja",
+   "gain": 0.35
+  },
+  {
+   "shot": "co4",
+   "at": 0.0,
+   "sfx": "langkah-beton",
+   "gain": 0.32
+  },
+  {
+   "shot": "co4",
+   "at": 0.4,
+   "sfx": "kertas",
+   "gain": 0.35
+  },
+  {
+   "shot": "co5",
+   "at": 0.05,
+   "sfx": "kertas",
+   "gain": 0.3
+  },
+  {
+   "shot": "co6",
+   "at": 0.1,
+   "sfx": "kaca-meja",
+   "gain": 0.28
+  },
+  {
+   "shot": "ws2",
+   "at": 0.2,
+   "sfx": "kertas",
+   "gain": 0.3
+  },
+  {
+   "shot": "ws5",
+   "at": 0.1,
+   "sfx": "koran",
+   "gain": 0.32
+  },
+  {
+   "shot": "ws6",
+   "at": 0.05,
+   "sfx": "koran",
+   "gain": 0.28
+  },
+  {
+   "shot": "ws8",
+   "at": 0.1,
+   "sfx": "kursi",
+   "gain": 0.22
+  },
+  {
+   "shot": "ge2",
+   "at": 0.05,
+   "sfx": "kursi",
+   "gain": 0.22
+  },
+  {
+   "shot": "ge3",
+   "at": 0.3,
+   "sfx": "kaca-meja",
+   "gain": 0.28
+  },
+  {
+   "shot": "ge6",
+   "at": 0.3,
+   "sfx": "kertas",
+   "gain": 0.22
+  },
+  {
+   "shot": "ge8",
+   "at": 0.3,
+   "sfx": "kepingan",
+   "gain": 0.32
+  },
+  {
+   "shot": "ki1",
+   "at": 0.1,
+   "sfx": "kursi",
+   "gain": 0.22
+  },
+  {
+   "shot": "ki2",
+   "at": 0.45,
+   "sfx": "pukul-keras",
+   "gain": 0.3
+  },
+  {
+   "shot": "ki2",
+   "at": 0.46,
+   "sfx": "kertas",
+   "gain": 0.4
+  },
+  {
+   "shot": "ki3",
+   "at": 0.1,
+   "sfx": "ding",
+   "gain": 0.28
+  },
+  {
+   "shot": "ki3",
+   "at": 0.55,
+   "sfx": "kertas",
+   "gain": 0.3
+  },
+  {
+   "shot": "ki7",
+   "at": 0.0,
+   "sfx": "keyboard",
+   "gain": 0.28
+  },
+  {
+   "shot": "ki11",
+   "at": 0.55,
+   "sfx": "kertas",
+   "gain": 0.35
+  },
+  {
+   "shot": "ki11",
+   "at": 0.8,
+   "sfx": "ding",
+   "gain": 0.32
+  },
+  {
+   "shot": "ap1",
+   "at": 0.1,
+   "sfx": "pesawat",
+   "gain": 0.32
+  },
+  {
+   "shot": "ap2",
+   "at": 0.3,
+   "sfx": "kertas",
+   "gain": 0.38
+  },
+  {
+   "shot": "ap5",
+   "at": 0.05,
+   "sfx": "langkah-beton",
+   "gain": 0.32
+  },
+  {
+   "shot": "ap6",
+   "at": 0.5,
+   "sfx": "stempel",
+   "gain": 0.45
+  },
+  {
+   "shot": "ap7",
+   "at": 0.81,
+   "sfx": "saklar-lampu",
+   "gain": 0.45
+  },
+  {
+   "shot": "ap8",
+   "at": 0.72,
+   "sfx": "langkah-beton",
+   "gain": 0.32
+  },
+  {
+   "shot": "cr3",
+   "at": 0.1,
+   "sfx": "kertas",
+   "gain": 0.22
+  },
+  {
+   "shot": "st1",
+   "at": 0.0,
+   "sfx": "langkah-beton",
+   "gain": 0.28
+  },
+  {
+   "shot": "st2",
+   "at": 0.55,
+   "sfx": "kaca-meja",
+   "gain": 0.32
+  },
+  {
+   "shot": "st3",
+   "at": 0.6,
+   "sfx": "kertas",
+   "gain": 0.38
+  },
+  {
+   "shot": "st6",
+   "at": 0.3,
+   "sfx": "kaca-meja",
+   "gain": 0.3
+  },
+  {
+   "shot": "en3",
+   "at": 0.3,
+   "sfx": "stempel",
+   "gain": 0.38
+  },
+  {
+   "shot": "en4",
+   "at": 0.0,
+   "sfx": "langkah-kayu",
+   "gain": 0.3
   }
  ]
 }

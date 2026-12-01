@@ -11,6 +11,8 @@ const S = await import(new URL('sets.js', WEB)); const C = await import(new URL(
 const { buildShots } = await import(new URL('shots.js', WEB)); const CV = await import(new URL('coverage.js', WEB));
 let COVER = {}; try { COVER = JSON.parse(readFileSync(new URL('coverage.json', WEB))); } catch (e) {}
 const tl = JSON.parse(readFileSync(new URL('timeline.json', WEB)));
+let DIALOG = []; try { DIALOG = JSON.parse(readFileSync(new URL('dialog.json', WEB))); } catch (e) {}
+const OFFSCREEN_OK = new Set(['d02_sieg']); // 'Heaters.' is said while he walks in from off-screen
 const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() }; D.dressAll(SETS);
 const fps = 30, STEP = 3, SH = buildShots(C, fps), cam = new THREE.PerspectiveCamera(36, 16 / 9, 0.05, 800), rc = new THREE.Raycaster();
 const occ = {}; for (const k in SETS) { occ[k] = []; SETS[k].traverse((o) => { if (o.isMesh && !o.userData.ndSkip && !(o.material?.transparent && o.material.opacity < 0.5) && !(o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 100)) occ[k].push(o); }); }
@@ -36,6 +38,7 @@ for (const s of tl.shots) {
     if (prevCam && cam.position.distanceTo(prevCam) > 0.6 * STEP / 3 * 3) add(id, 'kamera loncat');
     prevCam = cam.position.clone();
     const acts = (st.actors || []).filter((a) => a.kind !== 'hen');
+    for (const d of DIALOG) if (d.key === id && lf / fps >= d.a + 0.15 && lf / fps <= d.b - 0.15 && !OFFSCREEN_OK.has(d.line)) { const a = (st.actors || [])[d.actor]; if (!a) { add(id, `pembicara ${d.line} tidak ada`); continue; } const sc = a.s || 1, hp = new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * sc, a.z).project(cam); if (!(Math.abs(hp.x) < 0.92 && Math.abs(hp.y) < 0.95 && hp.z < 1)) add(id, `pembicara ${d.line} di luar frame`); }
     acts.forEach((a, i) => {
       const sc = a.s || 1, y0 = a.y || 0, H = 1.85 * sc, head = new THREE.Vector3(a.x, y0 + 0.9 * H, a.z), ndc = head.clone().project(cam);
       const inFrame = Math.abs(ndc.x) < 0.95 && Math.abs(ndc.y) < 0.95 && ndc.z < 1;

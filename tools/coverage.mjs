@@ -15,7 +15,9 @@ const vis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return fal
 const occ = {}, walls = {}, boxes = {};
 for (const k in SETS) { occ[k] = []; SETS[k].traverse((o) => { if (o.isMesh && !o.userData.ndSkip && !(o.material?.transparent && o.material.opacity < 0.5) && !(o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 100)) occ[k].push(o); });
   walls[k] = occ[k].filter((o) => o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.height > 2.5 && Math.abs(o.rotation.x) < 0.01); }
-const SKIP = new Set(['co1', 'en1', 'en6', 'ws10', 'co8', 'ws7', 'ge4', 'ki5', 'ap4', 'cr9', 'st4', 'en5']);
+const SKIP = new Set(['co1', 'en1', 'en6', 'ws10', 'co8', 'ws7', 'ge4', 'ki5', 'ap4', 'st4', 'en5']);
+let DIALOG = []; try { DIALOG = JSON.parse(readFileSync(new URL('dialog.json', WEB))); } catch (e) {}
+const OFFSCREEN_OK = new Set(['d02_sieg']);
 const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k].visible = k === st.set; if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true); const c = st.cam; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.fov = c.fov || 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); D.faceCamera(G, cam); G.updateMatrixWorld(true); return G; };
 const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
@@ -59,6 +61,18 @@ for (const e of tl.shots) {
       if (good) { pick = v; break; }
     }
     plan.push(pick); pieces++; if (pick !== 'orig') cut++;
+  }
+  // dialogue: a piece in which someone speaks must show the speaker(s); one speaker -> prefer their close-up
+  const lines = DIALOG.filter((x) => x.key === key && !OFFSCREEN_OK.has(x.line));
+  for (let i = 0; i < nseg && lines.length; i++) {
+    if (FORCE[key] && FORCE[key][i] === 'orig') continue; // authored piece
+    const p0 = e.dur * i / nseg, p1 = e.dur * (i + 1) / nseg, here = lines.map((d) => ({ d, a: Math.max(p0, d.a), b: Math.min(p1, d.b) })).filter((x) => x.b - x.a >= 0.2); if (!here.length) continue;
+    const sees = (v) => { for (const { d, a, b } of here) { let okn = 0, tot = 0; for (let sec = a; sec <= b; sec += 0.1) { const lf = Math.round(sec * 30), t = lf / (n - 1), st = SH[e.id](t, lf), vs = { ...st, cam: CV.variantCam(st.cam, v, st.actors) }; place(vs, lf); if (!ok(vs)) return false; const ac = (st.actors || [])[d.actor]; tot++; if (!ac) continue; const h = new THREE.Vector3(ac.x, (ac.y || 0) + 0.9 * 1.85 * (ac.s || 1), ac.z).project(cam); if (Math.abs(h.x) < 0.85 && Math.abs(h.y) < 0.9 && h.z < 1) okn++; } if (!(tot > 0 && okn / tot > 0.97)) return false; } return true; };
+    if (sees(plan[i])) continue;
+    const ids = [...new Set(here.map((x) => x.d.actor))], k = (SH[e.id](0.5, 1).actors || []).slice(0, ids[0]).filter((x) => x.kind !== 'hen').length;
+    const cands = (ids.length === 1 ? ['face' + k] : []).concat(['orig', 'wide', 'close', 'orbitL', 'orbitR', 'low', 'high']);
+    const pick = cands.find((v) => sees(v));
+    if (pick) { if (plan[i] === 'orig' && pick !== 'orig') cut++; plan[i] = pick; } else console.error(`PERINGATAN: ${key} potongan ${i}: tidak ada sudut yang memperlihatkan ${here.map((x) => x.d.line).join('+')}`);
   }
   out[key] = plan;
 }

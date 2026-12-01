@@ -1,0 +1,162 @@
+[
+ {
+  "key": "co3",
+  "actor": 0,
+  "a": 3.773,
+  "b": 6.305,
+  "line": "d01_off",
+  "text": "Forty thousand... light bulbs?"
+ },
+ {
+  "key": "co4",
+  "actor": 0,
+  "a": 0.155,
+  "b": 0.803,
+  "line": "d02_sieg",
+  "text": "Heaters."
+ },
+ {
+  "key": "co4",
+  "actor": 1,
+  "a": 7.803,
+  "b": 10.057,
+  "line": "d03_off",
+  "text": "A heater. That glows?"
+ },
+ {
+  "key": "co4",
+  "actor": 0,
+  "a": 10.407,
+  "b": 12.048,
+  "line": "d04_sieg",
+  "text": "The light is a side effect."
+ },
+ {
+  "key": "ws4",
+  "actor": 1,
+  "a": 8.882,
+  "b": 12.26,
+  "line": "d05_pizza",
+  "text": "Your pizza! Well... five percent of it."
+ },
+ {
+  "key": "ge2",
+  "actor": 2,
+  "a": 8.307,
+  "b": 10.644,
+  "line": "d06_ch1",
+  "text": "Then we are agreed, gentlemen?"
+ },
+ {
+  "key": "ge2",
+  "actor": 1,
+  "a": 10.994,
+  "b": 11.774,
+  "line": "d07_cart",
+  "text": "Agreed."
+ },
+ {
+  "key": "ge4",
+  "actor": 2,
+  "a": 0.178,
+  "b": 4.073,
+  "line": "d08_ch1",
+  "text": "Gentlemen... our product is too good."
+ },
+ {
+  "key": "ge5",
+  "actor": 0,
+  "a": 6.423,
+  "b": 10.184,
+  "line": "d09_insp",
+  "text": "One thousand and sixty-six hours. That is a fine."
+ },
+ {
+  "key": "ki1",
+  "actor": 1,
+  "a": 5.997,
+  "b": 8.9,
+  "line": "d10_rudi",
+  "text": "So we just... call them heaters?"
+ },
+ {
+  "key": "ki1",
+  "actor": 0,
+  "a": 9.25,
+  "b": 11.111,
+  "line": "d11_sieg",
+  "text": "Exactly."
+ },
+ {
+  "key": "ki8",
+  "actor": 0,
+  "a": 3.651,
+  "b": 6.193,
+  "line": "d12_sieg",
+  "text": "Sold out! All four thousand!"
+ },
+ {
+  "key": "ap3",
+  "actor": 0,
+  "a": 0.176,
+  "b": 3.254,
+  "line": "d13_sieg",
+  "text": "Kleinheizgerät. Small heating device."
+ },
+ {
+  "key": "ap3",
+  "actor": 1,
+  "a": 3.554,
+  "b": 4.408,
+  "line": "d14_off",
+  "text": "Uh-huh."
+ },
+ {
+  "key": "cr3",
+  "actor": 1,
+  "a": 6.548,
+  "b": 8.719,
+  "line": "d15_sieg",
+  "text": "Ninety-five percent heat, Your Honour."
+ },
+ {
+  "key": "cr4",
+  "actor": 0,
+  "a": 6.839,
+  "b": 10.007,
+  "line": "d16_judge",
+  "text": "It looks like a lamp. So it is a lamp."
+ },
+ {
+  "key": "cr9",
+  "actor": 2,
+  "a": 3.087,
+  "b": 4.136,
+  "line": "d17_lawyer",
+  "text": "A success?"
+ },
+ {
+  "key": "st5",
+  "actor": 0,
+  "a": 0.193,
+  "b": 2.546,
+  "line": "d18_off",
+  "text": "Sir, is this a light bulb?"
+ },
+ {
+  "key": "st5",
+  "actor": 1,
+  "a": 2.846,
+  "b": 6.013,
+  "line": "d19_sieg",
+  "text": "It's a work lamp. Which is now a heater."
+ },
+ {
+  "key": "en4",
+  "actor": 0,
+  "a": 8.923,
+  "b": 11.532,
+  "line": "d20_fire",
+  "text": "Still on. Since 1901."
+ }
+]

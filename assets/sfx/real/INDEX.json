@@ -178,5 +178,71 @@
   "source": "https://bigsoundbank.com/sound-2842",
   "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
   "max_s": 1.0
+ },
+ "langkah-kayu": {
+  "id": "0165",
+  "source": "https://bigsoundbank.com/sound-0165",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 5.0
+ },
+ "langkah-beton": {
+  "id": "1318",
+  "source": "https://bigsoundbank.com/sound-1318",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 5.0
+ },
+ "kaca-meja": {
+  "id": "1204",
+  "source": "https://bigsoundbank.com/sound-1204",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0
+ },
+ "gumam-ruang": {
+  "id": "3542",
+  "source": "https://bigsoundbank.com/sound-3542",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 12.0
+ },
+ "amb-kasir": {
+  "id": "0579",
+  "source": "https://bigsoundbank.com/sound-0579",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 12.0
+ },
+ "forklift": {
+  "id": "0984",
+  "source": "https://bigsoundbank.com/sound-0984",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 10.0
+ },
+ "pesawat": {
+  "id": "0501",
+  "source": "https://bigsoundbank.com/sound-0501",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 8.0
+ },
+ "stempel": {
+  "id": "0665",
+  "source": "https://bigsoundbank.com/sound-0665",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0
+ },
+ "pintu": {
+  "id": "0377",
+  "source": "https://bigsoundbank.com/sound-0377",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0
+ },
+ "koran": {
+  "id": "1250",
+  "source": "https://bigsoundbank.com/sound-1250",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0
+ },
+ "kursi": {
+  "id": "0666",
+  "source": "https://bigsoundbank.com/sound-0666",
+  "license": "CC0 1.0 (BigSoundBank, Joseph Sardin)",
+  "max_s": 3.0
  }
 }

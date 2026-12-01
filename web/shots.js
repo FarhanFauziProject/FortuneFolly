@@ -91,7 +91,7 @@ export function buildShots(C, fps) {
   const sus = (arr, lf) => arr.map((a, i) => (i === 2 ? a : { ...a, o: { ...a.o, expr: 'doubt', look: Math.sin(lf * 0.045 + i * 1.7) > 0 ? 0.8 : -0.8, headTilt: Math.sin(lf * 0.03 + i) * 6 } }));
   const INSP = { skin: '#e8b996', top: '#4a4a40', pants: '#2b2a30', coat: true, glasses: true, hat: C.hatBowler('#3a3530'), moustache: '#5a4a3a', tie: '#2b2a30' };
   SH.ge1 = (t, lf) => ({ set: 'geneva', cutIn: true, cam: mv([-3, 2.8, 3.2], [-1.2, 2.3, 2.6], [0, 1.4, -2], [0.3, 1.4, -2], t, { lf, fov: 44, ease: sm }), actors: cartel(t, lf), dof: { focus: 5.5, cinf: 3 } });
-  SH.ge2 = (t, lf) => ({ set: 'geneva', cam: mv([-2.4, 1.5, 0.6], [2.4, 1.5, 0.6], [-2.4, 1.15, -1.6], [2.4, 1.15, -1.6], t, { lf, fov: 40, ease: sm }), actors: sus(cartel(t, lf), lf), dof: { focus: 1.2, cinf: 9 } });
+  SH.ge2 = (t, lf) => ({ set: 'geneva', cam: mv([-2.4, 1.5, 0.6], [0.4, 1.55, 0.9], [-2.4, 1.15, -1.6], [-0.4, 1.3, -2.6], t, { lf, fov: 40, ease: sm }), actors: sus(cartel(t, lf), lf), dof: { focus: 1.2, cinf: 9 } });
   SH.ge3 = (t, lf) => ({ set: 'geneva', cam: mv([2.2, 2.0, -1.2], [2.5, 2.1, -1.8], [3.6, 1.9, -3.6], [3.6, 2.0, -3.6], t, { lf, fov: 36 }), state: { hours: lerp(0, 2500, sm(seg(t, 0.1, 0.5))) - lerp(0, 1500, sm(seg(t, 0.6, 0.9))) }, dof: { focus: 2.6, cinf: 6 } });
   SH.ge4 = (t, lf) => { const c = cartel(t, lf, 2); c[2] = { ...c[2], bob: sm(seg(t, 0.05, 0.25)) * 0.12, o: { ...c[2].o, arms: { R: [lerp(30, 120, sm(seg(t, 0.1, 0.3))), 40], L: [lerp(8, 60, sm(seg(t, 0.1, 0.3))), 50] } } }; return { set: 'geneva', cam: mv([0, 1.7, 0.6], [0, 1.72, 0.3], [0, 1.6, -2.7], [0, 1.62, -2.7], t, { lf, fov: 32 }), actors: c, dof: { focus: 3.1, cinf: 7 } }; };
   SH.ge5 = (t, lf) => ({ set: 'geneva', cam: mv([1.5, 1.85, -1.3], [1.75, 1.8, -1.6], [3.1, 1.5, -3.4], [3.15, 1.45, -3.4], t, { lf, fov: 40, r0: -2, r1: 2 }), state: { hours: lerp(900, 1100, t), fine: t > 0.55 }, shake: t > 0.55 && t < 0.6 ? 1 : 0,
@@ -175,7 +175,7 @@ export function buildShots(C, fps) {
     if (i < 2) return { set: 'court', cam: mv([3.4, 3.2, -4.4], [3.6, 3.25, -4.8], [4.2, 3.4, -6.9], [4.2, 3.4, -6.9], t * 1.5, { lf, fov: 36, r0: -2, r1: 2 }), state: st, dof: { focus: 2.5, cinf: 6 } };
     const c = courtCast(t, lf, { judge: 'stern', sieg: 'doubt', law: 'smug' }); c[1] = { ...c[1], o: { ...c[1].o, sweat: 1 + (lf * 0.02) % 1, headTilt: lerp(0, -12, sm(u)), look: 0.2 }, bob: -0.04 * sm(u) };
     return { set: 'court', cam: mv([-2.1, 1.75, -1.55], [-2.25, 1.7, -1.85], [-2.6, 1.5, -3.3], [-2.6, 1.45, -3.3], u, { lf, fov: 36 }), state: st, actors: c, dof: { focus: 1.6, cinf: 8 } }; };
-  SH.cr9 = (t, lf) => { const c = courtCast(t, lf, { sieg: t > 0.45 ? 'grin' : 'neutral' }); if (t > 0.5) c[1] = { ...c[1], bob: Math.abs(Math.sin(lf * 0.25)) * 0.03, o: { ...c[1].o, arms: { R: [lerp(8, 165, sm(seg(t, 0.48, 0.62))), lerp(6, 10, sm(seg(t, 0.48, 0.55)))], L: [lerp(8, 165, sm(seg(t, 0.5, 0.64))), lerp(6, 10, sm(seg(t, 0.5, 0.57)))] } } };
+  SH.cr9 = (t, lf) => { const c = courtCast(t, lf, { sieg: t > 0.2 ? 'grin' : 'neutral', law: t > 0.55 ? 'shock' : 'stern' }); if (t > 0.2) c[1] = { ...c[1], bob: Math.abs(Math.sin(lf * 0.25)) * 0.03, o: { ...c[1].o, arms: { R: [lerp(8, 165, sm(seg(t, 0.22, 0.36))), lerp(6, 10, sm(seg(t, 0.22, 0.29)))], L: [lerp(8, 165, sm(seg(t, 0.24, 0.38))), lerp(6, 10, sm(seg(t, 0.24, 0.31)))] } } };
     return { set: 'court', cam: mv([-2.6, 1.6, -0.9], [-2.6, 1.62, -1.3], [-2.6, 1.55, -3.3], [-2.6, 1.55, -3.3], t, { lf, fov: 34 }), state: { placard: 'VERWALTUNGSGERICHT AACHEN · JUNI 2012', score: [3, 0] }, actors: c, dof: { focus: 2.2, cinf: 7 } }; };
 
   // ================= CH6 store + workshop =================
@@ -241,7 +241,7 @@ export function buildShots(C, fps) {
   fx('cr5', (s, t) => { s.shake = hit(t, 0.7); if (t > 0.72) A(s, 1, { sweat: (t - 0.72) * 3 }); });
   fx('cr6', (s, t) => { s.shake = hit(t, 0.65); s.caption = cap(t, 0.05, 0.95, 'ROUND 2', { sub: 'MÜNSTER · FEB 2012', top: true }); });
   fx('cr7', (s, t) => { s.shake = hit(t, 0.68) * 1.3; s.caption = cap(t, 0.1, 0.6, 'ROUND 3', { sub: 'AACHEN · JUNE 2012', top: true }); });
-  fx('cr9', (s, t) => { s.caption = cap(t, 0.35, 0.98, '"A SUCCESS."', { top: true }); });
+  fx('cr9', (s, t) => { s.caption = cap(t, 0.2, 0.49, '"A SUCCESS."', { top: true }); });
   fx('st5', (s, t) => { if (t < 0.5) A(s, 0, { mark: '?', markK: Math.min(1, t / 0.08) }); });
   fx('ki11', (s, t) => { if (t > 0.76) s.caption = cap(t, 0.76, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff' }); });
   fx('en4', (s, t) => { s.caption = cap(t, 0.3, 0.95, 'LIVERMORE, CALIFORNIA', { sub: 'GLOWING SINCE 1901', size: 84, top: true }); });

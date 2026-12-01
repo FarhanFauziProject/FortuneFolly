@@ -1,0 +1,20 @@
+{
+ "_info": "Dialog karakter (ElevenLabs eleven_v4). 'after' = sisipkan jeda setelah frasa narasi ini; 'replace' = ganti potongan narasi (dari..sampai) dengan dialog. who = [shot, indeks aktor]. cut_after = potongan shot dipindah tepat setelah klip ke-n.",
+ "voices": {"sieg": "Joe (ETg78gm5zdJNsGAMeu97)", "rudi": "Flo (zOiHgIXvyjLWTu0bYz48)", "off": "Germain Deutsch (XJeDCVLci9KGsGtVpFLM)", "ch1": "George (oylComjHJMHCmqidJk2u)", "cart": "Christoph (77oOXh74EdB2OgGQFHcG)", "insp": "Paul (G4t3322LqgEAU2HEgGCv)", "judge": "Julian Mercer (xUhgmlNVtYqwebbWmCfd)", "lawyer": "Andreas (dOfBBDIpATxzgjc5a1j9)", "pizza": "Luca (cgpYIyA4rXfRzG4RVE4K)", "fire": "Mike Deez (Rg4XV3qXKlY47ziGnBjL)"},
+ "events": [
+  {"after": "just started banning", "lines": [["d01_off", "co3", 0, "Forty thousand... light bulbs?"], ["d02_sieg", "co4", 0, "Heaters."]], "cut_after": 1},
+  {"after": "on a sticky note", "lines": [["d03_off", "co4", 1, "A heater. That glows?"], ["d04_sieg", "co4", 0, "The light is a side effect."]]},
+  {"after": "on the way", "lines": [["d05_pizza", "ws4", 1, "Your pizza! Well... five percent of it."]]},
+  {"after": "news for the customer", "lines": [["d06_ch1", "ge2", 2, "Then we are agreed, gentlemen?"], ["d07_cart", "ge2", 1, "Agreed."]]},
+  {"replace": ["Gentlemen", "too good"], "lines": [["d08_ch1", "ge4", 2, "Gentlemen... our product is too good."]]},
+  {"after": "pays a fine", "lines": [["d09_insp", "ge5", 0, "One thousand and sixty-six hours. That is a fine."]]},
+  {"after": "light bulbs online", "lines": [["d10_rudi", "ki1", 1, "So we just... call them heaters?"], ["d11_sieg", "ki1", 0, "Exactly."]]},
+  {"after": "in a few days", "lines": [["d12_sieg", "ki8", 0, "Sold out! All four thousand!"]]},
+  {"replace": ["Kleinheits get eight", "Uh huh"], "tail": 0.9, "lines": [["d13_sieg", "ap3", 0, "Kleinheizgerät. Small heating device."], ["d14_off", "ap3", 1, "Uh-huh."]]},
+  {"after": "this thing is a heater", "lines": [["d15_sieg", "cr3", 1, "Ninety-five percent heat, Your Honour."]]},
+  {"after": "physics doesnt matter", "lines": [["d16_judge", "cr4", 0, "It looks like a lamp. So it is a lamp."]]},
+  {"after": "a success", "lines": [["d17_lawyer", "cr9", 2, "A success?"]]},
+  {"replace": ["Sir is this a light bulb", "now a heater"], "lines": [["d18_off", "st5", 0, "Sir, is this a light bulb?"], ["d19_sieg", "st5", 1, "It's a work lamp. Which is now a heater."]]},
+  {"after": "on in 1901", "lines": [["d20_fire", "en4", 0, "Still on. Since 1901."]]}
+ ]
+}

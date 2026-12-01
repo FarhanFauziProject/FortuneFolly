@@ -122,6 +122,15 @@ const swapForNd = (on) => scene.traverse((o) => {
 });
 
 // ---------- render one shot state into a target ----------
+// focus on whoever the shot is about: the speaker if one is on screen, else the nearest visible character,
+// else the camera's look target (inserts). Authored focus distances went stale once coverage moved the camera.
+function autoFocus(st, acts) {
+  const inv = camera.matrixWorldInverse, vis = [];
+  for (const a of acts || []) { if (a.kind === 'hen') continue; const h = new THREE.Vector3(a.x, (a.y || 0) + (a.bob || 0) + 1.45 * (a.s || 1), a.z), p = h.clone().project(camera); if (Math.abs(p.x) < 0.9 && Math.abs(p.y) < 0.98 && p.z < 1) vis.push({ d: -h.applyMatrix4(inv).z, talk: (a.o.talk || 0) > 0 }); }
+  const sp = vis.find((v) => v.talk); if (sp) return Math.max(0.3, sp.d);
+  if (vis.length) return Math.max(0.3, Math.min(...vis.map((v) => v.d)));
+  return Math.max(0.3, -new THREE.Vector3(...st.cam.look).applyMatrix4(inv).z);
+}
 function renderState(st, f, target) {
   for (const k in SETS) SETS[k].visible = k === st.set;
   const set = SETS[st.set], L = set.userData.look;
@@ -145,7 +154,7 @@ function renderState(st, f, target) {
   scene.fog = fog; renderer.shadowMap.autoUpdate = true;
   inkU.sat.value = L.sat; inkU.gain.value.set(st.gain || L.gain); inkU.fade.value = st.fade || 0;
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
-  dofU.focus.value = st.dof?.focus ?? 5; dofU.cinf.value = st.dof?.cinf ?? 0;
+  dofU.focus.value = st.dof?.lock ? st.dof.focus : autoFocus(st, acts); dofU.cinf.value = st.dof?.cinf ?? 0;
   renderer.setRenderTarget(target); renderer.render(dofScene, fsCam);
 }
 
@@ -173,11 +182,21 @@ async function loadTimeline() {
   const fps = tl.fps || 30; let f = 0;
   BUILD = buildShots(C, fps);
   try { COVER = await (await fetch('./coverage.json', { cache: 'no-store' })).json(); } catch (e) { COVER = {}; }
+  try { DIALOG = await (await fetch('./dialog.json', { cache: 'no-store' })).json(); } catch (e) { DIALOG = []; }
   const seen = {};
   SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const key = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id; const o = { id: s.id, key, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
   window.TOTAL = f; window.FPS = fps;
 }
-function rawState(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); const st = (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); st.key = sh.id; return applyCoverage(st, t, COVER[sh.key]); }
+// character dialogue (web/dialog.json): the speaking actor's mouth follows the line; actors with lines are silent otherwise
+let DIALOG = [];
+const mouth = (f) => { if (Math.sin(f * 0.045) < -0.85) return 0.001; const v = Math.abs(Math.sin(f * 0.62 + Math.sin(f * 0.23) * 1.5)) * (0.55 + 0.45 * Math.sin(f * 0.17 + 1)); return v < 0.12 ? 0.001 : 0.2 + v * 0.8; };
+function speak(st, sh, f) {
+  const ls = DIALOG.filter((d) => d.key === sh.key); if (!ls.length || !st.actors) return st;
+  const sec = (f - sh.a) / (window.FPS || 30); st.actors = st.actors.slice();
+  for (const d of ls) { const a = st.actors[d.actor]; if (!a || a.kind === 'hen') continue; const on = ls.some((e) => e.actor === d.actor && sec >= e.a && sec <= e.b); st.actors[d.actor] = { ...a, o: { ...a.o, talk: on ? mouth(f) : 0 } }; }
+  return st;
+}
+function rawState(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); const st = (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); st.key = sh.id; return applyCoverage(speak(st, sh, f), t, COVER[sh.key]); }
 // talking ramps in and out over ~8 frames (looked up from neighbouring frames), so gestures never switch on in one frame
 function stateAt(sh, f) {
   const st = rawState(sh, f); if (!st.actors || !st.actors.length) return st;

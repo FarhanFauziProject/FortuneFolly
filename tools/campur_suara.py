@@ -28,7 +28,7 @@ for c in cfg['cues']:
     ins += ['-i', SFX(c['sfx'])]
     flt.append(f"[{k}:a]volume={c['gain']},adelay={int(t * 1000)}:all=1[c{k}]"); labs.append(f'[c{k}]')
 flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transition=0,atrim=0:{TOTAL:.3f},aformat=channel_layouts=stereo[sfx]")
-vo = next((os.path.join(ROOT, v) for v in ('vo.mp3', 'vo.wav', 'vo.m4a', os.path.join('audio', 'vo.mp3')) if os.path.exists(os.path.join(ROOT, v))), None)
+vo = next((os.path.join(ROOT, v) for v in (os.path.join('audio', 'vo.mp3'), 'vo.mp3', 'vo.wav', 'vo.m4a') if os.path.exists(os.path.join(ROOT, v))), None)
 if vo:
     k = nin(); ins += ['-i', vo]
     flt.append(f"[{k}:a]aformat=channel_layouts=stereo,apad=whole_dur={TOTAL:.3f},asplit=2[vo][vk]")  # pad so the SFX/ambience keep going after the last word
