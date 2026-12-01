@@ -178,3 +178,11 @@ export const stickyProp = (txt = "IT'S A HEATER!") => (g, x, y) => {
   g.fillStyle = '#1c120e'; g.font = 'bold 40px Comic Sans MS, Arial'; g.textAlign = 'center'; const w = txt.split(' ');
   g.fillText(w.slice(0, 2).join(' '), 0, -12); g.fillText(w.slice(2).join(' '), 0, 34); g.restore();
 };
+
+// newspaper held open with a headline
+export const newspaperProp = (head = 'HEATBALL!') => (g, x, y) => {
+  g.save(); g.translate(x - 60, y - 120); g.rotate(0.06); shape(g, '#f4efe2', (g) => rr(g, -120, -110, 240, 200, 4), 7);
+  g.fillStyle = '#1c120e'; g.font = 'bold 20px Georgia'; g.textAlign = 'center'; g.fillText('DIE ZEITUNG', 0, -84); g.fillRect(-105, -76, 210, 3);
+  g.font = 'bold 40px Arial Black, Arial'; g.fillText(head, 0, -36); g.fillStyle = '#9aa0a8'; for (let i = 0; i < 6; i++) g.fillRect(-105 + (i % 2) * 110, -18 + Math.floor(i / 2) * 22, 95, 8);
+  shape(g, '#fff3b8', (g) => g.arc(-60, 60, 18, 0, Math.PI * 2), 5); g.restore();
+};
