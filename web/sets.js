@@ -71,7 +71,14 @@ const room = (G, w, d, h, wallMat, floorMat, opts = {}) => {
 };
 const table = (G, x, z, w, d, h, top = M.woodMid, leg = M.woodDark) => { add(box(w, 0.06, d), top, x, h, z, G); for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.06, h, 0.06), leg, x + sx * (w / 2 - 0.08), h / 2, z + sz * (d / 2 - 0.08), G); };
 const chair = (G, x, z, ry, mat = M.woodDark) => { const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; G.add(c); add(box(0.45, 0.05, 0.45), mat, 0, 0.46, 0, c); add(box(0.45, 0.55, 0.05), mat, 0, 0.75, -0.2, c); for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.04, 0.46, 0.04), mat, sx * 0.19, 0.23, sz * 0.19, c); return c; };
-const windowSky = (G, x, y, z, w, h, ry, top, bot) => { const m = plane(w, h, new THREE.MeshBasicMaterial({ map: ctex(32, 128, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, W, H); }) }), x, y, z, G, ry); m.userData.noInk = true;
+const sceneries = {
+  city: (g, W, H) => { for (let i = 0; i < 9; i++) { const bw = 40 + rnd() * 60, bh = 60 + rnd() * 120, bx = i * 30 - 20; g.fillStyle = ['#b9c4cc', '#a7b3bc', '#c9cfd4'][i % 3]; g.fillRect(bx, H - bh, bw, bh); g.fillStyle = 'rgba(70,90,110,.45)'; for (let yy = H - bh + 10; yy < H - 10; yy += 18) for (let xx = bx + 6; xx < bx + bw - 8; xx += 14) g.fillRect(xx, yy, 7, 9); } for (let i = 0; i < 5; i++) { g.fillStyle = '#5d8a54'; g.beginPath(); g.arc(rnd() * W, H - 10, 22 + rnd() * 18, 0, Math.PI * 2); g.fill(); } },
+  yard: (g, W, H) => { g.fillStyle = '#8f8a80'; g.fillRect(0, H * 0.72, W, H); g.fillStyle = '#a3472e'; g.fillRect(0, H * 0.45, W * 0.6, H * 0.3); g.fillStyle = '#6a2f22'; g.beginPath(); g.moveTo(-10, H * 0.46); g.lineTo(W * 0.3, H * 0.3); g.lineTo(W * 0.65, H * 0.46); g.fill(); g.fillStyle = 'rgba(40,50,60,.5)'; for (let i = 0; i < 4; i++) g.fillRect(14 + i * 36, H * 0.52, 18, 22); g.fillStyle = '#4f7a46'; g.beginPath(); g.arc(W * 0.85, H * 0.5, 40, 0, Math.PI * 2); g.fill(); g.fillStyle = '#5a3a24'; g.fillRect(W * 0.84, H * 0.55, 8, 60); },
+  garden: (g, W, H) => { g.fillStyle = '#6f9a58'; g.fillRect(0, H * 0.62, W, H); g.fillStyle = '#7d5a3c'; for (let x = 4; x < W; x += 22) { g.fillRect(x, H * 0.55, 10, 50); } g.fillRect(0, H * 0.6, W, 6); for (let i = 0; i < 4; i++) { g.fillStyle = ['#4f8446', '#5d9450'][i % 2]; g.beginPath(); g.arc(20 + i * 70, H * 0.48, 34, 0, Math.PI * 2); g.fill(); } g.fillStyle = '#fff'; g.beginPath(); g.arc(W * 0.7, H * 0.18, 18, 0, Math.PI * 2); g.arc(W * 0.78, H * 0.16, 22, 0, Math.PI * 2); g.arc(W * 0.86, H * 0.19, 16, 0, Math.PI * 2); g.fill(); },
+  lake: (g, W, H) => { g.fillStyle = '#e8ecef'; for (let i = 0; i < 4; i++) { g.beginPath(); const x = i * 90 - 30; g.moveTo(x, H * 0.62); g.lineTo(x + 60, H * 0.28 + (i % 2) * 20); g.lineTo(x + 130, H * 0.62); g.fill(); } g.fillStyle = '#8796a6'; for (let i = 0; i < 4; i++) { g.beginPath(); const x = i * 90 - 30; g.moveTo(x + 30, H * 0.45 + (i % 2) * 10); g.lineTo(x + 60, H * 0.28 + (i % 2) * 20 + 10); g.lineTo(x + 94, H * 0.45); g.lineTo(x + 130, H * 0.62); g.lineTo(x, H * 0.62); g.fill(); } g.fillStyle = '#5f8fb5'; g.fillRect(0, H * 0.62, W, H * 0.22); g.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 12; i++) g.fillRect(rnd() * W, H * 0.64 + rnd() * H * 0.18, 20, 2); g.fillStyle = '#6b8a4c'; g.fillRect(0, H * 0.84, W, H); g.fillStyle = '#f4f0e2'; g.beginPath(); g.moveTo(W * 0.4, H * 0.7); g.lineTo(W * 0.46, H * 0.58); g.lineTo(W * 0.46, H * 0.7); g.fill(); },
+  night: (g, W, H) => { g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect(rnd() * W, rnd() * H * 0.5, 2, 2); g.fillStyle = '#f4ecd0'; g.beginPath(); g.arc(W * 0.8, H * 0.16, 14, 0, Math.PI * 2); g.fill(); for (let i = 0; i < 6; i++) { const bw = 40 + rnd() * 50, bh = 50 + rnd() * 80, bx = i * 46 - 10; g.fillStyle = '#121a2a'; g.fillRect(bx, H - bh, bw, bh); g.fillStyle = '#ffcf6a'; for (let yy = H - bh + 10; yy < H - 10; yy += 16) for (let xx = bx + 6; xx < bx + bw - 8; xx += 12) if (rnd() < 0.3) g.fillRect(xx, yy, 6, 8); } g.fillStyle = '#ffcf7a'; g.fillRect(W * 0.3, H * 0.55, 4, H * 0.45); g.beginPath(); g.arc(W * 0.3 + 2, H * 0.55, 10, 0, Math.PI * 2); g.fill(); },
+};
+const windowSky = (G, x, y, z, w, h, ry, top, bot, scene) => { const m = plane(w, h, new THREE.MeshBasicMaterial({ map: ctex(256, Math.round(256 * h / w), (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, W, H); if (scene) sceneries[scene](g, W, H); }) }), x, y, z, G, ry); m.userData.noInk = true;
   const fr = new THREE.Group(); fr.position.set(x, y, z); fr.rotation.y = ry; G.add(fr); for (const [bw, bh, bx, by] of [[w + 0.1, 0.06, 0, h / 2], [w + 0.1, 0.06, 0, -h / 2], [0.06, h, -w / 2, 0], [0.06, h, w / 2, 0], [0.04, h, 0, 0], [w, 0.04, 0, 0]]) add(box(bw, bh, 0.06), M.cream, bx, by, 0.03, fr); return m; };
 
 // ====================================================================
@@ -152,7 +159,7 @@ export function warehouse() {
 export function workshop() {
   const G = new THREE.Group(); G.name = 'workshop';
   room(G, 9, 8, 3.6, M.brick, M.plank, { front: 3, ceiling: M.dark });
-  windowSky(G, -4.48, 1.9, -1.2, 2.2, 1.4, Math.PI / 2, '#a9cdf0', '#e8f1f8');
+  windowSky(G, -4.48, 1.9, -1.2, 2.2, 1.4, Math.PI / 2, '#a9cdf0', '#e8f1f8', 'yard');
   // pegboard with tools
   plane(3, 1.2, toon({ map: ctex(512, 256, (g, w, h) => { g.fillStyle = '#b48a5a'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a4128'; for (let y = 12; y < h; y += 24) for (let x = 12; x < w; x += 24) g.fillRect(x, y, 4, 4); const tools = [['#c42b22', 40, 30, 20, 150], ['#2b2f35', 100, 40, 90, 24], ['#e0b02a', 220, 30, 24, 160], ['#5a6a78', 300, 50, 120, 20], ['#2b2f35', 440, 30, 30, 140]]; for (const [c, x, y, w2, h2] of tools) { g.fillStyle = c; g.fillRect(x, y, w2, h2); g.strokeStyle = '#1c120e'; g.lineWidth = 4; g.strokeRect(x, y, w2, h2); } }) }), -1.2, 2.1, -4.97, G);
   // workbench + vise
@@ -203,7 +210,7 @@ export function workshop() {
 export function geneva() {
   const G = new THREE.Group(); G.name = 'geneva';
   room(G, 10, 9, 4.2, M.panel, M.plank, { front: 3, ceiling: M.woodDark });
-  for (let i = 0; i < 3; i++) windowSky(G, -2.5 + i * 2.5, 2.3, -5.96, 1.6, 2.2, 0, '#9fc3e0', '#d8e6ee');
+  for (let i = 0; i < 3; i++) windowSky(G, -2.5 + i * 2.5, 2.3, -5.96, 1.6, 2.2, 0, '#9fc3e0', '#d8e6ee', 'lake');
   // lake + mountains behind windows
   const lake = plane(30, 12, glow('#6f9cbf'), 0, 0.8, -14, G); lake.userData.noInk = true;
   for (let i = 0; i < 5; i++) { const m = add(new THREE.ConeGeometry(3 + i % 2, 4 + (i % 3), 4), toon({ color: '#9aa9b8' }), -8 + i * 4, 1.6, -18, G, false); m.rotation.y = 0.7; }
@@ -243,7 +250,7 @@ export function geneva() {
 export function kitchen() {
   const G = new THREE.Group(); G.name = 'kitchen';
   room(G, 8, 7, 3.0, M.tiles, M.plank, { front: 3, ceiling: M.cream });
-  windowSky(G, 0.8, 1.7, -3.96, 1.8, 1.2, 0, '#9fc3e0', '#eef3f6');
+  windowSky(G, 0.8, 1.7, -3.96, 1.8, 1.2, 0, '#9fc3e0', '#eef3f6', 'garden');
   add(box(3, 0.9, 0.6), M.woodLight, -1.8, 0.45, -3.6, G); add(box(3, 1.0, 0.4), M.woodLight, -1.8, 2.2, -3.75, G);
   table(G, 0, -1.2, 1.8, 1.0, 0.76, M.woodLight, M.woodMid); chair(G, -0.5, -0.4, Math.PI); chair(G, 0.5, -2.0, 0);
   // stack of boxes on table + one being relabeled
@@ -280,7 +287,7 @@ export function kitchen() {
 export function court() {
   const G = new THREE.Group(); G.name = 'court';
   room(G, 12, 10, 5, M.panel, M.plank, { front: 3, ceiling: M.cream });
-  for (let i = 0; i < 2; i++) windowSky(G, -3.5 + i * 7, 3.0, -6.96, 1.4, 2.6, 0, '#c9dcec', '#eef3f6');
+  for (let i = 0; i < 2; i++) windowSky(G, -3.5 + i * 7, 3.0, -6.96, 1.4, 2.6, 0, '#c9dcec', '#eef3f6', 'city');
   // bench
   add(box(4, 1.3, 1.0), M.woodDark, 0, 0.65, -5.6, G); add(box(4.4, 0.08, 1.2), M.woodMid, 0, 1.33, -5.6, G); add(box(5, 0.3, 2), M.woodDark, 0, 0.15, -5.6, G);
   chair(G, 0, -6.3, 0, M.red).scale.set(1.4, 1.8, 1.4);
@@ -353,7 +360,7 @@ export function firestation() {
   const cb = bulb(G, 1.4, 3.7, -2.6, 1.3, true);
   const cbl = new THREE.PointLight('#ff9a3c', 5, 7, 1.6); cbl.position.set(1.4, 3.75, -2.6); G.add(cbl);
   // bay doors with night outside
-  for (let i = 0; i < 2; i++) windowSky(G, -3 + i * 6, 2.0, -8.95, 3.6, 3.6, 0, '#0d1830', '#24365a');
+  for (let i = 0; i < 2; i++) windowSky(G, -3 + i * 6, 2.0, -8.95, 3.6, 3.6, 0, '#0d1830', '#24365a', 'night');
   // equipment: hoses, helmets on wall
   for (let i = 0; i < 4; i++) { add(new THREE.TorusGeometry(0.28, 0.07, 8, 20), toon({ color: '#d8c79a' }), 4.3, 1.4, -2 - i * 1.0, G).rotation.y = Math.PI / 2; add(new THREE.SphereGeometry(0.18, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), red, 5.9, 2.3, -2 - i * 1.0, G); }
   const moon = new THREE.DirectionalLight('#6f8cc0', 0.6); moon.position.set(-4, 6, -12); G.add(moon);

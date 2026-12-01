@@ -217,7 +217,8 @@ function dressGeneva(G) {
   plant(G, 4.3, 1.6, 1.4); plant(G, -4.3, 1.6, 1.4);
   for (let i = 0; i < 5; i++) { const x = -2.4 + i * 1.2; for (const zz of [-0.95, -2.05]) { const p = add(box(0.3, 0.006, 0.22), col('#f4efe0'), x + 0.25, 0.815, zz + (zz > -1.5 ? -0.12 : 0.12), G, false); p.rotation.y = (rnd() - 0.5) * 0.4; } }
   for (const x of [-1.8, 1.8]) { const cf = grp(G, x, 0.81, -1.5); add(new THREE.SphereGeometry(0.08, 14, 10), M.glass, 0, 0.08, 0, cf); add(cyl(0.025, 0.035, 0.12, 10), M.glass, 0, 0.2, 0, cf); for (let k = 0; k < 2; k++) add(cyl(0.03, 0.025, 0.09, 12), M.glass, 0.18, 0.045, -0.12 + k * 0.24, cf); }
-  for (const x of [-0.6, 2.4]) { const tray = grp(G, x, 0.81, -1.5); add(cyl(0.08, 0.07, 0.025, 16), col('#8a8f96'), 0, 0.012, 0, tray); R(cyl(0.012, 0.012, 0.14, 8), col('#6b3f22'), 0.03, 0.035, 0, tray, 0, 0, Math.PI / 2 - 0.1); noInk(add(new THREE.SphereGeometry(0.013, 8, 6), gl('#ff8a3a'), 0.1, 0.042, 0, tray, false)); smoke(G, tray, 0.1, 0.05, 0); }
+  for (const x of [-0.6, 2.4]) { const tray = grp(G, x, 0.81, -1.5); add(cyl(0.08, 0.07, 0.025, 16), col('#8a8f96'), 0, 0.012, 0, tray); R(cyl(0.012, 0.012, 0.14, 8), col('#6b3f22'), 0.03, 0.035, 0, tray, 0, 0, Math.PI / 2 - 0.1); }
+  const st = grp(G, -4.2, 0, -3.2); add(cyl(0.025, 0.025, 0.75, 10), M.gold, 0, 0.38, 0, st); add(cyl(0.16, 0.18, 0.03, 18), M.gold, 0, 0.02, 0, st); add(cyl(0.13, 0.09, 0.06, 18), col('#8a8f96'), 0, 0.77, 0, st); R(cyl(0.014, 0.014, 0.16, 8), col('#6b3f22'), 0.05, 0.81, 0, st, 0, 0, Math.PI / 2 - 0.15); noInk(add(new THREE.SphereGeometry(0.015, 8, 6), gl('#ff8a3a'), 0.13, 0.82, 0, st, false)); smoke(G, st, 0.13, 0.84, 0);
 }
 const bulbInGlow = (P, x, y, z) => { noInk(add(new THREE.SphereGeometry(0.06, 12, 10), gl('#fff1c8'), x, y, z, P, false)); const L = new THREE.PointLight('#ffd89a', 1.2, 3, 1.8); L.position.set(x, y, z + 0.15); P.add(L); };
 const smoke = (G, P, x, y, z) => { const mat = new THREE.MeshBasicMaterial({ color: '#e9e4da', transparent: true, opacity: 0.3, depthWrite: false }); const ps = []; for (let i = 0; i < 8; i++) { const m = add(new THREE.SphereGeometry(0.02, 8, 6), mat.clone(), x, y, z, P, false); m.userData.ndSkip = true; ps.push(m); }
@@ -261,7 +262,7 @@ function dressCourt(G) {
   const wj = grp(G, 1.7, 1.37, -5.35); add(cyl(0.06, 0.05, 0.22, 14), M.glass, 0, 0.11, 0, wj); add(cyl(0.035, 0.03, 0.1, 12), M.glass, 0.13, 0.05, 0.05, wj);
   const ck = wallClock(G, -5.0, 3.6, -6.93, 0, '#4a2e1a'); anim(G, (f) => ck.tick(f));
   radiator(G, -3.5, 0.2, -6.9, 0, 12); radiator(G, 3.5, 0.2, -6.9, 0, 12);
-  plant(G, 5.4, 0.6, 1.2); plant(G, -5.4, 0.6, 1.2);
+  plant(G, 5.5, 1.7, 1.2); plant(G, -5.5, 1.7, 1.2);
   // spectators along the side walls
   const sp = [{ skin: '#efc6a2', top: '#5a6a78', hair: C.hairShort('#6a5a4a') }, { skin: '#c48a64', top: '#7a1e2a', hair: C.hairBun('#2a1b14') }, { skin: '#e2a982', top: '#3d6b4a', hat: C.hatBowler('#3a2a20') }, { skin: '#d9a17b', top: '#2c3446', hair: C.hairCurly('#5a3420'), glasses: true }];
   sp.forEach((o, i) => extra(G, { pants: '#2c3440', ...o, look: (i < 2 ? 0.6 : -0.6) }, (i < 2 ? -5.2 : 5.2), -1.6 - (i % 2) * 1.1, 0.98));
@@ -311,13 +312,90 @@ function dressFirestation(G) {
   const bench = grp(G, 1.2, 0, 1.0, 0); add(rbox(1.8, 0.06, 0.4, 0.02), M.woodMid, 0, 0.45, 0, bench); for (const s of [-1, 1]) add(box(0.05, 0.45, 0.35), col('#2b2f33'), s * 0.8, 0.22, 0, bench);
   add(rbox(0.3, 0.2, 0.25, 0.08), col('#c8261f'), 0.6, 0.58, 0, bench);
   // moths around the centennial bulb
-  const moths = []; for (let i = 0; i < 4; i++) moths.push(noInk(add(new THREE.SphereGeometry(0.012, 6, 4), gl('#f4ead2'), 0, 0, 0, G, false)));
+  const moths = []; for (let i = 0; i < 4; i++) moths.push(noInk(add(new THREE.SphereGeometry(0.006, 6, 4), gl('#6a6152'), 0, 0, 0, G, false)));
   anim(G, (f) => moths.forEach((m, i) => { const a = f * (0.08 + i * 0.02) + i * 1.6; m.position.set(1.4 + Math.cos(a) * (0.18 + i * 0.03), 3.78 + Math.sin(a * 1.7) * 0.08, -2.6 + Math.sin(a) * (0.18 + i * 0.02)); }));
 }
 
 export function dressAll(SETS) {
+  finishAll(SETS);
   dressWarehouse(SETS.warehouse); dressWorkshop(SETS.workshop); dressGeneva(SETS.geneva); dressKitchen(SETS.kitchen); dressCourt(SETS.court); dressStore(SETS.store); dressFirestation(SETS.firestation);
   for (const k in SETS) { const G = SETS[k], u0 = G.update, an = G.userData.anims || []; G.update = (st, f) => { if (u0) u0(st, f); for (const a of an) a(f || 0); }; }
 }
 // call each frame after the camera is placed: turn extras to face it
 export function faceCamera(G, cam) { for (const m of G.userData.bill || []) { if (!m.userData.bill) continue; const p = new THREE.Vector3(); m.getWorldPosition(p); const ry = Math.atan2(cam.position.x - p.x, cam.position.z - p.z); m.rotation.y = m.userData.local ? ry - (m.parent.rotation.y || 0) : ry; } }
+
+// ---------- decals + finishing pass ----------
+const decal = (G, x, z, w, d, ry, draw, y = 0.006) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: ctex(256, Math.max(8, Math.round(256 * d / w)), draw), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.set(-Math.PI / 2, 0, ry); m.position.set(x, y, z); m.userData.ndSkip = true; m.renderOrder = 1; G.add(m); return m; };
+const stain = (c, w, h, rgb = '20,16,12', a = 0.35) => { for (let i = 0; i < 7; i++) { const r = c.createRadialGradient(w / 2 + (rnd() - 0.5) * w * 0.4, h / 2 + (rnd() - 0.5) * h * 0.4, 2, w / 2, h / 2, w * (0.2 + rnd() * 0.25)); r.addColorStop(0, `rgba(${rgb},${a})`); r.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = r; c.fillRect(0, 0, w, h); } };
+const tireMarks = (c, w, h) => { c.strokeStyle = 'rgba(25,22,20,.22)'; c.lineWidth = 10; for (const o of [-30, 30]) { c.beginPath(); c.moveTo(0, h / 2 + o); c.bezierCurveTo(w * 0.3, h / 2 + o - 40, w * 0.6, h / 2 + o + 40, w, h / 2 + o); c.stroke(); } };
+const paintTxt = (txt, col = 'rgba(232,194,28,.85)', size = 150) => (c, w, h) => { c.fillStyle = col; c.font = `bold ${size}px Arial Black, Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, w / 2, h / 2); };
+const clouds = (G) => { const t = ctex(256, 128, (c, w, h) => { c.fillStyle = '#fff'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(40 + i * 22, 80 - Math.sin(i / 8 * Math.PI) * 30, 26 + rnd() * 16, 0, Math.PI * 2); c.fill(); } c.fillStyle = 'rgba(200,190,210,.6)'; c.fillRect(20, 92, 216, 20); });
+  for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(60 + rnd() * 40, 25), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.85, fog: false, depthWrite: false })); m.position.set(120 + i * 30, 50 + rnd() * 40, -160 + i * 25 - rnd() * 40); m.rotation.y = -Math.PI / 2 + 0.4; m.userData.ndSkip = true; G.add(m); anim(G, (f) => { m.position.z += 0; m.position.x = 120 + i * 30 + Math.sin(f * 0.0005 + i) * 8; }); } };
+function retex(G, matchColor, mat) { G.traverse((o) => { if (o.isMesh && o.geometry.type === 'PlaneGeometry' && o.material?.color && o.material.color.getHexString() === matchColor && !o.material.map) o.material = mat; }); }
+
+function finishWarehouse(G) {
+  for (let row = 0; row < 7; row++) { for (const side of [-1, 1]) decal(G, side * 4.7, -1 - row * 5.4, 1.0, 0.6, side > 0 ? Math.PI / 2 : -Math.PI / 2, paintTxt(`${side > 0 ? 'B' : 'A'}${row + 1}`, 'rgba(232,194,28,.8)', 120)); }
+  for (let i = 0; i < 5; i++) decal(G, 0, -6 - i * 7, 1.2, 1.6, 0, (c, w, h) => { c.fillStyle = 'rgba(240,240,232,.7)'; c.beginPath(); c.moveTo(w / 2, 10); c.lineTo(w - 30, h * 0.45); c.lineTo(w * 0.62, h * 0.45); c.lineTo(w * 0.62, h - 10); c.lineTo(w * 0.38, h - 10); c.lineTo(w * 0.38, h * 0.45); c.lineTo(30, h * 0.45); c.closePath(); c.fill(); });
+  for (let i = 0; i < 14; i++) decal(G, (rnd() - 0.5) * 22, 4 - rnd() * 40, 1.2 + rnd() * 1.6, 1.2 + rnd() * 1.6, rnd() * 3, (c, w, h) => stain(c, w, h));
+  for (let i = 0; i < 6; i++) decal(G, (rnd() - 0.5) * 6, -4 - i * 6, 2.5, 6, (rnd() - 0.5) * 0.4, tireMarks);
+  decal(G, 11.5, -18, 4, 11, 0, (c, w, h) => { c.fillStyle = 'rgba(242,194,27,.85)'; for (let y = 0; y < h; y += 36) { c.beginPath(); c.moveTo(0, y); c.lineTo(18, y); c.lineTo(w, y + 140); c.lineTo(w, y + 158); c.closePath(); c.fill(); } c.clearRect(18, 18, w - 36, h - 36); });
+  decal(G, 2.8, -1.4, 3.2, 0.25, -0.4, (c, w, h) => { c.fillStyle = 'rgba(242,194,27,.9)'; c.fillRect(0, 0, w, h); });
+  // banner from the trusses + a leaning pallet stack + stretch-wrap roll + tape on a crate
+  const ban = poster(G, 0, 7.4, -16, 6, 1.1, 0, (c, w, h) => { c.fillStyle = '#1f5a3f'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2f2ea'; c.font = 'bold 30px Arial Black, Arial'; c.textAlign = 'center'; c.fillText('ZOLLAMT FLUGHAFEN KÖLN/BONN', w / 2, h / 2 + 10); }); ban.material.side = THREE.DoubleSide;
+  for (const s of [-1, 1]) add(cyl(0.008, 0.008, 2.0, 4), col('#2b2f33'), s * 2.9, 9.0, -16, G, false);
+  for (let i = 0; i < 6; i++) add(box(1.2, 0.14, 0.8), M.pallet, -13.3, 0.07 + i * 0.15, 0.6, G);
+  for (let i = 0; i < 4; i++) { const p = add(box(1.2, 0.14, 0.8), M.pallet, -13.4, 0.6, -0.6 - i * 0.18, G); p.rotation.x = -1.2; }
+  const roll = R(cyl(0.12, 0.12, 0.5, 18), M.wrap, -12.6, 0.12, 1.4, G, 0, 0, Math.PI / 2); roll.material = col('#dfe9f0');
+  clouds(G);
+  // a parked baggage cart near the hangar door outside, apron edge lights
+  for (let z = 4; z > -44; z -= 4) noInk(add(new THREE.CylinderGeometry(0.06, 0.06, 0.25, 8), gl('#3a6aff'), 16.5, 0.12, z, G, false));
+}
+function finishWorkshop(G) {
+  decal(G, -1.2, -3.4, 2.4, 1.2, 0, (c, w, h) => { stain(c, w, h, '60,40,20', 0.25); c.fillStyle = 'rgba(210,170,110,.5)'; for (let i = 0; i < 300; i++) c.fillRect(rnd() * w, rnd() * h, 3, 2); });
+  decal(G, 0.6, -1.3, 2.6, 1.8, 0, (c, w, h) => { c.fillStyle = '#7a1e2a'; c.fillRect(8, 8, w - 16, h - 16); c.strokeStyle = '#d4a23a'; c.lineWidth = 6; c.strokeRect(20, 20, w - 40, h - 40); c.fillStyle = 'rgba(212,162,58,.4)'; for (let x = 40; x < w - 30; x += 30) for (let y = 40; y < h - 30; y += 30) c.fillRect(x, y, 6, 6); });
+  // extension cord snaking across the floor from the rigs
+  const curve = new THREE.CatmullRomCurve3([[3.0, 0.02, -4.0], [2.4, 0.02, -3.2], [1.6, 0.02, -2.9], [1.2, 0.02, -2.2], [1.25, 0.78, -1.85]].map((p) => new THREE.Vector3(...p)));
+  add(new THREE.TubeGeometry(curve, 40, 0.012, 6), col('#e8641f'), 0, 0, 0, G, false);
+}
+function finishKitchen(G) {
+  // coop: plank walls inside, nest box with straw + eggs, feeder, waterer, little sign
+  const coop = grp(G, 2.7, 0, -2.6); const pl = toon({ map: ctex(256, 256, (c, w, h) => { for (let y = 0; y < h; y += 32) { c.fillStyle = (y / 32) % 2 ? '#a57a4c' : '#b48a58'; c.fillRect(0, y, w, 30); c.fillStyle = 'rgba(60,40,20,.5)'; c.fillRect(0, y + 30, w, 2); c.fillStyle = 'rgba(60,40,20,.25)'; for (let i = 0; i < 6; i++) c.fillRect(rnd() * w, y + 6 + rnd() * 18, 30 + rnd() * 50, 2); } }) });
+  R(new THREE.PlaneGeometry(1.4, 1.2), pl, 0, 0.6, -0.565, coop); R(new THREE.PlaneGeometry(1.2, 1.2), pl, 0.665, 0.6, 0, coop, 0, -Math.PI / 2);
+  const straw = toon({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#d9b65a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { c.strokeStyle = ['#b8913a', '#ecd078', '#a37f2e'][i % 3]; c.lineWidth = 2; const x = rnd() * w, y = rnd() * h, a = rnd() * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 18, y + Math.sin(a) * 18); c.stroke(); } }) });
+  coop.traverse((o) => { if (o.isMesh && o.material === M.straw) o.material = straw; }); G.traverse((o) => { if (o.isMesh && o.material === M.straw) o.material = straw; });
+  const nest = grp(coop, 0.35, 0.55, -0.4); add(rbox(0.5, 0.3, 0.35, 0.02), M.woodMid, 0, 0.15, 0, nest); add(box(0.46, 0.06, 0.31), straw, 0, 0.29, 0, nest); for (let i = 0; i < 3; i++) add(new THREE.SphereGeometry(0.035, 10, 8), col('#f4ead2'), -0.1 + i * 0.1, 0.33, 0.02, nest, false).scale.y = 1.3;
+  const fd = grp(coop, -0.5, 0.15, 0.35); add(cyl(0.12, 0.14, 0.05, 18), col('#c42b22'), 0, 0.03, 0, fd); add(cyl(0.06, 0.06, 0.25, 14), col('#c42b22'), 0, 0.17, 0, fd); add(cyl(0.11, 0.11, 0.02, 18), col('#d9b65a'), 0, 0.06, 0, fd);
+  const wt = grp(coop, 0.45, 0.15, 0.4); add(cyl(0.11, 0.11, 0.03, 18), col('#2f5d7a'), 0, 0.015, 0, wt); add(cyl(0.07, 0.08, 0.22, 14), M.glass, 0, 0.14, 0, wt); add(new THREE.SphereGeometry(0.07, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), col('#2f5d7a'), 0, 0.25, 0, wt);
+  poster(coop, 0.68, 1.0, 0.3, 0.3, 0.16, -Math.PI / 2, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#7a1e2a'; c.font = 'bold 70px Georgia'; c.textAlign = 'center'; c.fillText('HÜHNER', w / 2, h / 2 + 24); });
+  for (let i = 0; i < 6; i++) { const f = add(box(0.04, 0.004, 0.01), col('#f4f0e2'), 2.2 + rnd() * 1.0, 0.16, -3.0 + rnd() * 0.9, G, false); f.rotation.y = rnd() * 3; }
+  decal(G, 0, -1.2, 2.6, 1.8, 0, (c, w, h) => { c.fillStyle = '#3f6b8a'; c.fillRect(6, 6, w - 12, h - 12); c.fillStyle = '#e9e2cc'; for (let x = 20; x < w - 20; x += 24) c.fillRect(x, 14, 10, h - 28); c.strokeStyle = '#c42b22'; c.lineWidth = 8; c.strokeRect(14, 14, w - 28, h - 28); });
+  // tape gun, scissors, a stack of printed labels on the table
+  const tg = grp(G, -0.3, 0.79, -0.95, 0.4); add(rbox(0.16, 0.12, 0.05, 0.02), col('#c42b22'), 0, 0.08, 0, tg); add(cyl(0.05, 0.05, 0.05, 16), col('#c99a5e'), 0.03, 0.1, 0, tg).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 4; i++) { const lb = add(box(0.14, 0.004, 0.08), toon({ map: sign(1.4, 0.8, '#ffffff', '#c0281f', [{ t: 'HEATBALL', size: 110 }], false) }), 0.62, 0.795 + i * 0.004, -0.95, G, false); lb.rotation.y = (rnd() - 0.5) * 0.4; }
+}
+function finishCourt(G) {
+  decal(G, 0, -1.5, 1.6, 7, 0, (c, w, h) => { c.fillStyle = '#6e1a20'; c.fillRect(0, 0, w, h); c.fillStyle = '#d4a23a'; c.fillRect(10, 0, 10, h); c.fillRect(w - 20, 0, 10, h); });
+  for (const s of [-1, 1]) { const rail = grp(G, s * 4.0, 0, 0.6); add(rbox(2.6, 0.08, 0.1, 0.03), M.woodMid, 0, 0.9, 0, rail); for (let i = 0; i < 8; i++) add(cyl(0.03, 0.03, 0.85, 10), M.woodMid, -1.2 + i * 0.34, 0.45, 0, rail); }
+  poster(G, -5.97, 2.4, -2.4, 0.9, 1.2, Math.PI / 2, (c, w, h) => { c.fillStyle = '#2a1c14'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2ead6'; c.font = 'bold 120px Georgia'; c.textAlign = 'center'; c.fillText('§', w / 2, h * 0.5); c.font = 'bold 22px Georgia'; c.fillText('IM NAMEN', w / 2, h * 0.75); c.fillText('DES VOLKES', w / 2, h * 0.85); });
+}
+function finishStore(G) {
+  const tile = toon({ map: ctex(256, 256, (c, w, h) => { for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 64) { c.fillStyle = (x + y) / 64 % 2 ? '#d9dcd6' : '#e8eae4'; c.fillRect(x, y, 64, 64); c.strokeStyle = '#b9bcb6'; c.lineWidth = 2; c.strokeRect(x, y, 64, 64); } for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(90,90,80,.15)'; c.fillRect(rnd() * w, rnd() * h, 6, 2); } }, [6, 6]) });
+  G.traverse((o) => { if (o.isMesh && o.material === M.floor) o.material = tile; });
+  const grid = toon({ map: ctex(128, 128, (c, w, h) => { c.fillStyle = '#eef1f2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#c4c9cc'; c.lineWidth = 3; c.strokeRect(0, 0, w, h); }, [12, 12]) });
+  retex(G, 'e9eef0', grid);
+  const wall = toon({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#d9dde0'; c.fillRect(0, 0, w, h); c.fillStyle = '#e0571f'; c.fillRect(0, h * 0.78, w, h * 0.06); c.fillStyle = '#b9bec2'; c.fillRect(0, h * 0.96, w, h * 0.04); }, [4, 1]) });
+  retex(G, 'd9dde0', wall);
+  for (const [x, z, t, c2] of [[-5.97, -2.0, 'WINTER-AKTION', '#2f5d7a'], [5.97, -2.4, 'PROFI-QUALITÄT', '#e0571f']]) poster(G, x, 2.95, z, 1.6, 0.6, x < 0 ? Math.PI / 2 : -Math.PI / 2, (c, w, h) => { c.fillStyle = c2; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = 'bold 34px Arial Black, Arial'; c.textAlign = 'center'; c.fillText(t, w / 2, h / 2 + 12); });
+  decal(G, 0, -1.6, 1.8, 0.9, 0, paintTxt('KASSE →', 'rgba(224,87,31,.6)', 60));
+}
+function finishFire(G) {
+  const wall = toon({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#e6dcc6'; c.fillRect(0, 0, w, h); c.fillStyle = '#8c3a2c'; for (let y = h * 0.62; y < h; y += 14) for (let x = ((y / 14) % 2) * 16; x < w; x += 32) { c.fillRect(x + 1, y + 1, 30, 12); } c.fillStyle = '#b8231c'; c.fillRect(0, h * 0.58, w, h * 0.04); }, [3, 1]) });
+  retex(G, 'c9b9a0', wall);
+  decal(G, -1.6, -3.5, 3.4, 9, 0, (c, w, h) => { c.strokeStyle = 'rgba(242,194,27,.85)'; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); });
+  decal(G, -1.6, 1.6, 2.8, 0.9, 0, paintTxt('KEEP CLEAR', 'rgba(242,194,27,.85)', 52));
+  decal(G, 1.6, -1.0, 1.6, 1.6, 0, (c, w, h) => stain(c, w, h, '10,10,10', 0.3));
+  const coatHooks = grp(G, -1.6, 0, 1.9);
+  for (let i = 0; i < 3; i++) { const b = grp(G, 2.8 + i * 0.35, 0, 0.4); for (const s of [-1, 1]) add(rbox(0.13, 0.32, 0.24, 0.06), col('#1d1f22'), s * 0.08, 0.16, 0, b); add(cyl(0.09, 0.08, 0.3, 14), col('#c9a64a'), 0, 0.33, 0, b); }
+}
+
+export function finishAll(SETS) { finishWarehouse(SETS.warehouse); finishWorkshop(SETS.workshop); finishKitchen(SETS.kitchen); finishCourt(SETS.court); finishStore(SETS.store); finishFire(SETS.firestation); }
