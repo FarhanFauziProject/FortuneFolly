@@ -56,6 +56,7 @@ export const T_ = T;
 // a light bulb prop: pear-shaped glass, filament on two support wires, threaded base, halo when lit.
 // opts.hang: hangs base-up from a cord; opts.tip: hand-blown pointed tip (the Livermore bulb)
 const bulbProfile = (tip) => { const p = [[0.0, 0.168], [0.022, 0.165], [0.042, 0.155], [0.056, 0.138], [0.062, 0.115], [0.058, 0.092], [0.046, 0.072], [0.032, 0.056], [0.026, 0.046]]; if (tip) p.unshift([0.0, 0.19], [0.006, 0.18], [0.012, 0.168]); return p.map(([x, y]) => new THREE.Vector2(x, y)).reverse(); };
+const smoothProfile = (p) => new THREE.SplineCurve(p).getPoints(40);
 const glassOff = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#e9f4f8', transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide });
 const glassOn = new THREE.MeshBasicMaterial({ color: '#fff0b0', transparent: true, opacity: 0.88, depthWrite: false });
 const filOff = toon({ color: '#4a3a2e' }), filOn = glow('#fff9e0'), wire = toon({ color: '#9a9a92' }), brass = toon({ color: '#b9a46a' });
@@ -64,7 +65,7 @@ const filCurve = new THREE.CatmullRomCurve3([[-0.016, 0.098], [-0.008, 0.108], [
 const filGeo = new THREE.TubeGeometry(filCurve, 24, 0.0018, 5);
 export function bulb(parent, x, y, z, s = 1, lit = false, opts = {}) {
   const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); if (opts.hang) g.rotation.x = Math.PI; parent.add(g);
-  const glass = add(new THREE.LatheGeometry(bulbProfile(opts.tip), 28), lit ? glassOn : glassOff, 0, 0, 0, g, false);
+  const glass = add(new THREE.LatheGeometry(smoothProfile(bulbProfile(opts.tip)), 56), lit ? glassOn : glassOff, 0, 0, 0, g, false);
   for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.0012, 0.0012, 0.055, 4), wire, sx * 0.016, 0.073, 0, g, false);
   add(new THREE.CylinderGeometry(0.005, 0.008, 0.03, 8), glassOff, 0, 0.055, 0, g, false);
   const fil = add(filGeo, lit ? filOn : filOff, 0, 0, 0, g, false);
