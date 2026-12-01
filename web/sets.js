@@ -95,7 +95,7 @@ export function warehouse() {
     add(box(HW * 2, 0.5, 0.35), M.steel, 0, HH - 0.6, z, G);
     for (let i = -6; i <= 6; i++) { const d = add(box(0.12, 1.6, 0.12), M.steel, i * 2.1, HH - 1.3, z, G); d.rotation.z = (i % 2 ? 0.6 : -0.6); }
     add(box(HW * 2, 0.25, 0.3), M.steel, 0, HH - 2.1, z, G);
-    for (const s of [-1, 1]) add(box(0.5, HH, 0.5), M.steel, s * (HW - 0.3), HH / 2, z, G);
+    for (const s of [-1, 1]) if (!(s > 0 && z > -24.5 && z < -11.5)) add(box(0.5, HH, 0.5), M.steel, s * (HW - 0.3), HH / 2, z, G);
     for (const x of [-7, 0, 7]) { add(new THREE.CylinderGeometry(0.03, 0.03, 1.2, 6), M.dark, x, HH - 2.8, z, G); add(new THREE.ConeGeometry(0.7, 0.55, 20, 1, true), M.lampHousing, x, HH - 3.6, z, G, false); const gl = add(new THREE.CircleGeometry(0.62, 20), M.lampGlow, x, HH - 3.86, z, G, false); gl.rotation.x = Math.PI / 2; gl.userData.noInk = true; }
   }
   const door = { z0: -24, z1: -12, h: 8 };
@@ -105,8 +105,9 @@ export function warehouse() {
   plane(400, 400, M.tarmac, HW + 200, -0.01, -18, G, 0, -Math.PI / 2);
   const pl = new THREE.Group(); pl.position.set(HW + 26, 0, -20); G.add(pl);
   const fus = add(new THREE.CylinderGeometry(2.2, 2.2, 30, 24), M.planeSkin, 0, 4.5, 0, pl); fus.rotation.x = Math.PI / 2;
-  add(new THREE.SphereGeometry(2.2, 20, 12), M.planeSkin, 0, 4.5, 15, pl);
-  const fin = add(box(0.4, 7, 5), M.tail, 0, 9, -13, pl); fin.rotation.x = -0.35;
+  add(new THREE.SphereGeometry(2.2, 24, 16), M.planeSkin, 0, 4.5, 15, pl).scale.z = 1.7;
+  const tailc = add(new THREE.CylinderGeometry(0.55, 2.2, 7, 24), M.planeSkin, 0, 5.2, -18.4, pl); tailc.rotation.x = -Math.PI / 2 + 0.2;
+  const fin = add(box(0.4, 6.5, 4.4), M.tail, 0, 9.2, -19.5, pl); fin.rotation.x = -0.35;
   add(box(26, 0.4, 5), M.planeSkin, 0, 3.4, 1, pl);
   const cargoDoor = add(box(0.2, 3, 4), M.dark, 2.2, 4.4, 4, pl);
   plane(6, 1.5, toon({ map: sign(6, 1.5, '#1f5a3f', '#f2f2ea', [{ t: 'ZOLL · HALLE 3', size: 90 }]) }), -HW + 0.06, 6.5, -6, G, Math.PI / 2);
@@ -293,7 +294,7 @@ export function court() {
   chair(G, 0, -6.3, 0, M.red).scale.set(1.4, 1.8, 1.4);
   const placard = liveTex(1024, 200, (g, w, h, txt) => { g.fillStyle = '#efe6cf'; g.fillRect(0, 0, w, h); g.strokeStyle = '#4a2e1a'; g.lineWidth = 12; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = '#2a1c14'; g.font = 'bold 96px Georgia'; g.textAlign = 'center'; fitText(g, txt, w / 2, 135, w - 80); });
   placard.set('VERWALTUNGSGERICHT AACHEN', 'VERWALTUNGSGERICHT AACHEN');
-  plane(4.5, 0.88, toon({ map: placard }), 0, 3.6, -6.94, G);
+  plane(4.5, 0.88, toon({ map: placard }), 0, 4.15, -6.94, G);
   // tables
   table(G, -2.6, -2.6, 2, 0.8, 0.76); table(G, 2.6, -2.6, 2, 0.8, 0.76); chair(G, -2.6, -2.0, Math.PI); chair(G, 2.6, -2.0, Math.PI);
   add(box(0.3, 0.06, 0.22), M.cream, -2.4, 0.81, -2.6, G); add(box(0.4, 0.1, 0.3), M.dark, 2.4, 0.83, -2.6, G);
@@ -323,9 +324,12 @@ export function store() {
   room(G, 12, 12, 4, toon({ color: '#d9dde0' }), M.floor, { front: 3, ceiling: toon({ color: '#e9eef0' }) });
   plane(5, 0.8, toon({ map: sign(5, 0.8, '#e0571f', '#ffffff', [{ t: 'BAUMARKT · BELEUCHTUNG', size: 90 }]) }), 0, 3.3, -8.96, G);
   const workBox = toon({ map: ctex(256, 256, (g, w, h) => { g.fillStyle = '#2f5d7a'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffde6a'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; fitText(g, 'SPEZIAL-', w / 2, 90, w - 30); fitText(g, 'ARBEITSLAMPE', w / 2, 130, w - 30); g.fillStyle = '#fff'; g.font = 'bold 26px Arial'; g.fillText('100 W', w / 2, 190); g.beginPath(); g.arc(w / 2, 222, 16, 0, Math.PI * 2); g.fillStyle = '#ffcf4a'; g.fill(); }) });
+  const altBox = [['#e0571f', 'BAUSTRAHLER', '500 W'], ['#3d6b4a', 'ENERGIE-', 'SPARLAMPE']].map(([bg, a, b]) => toon({ map: ctex(256, 256, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; fitText(g, a, w / 2, 100, w - 30); fitText(g, b, w / 2, 145, w - 30); g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(40, 180, w - 80, 8); }) }));
+  const priceTag = ctex(128, 64, (g, w, h) => { g.fillStyle = '#ffde6a'; g.fillRect(0, 0, w, h); g.fillStyle = '#c42b22'; g.font = 'bold 40px Arial'; g.textAlign = 'center'; g.fillText('2,99', w / 2, 46); });
   for (const sx of [-3, 3]) for (let lvl = 0; lvl < 4; lvl++) {
     add(box(0.6, 0.04, 6), M.metal, sx, 0.25 + lvl * 0.6, -4, G);
-    for (let i = 0; i < 18; i++) add(box(0.22, 0.28, 0.22), workBox, sx + (sx > 0 ? -0.15 : 0.15), 0.41 + lvl * 0.6, -6.7 + i * 0.32, G);
+    for (let i = 0; i < 18; i++) { const r = rnd(); if (r < 0.1) continue; const alt = (i + lvl * 5) % 7 === 0 ? altBox[(i + lvl) % 2] : workBox; const b = add(box(0.22, 0.28, 0.22), alt, sx + (sx > 0 ? -0.15 : 0.15) + (rnd() - 0.5) * 0.05, 0.41 + lvl * 0.6, -6.7 + i * 0.32, G); b.rotation.y = (rnd() - 0.5) * 0.25; if (r > 0.93 && lvl < 3) { const t = add(box(0.22, 0.28, 0.22), workBox, b.position.x, b.position.y + 0.29, b.position.z, G); t.rotation.y = rnd() - 0.5; } }
+    for (let i = 0; i < 6; i++) add(box(0.1, 0.05, 0.005), new THREE.MeshBasicMaterial({ map: priceTag }), sx + (sx > 0 ? -0.31 : 0.31), 0.22 + lvl * 0.6, -6.5 + i * 1.0, G, false).rotation.y = sx > 0 ? -Math.PI / 2 : Math.PI / 2;
   }
   for (const sx of [-3, 3]) add(box(0.06, 2.6, 6), M.dark, sx + (sx > 0 ? 0.3 : -0.3), 1.3, -4, G);
   for (let z = -1; z > -9; z -= 2.5) { const f = add(box(2.4, 0.06, 0.25), glow('#f4fbff'), 0, 3.95, z, G, false); f.userData.noInk = true; }

@@ -111,12 +111,12 @@ function cargoJet(G) {
   const pl = G.userData.planeGroup; if (!pl) return;
   const skin = M.planeSkin, grey = col('#c9cfd4'), dk = col('#2b2f35');
   for (const s of [-1, 1]) { const e = grp(pl, s * 6.5, 2.5, 3.0); R(rbox(1.9, 1.9, 4.2, 0.9, 4), grey, 0, 0, 0, e); noInk(R(cyl(0.75, 0.75, 0.05, 24), col('#24282e'), 0, 0, 2.12, e, Math.PI / 2)); R(cyl(0.2, 0.05, 0.6, 12), col('#d9dee2'), 0, 0, 2.3, e, Math.PI / 2); add(box(0.25, 0.9, 1.4), grey, 0, 0.9, 0.3, e); }
-  for (const s of [-1, 1]) add(rbox(8.5, 0.3, 3.0, 0.12), skin, s * 4.6, 5.6, -12.4, pl);
-  noInk(add(rbox(2.6, 0.55, 1.2, 0.25), col('#26323c'), 0, 5.4, 15.5, pl, false));
+  for (const s of [-1, 1]) { const st = add(rbox(7.5, 0.3, 2.8, 0.12), skin, s * 4.2, 5.9, -19.2, pl); st.rotation.y = s * 0.25; }
+  noInk(add(rbox(2.5, 0.42, 0.9, 0.18), col('#26323c'), 0, 5.95, 16.9, pl, false)).rotation.x = -0.55;
   for (const [gx, gz] of [[0, 12.5], [-2.4, 0.5], [2.4, 0.5]]) { add(cyl(0.12, 0.12, 2.3, 10), grey, gx, 1.4, gz, pl); for (const s of [-1, 1]) wheel(pl, gx + s * 0.32, 0.5, gz, 0.5, 0.36); }
-  add(rbox(0.12, 2.2, 3.0, 0.05), col('#1f6fb0'), 2.25, 4.3, 7, pl); R(new THREE.PlaneGeometry(9, 1.4), toon({ map: sign(9, 1.4, '#f2f4f6', '#1f6fb0', [{ t: 'AERO CARGO', size: 110 }], false) }), 2.23, 5.4, -3, pl, 0, Math.PI / 2);
+  add(rbox(0.12, 2.2, 3.0, 0.05), col('#1f6fb0'), 2.25, 4.3, 7, pl); R(new THREE.PlaneGeometry(9, 1.2), toon({ map: sign(9, 1.2, '#f2f4f6', '#1f6fb0', [{ t: 'AERO CARGO', size: 110 }], false) }), 2.22, 4.75, -3, pl, 0, Math.PI / 2);
   const nav = [[-12.7, '#ff3a2a'], [12.7, '#3aff6a']].map(([nx, c]) => noInk(add(new THREE.SphereGeometry(0.12, 10, 8), gl(c), nx, 3.45, 1, pl, false)));
-  const strobe = noInk(add(new THREE.SphereGeometry(0.16, 10, 8), gl('#ff5040'), 0, 6.75, 0, pl, false));
+  const strobe = noInk(add(new THREE.SphereGeometry(0.16, 10, 8), gl('#ff5040'), 0, 6.75, 2, pl, false));
   anim(G, (f) => { strobe.visible = (f % 30) < 4; });
 }
 
