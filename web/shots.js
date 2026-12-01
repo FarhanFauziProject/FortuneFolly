@@ -185,5 +185,8 @@ export function buildShots(C, fps) {
   fx('ki11', (s, t) => { if (t > 0.76) s.caption = cap(t, 0.76, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff', top: true }); });
   fx('en4', (s, t) => { s.caption = cap(t, 0.3, 0.95, 'LIVERMORE, CALIFORNIA', { sub: 'GLOWING SINCE 1901', size: 84, top: true }); });
   fx('en5', (s, t) => { s.caption = cap(t, 0.2, 0.95, '1,500,000+ HOURS', { size: 100 }); });
+  // ---------- camera director: snap/crash zoom (punch-in) on punchlines ----------
+  const punch = (id, at, k = 0.78) => fx(id, (s, t) => { if (!s.cam) return; const e = outE(clamp((t - at) / 0.06)); s.cam = { ...s.cam, fov: (s.cam.fov || 36) * (1 - (1 - k) * e) }; });
+  punch('co8', 0.25); punch('ws7', 0.45, 0.8); punch('ge4', 0.35, 0.75); punch('ki5', 0.3, 0.82); punch('ap4', 0.5, 0.75); punch('cr9', 0.55, 0.75); punch('st4', 0.1, 0.8); punch('en6', 0.25, 0.85);
   return SH;
 }
