@@ -30,5 +30,15 @@ export function applyCoverage(st, t, plan) {
   if (!plan || plan.length < 2 || !st.cam) return st;
   const i = Math.min(plan.length - 1, Math.floor(t * plan.length));
   if (plan[i] === 'orig') return st;
-  return { ...st, cam: variantCam(st.cam, plan[i], st.actors), dof: st.dof ? { ...st.dof, cinf: Math.min(st.dof.cinf || 0, 5) } : st.dof };
+  let actors = st.actors;
+  if (plan[i].startsWith('face') && actors) {
+    // reaction close-up: give the face something to do (an expression that fits the chapter) instead of a blank stare
+    const k = +plan[i].slice(4), real = actors.filter((x) => x.kind !== 'hen'), a = real[k];
+    if (a && (!a.o.expr || a.o.expr === 'neutral')) {
+      const mood = { co: ['doubt', 'smug'], ws: ['doubt', 'grin'], ge: ['smug', 'stern'], ki: ['grin', 'smile'], ap: ['doubt', 'stern'], cr: ['stern', 'doubt'], st: ['grin', 'smug'], en: ['smile', 'neutral'] }[(st.key || '').slice(0, 2)] || ['doubt', 'smile'];
+      const e = mood[i % 2], j = actors.indexOf(a);
+      actors = actors.slice(); actors[j] = { ...a, o: { ...a.o, expr: e, headTilt: (a.o.headTilt || 0) + (i % 2 ? 7 : -6) } };
+    }
+  }
+  return { ...st, actors, cam: variantCam(st.cam, plan[i], st.actors), dof: st.dof ? { ...st.dof, cinf: Math.min(st.dof.cinf || 0, 5) } : st.dof };
 }

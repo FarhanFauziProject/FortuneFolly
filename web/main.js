@@ -177,7 +177,7 @@ async function loadTimeline() {
   SHOTS = tl.shots.map((s) => { const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const key = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id; const o = { id: s.id, key, a: f, n }; f += n; if (!BUILD[s.id]) console.log('missing shot ' + s.id); return o; });
   window.TOTAL = f; window.FPS = fps;
 }
-function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); return applyCoverage((BUILD[sh.id] || BUILD._missing)(t, f - sh.a), t, COVER[sh.key]); }
+function stateAt(sh, f) { const t = Math.min(1, Math.max(0, (f - sh.a) / Math.max(1, sh.n - 1))); const st = (BUILD[sh.id] || BUILD._missing)(t, f - sh.a); st.key = sh.id; return applyCoverage(st, t, COVER[sh.key]); }
 
 window.renderFrame = (f) => {
   let i = SHOTS.findIndex((s) => f >= s.a && f < s.a + s.n); if (i < 0) i = SHOTS.length - 1;

@@ -23,7 +23,7 @@ for (const s of tl.shots) {
   const n = Math.max(2, Math.round(s.dur * fps)); seen[s.id] = (seen[s.id] || 0) + 1; const id = seen[s.id] > 1 ? `${s.id}#${seen[s.id]}` : s.id;
   let prevCam = null, prevAct = null; globalThis.__seg = 0;
   for (let lf = 0; lf < n; lf += STEP) {
-    const t = lf / Math.max(1, n - 1), plan = COVER[id], st = CV.applyCoverage(SH[s.id](t, lf), t, plan), G = SETS[st.set]; frames++;
+    const t = lf / Math.max(1, n - 1), plan = COVER[id], st = CV.applyCoverage({ ...SH[s.id](t, lf), key: s.id }, t, plan), G = SETS[st.set]; frames++;
     const segi = plan ? Math.min(plan.length - 1, Math.floor(t * plan.length)) : 0; if (segi !== (globalThis.__seg ?? segi)) { prevCam = null; prevAct = null; } globalThis.__seg = segi;
     for (const k in SETS) SETS[k].visible = k === st.set;
     if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true);
