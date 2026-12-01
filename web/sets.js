@@ -250,7 +250,8 @@ export function geneva() {
   const fineM = plane(0.7, 0.3, new THREE.MeshBasicMaterial({ map: sign(7, 3, '#f6f1e2', '#c42b22', [{ t: 'FINE · CHF', size: 110 }]), transparent: true }), 0, 1.2, 0.22, rack);
   // coins (fines)
   const coins = new THREE.Group(); coins.position.set(0, 0.81, -1.5); G.add(coins);
-  for (let i = 0; i < 40; i++) { const c = add(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 14), M.gold, (rnd() - 0.5) * 0.4, i * 0.009, (rnd() - 0.5) * 0.3, coins, false); c.userData.i = i; }
+  const coinFace = toon({ map: ctex(64, 64, (g, w, h) => { g.fillStyle = '#d4a23a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a6420'; g.lineWidth = 4; g.beginPath(); g.arc(32, 32, 26, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#8a6420'; g.font = 'bold 18px Georgia'; g.textAlign = 'center'; g.fillText('CHF', 32, 39); }) });
+  for (let i = 0; i < 40; i++) { const c = add(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 14), [M.gold, coinFace, coinFace], (rnd() - 0.5) * 0.4, i * 0.009, (rnd() - 0.5) * 0.3, coins, false); c.userData.i = i; }
   const light = new THREE.DirectionalLight('#fff0d6', 1.6); light.position.set(2, 6, -10); light.castShadow = true; light.shadow.mapSize.set(2048, 2048); Object.assign(light.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); light.shadow.bias = -0.0006; G.add(light);
   G.userData = { look: { hemi: ['#f5e3c4', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 0.35, gain: '#ffe2b8' }, clock, fineM, rackBulbs, coins };
   G.update = (st, f) => {

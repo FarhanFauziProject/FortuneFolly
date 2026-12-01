@@ -355,7 +355,24 @@ function workshopRigs(G) {
   }
 }
 
+
+// ---------- firestation night pass ----------
+function fireNight(G) {
+  // ceiling beams + caged work lamps (one on, dim)
+  for (let z = 1; z > -9; z -= 2.5) add(box(12, 0.25, 0.2), col('#3a3430'), 0, 4.85, z, G);
+  for (const [x, z, on] of [[-3.5, -1.5, false], [3.5, -1.5, true], [-3.5, -6.5, false], [3.5, -6.5, false]]) { const g = grp(G, x, 4.85, z); add(cyl(0.006, 0.006, 0.6, 4), col('#1d1f22'), 0, -0.3, 0, g, false); add(new THREE.ConeGeometry(0.25, 0.18, 16, 1, true), col('#2f4a3a'), 0, -0.65, 0, g, false); if (on) { noInk(add(new THREE.SphereGeometry(0.06, 10, 8), gl('#ffd28a'), 0, -0.72, 0, g, false)); const L = new THREE.PointLight('#ffc27a', 3, 7, 1.6); L.position.set(0, -0.85, 0); g.add(L); } }
+  // wet floor: puddles that pick up the beacon + bulb light
+  for (const [x, z, w] of [[0.8, -1.4, 1.4], [-3.6, 0.4, 1.0], [1.9, -5.8, 1.2]]) decal(G, x, z, w, w * 0.6, rnd(), (c, W, H) => { const r = c.createRadialGradient(W / 2, H / 2, 2, W / 2, H / 2, W / 2); r.addColorStop(0, 'rgba(90,110,150,.55)'); r.addColorStop(0.7, 'rgba(60,80,120,.35)'); r.addColorStop(1, 'rgba(60,80,120,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H); c.fillStyle = 'rgba(255,210,150,.35)'; c.fillRect(W * 0.3, H * 0.45, W * 0.4, 3); });
+  // the webcam that watches the bulb 24/7 + a small plaque
+  const cam = grp(G, 3.2, 3.6, -2.6, -Math.PI / 2); add(rbox(0.06, 0.06, 0.12, 0.015), col('#2b2f33'), 0, 0, 0, cam); noInk(add(cyl(0.022, 0.022, 0.01, 12), gl('#3a6aff'), 0, 0, 0.065, cam, false)).rotation.x = Math.PI / 2; add(box(0.02, 0.15, 0.02), col('#2b2f33'), 0, 0.08, -0.04, cam);
+  const rec = noInk(add(new THREE.SphereGeometry(0.008, 6, 4), gl('#ff2a1a'), 0.02, 0.025, 0.06, cam, false)); anim(G, (f) => { rec.visible = (f % 50) < 25; });
+  poster(G, 5.97, 2.6, -2.6, 0.5, 0.32, -Math.PI / 2, (c, w, h) => { c.fillStyle = '#7a5434'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d4a23a'; c.lineWidth = 8; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#f2d35a'; c.font = 'bold 30px Georgia'; c.textAlign = 'center'; c.fillText('CENTENNIAL', w / 2, h * 0.42); c.fillText('LIGHT · 1901', w / 2, h * 0.72); });
+  // off-duty firefighter by the lockers
+  extra(G, { skin: '#e2a982', top: '#2f3a4f', pants: '#2c3440', hair: C.hairShort('#6a4a2a'), arms: { L: [8, 6], R: [60, 70] }, look: 0.5 }, -4.6, -3.2, 1);
+}
+
 export function dressAll(SETS) {
+  fireNight(SETS.firestation);
   workshopTools(SETS.workshop); workshopRigs(SETS.workshop);
   finishAll(SETS); sunShafts(SETS);
   dressWarehouse(SETS.warehouse); dressWorkshop(SETS.workshop); dressGeneva(SETS.geneva); dressKitchen(SETS.kitchen); dressCourt(SETS.court); dressStore(SETS.store); dressFirestation(SETS.firestation);
@@ -403,7 +420,7 @@ function finishKitchen(G) {
   R(new THREE.PlaneGeometry(1.4, 1.2), pl, 0, 0.6, -0.565, coop); R(new THREE.PlaneGeometry(1.2, 1.2), pl, 0.665, 0.6, 0, coop, 0, -Math.PI / 2);
   const straw = toon({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = '#d9b65a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { c.strokeStyle = ['#b8913a', '#ecd078', '#a37f2e'][i % 3]; c.lineWidth = 2; const x = rnd() * w, y = rnd() * h, a = rnd() * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 18, y + Math.sin(a) * 18); c.stroke(); } }) });
   coop.traverse((o) => { if (o.isMesh && o.material === M.straw) o.material = straw; }); G.traverse((o) => { if (o.isMesh && o.material === M.straw) o.material = straw; });
-  const nest = grp(coop, 0.35, 0.55, -0.4); add(rbox(0.5, 0.3, 0.35, 0.02), M.woodMid, 0, 0.15, 0, nest); add(box(0.46, 0.06, 0.31), straw, 0, 0.29, 0, nest); for (let i = 0; i < 3; i++) add(new THREE.SphereGeometry(0.035, 10, 8), col('#f4ead2'), -0.1 + i * 0.1, 0.33, 0.02, nest, false).scale.y = 1.3;
+  const nest = grp(coop, 0.35, 0.55, -0.4); add(rbox(0.5, 0.3, 0.35, 0.02), M.woodMid, 0, 0.15, 0, nest); for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.04, 0.5, 0.04), M.woodDark, sx * 0.21, -0.25, sz * 0.13, nest); add(rbox(0.12, 0.04, 0.5, 0.01), M.woodMid, -0.3, -0.25, 0.1, nest).rotation.z = 0.7; add(box(0.46, 0.06, 0.31), straw, 0, 0.29, 0, nest); for (let i = 0; i < 3; i++) add(new THREE.SphereGeometry(0.035, 10, 8), col('#f4ead2'), -0.1 + i * 0.1, 0.33, 0.02, nest, false).scale.y = 1.3;
   const fd = grp(coop, -0.5, 0.15, 0.35); add(cyl(0.12, 0.14, 0.05, 18), col('#c42b22'), 0, 0.03, 0, fd); add(cyl(0.06, 0.06, 0.25, 14), col('#c42b22'), 0, 0.17, 0, fd); add(cyl(0.11, 0.11, 0.02, 18), col('#d9b65a'), 0, 0.06, 0, fd);
   const wt = grp(coop, 0.45, 0.15, 0.4); add(cyl(0.11, 0.11, 0.03, 18), col('#2f5d7a'), 0, 0.015, 0, wt); add(cyl(0.07, 0.08, 0.22, 14), M.glass, 0, 0.14, 0, wt); add(new THREE.SphereGeometry(0.07, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), col('#2f5d7a'), 0, 0.25, 0, wt);
   poster(coop, 0.68, 1.0, 0.3, 0.3, 0.16, -Math.PI / 2, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.fillStyle = '#7a1e2a'; c.font = 'bold 70px Georgia'; c.textAlign = 'center'; c.fillText('HÜHNER', w / 2, h / 2 + 24); });
