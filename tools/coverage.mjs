@@ -22,10 +22,10 @@ const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k
 const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
 const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court: 4.7, store: 3.8, firestation: 4.6 };
-const BAN = { ws4: ['close', 'high', 'orbitR', 'orbitL'], co2: ['wide', 'face1'], en4: ['wide'], ap5: ['close', 'wide'] };
+const BAN = { ws4: ['close', 'high', 'orbitR', 'orbitL', 'low'], co2: ['wide', 'face1'], en4: ['wide'], ap5: ['close', 'wide'], ap2: ['close'] };
 // pieces that must show the laptop screen up close (the order counter is the joke)
 // 'orig' = the shot authors that piece itself (part() in shots.js)
-const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 2: 'orig', 3: 'close' }, ki3: { 1: 'close', 2: 'orig', 3: 'orig' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' }, ws4: { 2: 'face1' }, ap7: { 1: 'orig' }, ki6: { 1: 'close' }, ws11: { 1: 'face0', 2: 'orig', 3: 'face0' } };
+const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 2: 'orig', 3: 'close' }, ki3: { 1: 'close', 2: 'orig', 3: 'orig' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' }, ws4: { 2: 'orig' }, ap7: { 1: 'orig' }, ki6: { 1: 'close' }, ws11: { 1: 'face0', 2: 'orig', 3: 'face0' } };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
   if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;
@@ -66,11 +66,12 @@ for (const e of tl.shots) {
   const lines = DIALOG.filter((x) => x.key === key && !OFFSCREEN_OK.has(x.line));
   for (let i = 0; i < nseg && lines.length; i++) {
     if (FORCE[key] && FORCE[key][i] === 'orig') continue; // authored piece
-    const p0 = e.dur * i / nseg, p1 = e.dur * (i + 1) / nseg, here = lines.map((d) => ({ d, a: Math.max(p0, d.a), b: Math.min(p1, d.b) })).filter((x) => x.b - x.a >= 0.2); if (!here.length) continue;
+    const p0 = e.dur * i / nseg, p1 = e.dur * (i + 1) / nseg, here = lines.map((d) => ({ d, a: Math.max(p0, d.a), b: Math.min(p1, d.b) })).filter((x) => x.b - x.a >= 0.5); if (!here.length) continue;
     const sees = (v) => { for (const { d, a, b } of here) { let okn = 0, tot = 0; for (let sec = a; sec <= b; sec += 0.1) { const lf = Math.round(sec * 30), t = lf / (n - 1), st = SH[e.id](t, lf), vs = { ...st, cam: CV.variantCam(st.cam, v, st.actors) }; place(vs, lf); if (!ok(vs)) return false; const ac = (st.actors || [])[d.actor]; tot++; if (!ac) continue; const h = new THREE.Vector3(ac.x, (ac.y || 0) + 0.9 * 1.85 * (ac.s || 1), ac.z).project(cam); if (Math.abs(h.x) < 0.85 && Math.abs(h.y) < 0.9 && h.z < 1) okn++; } if (!(tot > 0 && okn / tot > 0.97)) return false; } return true; };
     if (sees(plan[i])) continue;
     const ids = [...new Set(here.map((x) => x.d.actor))], k = (SH[e.id](0.5, 1).actors || []).slice(0, ids[0]).filter((x) => x.kind !== 'hen').length;
-    const cands = (ids.length === 1 ? ['face' + k] : []).concat(['orig', 'wide', 'close', 'orbitL', 'orbitR', 'low', 'high']);
+    const capd = (() => { for (let sec = p0; sec < p1; sec += 0.25) { const lf = Math.round(sec * 30); if (SH[e.id](lf / (n - 1), lf).caption) return true; } return false; })(); // no face close-up under a caption
+    const cands = (ids.length === 1 && !capd ? ['face' + k] : []).concat(['orig', 'wide', 'close', 'orbitL', 'orbitR', 'low', 'high']).filter((v) => !(BAN[key] || []).includes(v));
     const pick = cands.find((v) => sees(v));
     if (pick) { if (plan[i] === 'orig' && pick !== 'orig') cut++; plan[i] = pick; } else console.error(`PERINGATAN: ${key} potongan ${i}: tidak ada sudut yang memperlihatkan ${here.map((x) => x.d.line).join('+')}`);
   }
