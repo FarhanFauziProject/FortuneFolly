@@ -141,7 +141,7 @@ export function buildShots(C, fps) {
     actors: [P({ ...SIEG, expr: 'grin', propR: C.bulbProp(true), arms: { R: [165, 10], L: [8, 6] }, look: 0, blink: blink(lf, 3) }, -0.7, -1.95), P({ ...RUDI, expr: 'grin', arms: { R: [165, 10], L: [8, 6] }, look: 0, blink: blink(lf, 5) }, 0.7, -1.95)], dof: { focus: 3.8, cinf: 5 } });
 
   // ================= ENDING =================
-  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, cam: mv([0, 5.5, 6], [8, 4.6, -18], [2, 2.5, -14], [40, 4, -18], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
+  SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, state: { noShafts: true }, cam: mv([0, 5.5, 6], [8, 4.6, -18], [2, 2.5, -14], [40, 4, -18], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
   SH.en2 = (t, lf) => ({ set: 'geneva', cutIn: true, cam: mv([0, 2.4, 2.6], [0, 2.2, 1.6], [0, 1.4, -2], [0, 1.4, -2], t, { lf, fov: 40 }), actors: cartel(t, lf), state: { coins: 1 }, dof: { focus: 4.5, cinf: 3 } });
   SH.en3 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([1.3, 1.25, 0.2], [1.25, 1.15, -0.2], [1.25, 0.85, -1.25], [1.25, 0.85, -1.25], t, { lf, fov: 34 }), state: { stamp: 1 }, dof: { focus: 1.1, cinf: 10 } });
   SH.en4 = (t, lf) => ({ set: 'firestation', cutIn: true, cam: mv([3.5, 1.7, 2.5], [2.6, 2.2, 1.2], [0, 2.2, -4.5], [1.0, 3.0, -3], t, { lf, fov: 44, ease: sm }),

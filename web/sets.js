@@ -148,9 +148,10 @@ export function warehouse() {
   const sun = new THREE.DirectionalLight('#ffd2a0', 2.3); sun.position.set(40, 22, -10); sun.target.position.set(0, 0, -10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; G.add(sun, sun.target);
   const lamp = new THREE.PointLight('#ffd89a', 18, 22, 1.6); lamp.position.set(0, HH - 4.2, -2); G.add(lamp);
-  for (let i = 0; i < 3; i++) { const sh = add(new THREE.PlaneGeometry(4, 16), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), HW - 5, 3.5, -14 - i * 4, G, false); sh.rotation.set(0, Math.PI / 2, 1.0); sh.userData.ndSkip = true; }
+  const shafts = [];
+  for (let i = 0; i < 3; i++) { const sh = add(new THREE.PlaneGeometry(4, 16), new THREE.MeshBasicMaterial({ color: '#ffd9a0', transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), HW - 5, 3.5, -14 - i * 4, G, false); sh.rotation.set(0, Math.PI / 2, 1.0); sh.userData.ndSkip = true; shafts.push(sh); }
   G.userData = { look: { hemi: ['#ffe9c8', '#6d6a78', 1.15], fog: ['#c9b9a6', 22, 70], sky: true, sat: 1.12, gain: '#ffffff' }, deskBulb, cargoDoor, oldFork: fork, planeGroup: pl };
-  G.update = (st) => { deskBulb.setLit(!!st.deskLit); };
+  G.update = (st) => { deskBulb.setLit(!!st.deskLit); shafts.forEach((s) => { s.visible = !st.noShafts; }); };
   return G;
 }
 
