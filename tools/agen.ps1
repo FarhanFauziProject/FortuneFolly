@@ -1,0 +1,50 @@
+# AGEN FortuneFolly - pekerja otomatis di laptop Farhan.
+# Tiap 45 detik cek GitHub. Kalau Claude menaruh tugas baru di jobs/antrian.json, agen menjalankannya
+# (hanya tugas yang ada di daftar di bawah, bukan perintah bebas), lalu mengirim hasilnya balik ke GitHub.
+$ErrorActionPreference = 'Continue'
+Set-Location (Split-Path $PSScriptRoot -Parent)
+$Host.UI.RawUI.WindowTitle = 'AGEN FortuneFolly - jangan ditutup'
+New-Item -ItemType Directory -Force out, qa | Out-Null
+$doneFile = 'out\.agen_done'
+function Log($m) { $l = '[{0}] {1}' -f (Get-Date -Format 'HH:mm:ss'), $m; Write-Host $l; Add-Content -Path 'out\agen.log' -Value $l }
+function Kirim($msg, $files) {
+  git add -- $files
+  git -c user.name=Farhan -c user.email=farhan@users.noreply.github.com commit -q -m $msg
+  git push --quiet
+}
+function Status($id, $job, $state) {
+  [ordered]@{ id = $id; job = $job; status = $state; waktu = (Get-Date -Format s) } | ConvertTo-Json | Set-Content 'qa\agen_status.json' -Encoding UTF8
+}
+function Video {
+  python tools\campur_suara.py; if (-not $?) { return $false }
+  python kecilkan.py; return $?
+}
+Log 'Agen jalan. Biarkan jendela ini terbuka dan laptop tetap menyala (colok charger).'
+Log 'Claude mengirim tugas lewat GitHub; hasil dikirim balik otomatis.'
+while ($true) {
+  git fetch -q origin main 2>$null
+  $raw = git show origin/main:jobs/antrian.json 2>$null
+  if ($raw) {
+    $j = ($raw -join "`n") | ConvertFrom-Json
+    $done = if (Test-Path $doneFile) { (Get-Content $doneFile -Raw).Trim() } else { '' }
+    if ($j.id -and $done -ne $j.id) {
+      Log "Tugas baru dari Claude: $($j.job)  ($($j.id))"
+      git pull --quiet
+      Set-Content $doneFile $j.id
+      Status $j.id $j.job 'jalan'; Kirim "agen: mulai $($j.job)" @('qa/agen_status.json')
+      $ok = $false; $files = @()
+      switch ($j.job) {
+        'cek'     { python render_local.py sheet; $ok = $?; if ($ok) { Copy-Item out\cek_glitch.jpg qa\cek_glitch.jpg -Force; $files = @('qa/cek_glitch.jpg') } }
+        'preview' { python render_local.py preview; if ($?) { $ok = Video }; if ($ok) { $files = @('qa/video_kecil.mp4') } }
+        'full'    { python render_local.py full; if ($?) { $ok = Video }; if ($ok) { $files = @('qa/video_kecil.mp4') } }
+        'suara'   { $ok = Video; if ($ok) { $files = @('qa/video_kecil.mp4') } }
+        default   { Log "Tugas tidak dikenal, dilewati: $($j.job)" }
+      }
+      $state = if ($ok) { 'selesai' } else { 'gagal' }
+      Status $j.id $j.job $state
+      Kirim "agen: $($j.job) $state" (@('qa/agen_status.json') + $files)
+      Log "Tugas $($j.job): $state. Menunggu tugas berikutnya..."
+    }
+  }
+  Start-Sleep -Seconds 45
+}
