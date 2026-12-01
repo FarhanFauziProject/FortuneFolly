@@ -42,8 +42,9 @@ const cardNd = (map) => new THREE.ShaderMaterial({ uniforms: { map: { value: map
 const solid = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); solid.needsUpdate = true; const noInkNd = cardNd(solid);
 
 // ---------- character cards ----------
-const CW = 900, CH = 1500, CM = 1.85;
-const cardGeo = new THREE.PlaneGeometry(CM * 0.6, CM); cardGeo.translate(0, CM / 2 - CM * 0.02, 0);
+// card canvas: design space 900x1300 (person drawn at +150,+300 so raised arms and props never clip)
+const CW = 1350, CH = 1950, CM = 1.85, PADX = 150, PADY = 300;
+const cardGeo = new THREE.PlaneGeometry(CM * 0.9, CM * 1.3); cardGeo.translate(0, CM * 0.63, 0);
 const blobTex = P.tex(P.radial('20,14,30', 0.55));
 class Card {
   constructor() {
@@ -55,10 +56,36 @@ class Card {
     this.blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
     this.blob.rotation.x = -Math.PI / 2; this.blob.userData.ndSkip = true; scene.add(this.mesh, this.blob); this.key = '';
   }
-  draw(key, a) { if (key === this.key) return; this.key = key; const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(CW / 600, 0, 0, CH / 1000, 0, 0); if (a.kind === 'hen') C.hen(g, a.o); else C.person(g, a.o); this.t.needsUpdate = true; }
+  draw(key, a) { if (key === this.key) return; this.key = key; const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, CW, CH); g.setTransform(1.5, 0, 0, 1.5, PADX * 1.5, PADY * 1.5); if (a.kind === 'hen') C.hen(g, a.o); else C.person(g, a.o); this.t.needsUpdate = true; }
 }
 const cards = [];
 const keyOf = (a) => (a.kind || 'p') + JSON.stringify(a.o, (k, v) => (typeof v === 'function' ? (v.id || v.name || String(v).length) : typeof v === 'number' ? Math.round(v * 50) / 50 : v));
+
+// ---------- acting layer: idle sway, talking gestures, listeners turn to the speaker ----------
+const isTalk = (a) => a.kind !== 'hen' && (a.o.talk || 0) > 0.05;
+function act(a, i, f, all) {
+  if (a.kind === 'hen') return a;
+  const o = { ...a.o }, talking = isTalk(a), ph = i * 2.1;
+  const baseTilt = o.headTilt || (o.expr === 'doubt' ? 6 : 0);
+  let tilt = baseTilt + Math.sin(f * 0.045 + ph) * 2.2, bob = 0;
+  const arms = { L: [...((o.arms && o.arms.L) || [8, 6])], R: [...((o.arms && o.arms.R) || [8, 6])] };
+  arms.L[0] += Math.sin(f * 0.05 + ph) * 3; arms.L[1] += Math.sin(f * 0.07 + ph) * 4;
+  arms.R[0] += Math.sin(f * 0.055 + ph + 1) * 3; arms.R[1] += Math.sin(f * 0.075 + ph) * 4;
+  if (talking) {
+    tilt += Math.sin(f * 0.21 + ph) * 3.5; bob = Math.abs(Math.sin(f * 0.21 + ph)) * 0.012;
+    const beat = Math.max(0, Math.sin(f * 0.11 + ph));
+    if (arms.R[0] < 110) { arms.R[0] += beat * 22; arms.R[1] += beat * 30; } else arms.R[1] += Math.sin(f * 0.16 + ph) * 10;
+    if (!o.propL && arms.L[0] < 60) { arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20; }
+  } else {
+    const sp = all.findIndex((b) => b !== a && isTalk(b));
+    if (sp >= 0) {
+      const b = all[sp], v = new THREE.Vector3(b.x - a.x, 0, b.z - a.z).applyQuaternion(camera.quaternion.clone().invert());
+      o.look = Math.sign(v.x || 1) * 0.75; tilt += Math.sin(f * 0.09 + ph) * 2.5 - Math.sign(v.x || 1) * 3;
+    }
+  }
+  o.headTilt = tilt; o.arms = arms;
+  return { ...a, o, bob };
+}
 
 // ---------- post (ink + grade + lens + dissolve), adapted from the MIT kit ----------
 const rtColor = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
@@ -104,10 +131,11 @@ function renderState(st, f, target) {
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
   sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
-  (st.actors || []).forEach((a, i) => {
+  const acts = (st.actors || []).map((a, i) => act(a, i, f, st.actors));
+  acts.forEach((a, i) => {
     const cd = cards[i] || (cards[i] = new Card());
     cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s * (1 + 0.009 * Math.sin(f * 0.085 + i * 1.7)), s); // idle breathing
-    cd.mesh.position.set(a.x, a.y || 0, a.z); cd.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), 0);
+    cd.mesh.position.set(a.x, (a.y || 0) + (a.bob || 0), a.z); cd.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), 0);
     cd.blob.visible = !a.y; cd.blob.position.set(a.x, 0.015, a.z); cd.blob.scale.set(0.9 * s, 0.5 * s, 1);
   });
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);

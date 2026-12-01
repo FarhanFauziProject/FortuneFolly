@@ -73,9 +73,9 @@ export function bulb(parent, x, y, z, s = 1, lit = false, opts = {}) {
   for (let i = 0; i < 3; i++) add(new THREE.TorusGeometry(0.025, 0.0035, 6, 16), brass, 0, 0.008 + i * 0.013, 0, g, false).rotation.x = Math.PI / 2;
   add(new THREE.CylinderGeometry(0.012, 0.008, 0.008, 10), toon({ color: '#1d1f22' }), 0, -0.004, 0, g, false);
   const halo = add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), 0, 0.11, 0, g, false);
-  halo.userData.ndSkip = true; halo.renderOrder = 3; halo.onBeforeRender = (r, sc, cam) => { const pq = new THREE.Quaternion(); halo.parent.getWorldQuaternion(pq); halo.quaternion.copy(pq.invert().multiply(cam.quaternion)); };
+  halo.userData.ndSkip = true; halo.renderOrder = 3; halo.onBeforeRender = (r, sc, cam) => { const pq = new THREE.Quaternion(); halo.parent.getWorldQuaternion(pq); halo.quaternion.copy(pq.invert().multiply(cam.quaternion)); const wp = new THREE.Vector3(); halo.getWorldPosition(wp); const dd = wp.distanceTo(cam.position) / (s || 1); halo.material.opacity = (halo.userData.base ?? 0.9) * Math.min(1, Math.max(0, (dd - 0.12) / 0.7)); };
   const light = new THREE.PointLight('#ffcf6a', 0, 3 * s, 2); light.position.y = 0.1; g.add(light);
-  g.setLit = (on, k = 1) => { glass.material = on ? glassOn : glassOff; fil.material = on ? filOn : filOff; halo.visible = on; halo.material.opacity = Math.min(1, 0.7 * k + 0.2); light.intensity = on ? 2.5 * k : 0; };
+  g.setLit = (on, k = 1) => { glass.material = on ? glassOn : glassOff; fil.material = on ? filOn : filOff; halo.visible = on; halo.userData.base = Math.min(1, 0.7 * k + 0.2); light.intensity = on ? 2.5 * k : 0; };
   g.setLit(lit); return g;
 }
 const room = (G, w, d, h, wallMat, floorMat, opts = {}) => {

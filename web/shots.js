@@ -8,7 +8,8 @@ export function buildShots(C, fps) {
   const L3 = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
   const seg = (t, a, b) => clamp((t - a) / (b - a));
   const blink = (lf, seed) => ((lf + seed * 17) % (70 + seed * 7)) < 3;
-  const flap = (lf, on = true) => (on ? 0.35 + 0.45 * Math.abs(Math.sin(lf * 0.55 + Math.sin(lf * 0.21))) : 0);
+  // syllable-like mouth: varying openness, short closures between words, pauses between phrases
+  const flap = (lf, on = true) => { if (!on) return 0; if (Math.sin(lf * 0.045) < -0.75) return 0; const v = Math.abs(Math.sin(lf * 0.62 + Math.sin(lf * 0.23) * 1.5)) * (0.55 + 0.45 * Math.sin(lf * 0.17 + 1)); return v < 0.12 ? 0 : 0.2 + v * 0.8; };
   // handheld drift so no frame is ever locked off
   const hh = (lf, a = 0.012) => [Math.sin(lf * 0.031) * a, Math.sin(lf * 0.047 + 1) * a * 0.7, 0];
   // camera move: from -> to, eased fast-in then drift
