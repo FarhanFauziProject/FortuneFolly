@@ -2,7 +2,7 @@
  "co2": [
   "orig",
   "face0",
-  "face1"
+  "orig"
  ],
  "co4": [
   "orig",
@@ -42,7 +42,7 @@
  "ws4": [
   "orig",
   "wide",
-  "orbitL"
+  "low"
  ],
  "ws5": [
   "orig",
@@ -155,7 +155,7 @@
   "orig",
   "orbitL",
   "orbitR",
-  "close"
+  "high"
  ],
  "ap6": [
   "orig",
