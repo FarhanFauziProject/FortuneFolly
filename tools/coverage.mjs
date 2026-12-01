@@ -27,20 +27,23 @@ function ok(st) {
   for (const o of O) { if (o.isInstancedMesh || o.geometry.type === 'PlaneGeometry') continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); const s = b.getSize(new THREE.Vector3()); if (s.x < 10 && s.z < 10 && b.expandByScalar(0.08).containsPoint(cam.position)) return false; }
   return true;
 }
+function faceOk(st, i) { if (st.caption) return false; const a = (st.actors || []).filter((x) => x.kind !== 'hen')[i]; if (!a) return false; const h = new THREE.Vector3(a.x, (a.y || 0) + 1.45 * (a.s || 1), a.z), p = h.clone().project(cam); if (Math.abs(p.x) > 0.3 || Math.abs(p.y) > 0.4) return false; const O = occ[st.set].filter(vis), dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.12; return !rc.intersectObjects(O, false)[0]; }
 const out = {}, cnt = {}; let pieces = 0, cut = 0;
 for (const e of tl.shots) {
   cnt[e.id] = (cnt[e.id] || 0) + 1; const key = cnt[e.id] > 1 ? `${e.id}#${cnt[e.id]}` : e.id;
   const nseg = CV.segCount(e.dur); if (nseg < 2 || SKIP.has(key) || SKIP.has(e.id)) continue;
-  const n = Math.round(e.dur * 30), plan = ['orig'], order = ['close', 'orbitL', 'wide', 'orbitR', 'high'], h = [...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  const n = Math.round(e.dur * 30), plan = ['orig'], h = [...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+  const na = (SH[e.id](0.5, 1).actors || []).filter((x) => x.kind !== 'hen').length, faces = Array.from({ length: Math.min(4, na) }, (_, i) => 'face' + i);
+  const order = ['close', 'orbitL', 'wide', 'orbitR', 'high'];
   for (let i = 1; i < nseg; i++) {
     let pick = 'orig';
-    for (let j = 0; j <= order.length; j++) {
-      const v = j < order.length ? order[(h + i * 2 + j) % order.length] : 'low'; if (v === plan[i - 1] || plan.includes(v) && plan.length < 4) continue;
+    for (let j = 0; j < 12; j++) {
+      const fr = faces.map((_, q) => faces[(q + i + h) % faces.length]); const cand = [...(i % 2 ? fr : []), ...order.map((_, q) => order[(h + i * 2 + q) % order.length]), ...(i % 2 ? [] : fr), 'low']; if (j >= cand.length) break; const v = cand[j]; if (v === plan[i - 1] || (!v.startsWith('face') && plan.includes(v) && plan.length < 5)) continue;
       let good = true;
       for (let lf = Math.floor(n * i / nseg); lf < Math.floor(n * (i + 1) / nseg) && good; lf += 3) {
         const t = lf / (n - 1), st = SH[e.id](t, lf), want = (() => { place(st, lf); return seen(st); })();
-        const vs = { ...st, cam: CV.variantCam(st.cam, v) }; place(vs, lf);
-        if (!ok(vs) || (want > 0 && seen(vs) === 0)) good = false;
+        const vs = { ...st, cam: CV.variantCam(st.cam, v, st.actors) }; place(vs, lf);
+        if (!ok(vs) || (want > 0 && seen(vs) === 0) || (v.startsWith('face') && !faceOk(vs, +v.slice(4)))) good = false;
       }
       if (good) { pick = v; break; }
     }
