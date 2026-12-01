@@ -74,12 +74,19 @@ def main():
             import io, json
             from PIL import Image, ImageDraw
             tl = json.load(open(os.path.join(WEB, 'timeline.json'))); f0 = 0; tiles = []
-            for k, sh in enumerate(tl['shots']):
-                n = max(2, round(sh['dur'] * fps)); fr = f0 + n // 2; f0 += n
+            try: cover = json.load(open(os.path.join(WEB, 'coverage.json')))
+            except Exception: cover = {}
+            seen, jobs = {}, []
+            for sh in tl['shots']:  # one still per CUT (coverage pieces included), from the middle of each piece
+                n = max(2, round(sh['dur'] * fps)); seen[sh['id']] = seen.get(sh['id'], 0) + 1
+                key = sh['id'] if seen[sh['id']] == 1 else f"{sh['id']}#{seen[sh['id']]}"; parts = len(cover.get(key, [])) or 1
+                for p in range(parts): jobs.append((f0 + int(n * (p + 0.5) / parts), key + (f' {p + 1}/{parts}' if parts > 1 else '')))
+                f0 += n
+            for k, (fr, name) in enumerate(jobs):
                 data = page.evaluate(GRAB, fr)
                 im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).resize((480, 270))
-                d = ImageDraw.Draw(im); d.rectangle([0, 0, 150, 22], fill='#000'); d.text((4, 4), f"{k + 1}. {sh['id']}  f{fr}", fill='#ff0')
-                tiles.append(im); print(f'shot {k + 1}/{len(tl["shots"])}', flush=True)
+                d = ImageDraw.Draw(im); d.rectangle([0, 0, 190, 22], fill='#000'); d.text((4, 4), f"{k + 1}. {name}  {fr / fps:.1f}s", fill='#ff0')
+                tiles.append(im); print(f'shot {k + 1}/{len(jobs)}', flush=True)
             cols = 6; rows = (len(tiles) + cols - 1) // cols; sheet = Image.new('RGB', (cols * 480, rows * 270), '#000')
             for k, im in enumerate(tiles): sheet.paste(im, ((k % cols) * 480, (k // cols) * 270))
             out = os.path.join(OUT, 'cek_glitch.jpg'); sheet.save(out, quality=85); print('Selesai:', out)
