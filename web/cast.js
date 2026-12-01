@@ -75,8 +75,9 @@ export function person(g, o) {
   for (const s of [-1, 1]) {
     const ex = cx + s * 50, ey = hy + 4;
     shape(g, '#fffdf6', (g) => g.ellipse(ex, ey, ew, eh, 0, 0, Math.PI * 2), 8);
-    g.fillStyle = INK; g.beginPath(); g.arc(ex + look, ey + 6, E.small ? 9 : 14, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + look - 4, ey + 1, 4, 0, Math.PI * 2); g.fill();
+    if (o.euro) { g.fillStyle = '#2f9a4a'; g.font = `bold ${44 + o.euro * 10}px Arial Black, Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('€', ex + look, ey + 6); g.textBaseline = 'alphabetic'; } else {
+    g.fillStyle = INK; g.beginPath(); g.arc(ex + look, ey + 6, E.small ? 9 : 14, 0, Math.PI * 2); g.fill(); }
+    if (!o.euro) { g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + look - 4, ey + 1, 4, 0, Math.PI * 2); g.fill(); }
     const lid = Math.max(E.lid, o.blink ? 1 : 0);
     if (lid > 0) { g.save(); g.beginPath(); g.ellipse(ex, ey, ew, eh, 0, 0, Math.PI * 2); g.clip(); g.fillStyle = shade(skin, 0.9); g.fillRect(ex - ew - 2, ey - eh - 2, ew * 2 + 4, (eh * 2 + 4) * lid); g.restore();
       g.beginPath(); g.moveTo(ex - ew + 2, ey - eh + eh * 2 * lid); g.lineTo(ex + ew - 2, ey - eh + eh * 2 * lid); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
@@ -102,7 +103,13 @@ export function person(g, o) {
   else if (E.mouth === 'grin') shape(g, '#6b1f1c', (g) => { g.moveTo(cx - 46, my - 6); g.quadraticCurveTo(cx, my + 50, cx + 46, my - 6); g.closePath(); }, 8), (() => { g.fillStyle = '#fff'; g.fillRect(cx - 34, my - 4, 68, 10); })();
   else { g.beginPath(); const c = { smile: 18, flat: 2, frown: -14, smirk: 8 }[E.mouth]; g.moveTo(cx - 34, my); g.quadraticCurveTo(cx + (E.mouth === 'smirk' ? 16 : 0), my + c, cx + 34, my - (E.mouth === 'smirk' ? 10 : 0)); g.stroke(); }
   if (o.hat) o.hat(g, cx, hy);
+  // cartoon reaction FX (drawn in head space so they follow the tilt)
+  if (o.sweat) { const k = Math.min(1, o.sweat), dy = (o.sweat % 1) * 50; shape(g, '#7cc4f0', (g) => { g.moveTo(cx + 132, hy - 70 + dy); g.quadraticCurveTo(cx + 150, hy - 30 + dy, cx + 132, hy - 18 + dy); g.quadraticCurveTo(cx + 114, hy - 30 + dy, cx + 132, hy - 70 + dy); }, 6); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx + 127, hy - 36 + dy, 4, 0, Math.PI * 2); g.fill(); }
+  if (o.shockLines) { g.lineWidth = 9; g.strokeStyle = INK; g.lineCap = 'round'; for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.15 + i * 0.117), r0 = 190, r1 = 190 + 40 * o.shockLines; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, hy - 10 + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, hy - 10 + Math.sin(a) * r1); g.stroke(); } }
   g.restore();
+  if (o.mark) { const k = Math.min(1, o.markK ?? 1), s = 0.4 + 0.6 * k + Math.sin(k * Math.PI) * 0.25, mx = cx + 150, my = 30;
+    g.save(); g.translate(mx, my); g.scale(s, s); shape(g, o.mark === '!' ? '#ffde3a' : '#ffffff', (g) => { g.arc(0, 0, 62, 0, Math.PI * 2); }, 9);
+    g.fillStyle = o.mark === '!' ? '#c42b22' : INK; g.font = 'bold 96px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.mark, 0, 6); g.restore(); g.textBaseline = 'alphabetic'; }
 }
 
 // ---------- hair & hats ----------

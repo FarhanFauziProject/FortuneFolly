@@ -127,7 +127,7 @@ function renderState(st, f, target) {
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
   scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky;
   if (set.update) set.update(st.state || {}, f);
-  const c = st.cam; camera.position.set(...c.pos); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
+  const c = st.cam; camera.position.set(...c.pos); if (st.shake) camera.position.add(new THREE.Vector3(Math.sin(f * 2.3) * st.shake * 0.05, Math.sin(f * 3.1 + 1) * st.shake * 0.04, 0)); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
   sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
@@ -146,6 +146,22 @@ function renderState(st, f, target) {
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.focus.value = st.dof?.focus ?? 5; dofU.cinf.value = st.dof?.cinf ?? 0;
   renderer.setRenderTarget(target); renderer.render(dofScene, fsCam);
+}
+
+// ---------- on-screen captions: big numbers / labels that pop in, hold, fade ----------
+const capC = document.createElement('canvas'); capC.width = W; capC.height = H; const capG = capC.getContext('2d');
+const capT = new THREE.CanvasTexture(capC); capT.colorSpace = THREE.SRGBColorSpace;
+const capScene = fs(new THREE.MeshBasicMaterial({ map: capT, transparent: true, depthTest: false, toneMapped: false })); let capKey = '';
+function drawCaption(c) {
+  const key = c ? JSON.stringify(c) : ''; if (key === capKey) return; capKey = key; capG.clearRect(0, 0, W, H); if (c) {
+  const k = c.k ?? 1, pop = k < 0.12 ? 0.6 + 0.4 * Math.sin(k / 0.12 * Math.PI / 2) * 1.12 : k > 0.88 ? 1 : 1, alpha = Math.min(1, k / 0.06, (1 - k) / 0.1);
+  const y = c.top ? 170 : H - 200; capG.save(); capG.globalAlpha = Math.max(0, alpha); capG.translate(W / 2, y); capG.scale(pop, pop); capG.rotate(c.tilt ?? -0.025);
+  capG.font = `900 ${c.size || 120}px Arial Black, Arial`; capG.textAlign = 'center'; capG.textBaseline = 'middle'; const tw = capG.measureText(c.text).width;
+  capG.fillStyle = c.bg || '#ffde3a'; capG.strokeStyle = '#1c120e'; capG.lineWidth = 12; const bh = (c.size || 120) * 1.25; capG.beginPath(); capG.roundRect(-tw / 2 - 40, -bh / 2, tw + 80, bh, 22); capG.fill(); capG.stroke();
+  capG.fillStyle = c.col || '#1c120e'; capG.fillText(c.text, 0, 6);
+  if (c.sub) { capG.font = '900 46px Arial Black, Arial'; const sw = capG.measureText(c.sub).width; capG.fillStyle = '#1c120e'; capG.beginPath(); capG.roundRect(-sw / 2 - 24, bh / 2 + 8, sw + 48, 66, 14); capG.fill(); capG.fillStyle = '#ffffff'; capG.fillText(c.sub, 0, bh / 2 + 44); }
+  capG.restore(); }
+  capT.needsUpdate = true;
 }
 
 // ---------- timeline ----------
@@ -172,6 +188,7 @@ window.renderFrame = (f) => {
   if (ost) renderState(ost, f, rtB);
   mixU.k.value = ost ? Math.min(0.5, Math.max(0, k)) : 0;
   renderer.setRenderTarget(null); renderer.render(mixScene, fsCam);
+  drawCaption(st.caption); if (st.caption) { renderer.autoClear = false; renderer.render(capScene, fsCam); renderer.autoClear = true; }
   return true;
 };
 loadTimeline().then(() => { window.ready = true; }).catch((e) => { window.err = 'timeline: ' + e.message; console.log(e.stack); });
