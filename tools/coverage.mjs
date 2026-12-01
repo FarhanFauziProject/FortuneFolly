@@ -23,7 +23,7 @@ const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court:
 const BAN = { ws4: ['close', 'high', 'orbitR', 'orbitL'], co2: ['wide', 'face1'], en4: ['wide'], ap5: ['close', 'wide'] };
 // pieces that must show the laptop screen up close (the order counter is the joke)
 // 'orig' = the shot authors that piece itself (part() in shots.js)
-const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig', 2: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' } };
+const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig', 2: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' }, ws4: { 2: 'face1' } };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
   if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;
