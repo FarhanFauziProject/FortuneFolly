@@ -46,7 +46,7 @@ for s in tl['shots']:
     times.append(max(0.0, t - 0.15))
 times[0] = 0.0
 for i in range(1, len(times)): times[i] = max(times[i], times[i - 1] + 2.0)
-END = durs[0] + GAP + durs[1] + 2.5
+END = durs[0] + GAP + durs[1] + 10.0  # room for the YouTube end screen; also pushes the video past 8:00 (mid-roll ads)
 for i, s in enumerate(tl['shots']):
     nxt = times[i + 1] if i + 1 < len(times) else END
     s['dur'] = round(nxt - times[i], 2)
