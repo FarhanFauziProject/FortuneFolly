@@ -378,7 +378,43 @@ function fireNight(G) {
   extra(G, { skin: '#e2a982', top: '#2f3a4f', pants: '#2c3440', hair: C.hairShort('#6a4a2a'), arms: { L: [8, 6], R: [60, 70] }, look: 0.5 }, -4.6, -3.2, 1);
 }
 
+
+// ---------- polish round A: kitchen counter life ----------
+function kitchenCounter(G) {
+  const ts = grp(G, -1.6, 0.9, -3.6); add(rbox(0.3, 0.2, 0.18, 0.05), col('#c9cfd4'), 0, 0.1, 0, ts); for (const s of [-1, 1]) add(box(0.1, 0.01, 0.12), col('#1d1f22'), s * 0.06, 0.205, 0, ts, false); add(rbox(0.03, 0.06, 0.02, 0.008), col('#1d1f22'), 0.16, 0.12, 0, ts);
+  const cb = grp(G, -1.05, 0.9, -3.55, 0.2); add(rbox(0.4, 0.025, 0.26, 0.01), M.woodLight, 0, 0.012, 0, cb); const br = add(new THREE.SphereGeometry(0.08, 14, 10), col('#c8873e'), -0.05, 0.06, 0, cb); br.scale.set(1.6, 0.7, 0.9); for (let i = 0; i < 3; i++) add(cyl(0.05, 0.05, 0.012, 14), col('#f0d9a8'), 0.1 + i * 0.022, 0.04, 0.04, cb).rotation.z = Math.PI / 2;
+  const fb = grp(G, -0.55, 0.9, -3.62); add(new THREE.SphereGeometry(0.14, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), col('#2f5d7a'), 0, 0.12, 0, fb).material.side = THREE.DoubleSide; for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.045, 10, 8), col(['#c42b22', '#e0b02a', '#7ab648', '#e8641f', '#c42b22'][i]), Math.cos(i * 1.3) * 0.06, 0.1 + (i % 2) * 0.03, Math.sin(i * 1.3) * 0.06, fb);
+  const rd = grp(G, -3.55, 1.86, -1.6, Math.PI / 2); add(rbox(0.36, 0.2, 0.14, 0.04), col('#7a5434'), 0, 0.1, 0, rd); add(rbox(0.18, 0.12, 0.01, 0.02), col('#d9c8a0'), -0.06, 0.1, 0.07, rd); add(cyl(0.022, 0.022, 0.02, 12), col('#2b2f33'), 0.11, 0.1, 0.075, rd).rotation.x = Math.PI / 2; R(cyl(0.004, 0.004, 0.4, 4), col('#9aa0a6'), 0.12, 0.35, 0, rd, 0, 0, -0.4);
+  const notes = []; for (let i = 0; i < 3; i++) { const n = noInk(add(new THREE.PlaneGeometry(0.06, 0.08), new THREE.MeshBasicMaterial({ map: ctex(32, 48, (c, w, h) => { c.fillStyle = '#2b2f33'; c.beginPath(); c.ellipse(10, 38, 8, 6, -0.4, 0, Math.PI * 2); c.fill(); c.fillRect(16, 6, 3, 32); c.fillRect(16, 6, 12, 4); }), transparent: true, depthWrite: false }), -3.55, 2.1, -1.6, G, false)); n.userData.ndSkip = true; notes.push(n); }
+  anim(G, (f) => notes.forEach((n, i) => { const k = ((f * 0.008) + i / 3) % 1; n.position.set(-3.45 + k * 0.4, 2.1 + k * 0.5 + Math.sin(f * 0.1 + i) * 0.03, -1.6 + Math.sin(k * 6) * 0.08); n.material.opacity = 1 - k; n.material.transparent = true; }));
+}
+// ---------- polish round B: store floor life ----------
+function storeLife(G) {
+  const ws = grp(G, -1.6, 0, -5.8, 0.6); for (const s of [-1, 1]) R(rbox(0.32, 0.62, 0.02, 0.01), col('#f2c21b'), 0, 0.3, s * 0.1, ws, s * 0.33);
+  poster(ws, 0, 0.36, 0.12, 0.26, 0.3, 0, (c, w, h) => { c.fillStyle = '#f2c21b'; c.fillRect(0, 0, w, h); c.fillStyle = '#1c120e'; c.font = 'bold 34px Arial Black, Arial'; c.textAlign = 'center'; c.fillText('VORSICHT', w / 2, 50); c.font = 'bold 26px Arial'; c.fillText('RUTSCHGEFAHR', w / 2, 86); c.beginPath(); c.arc(w / 2 - 10, 140, 12, 0, Math.PI * 2); c.fill(); c.lineWidth = 9; c.strokeStyle = '#1c120e'; c.beginPath(); c.moveTo(w / 2 - 14, 154); c.lineTo(w / 2 + 6, 200); c.lineTo(w / 2 - 30, 240); c.moveTo(w / 2 + 6, 200); c.lineTo(w / 2 + 40, 225); c.stroke(); });
+  const mb = grp(G, -1.0, 0, -6.1); add(cyl(0.2, 0.17, 0.32, 18), col('#f2c21b'), 0, 0.2, 0, mb); for (const [sx, sz] of [[-0.14, 0.14], [0.14, 0.14], [-0.14, -0.14], [0.14, -0.14]]) wheel(mb, sx, 0.03, sz, 0.03, 0.02); R(cyl(0.012, 0.012, 1.3, 8), col('#9aa0a6'), 0.05, 0.85, 0, mb, 0, 0, 0.15); add(new THREE.SphereGeometry(0.1, 10, 8), col('#e9e2cc'), 0, 0.3, 0, mb).scale.y = 0.5;
+  decal(G, -1.3, -5.7, 1.2, 0.8, 0, (c, w, h) => { const r = c.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(160,190,220,.45)'); r.addColorStop(1, 'rgba(160,190,220,0)'); c.fillStyle = r; c.fillRect(0, 0, w, h); });
+  const bk = grp(G, 1.75, 0, -8.15); for (let i = 0; i < 5; i++) { const b = add(rbox(0.42, 0.18, 0.3, 0.02), col('#c42b22'), 0, 0.09 + i * 0.06, 0, bk); b.rotation.y = (rnd() - 0.5) * 0.1; } for (const s of [-1, 1]) add(box(0.02, 0.06, 0.2), col('#1d1f22'), s * 0.12, 0.43, 0, bk);
+  for (let i = 0; i < 6; i++) decal(G, 0.4, -2.4 - i * 0.9, 0.35, 0.35, 0, (c, w, h) => { c.fillStyle = 'rgba(224,87,31,.55)'; c.beginPath(); c.ellipse(w * 0.4, h * 0.55, w * 0.18, h * 0.32, 0, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(w * 0.62, h * 0.22, w * 0.1, 0, Math.PI * 2); c.fill(); });
+}
+// ---------- polish round C: customs props + Geneva 1925 desk props ----------
+function customsProps(G) {
+  const xr = grp(G, -3.0, 0, -9.0); add(rbox(1.3, 1.6, 2.2, 0.12), col('#d9dde0'), 0, 0.8, 0, xr); add(box(0.8, 0.7, 2.3), col('#22262a'), 0, 0.55, 0, xr);
+  for (const s of [-1, 1]) { add(box(0.7, 0.08, 1.4), col('#2b2f33'), 0, 0.5, s * 1.85, xr); for (let k = 0; k < 6; k++) R(cyl(0.025, 0.025, 0.68, 10), col('#9aa0a6'), 0, 0.55, s * (1.25 + k * 0.22), xr, 0, 0, Math.PI / 2); for (const sz of [1.2, 2.5]) for (const sx of [-0.3, 0.3]) add(box(0.05, 0.5, 0.05), col('#2b2f33'), sx, 0.25, s * sz, xr); }
+  const scr = poster(xr, 0.66, 1.25, 0.6, 0.5, 0.35, Math.PI / 2, (c, w, h) => { c.fillStyle = '#0c1a2a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffb24a'; c.fillRect(30, 30, w - 60, h - 60); c.fillStyle = '#3aa0ff'; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(60 + (i % 3) * 70, 70 + Math.floor(i / 3) * 60, 18, 0, Math.PI * 2); c.fill(); } }); scr.material = new THREE.MeshBasicMaterial({ map: scr.material.map }); scr.userData.noInk = true;
+  poster(xr, 0.66, 1.4, -0.4, 0.7, 0.25, Math.PI / 2, (c, w, h) => { c.fillStyle = '#1f5a3f'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = 'bold 44px Arial Black, Arial'; c.textAlign = 'center'; c.fillText('RÖNTGEN', w / 2, h / 2 + 16); });
+  const lamp = noInk(add(new THREE.SphereGeometry(0.05, 10, 8), gl('#ffae2a'), 0, 1.65, 0.9, xr, false)); anim(G, (f) => { lamp.visible = (f % 40) < 20; });
+  const pj = grp(G, -3.5, 0, 4.0, 0.7); add(rbox(0.55, 0.08, 1.15, 0.02), col('#c3231c'), 0, 0.08, 0.2, pj); add(rbox(0.3, 0.3, 0.2, 0.05), col('#c3231c'), 0, 0.22, -0.45, pj); R(cyl(0.02, 0.02, 1.1, 8), col('#2b2f33'), 0, 0.75, -0.62, pj, -0.3); R(new THREE.TorusGeometry(0.1, 0.02, 6, 14), col('#2b2f33'), 0, 1.27, -0.79, pj); wheel(pj, 0, 0.07, -0.45, 0.07, 0.08);
+}
+function genevaDesk(G) {
+  const t = grp(G, -4.0, 0, 0.5); add(rbox(0.8, 0.05, 0.55, 0.02), M.woodDark, 0, 0.74, 0, t); for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(box(0.04, 0.72, 0.04), M.woodDark, sx * 0.34, 0.36, sz * 0.22, t);
+  const tw = grp(t, 0, 0.77, 0); add(rbox(0.38, 0.1, 0.3, 0.04), col('#1d1f22'), 0, 0.05, 0, tw); add(cyl(0.025, 0.025, 0.44, 12), col('#1d1f22'), 0, 0.16, -0.08, tw).rotation.z = Math.PI / 2; for (let r = 0; r < 3; r++) for (let k = 0; k < 8; k++) add(cyl(0.012, 0.012, 0.01, 8), col('#e9e2cc'), -0.14 + k * 0.04, 0.11 + r * 0.015, 0.1 - r * 0.04, tw, false);
+  add(box(0.2, 0.004, 0.26), col('#f7f3e6'), 0, 0.27, -0.12, tw, false).rotation.x = -1.2;
+  const ph = grp(G, 2.75, 0.81, -1.15); add(cyl(0.05, 0.06, 0.02, 14), col('#1d1f22'), 0, 0.01, 0, ph); add(cyl(0.012, 0.014, 0.28, 10), col('#1d1f22'), 0, 0.15, 0, ph); add(cyl(0.03, 0.02, 0.05, 12), col('#1d1f22'), 0, 0.31, 0, ph); R(cyl(0.012, 0.012, 0.12, 8), col('#1d1f22'), 0.06, 0.18, 0, ph, 0, 0, 0.3); add(cyl(0.022, 0.016, 0.06, 10), col('#1d1f22'), 0.09, 0.24, 0, ph);
+}
+
 export function dressAll(SETS) {
+  kitchenCounter(SETS.kitchen); storeLife(SETS.store); customsProps(SETS.warehouse); genevaDesk(SETS.geneva);
   fireNight(SETS.firestation);
   workshopTools(SETS.workshop); workshopRigs(SETS.workshop);
   finishAll(SETS); sunShafts(SETS);
