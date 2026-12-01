@@ -138,6 +138,15 @@
   "orig",
   "face0"
  ],
+ "ap1": [
+  "orig",
+  "wide",
+  "close"
+ ],
+ "ap1#2": [
+  "orig",
+  "wide"
+ ],
  "ap2": [
   "orig",
   "orbitR"
@@ -211,7 +220,7 @@
  ],
  "st2": [
   "orig",
-  "close",
+  "orbitL",
   "wide"
  ],
  "st3": [

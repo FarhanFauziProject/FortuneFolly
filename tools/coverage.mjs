@@ -15,7 +15,7 @@ const vis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return fal
 const occ = {}, walls = {}, boxes = {};
 for (const k in SETS) { occ[k] = []; SETS[k].traverse((o) => { if (o.isMesh && !o.userData.ndSkip && !(o.material?.transparent && o.material.opacity < 0.5) && !(o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 100)) occ[k].push(o); });
   walls[k] = occ[k].filter((o) => o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.height > 2.5 && Math.abs(o.rotation.x) < 0.01); }
-const SKIP = new Set(['co1', 'en1', 'ap1', 'ap1#2', 'en6', 'ws10', 'co8', 'ws7', 'ge4', 'ki5', 'ap4', 'cr9', 'st4', 'en5']);
+const SKIP = new Set(['co1', 'en1', 'en6', 'ws10', 'co8', 'ws7', 'ge4', 'ki5', 'ap4', 'cr9', 'st4', 'en5']);
 const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k].visible = k === st.set; if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true); const c = st.cam; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.fov = c.fov || 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); D.faceCamera(G, cam); G.updateMatrixWorld(true); return G; };
 const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
