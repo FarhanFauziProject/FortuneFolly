@@ -240,7 +240,7 @@ function dressKitchen(G) {
   add(cyl(0.02, 0.02, 2.6, 8), M.woodDark, 0.8, 2.45, -3.9, G).rotation.z = Math.PI / 2;
   plant(G, 1.35, -3.85, 0.45, 1.1);
   const ck = wallClock(G, 2.6, 2.3, -3.95, 0, '#c42b22'); anim(G, (f) => ck.tick(f));
-  pendant(G, G, 0, 3.0, -1.2, 0.85, '#e0b02a');
+  pendant(G, G, 0, 3.0, -1.2, 0.5, '#d4a43a');
   // packed orders on the floor
   for (let i = 0; i < 7; i++) { const b = add(rbox(0.4, 0.28, 0.3, 0.015), M.box, -2.4 + (i % 3) * 0.42, 0.14 + Math.floor(i / 3) * 0.29, -2.4, G); b.rotation.y = (rnd() - 0.5) * 0.15; }
   // hens in the coop, pecking

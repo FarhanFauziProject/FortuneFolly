@@ -185,7 +185,7 @@ export function buildShots(C, fps) {
   SH.en1 = (t, lf) => ({ set: 'warehouse', cutIn: true, state: { noShafts: true }, cam: mv([0, 5.5, 6], [8, 4.6, -19], [2, 2.5, -16], [40, 4, -19], t, { lf, fov: 44, ease: sm }), dof: { focus: 12, cinf: 2 }, gain: '#e8dccc' });
   SH.en2 = (t, lf) => ({ set: 'geneva', cutIn: true, cam: mv([0, 2.4, 2.6], [0, 2.2, 1.6], [0, 1.4, -2], [0, 1.4, -2], t, { lf, fov: 40 }), actors: cartel(t, lf), state: { coins: 1 }, dof: { focus: 4.5, cinf: 3 } });
   SH.en3 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([1.3, 1.25, 0.2], [1.25, 1.15, -0.2], [1.25, 0.85, -1.25], [1.25, 0.85, -1.25], t, { lf, fov: 34 }), state: { stamp: 1 }, dof: { focus: 1.1, cinf: 10 } });
-  SH.en4 = (t, lf) => ({ set: 'firestation', cutIn: true, cam: mv([3.5, 1.7, 2.5], [2.6, 2.2, 1.2], [0, 2.2, -4.5], [1.0, 3.0, -3], t, { lf, fov: 44, ease: sm }),
+  SH.en4 = (t, lf) => ({ set: 'firestation', cutIn: true, cam: mv([3.5, 1.7, 2.5], [2.9, 1.75, -0.4], [0, 2.0, -4.5], [2.3, 1.5, -3.6], t, { lf, fov: 44, ease: sm }),
     actors: [W({ ...FIRE, expr: t > 0.6 ? 'smile' : 'neutral', propR: C.hoseProp, arms: { R: [30, 40], L: [8 + Math.sin(lf * 0.3) * 12 * (t < 0.5), 6] }, headTilt: t > 0.6 ? -10 : 0, look: t > 0.6 ? -0.2 : -0.5, blink: blink(lf, 9) }, walk(t, 0.0, 0.5, [4.2, -5.2], [2.4, -3.6]))], dof: { focus: 5, cinf: 3 } });
   SH.en5 = (t, lf) => ({ set: 'firestation', cam: mv([1.9, 3.3, -1.2], [1.7, 3.5, -1.8], [1.4, 3.75, -2.6], [1.4, 3.8, -2.6], t, { lf, fov: lerp(34, 24, t) }), dof: { focus: lerp(1.6, 0.9, t), cinf: 10 } });
   SH.en6 = (t, lf) => ({ set: 'firestation', cam: mv([1.75, 3.55, -1.55], [1.6, 3.62, -1.85], [1.4, 3.8, -2.6], [1.4, 3.82, -2.6], t, { lf, fov: 30 }), fade: clamp((t - 0.82) / 0.18), dof: { focus: 0.85, cinf: 5 } });
