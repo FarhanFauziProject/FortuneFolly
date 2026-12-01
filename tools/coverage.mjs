@@ -19,9 +19,13 @@ const SKIP = new Set(['co1', 'en1', 'ap1', 'ap1#2', 'en6', 'ws10', 'co8', 'ws7',
 const place = (st, lf) => { const G = SETS[st.set]; for (const k in SETS) SETS[k].visible = k === st.set; if (G.update) G.update(st.state || {}, lf); G.updateMatrixWorld(true); const c = st.cam; cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.fov = c.fov || 36; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); D.faceCamera(G, cam); G.updateMatrixWorld(true); return G; };
 const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) => new THREE.Vector3(a.x, (a.y || 0) + 0.9 * 1.85 * (a.s || 1), a.z));
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
+const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court: 4.7, store: 3.8, firestation: 4.6 };
+const BAN = { ws4: ['close', 'high'] };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
-  if (cam.position.y < 0.15) return false;
+  if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;
+  // nothing may sit right in front of the lens anywhere in the middle of the frame
+  for (const [nx, ny] of [[0, 0], [-0.5, 0], [0.5, 0], [0, -0.5], [0, 0.5]]) { rc.setFromCamera(new THREE.Vector2(nx, ny), cam); rc.far = 0.45; if (rc.intersectObjects(O, false)[0]) return false; }
   { const dir = cam.position.clone().sub(L), d = dir.length(); rc.set(L, dir.normalize()); rc.far = d; if (rc.intersectObjects(walls[st.set].filter(vis), false)[0]) return false; }
   { const dir = L.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d; const h = rc.intersectObjects(O, false)[0]; if (h && h.distance < Math.min(0.5, d * 0.5)) return false; }
   for (const o of O) { if (o.isInstancedMesh || o.geometry.type === 'PlaneGeometry') continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); const s = b.getSize(new THREE.Vector3()); if (s.x < 10 && s.z < 10 && b.expandByScalar(0.08).containsPoint(cam.position)) return false; }
@@ -35,10 +39,12 @@ for (const e of tl.shots) {
   const n = Math.round(e.dur * 30), plan = ['orig'], h = [...key].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
   const na = (SH[e.id](0.5, 1).actors || []).filter((x) => x.kind !== 'hen').length, faces = Array.from({ length: Math.min(4, na) }, (_, i) => 'face' + i);
   const order = ['close', 'orbitL', 'wide', 'orbitR', 'high'];
+  const origClose = (() => { const st = SH[e.id](0.5, 1); place(st, 1); return heads(st).some((h) => h.distanceTo(cam.position) < 2.3); })();
   for (let i = 1; i < nseg; i++) {
     let pick = 'orig';
     for (let j = 0; j < 12; j++) {
-      const fr = faces.map((_, q) => faces[(q + i + h) % faces.length]); const cand = [...(i % 2 ? fr : []), ...order.map((_, q) => order[(h + i * 2 + q) % order.length]), ...(i % 2 ? [] : fr), 'low']; if (j >= cand.length) break; const v = cand[j]; if (v === plan[i - 1] || (!v.startsWith('face') && plan.includes(v) && plan.length < 5)) continue;
+      const fr = faces.map((_, q) => faces[(q + i + h) % faces.length]); const cand = [...(i % 2 ? fr : []), ...order.map((_, q) => order[(h + i * 2 + q) % order.length]), ...(i % 2 ? [] : fr), 'low']; if (j >= cand.length) break; const v = cand[j]; if (v === plan[i - 1] || (!v.startsWith('face') && plan.includes(v) && plan.length < 5) || (BAN[key] || []).includes(v)) continue;
+      if (v.startsWith('face') && (plan.filter((x) => x.startsWith('face')).length >= 2 || origClose)) continue;
       let good = true;
       for (let lf = Math.floor(n * i / nseg); lf < Math.floor(n * (i + 1) / nseg) && good; lf += 3) {
         const t = lf / (n - 1), st = SH[e.id](t, lf), want = (() => { place(st, lf); return seen(st); })();

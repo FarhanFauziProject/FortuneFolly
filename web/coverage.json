@@ -16,7 +16,7 @@
  ],
  "co6": [
   "orig",
-  "face0"
+  "orbitR"
  ],
  "co7": [
   "orig",
@@ -26,7 +26,7 @@
  "ws1": [
   "orig",
   "face0",
-  "high"
+  "close"
  ],
  "ws2": [
   "orig",
@@ -37,11 +37,11 @@
   "high",
   "orbitL",
   "orbitR",
-  "close"
+  "wide"
  ],
  "ws4": [
   "orig",
-  "close",
+  "orbitL",
   "wide"
  ],
  "ws5": [
@@ -52,7 +52,7 @@
  "ws6": [
   "orig",
   "wide",
-  "high"
+  "orig"
  ],
  "ws8": [
   "orig",
@@ -61,7 +61,7 @@
  "ge1": [
   "orig",
   "face1",
-  "high"
+  "close"
  ],
  "ge2": [
   "orig",
@@ -105,14 +105,14 @@
  ],
  "ki2": [
   "orig",
-  "orbitL",
-  "orbitR",
-  "close"
+  "wide",
+  "high",
+  "orig"
  ],
  "ki6": [
   "orig",
-  "close",
-  "wide"
+  "wide",
+  "orbitR"
  ],
  "ki3": [
   "orig",
@@ -140,7 +140,7 @@
  ],
  "ap2": [
   "orig",
-  "face0"
+  "orbitR"
  ],
  "ap5": [
   "orig",
@@ -158,7 +158,7 @@
  ],
  "ap8": [
   "orig",
-  "face0",
+  "high",
   "orbitL"
  ],
  "cr2": [
@@ -189,7 +189,7 @@
  "cr7": [
   "orig",
   "wide",
-  "high",
+  "close",
   "face2"
  ],
  "cr8": [
@@ -203,11 +203,11 @@
   "high",
   "face0",
   "orbitR",
-  "face0"
+  "close"
  ],
  "st1": [
   "orig",
-  "high"
+  "close"
  ],
  "st2": [
   "orig",
@@ -250,6 +250,6 @@
  "en4": [
   "orig",
   "wide",
-  "high"
+  "orbitL"
  ]
 }
