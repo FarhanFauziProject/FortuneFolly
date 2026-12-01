@@ -159,7 +159,7 @@ export function buildShots(C, fps) {
   const hit = (t, at, len = 0.08) => (t >= at && t < at + len ? 1 - (t - at) / len : 0);
   const fx = (id, fn) => { const f0 = SH[id]; if (f0) SH[id] = (t, lf) => { const s = f0(t, lf); fn(s, t, lf); return s; }; };
   const A = (s, i, o) => { if (s.actors && s.actors[i]) s.actors[i] = { ...s.actors[i], o: { ...s.actors[i].o, ...o } }; };
-  fx('co1', (s, t) => { s.caption = cap(t, 0.35, 0.98, '40,000', { sub: 'SEIZED BY GERMAN CUSTOMS', top: true }); });
+  fx('co1', (s, t) => { s.caption = cap(t, 0.12, 0.99, '40,000', { sub: 'SEIZED BY GERMAN CUSTOMS', top: true }); });
   fx('co3', (s, t) => { if (t < 0.55) A(s, 0, { mark: '?', markK: Math.min(1, t / 0.08) }); });
   fx('co5', (s, t) => { s.caption = cap(t, 0.3, 0.95, '95% HEAT', { sub: 'ONLY 5% LIGHT' }); });
   fx('co7', (s, t) => { s.shake = hit(t, 0.6); });
@@ -168,22 +168,22 @@ export function buildShots(C, fps) {
   fx('ge3', (s, t) => { s.caption = cap(t, 0.15, 0.95, '2,500 h', { sub: 'A GOOD BULB IN 1924', top: true }); });
   fx('ge4', (s, t) => { [0, 1, 3, 4].forEach((i) => A(s, i, { shockLines: Math.min(1, t * 3), expr: 'shock' })); });
   fx('ge5', (s, t) => { if (t > 0.55) s.caption = cap(t, 0.55, 0.98, '1,000 h MAX', { bg: '#c42b22', col: '#ffffff', top: true }); });
-  fx('ge7', (s, t) => { s.caption = cap(t, 0.2, 0.95, 'FINED IN CHF', { sub: 'LONGER LIFE = BIGGER FINE', top: true }); });
+  fx('ge8', (s, t) => { s.caption = cap(t, 0.05, 0.75, 'FINED IN CHF', { sub: 'LONGER LIFE = BIGGER FINE', top: true }); });
   fx('ki3', (s, t) => { s.caption = cap(t, 0.2, 0.9, '€1.69', { sub: 'PER "HEATER"', top: true }); });
-  fx('ki8', (s, t) => { if (t > 0.78) s.caption = cap(t, 0.78, 1.0, 'SOLD OUT', { bg: '#c42b22', col: '#ffffff', top: true }); });
+  fx('ki8', (s, t) => { if (t > 0.6) s.caption = cap(t, 0.6, 1.0, 'SOLD OUT', { bg: '#c42b22', col: '#ffffff', top: true }); });
   fx('ki7', (s, t) => { A(s, 0, { euro: 0.5 + 0.5 * Math.abs(Math.sin(t * 12)) }); });
   fx('ap2', (s, t) => { A(s, 0, { mark: '?', markK: Math.min(1, t / 0.1) }); });
   fx('ap3', (s, t) => { if (t > 0.55) A(s, 1, { mark: '?', markK: Math.min(1, (t - 0.55) / 0.08) }); if (t > 0.6) A(s, 0, { sweat: 0.2 + (t - 0.6) * 2 }); });
   fx('ap4', (s, t) => { if (t > 0.45) A(s, 0, { mark: '!', markK: Math.min(1, (t - 0.45) / 0.08) }); });
   fx('ap5', (s, t) => { s.caption = cap(t, 0.25, 0.95, 'SHIPMENT HELD', { bg: '#c42b22', col: '#ffffff', top: true }); });
-  fx('cr1', (s, t) => { s.caption = cap(t, 0.2, 0.95, 'ROUND 1', { sub: 'AACHEN · JULY 2011', top: true }); });
+  fx('cr1', (s, t) => { s.caption = cap(t, 0.02, 1.0, 'ROUND 1', { sub: 'AACHEN · 2011', top: true }); });
   fx('cr5', (s, t) => { s.shake = hit(t, 0.7); if (t > 0.72) A(s, 1, { sweat: (t - 0.72) * 3 }); });
-  fx('cr6', (s, t) => { s.shake = hit(t, 0.65); s.caption = cap(t, 0.1, 0.6, 'ROUND 2', { sub: 'MÜNSTER · FEB 2012', top: true }); });
+  fx('cr6', (s, t) => { s.shake = hit(t, 0.65); s.caption = cap(t, 0.05, 0.95, 'ROUND 2', { sub: 'MÜNSTER · FEB 2012', top: true }); });
   fx('cr7', (s, t) => { s.shake = hit(t, 0.68) * 1.3; s.caption = cap(t, 0.1, 0.6, 'ROUND 3', { sub: 'AACHEN · JUNE 2012', top: true }); });
   fx('cr9', (s, t) => { s.caption = cap(t, 0.35, 0.98, '"A SUCCESS."', { top: true }); });
   fx('st5', (s, t) => { if (t < 0.5) A(s, 0, { mark: '?', markK: Math.min(1, t / 0.08) }); });
-  fx('ki11', (s, t) => { if (t > 0.85) s.caption = cap(t, 0.85, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff', top: true }); });
-  fx('en4', (s, t) => { s.caption = cap(t, 0.3, 0.95, 'LIVERMORE, CALIFORNIA', { sub: 'GLOWING SINCE 1901', size: 84 }); });
+  fx('ki11', (s, t) => { if (t > 0.76) s.caption = cap(t, 0.76, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff', top: true }); });
+  fx('en4', (s, t) => { s.caption = cap(t, 0.3, 0.95, 'LIVERMORE, CALIFORNIA', { sub: 'GLOWING SINCE 1901', size: 84, top: true }); });
   fx('en5', (s, t) => { s.caption = cap(t, 0.2, 0.95, '1,500,000+ HOURS', { size: 100 }); });
   return SH;
 }
