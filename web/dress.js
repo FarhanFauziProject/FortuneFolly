@@ -419,6 +419,7 @@ export function dressAll(SETS) {
   workshopTools(SETS.workshop); workshopRigs(SETS.workshop);
   finishAll(SETS); sunShafts(SETS);
   dressWarehouse(SETS.warehouse); dressWorkshop(SETS.workshop); dressGeneva(SETS.geneva); dressKitchen(SETS.kitchen); dressCourt(SETS.court); dressStore(SETS.store); dressFirestation(SETS.firestation);
+  for (const k in SETS) for (let pass = 0; pass < 6 && deFight(SETS[k]); pass++);
   for (const k in SETS) { const G = SETS[k], u0 = G.update, an = G.userData.anims || []; G.update = (st, f) => { if (u0) u0(st, f); for (const a of an) a(f || 0); }; }
 }
 // call each frame after the camera is placed: turn extras to face it
@@ -519,4 +520,19 @@ export function sunShafts(SETS) {
   for (const y of [2.3, 1.7]) shaft(SETS.kitchen, [-0.05, y, -3.9], [1.65, y, -3.9], [0.1, -0.6, 1], 0.06);
   // court: side light from the two windows
   for (let i = 0; i < 2; i++) { const x = -3.5 + i * 7; shaft(SETS.court, [x - 0.65, 4.2, -6.9], [x + 0.65, 4.2, -6.9], [0.2, -0.7, 1], 0.05); }
+}
+
+// z-fighting: two flat-topped pieces whose tops sit at the same height and overlap (e.g. the felt on the Geneva table)
+// flicker between their colours frame to frame. Lift the later one a few millimetres.
+function deFight(G) {
+  G.updateMatrixWorld(true); const bs = [];
+  G.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || !o.geometry || o.parent?.userData?.dynamic) return; if (Math.abs(o.rotation.x) > 0.01 || Math.abs(o.rotation.z) > 0.01) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld), sz = b.getSize(new THREE.Vector3()); if (sz.x * sz.z > 0.01 && b.max.y > 0.05) bs.push({ o, b }); });
+  let n = 0;
+  for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+    const A = bs[i].b, B = bs[j].b; if (Math.abs(A.max.y - B.max.y) > 0.0015) continue;
+    const ox = Math.min(A.max.x, B.max.x) - Math.max(A.min.x, B.min.x), oz = Math.min(A.max.z, B.max.z) - Math.max(A.min.z, B.min.z); if (ox < 0.02 || oz < 0.02) continue;
+    const top = (A.max.x - A.min.x) * (A.max.z - A.min.z) < (B.max.x - B.min.x) * (B.max.z - B.min.z) ? bs[i] : bs[j]; // lift the smaller piece (the cloth / label / box on top)
+    top.o.position.y += 0.004; top.o.updateMatrixWorld(true); top.b.translate(new THREE.Vector3(0, 0.004, 0)); n++;
+  }
+  return n;
 }

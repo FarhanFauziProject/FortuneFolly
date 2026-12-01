@@ -251,7 +251,7 @@ export function geneva() {
   const clockM = add(new THREE.CircleGeometry(0.35, 32), new THREE.MeshBasicMaterial({ map: clock }), 0, 2.3, 0.05, rack, false);
   const fineM = plane(0.7, 0.3, new THREE.MeshBasicMaterial({ map: sign(7, 3, '#f6f1e2', '#c42b22', [{ t: 'FINE · CHF', size: 110 }]), transparent: true }), 0, 1.2, 0.22, rack);
   // coins (fines)
-  const coins = new THREE.Group(); coins.position.set(0, 0.81, -1.5); G.add(coins);
+  const coins = new THREE.Group(); coins.position.set(0, 0.83, -1.5); coins.userData.dynamic = true; G.add(coins);
   const coinFace = toon({ map: ctex(64, 64, (g, w, h) => { g.fillStyle = '#d4a23a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a6420'; g.lineWidth = 4; g.beginPath(); g.arc(32, 32, 26, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#8a6420'; g.font = 'bold 18px Georgia'; g.textAlign = 'center'; g.fillText('CHF', 32, 39); }) });
   for (let i = 0; i < 40; i++) { const c = add(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 14), [M.gold, coinFace, coinFace], (rnd() - 0.5) * 0.4, i * 0.009, (rnd() - 0.5) * 0.3, coins, false); c.userData.i = i; }
   const light = new THREE.DirectionalLight('#fff0d6', 1.6); light.position.set(2, 6, -10); light.castShadow = true; light.shadow.mapSize.set(2048, 2048); Object.assign(light.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); light.shadow.bias = -0.0006; G.add(light);
@@ -259,7 +259,7 @@ export function geneva() {
   G.update = (st, f) => {
     clock.set(Math.round(st.hours ?? 0), st.hours ?? 0);
     fineM.visible = !!st.fine; rackBulbs.forEach((b, i) => b.setLit(!(st.hours > 1000 && i === 4)));
-    const nc = (st.coins ?? 0) * 40; coins.children.forEach((c) => { const k = nc - c.userData.i; c.visible = k > 0; if (c.userData.y0 === undefined) c.userData.y0 = c.position.y; c.position.y = c.userData.y0 + 0.35 * Math.pow(Math.max(0, 1 - k / 1.5), 2); });
+    const nc = (st.coins ?? 0) * 40; coins.children.forEach((c) => { const k = nc - c.userData.i; c.visible = k > 0; if (c.userData.y0 === undefined) c.userData.y0 = c.position.y; c.position.y = c.userData.y0 + 0.3 * Math.pow(Math.max(0, 1 - k / 3), 2); });
   };
   return G;
 }

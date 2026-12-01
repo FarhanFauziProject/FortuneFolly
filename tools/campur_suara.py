@@ -33,7 +33,7 @@ if vo:
     k = nin(); ins += ['-i', vo]
     flt.append(f"[{k}:a]aformat=channel_layouts=stereo,apad=whole_dur={TOTAL:.3f},asplit=2[vo][vk]")  # pad so the SFX/ambience keep going after the last word
     flt.append("[sfx][vk]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck]")
-    flt.append(f"[duck][vo]amix=inputs=2:normalize=0,atrim=0:{TOTAL:.3f},alimiter=limit=0.95[out]")
+    flt.append(f"[duck][vo]amix=inputs=2:normalize=0,atrim=0:{TOTAL:.3f},alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")  # YouTube plays at -14 LUFS
 else:
     flt.append("[sfx]alimiter=limit=0.95[out]")
 os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
