@@ -73,9 +73,8 @@ export function buildShots(C, fps) {
       P({ skin: '#d9a17b', top: '#c42b22', pants: '#2c3440', hair: C.hairShort('#3a2a20'), expr: 'grin', propR: C.pizzaProp, arms: { R: [lerp(60, 140, 0.5 + 0.5 * Math.sin(lf * 0.25)), 60], L: [8, 6] }, talk: 0.3 + 0.3 * Math.abs(Math.sin(lf * 0.5)), look: -0.4, blink: blink(lf, 6) }, 1.75, -1.9)], dof: { focus: 1.9, cinf: 6 } });
   SH.ws5 = (t, lf) => ({ set: 'workshop', cam: mv([-0.6, 1.7, 1.6], [0.2, 1.65, 1.3], [0.6, 1.35, -2.2], [0.6, 1.35, -2.2], t, { lf, fov: 32, r0: 2, r1: -1 }),
     actors: [P({ ...SIEG, expr: 'doubt', propR: C.magnifierProp, propL: C.docProp, arms: { R: [lerp(150, 135, 0.5 + 0.5 * Math.sin(lf * 0.08)), 30], L: [60, 70] }, headTilt: Math.sin(lf * 0.06) * 6, look: Math.sin(lf * 0.09), blink: blink(lf, 3) }, 0.6, -2.3, { bob: Math.abs(Math.sin(lf * 0.06)) * 0.015 })], dof: { focus: 3.2, cinf: 6 } });
-  SH.ws6 = (t, lf) => { const [i, u] = part(t, 3);
-    if (i === 0) return { set: 'workshop', cam: mv([0.85, 1.25, -0.9], [0.85, 1.15, -1.0], [0.85, 0.8, -1.32], [0.85, 0.8, -1.32], u, { lf, fov: 28 }), dof: { focus: 0.45, cinf: 10 } };
-    if (i === 1) return { set: 'workshop', cam: mv([0.8, 1.32, -1.05], [0.78, 1.33, -1.15], [0.6, 1.28, -2.3], [0.6, 1.3, -2.3], u, { lf, fov: 40 }),
+  SH.ws6 = (t, lf) => { const [i, u] = part(t, 2);
+    if (i === 0) return { set: 'workshop', cam: mv([0.8, 1.32, -1.05], [0.78, 1.33, -1.15], [0.6, 1.28, -2.3], [0.6, 1.3, -2.3], u, { lf, fov: 40 }),
       actors: [P({ ...SIEG, expr: u < 0.55 ? 'doubt' : 'grin', propL: C.docProp, arms: { L: [80, 70], R: [u < 0.55 ? 20 : lerp(20, 120, outE(seg(u, 0.55, 0.75))), 30] }, headTilt: u < 0.55 ? 6 : -4, look: 0.3, blink: blink(lf, 3) }, 0.6, -2.3)], dof: { focus: 1.3, cinf: 7 } };
     return { set: 'workshop', cam: mv([0.85, 1.4, -1.0], [0.85, 1.3, -1.08], [0.8, 0.79, -1.36], [0.8, 0.79, -1.36], u, { lf, fov: 34 }), dof: { focus: 0.6, cinf: 9 } }; };
   SH.ws7 = (t, lf) => ({ set: 'workshop', cam: mv([1.5, 1.0, -0.6], [1.35, 0.95, -0.8], [1.25, 0.9, -1.25], [1.25, 0.9, -1.25], t, { lf, fov: 26, r0: -2, r1: 2 }), dof: { focus: 0.55, cinf: 12 } });

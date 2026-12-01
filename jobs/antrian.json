@@ -1,5 +1,5 @@
 {
- "id": "2026-12-02-full-3",
+ "id": "2026-12-02-full-4",
  "job": "full",
- "catatan": "Render final setelah poles per shot (cek-12 s/d cek-16)"
+ "catatan": "Render final dengan timing shot disamakan ke kata VO (semua shot mulai <=0,13 dtk sebelum kalimatnya)"
 }

@@ -23,7 +23,7 @@ const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court:
 const BAN = { ws4: ['close', 'high', 'orbitR', 'orbitL'], co2: ['wide', 'face1'], en4: ['wide'], ap5: ['close', 'wide'] };
 // pieces that must show the laptop screen up close (the order counter is the joke)
 // 'orig' = the shot authors that piece itself (part() in shots.js)
-const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig', 2: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' }, ws4: { 2: 'face1' }, ap7: { 1: 'orig' } };
+const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' }, co5: { 1: 'orig', 2: 'orig' }, ws6: { 1: 'orig' }, ki2: { 1: 'orig', 2: 'orig', 3: 'orig' }, cr8: { 1: 'orbitR', 2: 'orig' }, ws4: { 2: 'face1' }, ap7: { 1: 'orig' } };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
   if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;
@@ -43,6 +43,7 @@ for (const e of tl.shots) {
   const na = (SH[e.id](0.5, 1).actors || []).filter((x) => x.kind !== 'hen').length, faces = Array.from({ length: Math.min(4, na) }, (_, i) => 'face' + i);
   const order = ['close', 'orbitL', 'wide', 'orbitR', 'high'];
   const origClose = (() => { const st = SH[e.id](0.5, 1); place(st, 1); return heads(st).some((h) => h.distanceTo(cam.position) < 2.3); })();
+  if (FORCE[key]) for (const k in FORCE[key]) if (+k >= nseg) console.error(`PERINGATAN: FORCE ${key}[${k}] tapi shot cuma ${nseg} potongan`);
   for (let i = 1; i < nseg; i++) {
     let pick = 'orig';
     if (FORCE[key] && FORCE[key][i]) { plan.push(FORCE[key][i]); pieces++; cut++; continue; }
