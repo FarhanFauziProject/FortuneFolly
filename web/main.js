@@ -63,7 +63,7 @@ const cards = [];
 const keyOf = (a) => (a.kind || 'p') + JSON.stringify(a.o, (k, v) => (typeof v === 'function' ? (v.id || v.name || String(v).length) : typeof v === 'number' ? Math.round(v * 50) / 50 : v));
 
 // ---------- acting layer: idle sway, talking gestures, listeners turn to the speaker ----------
-const isTalk = (a) => a.kind !== 'hen' && (a.o.talk || 0) > 0.05;
+const isTalk = (a) => a.kind !== 'hen' && (a.o.talk || 0) > 0;
 function act(a, i, f, all) {
   if (a.kind === 'hen') return a;
   const o = { ...a.o }, talking = isTalk(a), ph = i * 2.1;
@@ -75,8 +75,8 @@ function act(a, i, f, all) {
   if (talking) {
     tilt += Math.sin(f * 0.21 + ph) * 3.5; bob = Math.abs(Math.sin(f * 0.21 + ph)) * 0.012;
     const beat = Math.max(0, Math.sin(f * 0.11 + ph));
-    if (arms.R[0] < 110) { arms.R[0] += beat * 22; arms.R[1] += beat * 30; } else arms.R[1] += Math.sin(f * 0.16 + ph) * 10;
-    if (!o.propL && arms.L[0] < 60) { arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20; }
+    const k = Math.max(0, Math.min(1, (125 - arms.R[0]) / 30)); arms.R[0] += beat * 22 * k; arms.R[1] += beat * 30 * k + Math.sin(f * 0.16 + ph) * 10 * (1 - k);
+    if (!o.propL) { const kl = Math.max(0, Math.min(1, (75 - arms.L[0]) / 30)); arms.L[0] += Math.max(0, Math.sin(f * 0.09 + ph + 2)) * 12 * kl; arms.L[1] += Math.max(0, Math.sin(f * 0.13 + ph)) * 20 * kl; }
   } else {
     const sp = all.findIndex((b) => b !== a && isTalk(b));
     if (sp >= 0) {
@@ -128,7 +128,7 @@ function renderState(st, f, target) {
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
   scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky;
   if (set.update) set.update(st.state || {}, f);
-  const c = st.cam; camera.position.set(...c.pos); if (st.shake) camera.position.add(new THREE.Vector3(Math.sin(f * 2.3) * st.shake * 0.05, Math.sin(f * 3.1 + 1) * st.shake * 0.04, 0)); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
+  const c = st.cam; camera.position.set(...c.pos); if (st.shake) { const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), amp = st.shake * Math.min(0.05, 0.012 * d); camera.position.add(new THREE.Vector3(Math.sin(f * 1.3) * amp, Math.sin(f * 1.7 + 1) * amp * 0.8, 0)); } camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
   sky.position.copy(camera.position); dust.position.set(c.look[0], -((f * 0.004) % 1) * 0.5, c.look[2]); dust.rotation.y = f * 0.0008;
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });

@@ -259,7 +259,7 @@ export function geneva() {
   G.update = (st, f) => {
     clock.set(Math.round(st.hours ?? 0), st.hours ?? 0);
     fineM.visible = !!st.fine; rackBulbs.forEach((b, i) => b.setLit(!(st.hours > 1000 && i === 4)));
-    const nc = Math.round((st.coins ?? 0) * 40); coins.children.forEach((c) => { c.visible = c.userData.i < nc; });
+    const nc = (st.coins ?? 0) * 40; coins.children.forEach((c) => { const k = nc - c.userData.i; c.visible = k > 0; if (c.userData.y0 === undefined) c.userData.y0 = c.position.y; c.position.y = c.userData.y0 + 0.35 * Math.pow(Math.max(0, 1 - k / 1.5), 2); });
   };
   return G;
 }

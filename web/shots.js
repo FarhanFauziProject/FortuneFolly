@@ -9,7 +9,7 @@ export function buildShots(C, fps) {
   const seg = (t, a, b) => clamp((t - a) / (b - a));
   const blink = (lf, seed) => ((lf + seed * 17) % (70 + seed * 7)) < 3;
   // syllable-like mouth: varying openness, short closures between words, pauses between phrases
-  const flap = (lf, on = true) => { if (!on) return 0; if (Math.sin(lf * 0.045) < -0.75) return 0; const v = Math.abs(Math.sin(lf * 0.62 + Math.sin(lf * 0.23) * 1.5)) * (0.55 + 0.45 * Math.sin(lf * 0.17 + 1)); return v < 0.12 ? 0 : 0.2 + v * 0.8; };
+  const flap = (lf, on = true) => { if (!on) return 0; if (Math.sin(lf * 0.045) < -0.75) return 0.001; const v = Math.abs(Math.sin(lf * 0.62 + Math.sin(lf * 0.23) * 1.5)) * (0.55 + 0.45 * Math.sin(lf * 0.17 + 1)); return v < 0.12 ? 0.001 : 0.2 + v * 0.8; };
   // handheld drift so no frame is ever locked off
   const hh = (lf, a = 0.012) => [Math.sin(lf * 0.031) * a, Math.sin(lf * 0.047 + 1) * a * 0.7, 0];
   // camera move: from -> to, eased fast-in then drift
@@ -106,7 +106,7 @@ export function buildShots(C, fps) {
     actors: [P({ ...SIEG, expr: t > 0.5 ? 'stern' : 'neutral', propR: C.bulbProp(true), arms: { R: [150, 20], L: [30, 60] }, look: 0, blink: blink(lf, 3) }, 0.6, -2.3)], dof: { focus: 3, cinf: 7 } });
   const kitchenDuo = (t, lf, eS, eR, talkS = false, extraR = {}) => [P({ ...SIEG, expr: eS, arms: { R: [40, 60], L: [30, 50] }, look: 0.5, talk: talkS ? flap(lf) : 0, blink: blink(lf, 3) }, 0.0, -2.1), P({ ...RUDI, expr: eR, arms: { R: [60, 50], L: [30, 40] }, look: -0.5, blink: blink(lf, 5), ...extraR }, 1.05, -2.0)];
   // Siegfried at the laptop: typing, then reacting to the order counter
-  const typist = (t, lf, mood = 'smug', eu = 0) => P({ ...SIEG, expr: mood, euro: eu, arms: { R: [45 + Math.abs(Math.sin(lf * 0.9)) * 8, 60], L: [45 + Math.abs(Math.sin(lf * 0.9 + 1.5)) * 8, 60] }, look: 0.5, blink: blink(lf, 3) }, 0.45, -2.1);
+  const typist = (t, lf, mood = 'smug', eu = 0) => P({ ...SIEG, expr: mood, euro: eu, arms: { R: [16 + Math.abs(Math.sin(lf * 0.9)) * 5, 38], L: [16 + Math.abs(Math.sin(lf * 0.9 + 1.5)) * 5, 38] }, look: 0.5, blink: blink(lf, 3) }, 0.45, -2.1);
   SH.ki1 = (t, lf) => { const d = kitchenDuo(t, lf, t > 0.6 ? 'grin' : 'smile', t > 0.6 ? 'grin' : 'doubt'); d[1] = { ...d[1], o: { ...d[1].o, arms: { R: [t > 0.35 && t < 0.6 ? lerp(40, 85, sm(seg(t, 0.35, 0.45))) : 40, 40], L: [30, 40] }, look: t < 0.6 ? -0.7 : -0.3 } }; d[0] = { ...d[0], o: { ...d[0].o, propR: t > 0.55 ? C.stickyProp('HEATBALL!') : null, arms: { R: [t > 0.55 ? lerp(40, 150, outE(seg(t, 0.55, 0.68))) : 40, 20], L: [30, 50] } } };
     return { set: 'kitchen', cutIn: true, cam: mv([-1.5, 1.9, 2.0], [-0.6, 1.7, 1.6], [0.2, 1.1, -1.4], [0.2, 1.1, -1.4], t, { lf, fov: 40 }), state: { relabel: t > 0.6 ? 1 : 0, orders: 0 }, actors: d, dof: { focus: 3, cinf: 5 } }; };
   SH.ki2 = (t, lf) => { const [i, u] = part(t, 4), st = { relabel: t > 0.45 ? 1 : 0 };
