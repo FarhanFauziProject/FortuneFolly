@@ -1,0 +1,379 @@
+{
+ "_info": "Suara per shot. 'at' = posisi di dalam shot (0..1). 'id#2' = kemunculan ke-2 shot itu. Bed = suasana yang diulang dari shot 'from' s/d akhir shot 'to'. SFX: BigSoundBank CC0 (assets/sfx/real/INDEX.json).",
+ "beds": [
+  {
+   "from": "co1",
+   "to": "co6",
+   "sfx": "amb-gudang",
+   "gain": 0.2
+  },
+  {
+   "from": "co7",
+   "to": "co7",
+   "sfx": "amb-pengadilan",
+   "gain": 0.13
+  },
+  {
+   "from": "co8",
+   "to": "co8",
+   "sfx": "amb-toko",
+   "gain": 0.15
+  },
+  {
+   "from": "ws1",
+   "to": "ws10",
+   "sfx": "amb-bengkel",
+   "gain": 0.12
+  },
+  {
+   "from": "ws1",
+   "to": "ws10",
+   "sfx": "jam-tik",
+   "gain": 0.1
+  },
+  {
+   "from": "ge1",
+   "to": "ge10",
+   "sfx": "jam-besar",
+   "gain": 0.16
+  },
+  {
+   "from": "ge1",
+   "to": "ge10",
+   "sfx": "amb-rumah",
+   "gain": 0.18
+  },
+  {
+   "from": "ws11",
+   "to": "ws11",
+   "sfx": "amb-bengkel",
+   "gain": 0.12
+  },
+  {
+   "from": "ki1",
+   "to": "ki10",
+   "sfx": "amb-rumah",
+   "gain": 0.3
+  },
+  {
+   "from": "ap1",
+   "to": "ap1#2",
+   "sfx": "angin",
+   "gain": 0.18
+  },
+  {
+   "from": "ap1",
+   "to": "ap1#2",
+   "sfx": "mesin-truk",
+   "gain": 0.1
+  },
+  {
+   "from": "ap2",
+   "to": "ap8",
+   "sfx": "amb-gudang",
+   "gain": 0.2
+  },
+  {
+   "from": "cr1",
+   "to": "cr9",
+   "sfx": "amb-pengadilan",
+   "gain": 0.13
+  },
+  {
+   "from": "ws12",
+   "to": "ws12",
+   "sfx": "amb-bengkel",
+   "gain": 0.12
+  },
+  {
+   "from": "st1",
+   "to": "st5",
+   "sfx": "amb-toko",
+   "gain": 0.15
+  },
+  {
+   "from": "ki11",
+   "to": "ki11",
+   "sfx": "amb-rumah",
+   "gain": 0.3
+  },
+  {
+   "from": "cr8#2",
+   "to": "cr8#2",
+   "sfx": "amb-pengadilan",
+   "gain": 0.13
+  },
+  {
+   "from": "en2",
+   "to": "en2",
+   "sfx": "jam-besar",
+   "gain": 0.14
+  },
+  {
+   "from": "en3",
+   "to": "en3",
+   "sfx": "amb-bengkel",
+   "gain": 0.12
+  },
+  {
+   "from": "en1",
+   "to": "en1",
+   "sfx": "amb-gudang",
+   "gain": 0.18
+  },
+  {
+   "from": "en4",
+   "to": "en6",
+   "sfx": "jangkrik",
+   "gain": 0.16
+  },
+  {
+   "from": "en4",
+   "to": "en6",
+   "sfx": "amb-malam",
+   "gain": 0.14
+  }
+ ],
+ "cues": [
+  {
+   "shot": "co1",
+   "at": 0.08,
+   "sfx": "kertas",
+   "gain": 0.45
+  },
+  {
+   "shot": "co3",
+   "at": 0.3,
+   "sfx": "saklar",
+   "gain": 0.45
+  },
+  {
+   "shot": "co7",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "shot": "co7",
+   "at": 0.6,
+   "sfx": "palu-hakim",
+   "gain": 0.55
+  },
+  {
+   "shot": "co8",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "shot": "co8",
+   "at": 0.38,
+   "sfx": "spidol",
+   "gain": 0.45
+  },
+  {
+   "shot": "ws1",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "ws3",
+   "at": 0.58,
+   "sfx": "pukul-keras",
+   "gain": 0.55
+  },
+  {
+   "shot": "ws4",
+   "at": 0.08,
+   "sfx": "kertas",
+   "gain": 0.4
+  },
+  {
+   "shot": "ws9",
+   "at": 0.3,
+   "sfx": "saklar",
+   "gain": 0.45
+  },
+  {
+   "shot": "ge1",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "ge7",
+   "at": 0.05,
+   "sfx": "kepingan",
+   "gain": 0.45
+  },
+  {
+   "shot": "ki1",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "ki1",
+   "at": 0.12,
+   "sfx": "ayam-jago",
+   "gain": 0.1
+  },
+  {
+   "shot": "ki2",
+   "at": 0.43,
+   "sfx": "spidol",
+   "gain": 0.45
+  },
+  {
+   "shot": "ki4",
+   "at": 0.1,
+   "sfx": "ayam",
+   "gain": 0.4
+  },
+  {
+   "shot": "ki6",
+   "at": 0.1,
+   "sfx": "keyboard",
+   "gain": 0.3
+  },
+  {
+   "shot": "ki8",
+   "at": 0.1,
+   "sfx": "keyboard",
+   "gain": 0.3
+  },
+  {
+   "shot": "ki8",
+   "at": 0.78,
+   "sfx": "ding",
+   "gain": 0.25
+  },
+  {
+   "shot": "ki9",
+   "at": 0.15,
+   "sfx": "kamera-jepret",
+   "gain": 0.5
+  },
+  {
+   "shot": "ki9",
+   "at": 0.45,
+   "sfx": "kamera-lama",
+   "gain": 0.4
+  },
+  {
+   "shot": "ki9",
+   "at": 0.72,
+   "sfx": "kamera-jepret",
+   "gain": 0.5
+  },
+  {
+   "shot": "ap1",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "ap2",
+   "at": 0.18,
+   "sfx": "kertas",
+   "gain": 0.45
+  },
+  {
+   "shot": "ap4",
+   "at": 0.4,
+   "sfx": "saklar-lampu",
+   "gain": 0.55
+  },
+  {
+   "shot": "cr1",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "cr2",
+   "at": 0.5,
+   "sfx": "saklar",
+   "gain": 0.4
+  },
+  {
+   "shot": "cr5",
+   "at": 0.7,
+   "sfx": "palu-hakim",
+   "gain": 0.55
+  },
+  {
+   "shot": "cr6",
+   "at": 0.65,
+   "sfx": "palu-hakim",
+   "gain": 0.55
+  },
+  {
+   "shot": "cr7",
+   "at": 0.68,
+   "sfx": "palu-hakim-3",
+   "gain": 0.32
+  },
+  {
+   "shot": "cr8",
+   "at": 0.12,
+   "sfx": "buzzer",
+   "gain": 0.15
+  },
+  {
+   "shot": "ws12",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.32
+  },
+  {
+   "shot": "st3",
+   "at": 0.53,
+   "sfx": "spidol",
+   "gain": 0.45
+  },
+  {
+   "shot": "st5",
+   "at": 0.3,
+   "sfx": "saklar",
+   "gain": 0.4
+  },
+  {
+   "shot": "ki11",
+   "at": 0.1,
+   "sfx": "keyboard",
+   "gain": 0.3
+  },
+  {
+   "shot": "ki11",
+   "at": 0.85,
+   "sfx": "ding",
+   "gain": 0.18
+  },
+  {
+   "shot": "cr8#2",
+   "at": 0.12,
+   "sfx": "buzzer",
+   "gain": 0.15
+  },
+  {
+   "shot": "en2",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "shot": "en2",
+   "at": 0.2,
+   "sfx": "kepingan",
+   "gain": 0.35
+  },
+  {
+   "shot": "en4",
+   "at": 0.0,
+   "sfx": "whoosh",
+   "gain": 0.25
+  }
+ ]
+}
