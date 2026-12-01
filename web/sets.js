@@ -53,13 +53,28 @@ export const M = {
 };
 export const T_ = T;
 
-// a light bulb prop (glass + socket), returns { g, setLit }
-export function bulb(parent, x, y, z, s = 1, lit = false) {
-  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); parent.add(g);
-  const glass = add(new THREE.SphereGeometry(0.06, 16, 12), lit ? M.bulbOn : M.bulbOff, 0, 0.09, 0, g); glass.scale.y = 1.2;
-  add(new THREE.CylinderGeometry(0.025, 0.025, 0.05, 12), M.socket, 0, 0.02, 0, g);
+// a light bulb prop: pear-shaped glass, filament on two support wires, threaded base, halo when lit.
+// opts.hang: hangs base-up from a cord; opts.tip: hand-blown pointed tip (the Livermore bulb)
+const bulbProfile = (tip) => { const p = [[0.0, 0.168], [0.022, 0.165], [0.042, 0.155], [0.056, 0.138], [0.062, 0.115], [0.058, 0.092], [0.046, 0.072], [0.032, 0.056], [0.026, 0.046]]; if (tip) p.unshift([0.0, 0.19], [0.006, 0.18], [0.012, 0.168]); return p.map(([x, y]) => new THREE.Vector2(x, y)).reverse(); };
+const glassOff = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#e9f4f8', transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide });
+const glassOn = new THREE.MeshBasicMaterial({ color: '#fff0b0', transparent: true, opacity: 0.88, depthWrite: false });
+const filOff = toon({ color: '#4a3a2e' }), filOn = glow('#fff9e0'), wire = toon({ color: '#9a9a92' }), brass = toon({ color: '#b9a46a' });
+const haloTex = ctex(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 63); r.addColorStop(0, 'rgba(255,236,170,.9)'); r.addColorStop(0.35, 'rgba(255,210,120,.35)'); r.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+const filCurve = new THREE.CatmullRomCurve3([[-0.016, 0.098], [-0.008, 0.108], [0, 0.098], [0.008, 0.108], [0.016, 0.098]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+const filGeo = new THREE.TubeGeometry(filCurve, 24, 0.0018, 5);
+export function bulb(parent, x, y, z, s = 1, lit = false, opts = {}) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); if (opts.hang) g.rotation.x = Math.PI; parent.add(g);
+  const glass = add(new THREE.LatheGeometry(bulbProfile(opts.tip), 28), lit ? glassOn : glassOff, 0, 0, 0, g, false);
+  for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.0012, 0.0012, 0.055, 4), wire, sx * 0.016, 0.073, 0, g, false);
+  add(new THREE.CylinderGeometry(0.005, 0.008, 0.03, 8), glassOff, 0, 0.055, 0, g, false);
+  const fil = add(filGeo, lit ? filOn : filOff, 0, 0, 0, g, false);
+  add(new THREE.CylinderGeometry(0.026, 0.024, 0.048, 16), brass, 0, 0.022, 0, g);
+  for (let i = 0; i < 3; i++) add(new THREE.TorusGeometry(0.025, 0.0035, 6, 16), brass, 0, 0.008 + i * 0.013, 0, g, false).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.012, 0.008, 0.008, 10), toon({ color: '#1d1f22' }), 0, -0.004, 0, g, false);
+  const halo = add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }), 0, 0.11, 0, g, false);
+  halo.userData.ndSkip = true; halo.renderOrder = 3; halo.onBeforeRender = (r, sc, cam) => { const pq = new THREE.Quaternion(); halo.parent.getWorldQuaternion(pq); halo.quaternion.copy(pq.invert().multiply(cam.quaternion)); };
   const light = new THREE.PointLight('#ffcf6a', 0, 3 * s, 2); light.position.y = 0.1; g.add(light);
-  g.setLit = (on, k = 1) => { glass.material = on ? M.bulbOn : M.bulbOff; light.intensity = on ? 2.5 * k : 0; };
+  g.setLit = (on, k = 1) => { glass.material = on ? glassOn : glassOff; fil.material = on ? filOn : filOff; halo.visible = on; halo.material.opacity = Math.min(1, 0.7 * k + 0.2); light.intensity = on ? 2.5 * k : 0; };
   g.setLit(lit); return g;
 }
 const room = (G, w, d, h, wallMat, floorMat, opts = {}) => {
@@ -275,7 +290,7 @@ export function kitchen() {
   const coop = new THREE.Group(); coop.position.set(2.7, 0, -2.6); G.add(coop);
   add(box(1.4, 0.06, 1.2), M.woodMid, 0, 0.03, 0, coop); add(box(1.4, 1.2, 0.06), M.woodMid, 0, 0.6, -0.6, coop); add(box(0.06, 1.2, 1.2), M.woodMid, 0.7, 0.6, 0, coop);
   add(box(1.2, 0.1, 1.0), M.straw, 0, 0.1, 0, coop);
-  const hb = bulb(coop, -0.1, 0.95, -0.1, 1.4, true); add(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 4), M.dark, -0.1, 1.38, -0.1, coop);
+  const hb = bulb(coop, -0.1, 1.13, -0.1, 1.4, true, { hang: true }); add(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 4), M.dark, -0.1, 1.38, -0.1, coop);
   const light = new THREE.DirectionalLight('#fff3e0', 1.5); light.position.set(1, 5, -8); light.castShadow = true; light.shadow.mapSize.set(2048, 2048); Object.assign(light.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 }); G.add(light);
   const fill = new THREE.PointLight('#ffe7c2', 6, 10, 1.6); fill.position.set(0, 2.7, 0); G.add(fill);
   G.userData = { look: { hemi: ['#fff1dc', '#6a5a4a', 1.1], fog: ['#4a3a30', 12, 30], sat: 1.1, gain: '#ffffff' }, relabel, site, hb };
@@ -361,8 +376,8 @@ export function firestation() {
   for (const [x, z] of [[-1.25, 2.2], [1.25, 2.2], [-1.25, -2.2], [1.25, -2.2]]) { const w = add(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 20), M.black, x, 0.5, z, fe); w.rotation.z = Math.PI / 2; }
   add(box(2.5, 0.25, 0.2), M.metal, 0, 0.75, 3.3, fe);
   // the centennial bulb: on a cord above the engine
-  add(new THREE.CylinderGeometry(0.006, 0.006, 1.1, 4), M.dark, 1.4, 4.45, -2.6, G);
-  const cb = bulb(G, 1.4, 3.7, -2.6, 1.3, true);
+  add(new THREE.CylinderGeometry(0.006, 0.006, 1.05, 4), M.dark, 1.4, 4.475, -2.6, G);
+  const cb = bulb(G, 1.4, 3.95, -2.6, 1.3, true, { hang: true, tip: true });
   const cbl = new THREE.PointLight('#ff9a3c', 5, 7, 1.6); cbl.position.set(1.4, 3.75, -2.6); G.add(cbl);
   // bay doors with night outside
   for (let i = 0; i < 2; i++) windowSky(G, -3 + i * 6, 2.0, -8.95, 3.6, 3.6, 0, '#0d1830', '#24365a', 'night');
