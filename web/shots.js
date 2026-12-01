@@ -104,8 +104,11 @@ export function buildShots(C, fps) {
   SH.ge10 = (t, lf) => ({ set: 'geneva', cam: mv([3.0, 2.2, -2.3], [3.2, 2.25, -2.6], [3.6, 2.0, -3.6], [3.6, 2.2, -3.6], t, { lf, fov: 30 }), state: { hours: 1000 }, dof: { focus: 1.6, cinf: 8 } });
 
   // ================= CH1 return / CH3 kitchen =================
-  SH.ws11 = (t, lf) => ({ set: 'workshop', cutIn: true, cam: mv([0.6, 1.65, 0.6], [0.6, 1.62, 0.9], [0.6, 1.55, -2.3], [0.6, 1.55, -2.3], t, { lf, fov: 30 }),
-    actors: [P({ ...SIEG, expr: t > 0.5 ? 'stern' : 'neutral', propR: C.bulbProp(true), arms: { R: [150, 20], L: [30, 60] }, look: 0, blink: blink(lf, 3) }, 0.6, -2.3)], dof: { focus: 3, cinf: 7 } });
+  SH.ws11 = (t, lf) => { const [i, u] = part(t, 4);
+    // "first the bulb was made to die early": the desk bulb flickers out
+    if (i === 2) return { set: 'workshop', cam: mv([1.5, 1.0, -0.6], [1.4, 0.97, -0.75], [1.25, 0.9, -1.25], [1.25, 0.9, -1.25], u, { lf, fov: 28 }), state: { bulbLit: u < 0.35 || (u < 0.7 && Math.floor(lf / 6) % 3 !== 0) }, dof: { focus: 0.55, cinf: 12 } };
+    return { set: 'workshop', cutIn: true, cam: mv([0.6, 1.65, 0.6], [0.6, 1.62, 0.9], [0.6, 1.55, -2.3], [0.6, 1.55, -2.3], t, { lf, fov: 30 }), state: { bulbLit: i < 2 },
+      actors: [P({ ...SIEG, expr: t > 0.5 ? 'stern' : 'neutral', propR: C.bulbProp(true), arms: { R: [150, 20], L: [30, 60] }, look: 0, blink: blink(lf, 3) }, 0.6, -2.3)], dof: { focus: 3, cinf: 7 } }; };
   const kitchenDuo = (t, lf, eS, eR, talkS = false, extraR = {}) => [P({ ...SIEG, expr: eS, arms: { R: [40, 60], L: [30, 50] }, look: 0.5, talk: talkS ? flap(lf) : 0, blink: blink(lf, 3) }, 0.0, -2.1), P({ ...RUDI, expr: eR, arms: { R: [60, 50], L: [30, 40] }, look: -0.5, blink: blink(lf, 5), ...extraR }, 1.05, -2.0)];
   // Siegfried at the laptop: typing, then reacting to the order counter
   const typist = (t, lf, mood = 'smug', eu = 0) => P({ ...SIEG, expr: mood, euro: eu, arms: { R: [16 + Math.abs(Math.sin(lf * 0.9)) * 5, 38], L: [16 + Math.abs(Math.sin(lf * 0.9 + 1.5)) * 5, 38] }, look: 0.5, blink: blink(lf, 3) }, 0.45, -2.1);
