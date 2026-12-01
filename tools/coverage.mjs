@@ -21,6 +21,8 @@ const heads = (st) => (st.actors || []).filter((a) => a.kind !== 'hen').map((a) 
 function seen(st) { const O = occ[st.set].filter(vis); let n = 0; for (const h of heads(st)) { const p = h.clone().project(cam); if (Math.abs(p.x) > 0.9 || Math.abs(p.y) > 0.9 || p.z > 1) continue; const dir = h.clone().sub(cam.position), d = dir.length(); rc.set(cam.position, dir.normalize()); rc.far = d - 0.15; const hit = rc.intersectObjects(O, false)[0]; if (!hit || hit.distance > d - 0.4) n++; } return n; }
 const CEIL = { warehouse: 10.2, workshop: 3.4, geneva: 4.0, kitchen: 2.8, court: 4.7, store: 3.8, firestation: 4.6 };
 const BAN = { ws4: ['close', 'high'] };
+// pieces that must show the laptop screen up close (the order counter is the joke)
+const FORCE = { ki8: { 1: 'close' }, ki11: { 1: 'close', 3: 'close' }, ki3: { 2: 'close' } };
 function ok(st) {
   const O = occ[st.set].filter(vis), L = new THREE.Vector3(...st.cam.look);
   if (cam.position.y < 0.15 || cam.position.y > CEIL[st.set]) return false;
@@ -42,6 +44,7 @@ for (const e of tl.shots) {
   const origClose = (() => { const st = SH[e.id](0.5, 1); place(st, 1); return heads(st).some((h) => h.distanceTo(cam.position) < 2.3); })();
   for (let i = 1; i < nseg; i++) {
     let pick = 'orig';
+    if (FORCE[key] && FORCE[key][i]) { plan.push(FORCE[key][i]); pieces++; cut++; continue; }
     for (let j = 0; j < 12; j++) {
       const fr = faces.map((_, q) => faces[(q + i + h) % faces.length]); const cand = [...(i % 2 ? fr : []), ...order.map((_, q) => order[(h + i * 2 + q) % order.length]), ...(i % 2 ? [] : fr), 'low']; if (j >= cand.length) break; const v = cand[j]; if (v === plan[i - 1] || (!v.startsWith('face') && plan.includes(v) && plan.length < 5) || (BAN[key] || []).includes(v)) continue;
       if (v.startsWith('face') && (plan.filter((x) => x.startsWith('face')).length >= 2 || origClose)) continue;
