@@ -33,6 +33,7 @@ export function extra(G, o, x, z, s = 1, { y = 0, kind = 'person', ry } = {}) {
   const m = new THREE.Mesh(exGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }));
   m.position.set(x, y, z); m.scale.setScalar(s); m.userData.ndSkip = true; m.userData.bill = ry === undefined; if (ry !== undefined) m.rotation.y = ry; G.add(m);
   if (!y) { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.9 * s, 0.5 * s), new THREE.MeshBasicMaterial({ map: blobT, transparent: true, depthWrite: false })); b.rotation.x = -Math.PI / 2; b.position.set(x, 0.012, z); b.userData.ndSkip = true; G.add(b); m.userData.blob = b; }
+  const ph = rnd() * 6; anim(G, (f) => { m.scale.y = s * (1 + 0.01 * Math.sin(f * 0.08 + ph)); });
   (G.userData.bill || (G.userData.bill = [])).push(m); return m;
 }
 const anim = (G, fn) => (G.userData.anims || (G.userData.anims = [])).push(fn);
@@ -317,7 +318,7 @@ function dressFirestation(G) {
 }
 
 export function dressAll(SETS) {
-  finishAll(SETS);
+  finishAll(SETS); sunShafts(SETS);
   dressWarehouse(SETS.warehouse); dressWorkshop(SETS.workshop); dressGeneva(SETS.geneva); dressKitchen(SETS.kitchen); dressCourt(SETS.court); dressStore(SETS.store); dressFirestation(SETS.firestation);
   for (const k in SETS) { const G = SETS[k], u0 = G.update, an = G.userData.anims || []; G.update = (st, f) => { if (u0) u0(st, f); for (const a of an) a(f || 0); }; }
 }
@@ -399,3 +400,24 @@ function finishFire(G) {
 }
 
 export function finishAll(SETS) { finishWarehouse(SETS.warehouse); finishWorkshop(SETS.workshop); finishKitchen(SETS.kitchen); finishCourt(SETS.court); finishStore(SETS.store); finishFire(SETS.firestation); }
+
+// ---------- sun shafts through windows ----------
+const shaftTex = ctex(16, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,236,190,1)'); g.addColorStop(1, 'rgba(255,236,190,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+function shaft(G, a, b, dir, op = 0.08, col = '#ffe2a8') {
+  const V = (p) => new THREE.Vector3(...p), A = V(a), B = V(b), d = V(dir).normalize(), k = (p) => p.clone().addScaledVector(d, p.y / -d.y);
+  const pos = [A, B, k(B), k(A)], g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos.flatMap((p) => p.toArray()), 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: shaftTex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  m.userData.ndSkip = true; m.renderOrder = 2; G.add(m);
+  anim(G, (f) => { m.material.opacity = op * (0.85 + 0.15 * Math.sin(f * 0.02 + a[2])); }); return m;
+}
+export function sunShafts(SETS) {
+  // workshop: window on the left wall (x -4.48, z -2.3..-0.1, y 1.2..2.6), sun from -x
+  for (const y of [2.6, 1.9]) shaft(SETS.workshop, [-4.45, y, -2.2], [-4.45, y, -0.2], [1, -0.62, 0.2], 0.07);
+  // geneva: three tall windows in the back wall, sun from behind
+  for (let i = 0; i < 3; i++) { const x = -2.5 + i * 2.5; for (const y of [3.4, 2.4]) shaft(SETS.geneva, [x - 0.75, y, -5.9], [x + 0.75, y, -5.9], [0.15, -0.55, 1], 0.06, '#ffd9a0'); }
+  // kitchen: window in the back wall
+  for (const y of [2.3, 1.7]) shaft(SETS.kitchen, [-0.05, y, -3.9], [1.65, y, -3.9], [0.1, -0.6, 1], 0.06);
+  // court: side light from the two windows
+  for (let i = 0; i < 2; i++) { const x = -3.5 + i * 7; shaft(SETS.court, [x - 0.65, 4.2, -6.9], [x + 0.65, 4.2, -6.9], [0.2, -0.7, 1], 0.05); }
+}

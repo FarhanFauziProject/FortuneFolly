@@ -106,7 +106,7 @@ function renderState(st, f, target) {
   cards.forEach((cd) => { cd.mesh.visible = cd.blob.visible = false; });
   (st.actors || []).forEach((a, i) => {
     const cd = cards[i] || (cards[i] = new Card());
-    cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
+    cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s * (1 + 0.009 * Math.sin(f * 0.085 + i * 1.7)), s); // idle breathing
     cd.mesh.position.set(a.x, a.y || 0, a.z); cd.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), 0);
     cd.blob.visible = !a.y; cd.blob.position.set(a.x, 0.015, a.z); cd.blob.scale.set(0.9 * s, 0.5 * s, 1);
   });
