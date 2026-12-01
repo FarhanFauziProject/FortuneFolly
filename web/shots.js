@@ -95,17 +95,17 @@ export function buildShots(C, fps) {
     actors: [P({ ...SIEG, expr: t > 0.5 ? 'stern' : 'neutral', propR: C.bulbProp(true), arms: { R: [150, 20], L: [30, 60] }, look: 0, blink: blink(lf, 3) }, 0.6, -2.3)], dof: { focus: 3, cinf: 7 } });
   const kitchenDuo = (t, lf, eS, eR, talkS = false, extraR = {}) => [P({ ...SIEG, expr: eS, arms: { R: [40, 60], L: [30, 50] }, look: 0.5, talk: talkS ? flap(lf) : 0, blink: blink(lf, 3) }, 0.0, -2.1), P({ ...RUDI, expr: eR, arms: { R: [60, 50], L: [30, 40] }, look: -0.5, blink: blink(lf, 5), ...extraR }, 1.05, -2.0)];
   // Siegfried at the laptop: typing, then reacting to the order counter
-  const typist = (t, lf, mood = 'smug', eu = 0) => P({ ...SIEG, expr: mood, euro: eu, arms: { R: [70 + Math.abs(Math.sin(lf * 0.9)) * 12, 70], L: [70 + Math.abs(Math.sin(lf * 0.9 + 1.5)) * 12, 70] }, look: 0.4, blink: blink(lf, 3) }, 0.6, -2.05);
+  const typist = (t, lf, mood = 'smug', eu = 0) => P({ ...SIEG, expr: mood, euro: eu, arms: { R: [45 + Math.abs(Math.sin(lf * 0.9)) * 8, 60], L: [45 + Math.abs(Math.sin(lf * 0.9 + 1.5)) * 8, 60] }, look: 0.5, blink: blink(lf, 3) }, 0.45, -2.1);
   SH.ki1 = (t, lf) => { const d = kitchenDuo(t, lf, t > 0.6 ? 'grin' : 'smile', t > 0.6 ? 'grin' : 'doubt'); d[1] = { ...d[1], o: { ...d[1].o, arms: { R: [t > 0.35 && t < 0.6 ? lerp(40, 85, sm(seg(t, 0.35, 0.45))) : 40, 40], L: [30, 40] }, look: t < 0.6 ? -0.7 : -0.3 } }; d[0] = { ...d[0], o: { ...d[0].o, propR: t > 0.55 ? C.stickyProp('HEATBALL!') : null, arms: { R: [t > 0.55 ? lerp(40, 150, outE(seg(t, 0.55, 0.68))) : 40, 20], L: [30, 50] } } };
     return { set: 'kitchen', cutIn: true, cam: mv([-1.5, 1.9, 2.0], [-0.6, 1.7, 1.6], [0.2, 1.1, -1.4], [0.2, 1.1, -1.4], t, { lf, fov: 40 }), state: { relabel: t > 0.6 ? 1 : 0, orders: 0 }, actors: d, dof: { focus: 3, cinf: 5 } }; };
   SH.ki2 = (t, lf) => ({ set: 'kitchen', cam: mv([0.25, 1.15, -0.2], [0.2, 1.08, -0.4], [0.2, 0.98, -1.0], [0.2, 0.98, -1.0], t, { lf, fov: 30 }), state: { relabel: t > 0.45 ? 1 : 0 }, dof: { focus: 0.6, cinf: 10 } });
-  SH.ki3 = (t, lf) => ({ set: 'kitchen', cam: mv([0.85, 1.05, -0.65], [0.75, 1.0, -0.85], [0.55, 0.95, -1.4], [0.55, 0.95, -1.4], t, { lf, fov: 30 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smug')], dof: { focus: 0.6, cinf: 9 } });
+  SH.ki3 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smug')], dof: { focus: 0.6, cinf: 9 } });
   SH.ki4 = (t, lf) => ({ set: 'kitchen', cam: mv([2.1, 0.8, -0.6], [2.2, 0.75, -1.0], [2.6, 0.55, -2.5], [2.6, 0.6, -2.5], t, { lf, fov: 34 }), actors: [hen(2.55, -2.35, 0.36, t > 0.4, lf)], dof: { focus: 1.6, cinf: 8 } });
   SH.ki5 = (t, lf) => ({ set: 'kitchen', cam: mv([0.6, 1.45, 0.9], [0.4, 1.5, 0.7], [0.2, 1.3, -1.8], [0.2, 1.3, -1.8], t, { lf, fov: 34 }), state: { relabel: 1 }, actors: kitchenDuo(t, lf, 'smug', 'smile', true), dof: { focus: 2.8, cinf: 6 } });
-  SH.ki6 = (t, lf) => ({ set: 'kitchen', cam: mv([0.85, 1.05, -0.65], [0.7, 1.02, -0.8], [0.55, 0.95, -1.4], [0.55, 0.95, -1.4], t, { lf, fov: 28 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smile')], dof: { focus: 0.6, cinf: 10 } });
+  SH.ki6 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: 0 }, actors: [typist(t, lf, 'smile')], dof: { focus: 0.6, cinf: 10 } });
   SH.ki7 = (t, lf) => ({ set: 'kitchen', cam: mv([0.0, 1.7, 1.2], [0.0, 1.66, 0.8], [0.0, 1.55, -2.1], [0.0, 1.55, -2.1], t, { lf, fov: 30, r0: 1, r1: -1 }), state: { relabel: 1 },
     actors: [P({ ...SIEG, expr: 'smile', propR: C.bulbProp(true), arms: t > 0.35 ? { R: [150, 20], L: [lerp(30, 140, sm(seg(t, 0.35, 0.5))), 60] } : { R: [150, 20], L: [30, 50] }, headTilt: t > 0.35 ? 8 : 0, look: 0, talk: flap(lf), blink: blink(lf, 3) }, 0.0, -2.1)], dof: { focus: 3, cinf: 7 } });
-  SH.ki8 = (t, lf) => ({ set: 'kitchen', cam: mv([0.85, 1.05, -0.65], [0.75, 1.0, -0.8], [0.55, 0.95, -1.4], [0.55, 0.95, -1.4], t, { lf, fov: 30 }), state: { relabel: 1, orders: lerp(0, 4000, sm(seg(t, 0.05, 0.75))), sold: t > 0.78 }, actors: [t < 0.4 ? typist(t, lf, 'smile') : { ...typist(t, lf, t < 0.75 ? 'shock' : 'grin', t > 0.75 ? 0.8 : 0), bob: t > 0.4 && t < 0.45 ? 0.06 : 0 }], dof: { focus: 0.6, cinf: 9 } });
+  SH.ki8 = (t, lf) => ({ set: 'kitchen', cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: lerp(0, 4000, sm(seg(t, 0.05, 0.75))), sold: t > 0.78 }, actors: [t < 0.4 ? typist(t, lf, 'smile') : { ...typist(t, lf, t < 0.75 ? 'shock' : 'grin', t > 0.75 ? 0.8 : 0), bob: t > 0.4 && t < 0.45 ? 0.06 : 0 }], dof: { focus: 0.6, cinf: 9 } });
   SH.ki9 = (t, lf) => { const d = kitchenDuo(t, lf, 'shock', 'grin'); d[1] = { ...d[1], o: { ...d[1].o, arms: { R: [150 + Math.sin(lf * 0.5) * 20, 20], L: [30, 40] } } };
     return { set: 'kitchen', cam: mv([-1.4, 1.8, 2.2], [-1.0, 1.75, 1.8], [0.2, 1.2, -1.6], [0.2, 1.2, -1.6], t, { lf, fov: 40 }), state: { relabel: 1, orders: 4000 + 40000 * sm(t), sold: true },
     actors: [...d, P({ ...REP, expr: 'smile', propR: C.micProp, arms: { R: [95, 30], L: [8, 6] }, look: -0.7, talk: flap(lf), blink: blink(lf, 6) }, 1.4, -0.9), P({ ...CAMM, expr: 'neutral', propR: C.tvCamProp, arms: { R: [160, 20], L: [140, 30] }, look: 0.6, blink: blink(lf, 7) }, -1.3, -2.0)], dof: { focus: 3.4, cinf: 4 } }; };
@@ -155,7 +155,7 @@ export function buildShots(C, fps) {
   SH.st4 = (t, lf) => ({ set: 'store', cam: mv([0, 1.35, -0.3], [0, 1.25, -0.55], [0, 1.15, -1.2], [0, 1.12, -1.2], t, { lf, fov: 30 }), state: { relabel: 1 }, dof: { focus: 0.7, cinf: 9 } });
   SH.st5 = (t, lf) => ({ set: 'store', cam: mv([0, 1.62, 1.4], [0, 1.62, 1.0], [0, 1.5, -1.95], [0, 1.5, -1.95], t, { lf, fov: 34 }), state: { relabel: 1 },
     actors: [P({ ...OFF, expr: 'doubt', propL: C.clipboardProp, arms: { L: [30, 60], R: [8, 6] }, look: 0.5, talk: flap(lf, t < 0.45), blink: blink(lf, 1) }, -0.7, -1.95), P({ ...SIEG, expr: 'smug', propR: C.bulbProp(true), arms: { R: [150, 20], L: [8, 6] }, look: -0.5, talk: flap(lf, t > 0.5), blink: blink(lf, 3) }, 0.7, -1.95)], dof: { focus: 3.3, cinf: 6 } });
-  SH.ki11 = (t, lf) => ({ set: 'kitchen', cutIn: true, cam: mv([0.85, 1.05, -0.65], [0.7, 1.0, -0.85], [0.55, 0.95, -1.4], [0.55, 0.95, -1.4], t, { lf, fov: 30 }), state: { relabel: 1, orders: lerp(0, 10000, sm(seg(t, 0.1, 0.8))) }, actors: [typist(t, lf, t > 0.75 ? 'grin' : 'smug', t > 0.75 ? 0.9 : 0)], dof: { focus: 0.6, cinf: 9 } });
+  SH.ki11 = (t, lf) => ({ set: 'kitchen', cutIn: true, cam: mv([1.05, 1.5, -0.1], [0.95, 1.46, -0.35], [0.5, 1.28, -1.6], [0.5, 1.3, -1.6], t, { lf, fov: 42 }), state: { relabel: 1, orders: lerp(0, 10000, sm(seg(t, 0.1, 0.8))) }, actors: [typist(t, lf, t > 0.75 ? 'grin' : 'smug', t > 0.75 ? 0.9 : 0)], dof: { focus: 0.6, cinf: 9 } });
   SH.st7 = (t, lf) => ({ set: 'store', cam: mv([0.4, 1.25, 0.9], [0.3, 1.3, 0.35], [0.25, 1.5, -2.1], [0.3, 1.55, -2.1], t, { lf, fov: 40, r0: -3, r1: -1 }), state: { relabel: 1 },
     actors: [P({ ...SIEG, expr: t < 0.5 ? 'smug' : 'grin', propR: C.bulbProp(true), arms: { R: [lerp(60, 160, sm(seg(t, 0.1, 0.35))), 10], L: [30, 50] }, look: 0.4, talk: 0, blink: blink(lf, 3), euro: t > 0.6 ? 0.6 : 0 }, -0.6, -1.95), P({ ...RUDI, expr: 'grin', arms: { R: [40, 60], L: [8, 6] }, look: -0.6, blink: blink(lf, 5) }, 1.25, -2.45)], dof: { focus: 2.6, cinf: 6 } });
   SH.st6 = (t, lf) => ({ set: 'store', cam: mv([0, 1.9, 2.6], [0, 1.7, 1.8], [0, 1.4, -1.9], [0, 1.45, -1.9], t, { lf, fov: 40 }), state: { relabel: 1 },
@@ -189,8 +189,8 @@ export function buildShots(C, fps) {
   fx('ge4', (s, t) => { [0, 1, 3, 4].forEach((i) => A(s, i, { shockLines: Math.min(1, t * 3), expr: 'shock' })); });
   fx('ge5', (s, t) => { if (t > 0.55) s.caption = cap(t, 0.55, 0.98, '1,000 h MAX', { bg: '#c42b22', col: '#ffffff', top: true }); });
   fx('ge8', (s, t) => { s.caption = cap(t, 0.05, 0.75, 'FINED IN CHF', { sub: 'LONGER LIFE = BIGGER FINE', top: true }); });
-  fx('ki3', (s, t) => { s.caption = cap(t, 0.2, 0.9, '€1.69', { sub: 'PER "HEATER"', top: true }); });
-  fx('ki8', (s, t) => { if (t > 0.6) s.caption = cap(t, 0.6, 1.0, 'SOLD OUT', { bg: '#c42b22', col: '#ffffff', top: true }); });
+  fx('ki3', (s, t) => { s.caption = cap(t, 0.2, 0.9, '€1.69', { sub: 'PER "HEATER"' }); });
+  fx('ki8', (s, t) => { if (t > 0.6) s.caption = cap(t, 0.6, 1.0, 'SOLD OUT', { bg: '#c42b22', col: '#ffffff' }); });
   fx('ki7', (s, t) => { A(s, 0, { euro: 0.5 + 0.5 * Math.abs(Math.sin(t * 12)) }); });
   fx('ap2', (s, t) => { A(s, 0, { mark: '?', markK: Math.min(1, t / 0.1) }); });
   fx('ap3', (s, t) => { if (t > 0.55) A(s, 1, { mark: '?', markK: Math.min(1, (t - 0.55) / 0.08) }); if (t > 0.6) A(s, 0, { sweat: 0.2 + (t - 0.6) * 2 }); });
@@ -202,7 +202,7 @@ export function buildShots(C, fps) {
   fx('cr7', (s, t) => { s.shake = hit(t, 0.68) * 1.3; s.caption = cap(t, 0.1, 0.6, 'ROUND 3', { sub: 'AACHEN · JUNE 2012', top: true }); });
   fx('cr9', (s, t) => { s.caption = cap(t, 0.35, 0.98, '"A SUCCESS."', { top: true }); });
   fx('st5', (s, t) => { if (t < 0.5) A(s, 0, { mark: '?', markK: Math.min(1, t / 0.08) }); });
-  fx('ki11', (s, t) => { if (t > 0.76) s.caption = cap(t, 0.76, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff', top: true }); });
+  fx('ki11', (s, t) => { if (t > 0.76) s.caption = cap(t, 0.76, 1.0, 'SOLD', { bg: '#c42b22', col: '#ffffff' }); });
   fx('en4', (s, t) => { s.caption = cap(t, 0.3, 0.95, 'LIVERMORE, CALIFORNIA', { sub: 'GLOWING SINCE 1901', size: 84, top: true }); });
   fx('en5', (s, t) => { s.caption = cap(t, 0.2, 0.95, '1,500,000+ HOURS', { size: 100 }); });
   // ---------- camera director: snap/crash zoom (punch-in) on punchlines ----------

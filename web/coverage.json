@@ -111,14 +111,14 @@
  ],
  "ki6": [
   "orig",
-  "wide",
-  "orbitR"
+  "orbitL",
+  "wide"
  ],
  "ki3": [
   "orig",
   "wide",
   "high",
-  "orbitR"
+  "orbitL"
  ],
  "ki7": [
   "orig",
@@ -230,7 +230,7 @@
  "ki11": [
   "orig",
   "high",
-  "wide",
+  "orbitL",
   "orbitR"
  ],
  "st7": [
