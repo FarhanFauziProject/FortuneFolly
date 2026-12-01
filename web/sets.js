@@ -247,7 +247,7 @@ export function kitchen() {
   add(box(3, 0.9, 0.6), M.woodLight, -1.8, 0.45, -3.6, G); add(box(3, 1.0, 0.4), M.woodLight, -1.8, 2.2, -3.75, G);
   table(G, 0, -1.2, 1.8, 1.0, 0.76, M.woodLight, M.woodMid); chair(G, -0.5, -0.4, Math.PI); chair(G, 0.5, -2.0, 0);
   // stack of boxes on table + one being relabeled
-  for (let i = 0; i < 3; i++) add(box(0.36, 0.25, 0.25), M.box, -0.55, 0.92 + i * 0.26, -1.4, G);
+  for (let i = 0; i < 3; i++) add(box(0.36, 0.25, 0.25), M.box, -0.72, 0.92 + i * 0.26, -1.55, G);
   const relabel = liveTex(512, 256, (g, w, h, k) => { g.fillStyle = '#c99a5e'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a1c14'; g.font = 'bold 120px Arial Black, Arial'; g.textAlign = 'center'; if (k < 0.5) g.fillText('LAMP', w / 2, 170); else { g.fillStyle = '#c0281f'; fitText(g, 'HEATBALL', w / 2, 170, w - 40); } });
   relabel.set('LAMP', 0);
   const rb = add(box(0.4, 0.26, 0.28), [M.boxTop, M.boxTop, M.boxTop, M.boxTop, new THREE.MeshToonMaterial({ gradientMap: grad, map: relabel }), M.boxTop], 0.2, 0.92, -1.0, G); rb.rotation.y = -0.3;
