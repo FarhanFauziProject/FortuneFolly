@@ -207,7 +207,7 @@ export function flat() {
     g.fillStyle = '#c42b22'; g.fillRect(w - 78, 12, 62, 72); g.strokeStyle = '#f4f1e8'; g.setLineDash([4, 4]); g.lineWidth = 3; g.strokeRect(w - 74, 16, 54, 64); g.setLineDash([]); g.fillStyle = '#fff'; g.font = 'bold 22px Georgia'; g.textAlign = 'center'; g.fillText('32¢', w - 47, 56);
     g.strokeStyle = 'rgba(60,60,70,.55)'; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w - 150, 22 + i * 12); g.bezierCurveTo(w - 130, 14 + i * 12, w - 110, 30 + i * 12, w - 90, 22 + i * 12); g.stroke(); }
     g.fillStyle = '#1f2a8a'; g.font = 'italic bold 34px Georgia'; g.fillText('PEPSI STUFF', w / 2 + 20, 140); g.font = 'italic 24px Georgia'; g.fillText('Order Department', w / 2 + 20, 176); }) }), 0, 0.0045, 0, env, -Math.PI / 2, 0, 0, false);
-  const pen = grp(desk, 0.05, 0.006, 0.2); R(cyl(0.004, 0.004, 0.13, 8), col('#1f3d7a'), 0, 0, 0, pen, 0, 0, Math.PI / 2);
+  const pen = grp(desk, -0.1, 0.006, 0.2); R(cyl(0.004, 0.004, 0.13, 8), col('#1f3d7a'), 0, 0, 0, pen, 0, 0, Math.PI / 2);
   const envStamps = ctex(512, 230, (g, w, h) => { g.fillStyle = '#efe6cf'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f2a8a'; g.font = 'italic bold 30px Georgia'; g.textAlign = 'center'; g.fillText('PEPSI STUFF', w * 0.36, 160); const cs = ['#c42b22', '#2f5fa8', '#3d6b4a', '#e0b020']; for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { if (r > 0 && c < 4) continue; const x = 216 + c * 42 - (r > 0 ? 0 : 0), y = 8 + r * 50; g.fillStyle = cs[(r + c) % 4]; g.fillRect(x, y, 36, 44); g.strokeStyle = '#f4f1e8'; g.lineWidth = 3; g.strokeRect(x + 3, y + 3, 30, 38); } });
   const envTop = env.children[1], envTop0 = envTop.material.map;
   // documents that take the order form's place on the desk (letters, coupons, contract, case file)
@@ -241,7 +241,7 @@ export function flat() {
   const fcP = R(new THREE.PlaneGeometry(0.9, 1.2), toon({ map: fcT }), 0, 1.25, 0.04, fc, 0, 0, 0, false); add(box(0.98, 0.06, 0.08), col('#2b2f33'), 0, 1.86, 0.03, fc);
   // wall calendar (time jumps)
   const calT = liveTex(256, 300, (g, w, h, m) => { g.fillStyle = '#fbfaf4'; g.fillRect(0, 0, w, h); g.fillStyle = '#c42b22'; g.fillRect(0, 0, w, 80); g.fillStyle = '#fff'; g.font = 'bold 40px Arial Black, Arial'; g.textAlign = 'center'; g.fillText(m, w / 2, 56); g.fillStyle = '#6a6a6a'; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.fillRect(14 + c * 34, 100 + r * 38, 26, 28); });
-  calT.set('MAR 1996', 'MAR 1996'); const calM = plane(0.42, 0.5, toon({ map: calT }), 0.95, 1.95, -3.47, G);
+  calT.set('MAR 1996', 'MAR 1996'); const calM = plane(0.42, 0.5, toon({ map: calT }), -0.3, 1.75, -3.47, G);
   // CRT TV on a stand (front right), screen is live (static / the ad / a channel)
   const tvG = grp(G, 2.9, 0, -0.4, -Math.PI / 2); add(rbox(0.8, 0.5, 0.5, 0.03), col('#5a3a24'), 0, 0.25, 0, tvG); add(rbox(0.62, 0.48, 0.5, 0.05), col('#2b2f35'), 0, 0.74, 0, tvG); add(rbox(0.5, 0.08, 0.32, 0.02), col('#1d1f22'), 0, 0.55, 0.05, tvG);
   const tv = liveTex(320, 240, (g, w, h, mode, k) => {

@@ -35,8 +35,10 @@ export function partTwo(C, SH) {
   const SEAT_J = [0.5, -0.75], SEAT_F = [0.5, 0.15];
   const sit = (o, xz, yaw = 90, more = {}) => ({ o: { crouch: 50, ...o }, x: xz[0], z: xz[1], yaw, ...more });
   const couchWide = (t, lf) => mvA([2.3, 1.22, -0.15], [2.22, 1.21, -0.2], [0.5, 1.12, -0.3], [0.5, 1.12, -0.3], t, { lf, fov: 40 });
-  const johnCU = (t, lf) => mvA([1.55, 1.27, -1.0], [1.47, 1.27, -0.96], [0.5, 1.3, -0.75], [0.5, 1.3, -0.75], t, { lf, fov: 30, v: 0.1 });
-  const friendCU = (t, lf) => mvA([1.55, 1.27, 0.42], [1.47, 1.27, 0.38], [0.5, 1.3, 0.15], [0.5, 1.3, 0.15], t, { lf, fov: 30, v: 0.1 });
+  const johnCU = (t, lf, fov = 36) => mvA([2.05, 1.22, -1.05], [1.97, 1.22, -1.0], [0.5, 1.2, -0.75], [0.5, 1.2, -0.75], t, { lf, fov });
+  const friendCU = (t, lf) => mvA([2.05, 1.22, 0.5], [1.97, 1.22, 0.45], [0.5, 1.2, 0.15], [0.5, 1.2, 0.15], t, { lf, fov: 36 });
+  const jdCU = (t, lf, u = 0, fov = 34) => mvA([0.3, 1.35, -0.75], [0.25, 1.35, -0.87], [-0.3, 1.3, -2.25], [-0.3, 1.3, -2.25], t, { lf, fov, u });
+  const toddCU = (t, lf) => mvA([0.1, 1.38, -0.2], [0.15, 1.38, -0.35], [0.55, 1.3, -1.45], [0.55, 1.3, -1.45], t, { lf, fov: 38 });
   const atDesk = (t, lf, u = 0.22) => mvA([0.55, 1.32, -0.15], [0.42, 1.31, -0.45], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 36, u, v: 0.28 });
   const JD = [-0.3, -2.25];
   const ins = { // desk inserts
@@ -57,7 +59,7 @@ export function partTwo(C, SH) {
   const PAD = [2.523, 1.25, -2.42];
   const fcCU = (t, lf, dy = 0) => mvA([1.3, 1.3 + dy, -1.1], [1.36, 1.3 + dy, -1.18], [PAD[0], PAD[1] + dy, PAD[2]], [PAD[0], PAD[1] + dy, PAD[2]], t, { lf, fov: 34 });
   const FC = (chart, n = 9, o = {}) => (t, lf) => ({ set: 'flat', state: deskSt({ chart, chartN: typeof n === 'function' ? n(t) : n }), cam: fcCU(t, lf, o.dy || 0), dof: { cinf: 2 }, caption: o.caption ? o.caption(t) : undefined });
-  const calCU = (t, lf) => mv([0.95, 1.86, -2.55], [0.95, 1.9, -2.72], [0.95, 1.95, -3.47], [0.95, 1.95, -3.47], t, { lf, fov: 30 });
+  const calCU = (t, lf) => mv([-0.2, 1.7, -2.05], [-0.25, 1.72, -2.25], [-0.3, 1.75, -3.47], [-0.3, 1.75, -3.47], t, { lf, fov: 30 });
   const presenter = (o = {}) => ({ o: { ...J, expr: 'smile', arms: { R: R.point(1, 15) }, ...o }, x: 1.72, z: -2.62, yaw: 30 });
   const toddWatch = (o = {}) => ({ o: { ...T, expr: 'doubt', arms: { L: R.cross(-1), R: R.cross(1) }, ...o }, x: 0.55, z: -1.45, yaw: 116 });
   const chartWide = (t, lf) => mvA([-0.35, 1.5, 0.55], [-0.2, 1.5, 0.3], [1.9, 1.2, -2.3], [1.9, 1.2, -2.3], t, { lf, fov: 40 });
@@ -93,7 +95,7 @@ export function partTwo(C, SH) {
     sign: (t, lf) => mvA([-1.2, 1.45, 1.0], [-1.35, 1.45, 0.7], [-3.4, 1.35, -2.2], [-3.4, 1.35, -2.2], t, { lf, fov: 38, u: 0.15 }),
   };
   const lawnWide = (t, lf) => mvA([9.5, 2.2, 13], [8.8, 2.1, 12.2], [1.0, 1.6, -3.0], [1.0, 1.6, -3.0], t, { lf, fov: 42 });
-  const briefCU = (t, lf) => mvA([0.35, 1.32, 0.6], [0.32, 1.32, 0.35], [0, 1.39, -2.75], [0, 1.39, -2.75], t, { lf, fov: 32, v: 0.1 });
+  const briefCU = (t, lf) => mvA([0.35, 1.32, 0.6], [0.32, 1.32, 0.35], [0, 1.3, -2.75], [0, 1.3, -2.75], t, { lf, fov: 24 });
   const officer = (o = {}) => ({ o: { ...CAST.officer, expr: 'stern', ...o }, x: 0, z: -2.75, yaw: 0, lookCam: 0.3 });
   const ROWS = [0, 1, 2, 3, 4].map((r) => ({ y: r * 0.32, z: -3.2 + r * 1.25 + 0.05 }));
   const students = (expr = 'neutral', facing = 180, k0 = 0) => ROWS.slice(0, 4).flatMap((r, i) => [-3.4, -0.9, 1.6, 3.9].slice(0, i % 2 ? 3 : 4).map((x, j) => ({ o: { ...studs[(i * 3 + j + k0) % studs.length], expr, crouch: 50, arms: { R: R.type(1, i + j), L: R.type(-1, i * 2 + j) } }, x: x + (i % 2) * 0.6, z: r.z, y: r.y, yaw: facing, audit: false }))).slice(0, 12);
@@ -102,7 +104,7 @@ export function partTwo(C, SH) {
   SH.c201 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: johnCU(t, lf), caption: cap('JOHN LEONARD, 21', t, { size: 70, x: 0.68 }), actors: [sit({ ...J, expr: 'neutral' }, SEAT_J), sit({ ...F, expr: 'laugh', nod: 6 * Math.sin(lf * 0.6) }, SEAT_F, 92)], dof: { cinf: 3 } });
   SH.c202 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: atDesk(t, lf), caption: cap('BUSINESS STUDENT', t, { size: 70, x: 0.32 }), actors: [{ o: { ...J, expr: 'thinking', gaze: [0, 0.7], arms: { R: R.read(1, C.paper('BUSINESS', 130, 100, '#2a3a2a')), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 20 }], dof: { cinf: 3 } });
   SH.c203 = (t, lf) => ({ set: 'mountain', cam: mtn.walk(t, lf), caption: cap('CLIMBING GUIDE', t, { size: 70, x: 0.7 }), actors: [walker(CAST.john_climb, t, [-1.5, -3.5], [-0.2, -3.7]), walker(CAST.climber, t, [-3.0, -4.4], [-1.7, -4.6])], dof: { cinf: 1 } });
-  SH.c204 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: mvA([1.5, 1.27, -0.88], [1.42, 1.27, -0.84], [0.5, 1.32, -0.75], [0.5, 1.32, -0.75], t, { lf, fov: 24, v: 0.05 }), actors: [sit({ ...J, expr: 'deadpan' }, SEAT_J), sit({ ...F, expr: 'laugh', nod: 6 * Math.sin(lf * 0.6) }, SEAT_F, 92)], dof: { cinf: 4 } });
+  SH.c204 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: johnCU(t, lf, 28), actors: [sit({ ...J, expr: 'deadpan' }, SEAT_J), sit({ ...F, expr: 'laugh', nod: 6 * Math.sin(lf * 0.6) }, SEAT_F, 92)], dof: { cinf: 4 } });
   SH.c205 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: couchWide(t, lf), actors: [sit({ ...J, expr: 'thinking' }, SEAT_J, 75), sit({ ...F, expr: 'smile', arms: { R: R.hold(1, CAN) } }, SEAT_F, 105)], dof: { cinf: 2 } });
   SH.c206 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: friendCU(t, lf), actors: [sit({ ...F, expr: 'grin', arms: { R: R.holdUp(1, CAN) } }, SEAT_F, 70), sit({ ...J, expr: 'thinking' }, SEAT_J)], dof: { cinf: 3 } });
   SH.c207 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: mv([2.2, 0.75, 0.35], [2.15, 0.72, 0.25], [1.7, 0.47, -0.42], [1.7, 0.47, -0.42], t, { lf, fov: 30 }), dof: { cinf: 3 } });
@@ -114,14 +116,14 @@ export function partTwo(C, SH) {
   SH.c213 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'ad' }), cam: johnCU(t, lf), actors: [sit({ ...J, expr: 'doubt', arms: { R: AK(t, 1, [[0.05, R.holdUp(1, CAN)], [0.6, R.rest(), ease.io]]) } }, SEAT_J)], dof: { cinf: 3 } });
   SH.c214 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: atDesk(t, lf, 0.15), actors: [{ o: { ...J, expr: 'thinking', arms: { R: AK(t, 1, [[0.1, R.rest()], [0.55, R.read(1, CATALOG), ease.io]]), L: AK(t, -1, [[0.2, R.rest()], [0.6, R.read(-1), ease.io]]) }, busy: true }, x: JD[0], z: JD[1], yaw: 20 }], dof: { cinf: 3 } });
   SH.c215 = D('fine', {}, {});
-  SH.c216 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.1, 1.45, -0.9], [0.05, 1.45, -1.05], [-0.3, 1.5, -2.25], [-0.3, 1.5, -2.25], t, { lf, fov: 40, u: 0.25, v: 0.05 }), actors: [{ o: { ...J, expr: 'thinking', gaze: [0, 0.7], arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 25 }], dof: { cinf: 2 } });
+  SH.c216 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, 0.3, 40), actors: [{ o: { ...J, expr: 'thinking', gaze: [0, 0.7], arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 25 }], dof: { cinf: 2 } });
   SH.c217 = D('form', {}, {});
   SH.c218 = D('fine', { hl: 2 }, {});
   SH.c219 = D('labels', {}, (t) => ({ caption: cap('15 REAL POINTS', t) }));
-  SH.c220 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.15, 1.42, -1.25], [0.1, 1.42, -1.35], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 30, u: 0.1, v: 0.1 }), actors: [{ o: { ...J, expr: t < 0.4 ? 'thinking' : 'shock', arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 25 }], dof: { cinf: 3 } });
+  SH.c220 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, 0.1), actors: [{ o: { ...J, expr: t < 0.4 ? 'thinking' : 'shock', arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 25 }], dof: { cinf: 3 } });
   SH.c221 = D('fine', { hl: 2 }, {});
   SH.c222 = D('fine', { hl: 2 }, (t) => ({ caption: cap('10¢ A POINT', t, { size: 96 }) }));
-  SH.c223 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.0, 1.42, -1.45], [-0.03, 1.42, -1.52], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 28, v: 0.08 }), actors: [{ o: { ...J, expr: 'grin', arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 4 } });
+  SH.c223 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, 0, 30), actors: [{ o: { ...J, expr: 'grin', arms: { R: R.read(1, CATALOG), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 4 } });
   SH.c224 = D('calc', {}, (t) => ({ state: deskSt({ calc: t < 0.5 ? '7000000' : 'x 0.10' }) }));
   SH.c225 = D('calc', { calc: '700000.' }, (t) => ({ caption: cap('$700,000', t, { size: 110, bg: '#c9f0c9' }) }));
   SH.c226 = (t, lf) => ({ set: 'school', state: { jet: JET({ y: 16, z: -6, yaw: -80, gear: 0, nozzle: 0 }) }, cam: jetSky(t, lf), caption: cap('U.S. MARINES', t, { size: 80 }) });
@@ -132,7 +134,7 @@ export function partTwo(C, SH) {
   SH.c231 = FC('compare', 9, { dy: -0.25 });
   SH.c232 = TV('ad', tvCU, {});
   SH.c233 = TV('ad', tvFill, {});
-  SH.c234 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.0, 1.38, -1.25], [-0.05, 1.38, -1.35], [-0.3, 1.2, -2.25], [-0.3, 1.2, -2.25], t, { lf, fov: 34, v: -0.05 }), actors: [{ o: { ...J, expr: 'wince', arms: { R: R.holdUp(1, WALLET), L: R.shrug() }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 3 } });
+  SH.c234 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, -0.1, 38), actors: [{ o: { ...J, expr: 'wince', arms: { R: R.holdUp(1, WALLET), L: R.shrug() }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 3 } });
   SH.c235 = (t, lf) => ({ set: 'mountain', cam: mtn.walk(t, lf), actors: [walker(CAST.john_climb, t, [-1.4, -3.5], [-0.1, -3.7]), walker(CAST.todd_climb, t, [-2.8, -4.2], [-1.5, -4.4])], dof: { cinf: 1 } });
   SH.c236 = (t, lf) => ({ set: 'mountain', cam: mtn.camp(t, lf), actors: [{ o: { ...CAST.todd_climb, expr: 'smile', arms: { R: R.wave(1, lf * 0.3) } }, x: 3.6, z: -3.4, yaw: -30 }, { o: { ...CAST.john_climb, expr: 'smile' }, x: 1.6, z: -2.0, yaw: 130 }], dof: { cinf: 1 } });
   SH.c237 = (t, lf) => ({ set: 'mountain', cam: mvA([2.3, 1.45, -1.4], [2.25, 1.45, -1.55], [3.6, 1.39, -3.4], [3.6, 1.39, -3.4], t, { lf, fov: 30, u: -0.25, v: 0.1 }), caption: cap('TODD HOFFMAN', t, { size: 80, x: 0.7 }), actors: [{ o: { ...CAST.todd_climb, expr: 'smile' }, x: 3.6, z: -3.4, yaw: -30, lookCam: 0.4 }], dof: { cinf: 2 } });
@@ -142,11 +144,11 @@ export function partTwo(C, SH) {
   SH.c241 = (t, lf) => ({ set: 'mountain', cam: mtn.summit(t, lf), actors: [{ o: { ...CAST.todd_climb, expr: 'excited', arms: { L: R.cheer(), R: R.cheer() } }, x: -7.1, z: -8.9, y: 2.42, yaw: 40, audit: false }], dof: { cinf: 1 } });
   SH.c242 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 0 }), cam: chartWide(t, lf), actors: [presenter({ expr: 'excited' }), toddWatch()], dof: { cinf: 2 } });
   SH.c243 = FC('plan', 1);
-  SH.c244 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 1 }), cam: mvA([0.1, 1.42, -0.2], [0.15, 1.42, -0.35], [0.55, 1.39, -1.45], [0.55, 1.39, -1.45], t, { lf, fov: 30, v: 0.1 }), actors: [toddWatch({ expr: t < 0.5 ? 'doubt' : 'thinking', arms: { R: R.chin(1) } })], dof: { cinf: 3 } });
+  SH.c244 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 1 }), cam: toddCU(t, lf), actors: [toddWatch({ expr: t < 0.5 ? 'doubt' : 'thinking', arms: { R: R.chin(1) } })], dof: { cinf: 3 } });
   SH.c245 = (t, lf) => ({ set: 'school', state: { jet: JET({ x: lerp(-30, 30, t), y: 18, z: -4, yaw: 90, gear: 0, nozzle: 0, roll: -10 }) }, shake: 0.4, cam: mv([0, 1.6, 8], [0.4, 1.6, 7.6], [lerp(-20, 22, t), 14, -4], [lerp(-14, 26, t), 15, -4], t, { lf, fov: 46 }), caption: cap('AIR SHOWS', t, { size: 100 }), actors: crowd('excited', [0, 10]) });
   SH.c246 = (t, lf) => ({ set: 'school', state: { jet: JET({ y: 14, z: -8, yaw: -100, gear: 0, nozzle: 0, roll: lerp(-50, 40, ease.io(t)) }) }, cam: jetSky(t, lf, 8), caption: cap('THRILL RIDES', t, { size: 100 }) });
   SH.c247 = (t, lf) => ({ set: 'school', state: { jet: JET({ canopy: 1, ladder: true }) }, cam: mvA([6.0, 1.45, 3.0], [6.25, 1.45, 2.7], [8.0, 1.39, 0.6], [8.0, 1.39, 0.6], t, { lf, fov: 38, u: -0.15 }), caption: cap('PUBLICITY', t, { size: 100, x: 0.68 }), actors: [{ o: { ...J, expr: 'grin', arms: { R: R.point(1, 25) } }, x: 8.0, z: 0.6, yaw: 230, lookCam: 0.6 }, { o: { ...reporter, expr: 'excited', arms: { R: R.holdUp(1, MIC) }, busy: true }, x: 7.0, z: 1.6, yaw: 120 }], dof: { cinf: 2 } });
-  SH.c248 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 5 }), cam: mvA([0.1, 1.42, -0.2], [0.15, 1.42, -0.35], [0.55, 1.39, -1.45], [0.55, 1.39, -1.45], t, { lf, fov: 30, v: 0.1 }), actors: [toddWatch({ expr: 'doubt', arms: { L: R.cross(-1), R: R.cross(1) } })], dof: { cinf: 3 } });
+  SH.c248 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 5 }), cam: toddCU(t, lf), actors: [toddWatch({ expr: 'doubt', arms: { L: R.cross(-1), R: R.cross(1) } })], dof: { cinf: 3 } });
   SH.c249 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 5 }), cam: mvA([0.6, 1.42, -0.95], [0.7, 1.42, -1.05], [1.72, 1.39, -2.62], [1.72, 1.39, -2.62], t, { lf, fov: 30, v: 0.1, u: -0.15 }), actors: [presenter({ expr: 'smug', arms: { R: R.point(1, 0) } })], dof: { cinf: 3 } });
   SH.c250 = (t, lf) => ({ set: 'flat', state: deskSt({ chart: 'plan', chartN: 5 }), cam: mvA([0.1, 1.4, 0.0], [0.2, 1.4, -0.15], [1.1, 1.2, -2.0], [1.1, 1.2, -2.0], t, { lf, fov: 36 }), actors: [{ o: { ...J, expr: 'grin', arms: { R: { fwd: 60, out: 10, bend: 20, tw: 0, hand: 'open' } } }, x: 1.45, z: -2.2, yaw: -110 }, { o: { ...T, expr: 'smile', arms: { R: { fwd: 60, out: 10, bend: 20, tw: 0, hand: 'open' } } }, x: 0.7, z: -1.95, yaw: 70 }], dof: { cinf: 2 } });
   SH.c251 = FC('investors', 9, { caption: (t) => cap('5 INVESTORS', t, { size: 90 }) });
@@ -166,10 +168,10 @@ export function partTwo(C, SH) {
   SH.c312 = D('doc', { doc: 'reply' }, {});
   SH.c313 = TV('ad', tvCU, {});
   SH.c314 = D('check', { form: false }, (t) => ({ caption: cap('RETURNED', t, { size: 90, bg: '#f4c9c9' }) }));
-  SH.c315 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.0, 1.42, -1.45], [-0.03, 1.42, -1.52], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 28, v: 0.08 }), actors: [{ o: { ...J, expr: 'thinking', gaze: [0, 0.6], arms: { R: R.read(1, ENV), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 4 } });
+  SH.c315 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, 0, 30), actors: [{ o: { ...J, expr: 'thinking', gaze: [0, 0.6], arms: { R: R.read(1, ENV), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 4 } });
   SH.c316 = D('doc', { doc: 'coupons', form: false }, {});
-  SH.c317 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.15, 1.42, -1.25], [0.1, 1.42, -1.35], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 30, u: 0.1, v: 0.1 }), actors: [{ o: { ...J, expr: 'deadpan', arms: { R: R.holdUp(1, COUPON) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 3 } });
-  SH.c318 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: mvA([0.1, 1.42, -0.2], [0.15, 1.42, -0.35], [0.55, 1.39, -1.45], [0.55, 1.39, -1.45], t, { lf, fov: 30, v: 0.1 }), actors: [toddWatch({ expr: 'deadpan', arms: { R: R.hold(1, COUPON) } })], dof: { cinf: 3 } });
+  SH.c317 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, 0.1), actors: [{ o: { ...J, expr: 'deadpan', arms: { R: R.holdUp(1, COUPON) }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 3 } });
+  SH.c318 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: toddCU(t, lf), actors: [toddWatch({ expr: 'deadpan', arms: { R: R.hold(1, COUPON) } })], dof: { cinf: 3 } });
   SH.c319 = (t, lf) => ({ set: 'flat', state: deskSt({ form: false, labels: 0 }), cam: atDesk(t, lf, 0.2), actors: [{ o: { ...CAST.john_lawyer, expr: 'smug', arms: { R: R.read(1, LETTER), L: R.read(-1) }, busy: true }, x: JD[0], z: JD[1], yaw: 20 }], dof: { cinf: 3 } });
   SH.c320 = D('doc', { doc: 'law', form: false }, {});
   SH.c321 = (t, lf) => ({ set: 'hq', state: { banner: 1 }, cam: spokesCU(t, lf), actors: [spokes({ expr: t < 0.5 ? 'thinking' : 'laugh', arms: { R: R.read(1, LETTER), L: R.read(-1) }, busy: true })], dof: { cinf: 4 } });
@@ -254,7 +256,7 @@ export function partTwo(C, SH) {
   SH.c612 = TV('ad700', tvCU, {});
   SH.c613 = TV('kidding', tvSmall, {});
   SH.c614 = (t, lf) => ({ set: 'hq', state: { banner: 1 }, cam: spokesCU(t, lf), actors: [spokes({ expr: 'worried', arms: { R: R.write(1, lf * 0.4), L: R.rest() } })], dof: { cinf: 4 } });
-  SH.c615 = (t, lf) => ({ set: 'flat', state: deskSt({ calc: '700000.' }), cam: mvA([0.15, 1.42, -1.25], [0.1, 1.42, -1.35], [-0.3, 1.39, -2.25], [-0.3, 1.39, -2.25], t, { lf, fov: 30, u: 0.1, v: 0.1 }), actors: [{ o: { ...J, expr: 'smug', arms: { R: R.holdUp(1, C.calculator) }, busy: true }, x: JD[0], z: JD[1], yaw: 22, lookCam: 0.5 }], dof: { cinf: 3 } });
+  SH.c615 = (t, lf) => ({ set: 'flat', state: deskSt({ calc: '700000.' }), cam: jdCU(t, lf, 0.1), actors: [{ o: { ...J, expr: 'smug', arms: { R: R.holdUp(1, C.calculator) }, busy: true }, x: JD[0], z: JD[1], yaw: 22, lookCam: 0.5 }], dof: { cinf: 3 } });
 
   // ================= END — THE ONE THEY TEACH =================
   SH.c701 = (t, lf) => ({ set: 'lecture', state: { screen: 'title' }, cam: mv([0, 3.1, 2.6], [0, 3.0, 1.9], [0, 2.1, -7.85], [0, 2.15, -7.85], t, { lf, fov: 44 }), caption: cap('TODAY', t, { top: true, size: 70, bg: '#f4f1e8' }), actors: students('neutral', 180), dof: { cinf: 1 } });

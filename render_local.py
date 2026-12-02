@@ -120,6 +120,10 @@ def main():
                 data = page.evaluate(GRAB, fr)
                 big = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')
                 big.resize((960, 540)).save(os.path.join(sbdir, f"{k + 1:02d}_{name.split(' ')[0].replace('#', '_')}.jpg"), quality=88)
+                cell = big.resize((640, 360)); dc = ImageDraw.Draw(cell); dc.rectangle([0, 0, 150, 16], fill='#000'); dc.text((3, 2), f"{k + 1}. {name}  {fr / fps:.1f}s", fill='#ff0')
+                if k % 9 == 0: grid = Image.new('RGB', (1920, 1080))
+                grid.paste(cell, ((k % 9 % 3) * 640, (k % 9 // 3) * 360))
+                if k % 9 == 8 or k == len(jobs) - 1: grid.save(os.path.join(sbdir, f'g_{k // 9:02d}.jpg'), quality=85)  # 3x3 review sheets
                 im = big.resize((480, 270))
                 d = ImageDraw.Draw(im); d.rectangle([0, 0, 190, 22], fill='#000'); d.text((4, 4), f"{k + 1}. {name}  {fr / fps:.1f}s", fill='#ff0')
                 tiles.append(im); print(f'shot {k + 1}/{len(jobs)}', flush=True)
