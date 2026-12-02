@@ -15,7 +15,7 @@ const J = (f, d) => { try { return JSON.parse(readFileSync(new URL(f, WEB))); } 
 const tl = J('timeline.json', { shots: [] }), COVER = J('coverage.json', {}), DIALOG = J('dialog.json', []);
 const mk = S.SETLIST ? S.SETLIST : ['warehouse', 'workshop', 'geneva', 'kitchen', 'court', 'store', 'firestation'];
 const SETS = {}; for (const k of mk) SETS[k] = S[k](); D.dressAll && D.dressAll(SETS);
-const S2 = await import(new URL('sets2.js', WEB)); for (const k of S2.SETS2) SETS[k] = S2.BUILDERS[k]();
+const S2 = await import(new URL('sets2.js', WEB)); for (const k of S2.SETS2) SETS[k] = S2.BUILDERS[k](); const S3 = await import(new URL('sets3.js', WEB)); for (const k of S3.SETS3) SETS[k] = S3.BUILDERS3[k]();
 const [, , stepArg = '1', ...only] = process.argv, STEP = +stepArg, fps = tl.fps || 30, SH = buildShots(C2, fps);
 // obstacles: world boxes of every solid mesh (instances one by one); floors, ceilings, sky and decals are skipped
 const vis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };

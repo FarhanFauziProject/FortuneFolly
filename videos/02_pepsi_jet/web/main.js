@@ -4,6 +4,7 @@ import * as C from './cast2.js';
 import * as M from './motion.js';
 import * as S from './sets.js';
 import * as S2 from './sets2.js';
+import * as S3 from './sets3.js';
 import { buildShots } from './shots.js';
 import { applyCoverage, variantCam } from './coverage.js';
 import * as D from './dress.js';
@@ -21,6 +22,7 @@ const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 800);
 const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() };
 D.dressAll(SETS);
 for (const k of S2.SETS2) SETS[k] = S2.BUILDERS[k]();
+for (const k of S3.SETS3) SETS[k] = S3.BUILDERS3[k]();
 for (const k in SETS) { SETS[k].visible = false; scene.add(SETS[k]); }
 const hemi = new THREE.HemisphereLight('#ffffff', '#444444', 1); scene.add(hemi);
 scene.fog = new THREE.Fog('#c9b9a6', 22, 70);

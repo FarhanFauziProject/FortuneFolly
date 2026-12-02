@@ -4,6 +4,7 @@ import * as M from './motion.js';
 import { armFK } from './cast2.js';
 import { CAST } from './castlist.js';
 import { partOne } from './shots_p1.js';
+import { partTwo } from './shots_p2.js';
 export function buildShots(C, fps) {
   const { clamp, lerp, ease, key } = M;
   const seg = (t, a, b) => clamp((t - a) / (b - a));
@@ -47,5 +48,5 @@ export function buildShots(C, fps) {
     return { set: 'court', cam: mv([0.35, 2.12, -2.5], [0.25, 2.1, -2.75], [0, 2.05, -6.1], [0, 2.08, -6.1], t, { lf, fov: 30 }), state: { placard: 'U.S. DISTRICT COURT · NEW YORK · 1999' },
       actors: [{ o: { ...CAST.judge, expr: t > 0.7 ? 'stern' : 'doubt', arms: { R: R.bang(1, k, C.gavel) }, busy: true }, x: 0, z: -6.1, y: 0.75, audit: false /* stand-in bench of the old set */ }], dof: { cinf: 5 } };
   };
-  return partOne(C, SH);
+  return partTwo(C, partOne(C, SH));
 }

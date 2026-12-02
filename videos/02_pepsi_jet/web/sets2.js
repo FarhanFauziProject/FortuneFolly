@@ -190,13 +190,13 @@ export function flat() {
   // the order: 15 labels, order form (live, the item gets written), check, envelope
   const labels = grp(desk, -0.15, 0, 0.05); labels.userData.dynamic = true;
   for (let i = 0; i < 15; i++) { const m = R(new THREE.PlaneGeometry(0.06, 0.045), toon({ map: T().label }), (i % 5) * 0.066 - 0.13, 0.002 + i * 0.0004, Math.floor(i / 5) * 0.052 - 0.05, labels, -Math.PI / 2, 0, (rnd() - 0.5) * 0.4, false); m.userData.i = i; }
-  const form = liveTex(512, 680, (g, w, h, item, pts) => {
-    g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f4fa0'; g.fillRect(0, 0, w, 90); g.fillStyle = '#fff'; g.font = 'bold 44px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('PEPSI STUFF', w / 2, 52); g.font = 'bold 22px Arial'; g.fillText('ORDER FORM', w / 2, 80);
+  const form = liveTex(512, 680, (g, w, h, item, pts, hl) => {
+    g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); if (hl) { g.fillStyle = 'rgba(255,226,58,.85)'; g.fillRect(18, 462 + (hl - 1) * 24, 476, 26); } g.fillStyle = '#1f4fa0'; g.fillRect(0, 0, w, 90); g.fillStyle = '#fff'; g.font = 'bold 44px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('PEPSI STUFF', w / 2, 52); g.font = 'bold 22px Arial'; g.fillText('ORDER FORM', w / 2, 80);
     g.textAlign = 'left'; g.fillStyle = '#2a2a2a'; g.font = 'bold 22px Arial'; ['NAME', 'ADDRESS', 'CITY / STATE'].forEach((t, i) => { g.fillText(t, 24, 140 + i * 50); g.fillRect(170, 146 + i * 50, 310, 2); });
     g.font = 'italic 26px Georgia'; g.fillStyle = '#1f2a8a'; g.fillText('John Leonard', 180, 140); g.fillText('Seattle, WA', 180, 240);
     g.fillStyle = '#2a2a2a'; g.font = 'bold 24px Arial'; g.fillText('ITEM', 24, 330); g.fillText('POINTS', 330, 330); g.strokeStyle = '#2a2a2a'; g.lineWidth = 3; g.strokeRect(20, 342, 300, 90); g.strokeRect(326, 342, 166, 90);
     g.fillStyle = '#1f2a8a'; g.font = 'italic bold 34px Georgia'; if (item) fitText(g, item, 36, 400, 270); if (pts) fitText(g, pts, 336, 400, 150);
-    g.fillStyle = '#6a6a6a'; g.font = '15px Arial'; ['Minimum of 15 original Pepsi Points required with each order.', 'Additional points may be purchased for 10¢ each.', 'Add $10 shipping and handling.'].forEach((t, i) => g.fillText(t, 24, 480 + i * 24));
+    g.fillStyle = hl ? '#2a2a2a' : '#6a6a6a'; g.font = '15px Arial'; ['Minimum of 15 original Pepsi Points required with each order.', 'Additional points may be purchased for 10¢ each.', 'Add $10 shipping and handling.'].forEach((t, i) => g.fillText(t, 24, 480 + i * 24));
     g.fillStyle = '#c42b22'; g.fillRect(0, h - 30, w, 30);
   });
   form.set('', '', '');
@@ -208,11 +208,48 @@ export function flat() {
     g.strokeStyle = 'rgba(60,60,70,.55)'; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w - 150, 22 + i * 12); g.bezierCurveTo(w - 130, 14 + i * 12, w - 110, 30 + i * 12, w - 90, 22 + i * 12); g.stroke(); }
     g.fillStyle = '#1f2a8a'; g.font = 'italic bold 34px Georgia'; g.fillText('PEPSI STUFF', w / 2 + 20, 140); g.font = 'italic 24px Georgia'; g.fillText('Order Department', w / 2 + 20, 176); }) }), 0, 0.0045, 0, env, -Math.PI / 2, 0, 0, false);
   const pen = grp(desk, 0.05, 0.006, 0.2); R(cyl(0.004, 0.004, 0.13, 8), col('#1f3d7a'), 0, 0, 0, pen, 0, 0, Math.PI / 2);
+  const envStamps = ctex(512, 230, (g, w, h) => { g.fillStyle = '#efe6cf'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f2a8a'; g.font = 'italic bold 30px Georgia'; g.textAlign = 'center'; g.fillText('PEPSI STUFF', w * 0.36, 160); const cs = ['#c42b22', '#2f5fa8', '#3d6b4a', '#e0b020']; for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { if (r > 0 && c < 4) continue; const x = 216 + c * 42 - (r > 0 ? 0 : 0), y = 8 + r * 50; g.fillStyle = cs[(r + c) % 4]; g.fillRect(x, y, 36, 44); g.strokeStyle = '#f4f1e8'; g.lineWidth = 3; g.strokeRect(x + 3, y + 3, 30, 38); } });
+  const envTop = env.children[1], envTop0 = envTop.material.map;
+  // documents that take the order form's place on the desk (letters, coupons, contract, case file)
+  const docT = liveTex(512, 680, (g, w, h, page) => {
+    const head = (t, c) => { g.fillStyle = c; g.fillRect(0, 0, w, 80); g.fillStyle = '#fff'; g.font = 'bold 36px Arial Black, Arial'; g.textAlign = 'center'; g.fillText(t, w / 2, 54); g.textAlign = 'left'; };
+    const lines = (y0, n, x0 = 36, x1 = 470) => { g.fillStyle = '#9aa0a6'; for (let i = 0; i < n; i++) g.fillRect(x0, y0 + i * 26, x1 - x0 - (i % 4 === 3 ? 120 : 0), 6); };
+    g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2a2a';
+    if (page === 'reply') { head('PEPSI STUFF', '#1f4fa0'); g.fillStyle = '#2a2a2a'; g.font = '22px Georgia'; g.fillText('Dear Mr. Leonard,', 36, 140); lines(170, 3); g.fillStyle = '#1c120e'; g.font = 'bold 23px Georgia'; g.fillText('...not part of the', 36, 290); g.fillText('Pepsi Stuff collection.', 36, 320); lines(350, 3); g.font = 'bold 23px Georgia'; g.fillStyle = '#1c120e'; g.fillText('...a humorous and entertaining ad.', 36, 460); lines(490, 2); g.font = 'italic 22px Georgia'; g.fillText('Sincerely, Fulfillment Center', 36, 600); }
+    else if (page === 'law') { g.fillStyle = '#2a2a2a'; g.font = 'bold 30px Georgia'; g.textAlign = 'center'; g.fillText('LAW OFFICES', w / 2, 60); g.fillRect(60, 76, w - 120, 3); g.textAlign = 'left'; g.font = '22px Georgia'; g.fillText('Re: Harrier Jet (7,000,000 points)', 36, 140); lines(170, 4); g.fillStyle = 'rgba(255,226,58,.85)'; g.fillRect(30, 286, 452, 40); g.fillStyle = '#1c120e'; g.font = 'bold 26px Georgia'; g.fillText('10 BUSINESS DAYS', 36, 314); lines(350, 5); g.font = 'italic 24px Georgia'; g.fillText('Attorney for J. Leonard', 36, 560); }
+    else if (page === 'coupons') { g.fillStyle = '#e9e2cc'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3; i++) { const y = 30 + i * 215; g.fillStyle = '#fbf8ee'; g.fillRect(24, y, w - 48, 190); g.setLineDash([10, 8]); g.strokeStyle = '#1f4fa0'; g.lineWidth = 4; g.strokeRect(32, y + 8, w - 64, 174); g.setLineDash([]); g.fillStyle = '#1f4fa0'; g.font = 'bold 54px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('FREE', w / 2, y + 85); g.fillStyle = '#c42b22'; g.font = 'bold 40px Arial Black, Arial'; g.fillText('PEPSI', w / 2, y + 140); g.textAlign = 'left'; } }
+    else if (page.startsWith('cat')) { head('PEPSI STUFF CATALOG', '#1f4fa0'); const items = ['T-SHIRT', 'CAP', 'SHADES', 'LEATHER JACKET', 'DUFFEL BAG', 'JACKET TATTOO', 'MOUNTAIN BIKE', 'BEACH TOWEL', 'PHONE CARD'];
+      items.forEach((it, i) => { const x = 22 + (i % 3) * 160, y = 100 + Math.floor(i / 3) * 170, hot = (page === 'cat_tattoo' && i === 5) || (page === 'cat_bike' && i === 6); g.fillStyle = hot ? '#ffe23a' : '#e9f0f6'; g.fillRect(x, y, 148, 156); g.strokeStyle = hot ? '#c42b22' : '#9fb3c8'; g.lineWidth = hot ? 8 : 3; g.strokeRect(x, y, 148, 156);
+        g.fillStyle = '#1f4fa0'; if (i === 6) { g.strokeStyle = '#1f4fa0'; g.lineWidth = 6; for (const cx of [x + 42, x + 106]) { g.beginPath(); g.arc(cx, y + 80, 24, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(x + 42, y + 80); g.lineTo(x + 74, y + 52); g.lineTo(x + 106, y + 80); g.stroke(); } else if (i === 5) { g.save(); g.translate(x + 74, y + 72); g.rotate(-0.2); g.fillRect(-34, -26, 68, 52); g.fillStyle = '#fff'; g.font = 'bold 18px Arial'; g.textAlign = 'center'; g.fillText('PEPSI', 0, 6); g.restore(); } else g.fillRect(x + 44, y + 36, 60, 70);
+        g.fillStyle = '#1c120e'; g.font = 'bold 17px Arial'; g.textAlign = 'center'; g.fillText(it, x + 74, y + 140); g.textAlign = 'left'; });
+      g.fillStyle = '#6a6a6a'; g.font = 'bold 20px Arial'; g.fillText('53 ITEMS', 22, 640);
+      if (page === 'cat_nojet') { g.save(); g.translate(w / 2, 360); g.rotate(-0.2); g.strokeStyle = '#c42b22'; g.lineWidth = 12; g.strokeRect(-170, -60, 340, 120); g.fillStyle = '#c42b22'; g.font = 'bold 76px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('NO JET', 0, 26); g.restore(); } }
+    else if (page === 'contract') { head('CONTRACT', '#4a2e1a'); lines(130, 14); g.fillStyle = '#2a2a2a'; g.fillRect(60, 560, 250, 3); g.font = '20px Georgia'; g.fillText('Signature', 60, 590); }
+    else if (page === 'dismissed' || page === 'affirmed') { head(page === 'dismissed' ? 'CASE FILE' : 'COURT OF APPEALS', '#2c3446'); lines(130, page === 'affirmed' ? 2 : 12); g.save(); g.translate(w / 2, 400); g.rotate(-0.25); g.strokeStyle = '#c42b22'; g.lineWidth = 10; g.strokeRect(-190, -55, 380, 110); g.fillStyle = '#c42b22'; g.font = 'bold 64px Arial Black, Arial'; g.textAlign = 'center'; g.fillText(page === 'dismissed' ? 'DISMISSED' : 'AFFIRMED', 0, 24); g.restore(); }
+  });
+  const docM = R(new THREE.PlaneGeometry(0.2, 0.266), toon({ map: docT }), 0.12, 0.0035, 0.12, desk, -Math.PI / 2, 0, 0.12, false); docM.visible = false;
+  // flip chart for the business plan (and the price comparison)
+  const fc = grp(G, 2.55, 0, -2.45, -0.75); for (const s of [-1, 1]) R(box(0.04, 1.75, 0.04), col('#7a5434'), s * 0.42, 0.88, 0, fc, 0, 0, s * 0.05); R(box(0.04, 1.6, 0.04), col('#7a5434'), 0, 0.78, -0.35, fc, 0.22);
+  const fcT = liveTex(600, 800, (g, w, h, page, n) => {
+    g.fillStyle = '#fbfaf4'; g.fillRect(0, 0, w, h); g.lineCap = 'round'; g.textAlign = 'left'; const mk = (t, x, y, c = '#1f3d7a', sz = 50) => { g.fillStyle = c; g.font = `bold ${sz}px Comic Sans MS, Arial`; g.fillText(t, x, y); };
+    if (page === 'plan') { mk('BUSINESS PLAN', 40, 90, '#c42b22', 54); g.strokeStyle = '#c42b22'; g.lineWidth = 5; g.beginPath(); g.moveTo(40, 110); g.lineTo(520, 110); g.stroke();
+      [['1. BUY JET', '$700,000'], ['2. AIR SHOWS', ''], ['3. THRILL RIDES', ''], ['4. PUBLICITY', '']].forEach(([a, b], i) => { if (i < n) { mk(a, 40, 220 + i * 130); if (b) mk(b, 330, 290, '#3d6b4a', 46); } }); if (n > 4) mk('$ $ $', 200, 760, '#3d6b4a', 70); }
+    else if (page === 'compare') { mk('HARRIER JET', 40, 90, '#2a2a2a', 44); g.fillStyle = '#c42b22'; g.fillRect(70, 160, 180, 520); g.fillStyle = '#1f4fa0'; g.fillRect(350, 664, 180, 16); g.strokeStyle = '#2a2a2a'; g.lineWidth = 5; g.beginPath(); g.moveTo(40, 684); g.lineTo(560, 684); g.stroke();
+      mk('$23,000,000', 30, 140, '#c42b22', 40); mk('$700,000', 340, 640, '#1f4fa0', 40); mk('WORTH', 100, 740, '#2a2a2a', 36); mk('PRICE', 380, 740, '#2a2a2a', 36); }
+    else if (page === 'investors') { mk('INVESTORS', 120, 100, '#c42b22', 56); for (let i = 0; i < 5; i++) { const x = 80 + i * 110, y = 360; g.strokeStyle = '#1f3d7a'; g.lineWidth = 8; g.beginPath(); g.arc(x, y - 90, 30, 0, 7); g.moveTo(x, y - 60); g.lineTo(x, y + 40); g.moveTo(x - 40, y - 20); g.lineTo(x + 40, y - 20); g.moveTo(x, y + 40); g.lineTo(x - 30, y + 110); g.moveTo(x, y + 40); g.lineTo(x + 30, y + 110); g.stroke(); } mk('x 5', 230, 620, '#3d6b4a', 90); }
+  });
+  const fcP = R(new THREE.PlaneGeometry(0.9, 1.2), toon({ map: fcT }), 0, 1.25, 0.04, fc, 0, 0, 0, false); add(box(0.98, 0.06, 0.08), col('#2b2f33'), 0, 1.86, 0.03, fc);
+  // wall calendar (time jumps)
+  const calT = liveTex(256, 300, (g, w, h, m) => { g.fillStyle = '#fbfaf4'; g.fillRect(0, 0, w, h); g.fillStyle = '#c42b22'; g.fillRect(0, 0, w, 80); g.fillStyle = '#fff'; g.font = 'bold 40px Arial Black, Arial'; g.textAlign = 'center'; g.fillText(m, w / 2, 56); g.fillStyle = '#6a6a6a'; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.fillRect(14 + c * 34, 100 + r * 38, 26, 28); });
+  calT.set('MAR 1996', 'MAR 1996'); const calM = plane(0.42, 0.5, toon({ map: calT }), 0.95, 1.95, -3.47, G);
   // CRT TV on a stand (front right), screen is live (static / the ad / a channel)
   const tvG = grp(G, 2.9, 0, -0.4, -Math.PI / 2); add(rbox(0.8, 0.5, 0.5, 0.03), col('#5a3a24'), 0, 0.25, 0, tvG); add(rbox(0.62, 0.48, 0.5, 0.05), col('#2b2f35'), 0, 0.74, 0, tvG); add(rbox(0.5, 0.08, 0.32, 0.02), col('#1d1f22'), 0, 0.55, 0.05, tvG);
   const tv = liveTex(320, 240, (g, w, h, mode, k) => {
     if (mode === 'static') { const id = g.createImageData(w, h); if (!id || !id.data || typeof id.data.length !== 'number') return; for (let i = 0; i < id.data.length; i += 4) { const v = (Math.random() * 255) | 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
     else if (mode === 'ad') { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb2e0'); gr.addColorStop(1, '#e8f1f8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#8a3a2a'; g.fillRect(0, h * 0.6, w, h * 0.4); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(w * 0.5, h * 0.45, 70, 14, 0, 0, 7); g.fill(); g.fillRect(w * 0.45, h * 0.3, 30, 26); g.fillStyle = '#ffde3a'; g.font = 'bold 22px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('7,000,000 POINTS', w / 2, h - 18); }
+    else if (mode === 'ad700' || mode === 'kidding') { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb2e0'); gr.addColorStop(1, '#e8f1f8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#8a3a2a'; g.fillRect(0, h * 0.6, w, h * 0.4); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(w * 0.5, h * 0.45, 70, 14, 0, 0, 7); g.fill(); g.fillRect(w * 0.45, h * 0.3, 30, 26);
+      g.fillStyle = '#ffde3a'; g.font = 'bold 20px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('700,000,000 POINTS', w / 2, h - 30); if (mode === 'kidding') { g.fillStyle = '#ffffff'; g.font = 'bold 13px Arial'; g.fillText('JUST KIDDING', w / 2, h - 10); } }
+    else if (mode === 'news') { g.fillStyle = '#1f3570'; g.fillRect(0, 0, w, h); g.fillStyle = '#c9d6e4'; g.fillRect(20, 30, 130, 90); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(85, 82, 28, 6, 0, 0, 7); g.fill(); g.fillRect(78, 68, 14, 10); g.fillStyle = '#e8c9a8'; g.beginPath(); g.arc(230, 110, 34, 0, 7); g.fill(); g.fillStyle = '#2b2f35'; g.fillRect(186, 146, 90, 70); g.fillStyle = '#c42b22'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#fff'; g.font = 'bold 24px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MAN SUES PEPSI FOR JET', w / 2, h - 18); }
     else if (mode === 'off') { g.fillStyle = '#1a2024'; g.fillRect(0, 0, w, h); }
     else { g.fillStyle = '#2a3a52'; g.fillRect(0, 0, w, h); }
   }); tv.set('off', 'off');
@@ -229,9 +266,11 @@ export function flat() {
   bookcase(G, -3.2, -2.2, Math.PI / 2, 1.2, 1.8, '#5a3a24');
   wallClock(G, 0.2, 2.15, -3.47, 0, '#5a3a24');
   lightSet(G, { key: ['#d6e2ee', 1.0, [6, 6, -8]], fill: ['#ffe2b8', 4, [0, 2.4, 0], 9] });
-  Object.assign(G.userData, { look: { hemi: ['#e8ece6', '#5a5048', 1.05], fog: ['#3a3430', 10, 28], sat: 1.05, gain: '#ffffff' }, calc, form, tv, labels, env, checkM, formM });
+  Object.assign(G.userData, { look: { hemi: ['#e8ece6', '#5a5048', 1.05], fog: ['#3a3430', 10, 28], sat: 1.05, gain: '#ffffff' }, calc, form, tv, labels, env, checkM, formM, docM, fc });
   return finish(G, (st) => {
-    calc.set(String(st.calc ?? '0'), String(st.calc ?? '0')); const it = st.item || '', pts = st.pts || ''; form.set(it + '|' + pts, it, pts); tv.set(st.tv === 'static' ? 'static' + Math.floor(Math.random() * 4) : st.tv || 'off', st.tv || 'off');
+    calc.set(String(st.calc ?? '0'), String(st.calc ?? '0')); const it = st.item || '', pts = st.pts || '', hl = st.hl || 0; form.set(it + '|' + pts + '|' + hl, it, pts, hl);
+    docM.visible = !!st.doc; if (st.doc) docT.set(st.doc, st.doc); fc.visible = !!st.chart; if (st.chart) fcT.set(st.chart + (st.chartN ?? 9), st.chart, st.chartN ?? 9); calT.set(st.cal || 'MAR 1996', st.cal || 'MAR 1996');
+    const em = st.stamps ? envStamps : envTop0; if (envTop.material.map !== em) { envTop.material.map = em; envTop.material.needsUpdate = true; } tv.set(st.tv === 'static' ? 'static' + Math.floor(Math.random() * 4) : st.tv || 'off', st.tv || 'off');
     const nl = st.labels ?? 15; labels.children.forEach((m) => { m.visible = m.userData.i < nl; }); env.visible = st.env !== false; checkM.visible = st.check !== false; formM.visible = st.form !== false;
   });
 }
@@ -265,6 +304,7 @@ export function teen() {
 // SET hq: the cola war room (map table with blue cans vs red bottles, PEPSI STUFF banner, market-share chart)
 // ====================================================================
 const US = [[0.05, 0.12], [0.18, 0.08], [0.3, 0.12], [0.45, 0.1], [0.58, 0.12], [0.7, 0.16], [0.78, 0.1], [0.86, 0.06], [0.92, 0.12], [0.88, 0.22], [0.92, 0.3], [0.86, 0.42], [0.82, 0.58], [0.78, 0.72], [0.82, 0.9], [0.76, 0.92], [0.7, 0.78], [0.58, 0.76], [0.5, 0.86], [0.44, 0.94], [0.38, 0.8], [0.3, 0.72], [0.2, 0.7], [0.1, 0.56], [0.04, 0.4], [0.03, 0.24]];
+const lerpN = (a, b, k) => a + (b - a) * k;
 export function hq() {
   const G = new THREE.Group(); G.name = 'hq';
   room(G, 10, 8, 3.4, M.panel, toon({ map: T().carpet }), { front: 3, ceiling: col('#e9e2cc') });
@@ -291,6 +331,10 @@ export function hq() {
   const botM = []; for (let i = 0; i < bi; i++) { const m = new THREE.Matrix4(); botI.getMatrixAt(i, m); botM.push(m); }
   const PNW = [-2.0, -1.0], hid = new THREE.Matrix4().makeScale(0, 0, 0); let pinNow = null;
   const setPin = (on) => { if (on === pinNow) return; pinNow = on; botM.forEach((m, i) => { const p = new THREE.Vector3().setFromMatrixPosition(m); botI.setMatrixAt(i, on && Math.hypot(p.x - PNW[0], p.z - PNW[1]) < 0.6 ? hid : m); }); botI.instanceMatrix.needsUpdate = true; };
+  const pinAt = (x, z, label) => { const p = grp(G, x, 0.905, z); add(cyl(0.008, 0.008, 0.36, 6), col('#2b2f33'), 0, 0.18, 0, p); R(new THREE.PlaneGeometry(0.34, 0.11), toon({ map: sign(3.4, 1.1, '#1f3570', '#fff', [{ t: label, size: 72 }], false), side: THREE.DoubleSide }), 0.17, 0.31, 0, p, 0, 0, 0, false); return p; };
+  const NY = [1.5, -2.38], FL = [1.28, -0.72], pinNY = pinAt(...NY, 'NEW YORK'), pinFL = pinAt(...FL, 'FLORIDA');
+  const folder = grp(G, 0, 0, 0); add(box(0.2, 0.025, 0.14), col('#d9b26a'), 0, 0, 0, folder); add(box(0.08, 0.026, 0.02), col('#c9a15a'), -0.05, 0.001, -0.075, folder);
+  const mics = grp(G, 0.85, 0, -2.95); for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.09; R(cyl(0.006, 0.006, 1.2, 6), col('#2b2f33'), x, 0.6, 0, mics, (i - 1.5) * 0.04); add(new THREE.SphereGeometry(0.035, 10, 8), col(['#2b2f33', '#c42b22', '#1f4fa0', '#2b2f33'][i]), x + (i - 1.5) * 0.02, 1.22, 0.02, mics); }
   const pnwCans = grp(G, -2.0, 0.91, -2.6); for (let i = 0; i < 7; i++) can3d(pnwCans, Math.cos(i * 0.9) * (i ? 0.13 : 0), 0, Math.sin(i * 0.9) * (i ? 0.11 : 0), 1.6, i);
   // banner + chart
   const bannerT = sign(5, 1.2, '#1f4fa0', '#ffffff', [{ t: 'PEPSI STUFF', size: 120 }], false);
@@ -300,8 +344,11 @@ export function hq() {
   for (const x of [-3.6, 3.6]) chair(G, x, 0.6, Math.PI, col('#2b2f35')); plant(G, -4.4, -4.2, 1.3);
   pendant(G, G, 0, 3.4, -1.6, 0.6, '#2b2f33', '#ffe2b0', 1.6);
   lightSet(G, { key: ['#fff3e0', 1.3, [2, 7, 6]], fill: ['#ffe7c2', 5, [0, 2.8, -1], 12] });
-  Object.assign(G.userData, { look: { hemi: ['#f4ead8', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 1.05, gain: '#ffffff' }, banner, pin, pnw, pnwCans });
-  return finish(G, (st) => { const u = st.banner ?? 1; bm.scale.y = Math.max(0.001, u); bm.position.y = -0.475 * u; banner.visible = u > 0.001; pin.visible = !!st.pin; pnw.visible = !!st.pin; pnwCans.visible = !!st.pin; setPin(!!st.pin); });
+  Object.assign(G.userData, { look: { hemi: ['#f4ead8', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 1.05, gain: '#ffffff' }, banner, pin, pnw, pnwCans, folder, mics });
+  return finish(G, (st) => { const u = st.banner ?? 1; bm.scale.y = Math.max(0.001, u); bm.position.y = -0.475 * u; banner.visible = u > 0.001; pin.visible = !!st.pin; pnw.visible = !!st.pin; pnwCans.visible = !!st.pin; setPin(!!st.pin);
+    const cs = st.courts; pinNY.visible = pinFL.visible = cs != null; folder.visible = cs != null && cs >= 0; armies.visible = cs == null;
+    if (cs != null && cs >= 0) { const k = (1 - Math.cos(cs * Math.PI)) / 2, a = cs % 1; folder.position.set(lerpN(NY[0], FL[0], k), 0.93 + Math.sin(a * Math.PI) * 0.35 * (cs > 0 && cs < 99 ? 1 : 0), lerpN(NY[1], FL[1], k)); folder.rotation.y = cs * 2; }
+    mics.visible = !!st.mics; });
 }
 
 // ====================================================================

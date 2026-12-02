@@ -36,7 +36,8 @@ with sync_playwright() as p:
         f0 += n
     tiles = []
     for k, (fr, sid, t0) in enumerate(jobs):
-        data = page.evaluate(GRAB, fr)
+        try: data = page.evaluate(GRAB, fr)
+        except Exception as e: print('SHOT ERROR', sid, str(e)[:300], flush=True); continue
         im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB').resize((960, 540))
         im.save(os.path.join(out, f'{k + 1:02d}_{sid}.jpg'), quality=90)
         t = im.resize((480, 270)); d = ImageDraw.Draw(t); d.rectangle([0, 0, 200, 22], fill='#000'); d.text((4, 4), f'{k + 1}. {sid}  {t0:.1f}s', fill='#ff0'); tiles.append(t)

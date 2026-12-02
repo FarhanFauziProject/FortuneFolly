@@ -330,11 +330,12 @@ export function court() {
   score.set('0-0', 0, 0);
   const sb = plane(2.4, 0.9, new THREE.MeshBasicMaterial({ map: score }), 4.2, 3.4, -6.9, G); sb.userData.noInk = true;
   const heatOnly = [sb, easel, dome, ped];
+  const jury = new THREE.Group(); jury.position.set(4.2, 0, -3.0); G.add(jury); jury.visible = false; add(box(0.12, 0.95, 3.0), M.woodMid, 0, 0.475, 0, jury); add(box(0.2, 0.06, 3.1), M.woodDark, 0, 0.97, 0, jury); for (const z of [-1.5, 1.5]) add(box(1.3, 0.95, 0.1), M.woodMid, 0.6, 0.475, z, jury);
   const key = new THREE.DirectionalLight('#fff4e2', 1.5); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); key.shadow.bias = -0.0006; G.add(key);
   const fill = new THREE.PointLight('#ffe2b8', 8, 14, 1.4); fill.position.set(0, 4.5, -2); G.add(fill);
   G.userData = { look: { hemi: ['#f4e9d6', '#4a3a2c', 1.05], fog: ['#3a2e24', 14, 34], sat: 1.05, gain: '#ffffff' }, placard, score, ev };
   G.update = (st) => { if (st.placard) placard.set(st.placard, st.placard); const s = st.score || [0, 0]; score.set(s.join('-'), s[0], s[1]); ev.setLit(!!st.evLit, 0.6);
-    const us = !!st.us; heatOnly.forEach((m) => { m.visible = !us; }); ev.visible = !us; if (G.userData.usSwap) G.userData.usSwap(us); };
+    const us = !!st.us; heatOnly.forEach((m) => { m.visible = !us; }); ev.visible = !us; if (G.userData.usSwap) G.userData.usSwap(us); jury.visible = !!st.jury; };
   return G;
 }
 

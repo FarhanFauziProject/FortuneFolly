@@ -22,5 +22,133 @@
   "b": 1.68,
   "line": "d03_teen",
   "text": "Parking's free, right?"
+ },
+ {
+  "key": "c205",
+  "actor": 0,
+  "a": 0.09,
+  "b": 2.093,
+  "line": "d04_john",
+  "text": "Seven million points..."
+ },
+ {
+  "key": "c206",
+  "actor": 0,
+  "a": 0.133,
+  "b": 2.556,
+  "line": "d05_friend",
+  "text": "That's a lot of Pepsi."
+ },
+ {
+  "key": "c223",
+  "actor": 0,
+  "a": 0.146,
+  "b": 2.753,
+  "line": "d06_john",
+  "text": "Ten cents... a point."
+ },
+ {
+  "key": "c248",
+  "actor": 0,
+  "a": 0,
+  "b": 1.42,
+  "line": "d07_todd",
+  "text": "And if Pepsi says no?"
+ },
+ {
+  "key": "c249",
+  "actor": 0,
+  "a": 0.06,
+  "b": 3.01,
+  "line": "d08_john",
+  "text": "Then Pepsi has a problem. It's their ad."
+ },
+ {
+  "key": "c317",
+  "actor": 0,
+  "a": 0.1,
+  "b": 2.37,
+  "line": "d09_john",
+  "text": "\"Coupons... for free Pepsi.\""
+ },
+ {
+  "key": "c318",
+  "actor": 0,
+  "a": 0.11,
+  "b": 1.192,
+  "line": "d10_todd",
+  "text": "So we're even."
+ },
+ {
+  "key": "c415",
+  "actor": 0,
+  "a": 0.162,
+  "b": 4.636,
+  "line": "d11_lawyer",
+  "text": "Mister Leonard, you understand you are suing for a military aircraft?"
+ },
+ {
+  "key": "c416",
+  "actor": 0,
+  "a": 0.176,
+  "b": 2.173,
+  "line": "d12_john",
+  "text": "I'm suing for the one in your commercial."
+ },
+ {
+  "key": "c423",
+  "actor": 0,
+  "a": 0.163,
+  "b": 4.969,
+  "line": "d13_officer",
+  "text": "No guns. No flying. And definitely no landing at schools."
+ },
+ {
+  "key": "c508",
+  "actor": 0,
+  "a": 0.159,
+  "b": 2.154,
+  "line": "d14_jlawyer",
+  "text": "Ask the kids it was made for!"
+ },
+ {
+  "key": "c518",
+  "actor": 0,
+  "a": 0.104,
+  "b": 3.916,
+  "line": "d15_judge",
+  "text": "No school would provide landing space for a student's fighter jet."
+ },
+ {
+  "key": "c529",
+  "actor": 0,
+  "a": 0.186,
+  "b": 1.853,
+  "line": "d16_todd",
+  "text": "We lost."
+ },
+ {
+  "key": "c530",
+  "actor": 0,
+  "a": 0.193,
+  "b": 2.013,
+  "line": "d17_john",
+  "text": "Yeah... we lost."
+ },
+ {
+  "key": "c713",
+  "actor": 0,
+  "a": 0.174,
+  "b": 3.462,
+  "line": "d19_climber",
+  "text": "Ranger, what's the fastest way up there?"
+ },
+ {
+  "key": "c714",
+  "actor": 0,
+  "a": 0.202,
+  "b": 2.873,
+  "line": "d20_john",
+  "text": "Trust me. Not by jet."
  }
 ]
