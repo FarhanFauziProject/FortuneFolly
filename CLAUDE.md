@@ -32,5 +32,6 @@ Push hasil cek dengan:
 - Render hanya di laptop ini (GPU). Render penuh ~15–30 menit; jangan dihentikan, beri tahu progresnya.
 - Kalau error: baca pesan terakhirnya, coba perbaiki yang jelas (mis. `pip install`), kalau tidak jelas laporkan
   potongan error ke Farhan supaya diteruskan ke Claude di claude.ai.
-- Jangan commit `out/`, `vo1.mp3`, `vo2.mp3`, atau file rahasia.
+- Jangan commit `out/`, `audio/vo1.mp3`, `audio/vo2.mp3` (VO Heatball buatan Farhan), atau file rahasia.
+  VO video Pepsi (`videos/02_pepsi_jet/audio/`) dibuat dan di-push oleh Claude di claude.ai; cukup `git pull`.
 - Hasil akhir: `out\video_final.mp4` (gambar + VO + SFX).
