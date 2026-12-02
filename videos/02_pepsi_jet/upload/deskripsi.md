@@ -1,0 +1,61 @@
+# Upload: video 2 (Pepsi Harrier jet)
+
+## Judul (pilih satu, coba A dulu)
+- **A.** He Sent Pepsi $700,000 for a Fighter Jet. Then It Went to Court.
+- **B.** Pepsi Offered a Fighter Jet as a Joke. One Kid Did the Math.
+- **C.** The Student Who Tried to Buy a Harrier Jet With Pepsi Points
+
+Thumbnail: `thumb_A.jpg` (PEPSI OWES ME A JET), `thumb_B.jpg` (I ORDERED THE JET), `thumb_C.jpg` ("JUST A FIGHTER JET").
+Pasangan yang disarankan: judul A + thumbnail B, atau judul B + thumbnail A (judul dan thumbnail jangan mengulang kalimat yang sama).
+
+## Deskripsi
+In 1996 a 21-year-old business student mailed Pepsi fifteen labels, an order form and a check for $700,008.50.
+In the box marked "item" he wrote: 1 Harrier Jet.
+
+Pepsi's commercial had shown a fighter jet for 7,000,000 Pepsi Points. The catalog said points could be bought for
+ten cents each. So he did the math. This is the story of Leonard v. PepsiCo: the cola war, the check, four years of
+court, the Pentagon, and the two words Pepsi ended up adding to its own ad.
+
+Chapters
+0:00 The envelope
+0:42 The cola war
+1:46 The kid who did the math
+3:28 The check
+4:23 Who sues who
+5:31 The Pepsi Generation
+6:41 Just kidding
+7:16 The one they teach
+
+About this video
+The characters are cartoons, not likenesses of the real people. The dialogue is dramatized from the facts of the
+case, except the judge's line about landing space, which is quoted from the court's opinion. The commercial is our
+own drawing of the ad described in the ruling, not a copy of it.
+
+Sources
+- Leonard v. Pepsico, Inc., 88 F. Supp. 2d 116 (S.D.N.Y. 1999), affirmed 210 F.3d 88 (2d Cir. 2000)
+- Snopes, "Pepsi Harrier Giveaway"
+- The Hustle, Mental Floss, Salon and Netflix Tudum coverage of the case
+- Bustle and KING 5 on John Leonard's later career with the National Park Service
+
+Sound: voice by ElevenLabs; sound effects are CC0 recordings from Freesound contributors (via Openverse) and
+BigSoundBank.
+
+#pepsi #law #business
+
+## Tag
+pepsi harrier jet, leonard v pepsico, pepsi points, pepsi where's my jet, contract law, business stories,
+advertising, 1990s, cola wars, money stories
+
+## Subtitle
+`subtitle_en.srt` (213 baris, dari naskah, waktu dari VO).
+
+## Rencana Shorts (vertikal 9:16, 25–45 detik, dipotong dari video ini)
+1. **"Just a fighter jet."** Detik 0:00–0:25 (amplop, 15 label, cek $700.008,50, "1 HARRIER JET", loket pos).
+   Teks penutup: "Full story on the channel."
+2. **Matematika 10 sen.** 2:10–2:35 (aturan kecil di formulir, "10¢ A POINT", kalkulator, $700.000 vs $23.000.000).
+3. **"Just kidding."** 6:41–7:10 (juru bicara menolak disclaimer, lalu iklan berubah jadi 700 juta poin + "JUST KIDDING").
+
+## Rencana Shorts dari video 1 (Heatball)
+1. Bohlam dijual sebagai "pemanas kecil" (cold open, 0:00–0:30).
+2. Petugas bea cukai dan lampu meja ("Kleinheizgerät." / "Uh-huh.").
+3. "Three courts. Three losses. And he calls it a success."
