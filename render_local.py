@@ -110,7 +110,7 @@ def main():
             seen, jobs = {}, []
             for sh in tl['shots']:  # one still per CUT (coverage pieces included), from the middle of each piece
                 n = max(2, round(sh['dur'] * fps)); seen[sh['id']] = seen.get(sh['id'], 0) + 1
-                key = sh['id'] if seen[sh['id']] == 1 else f"{sh['id']}#{seen[sh['id']]}"; parts = len(cover.get(key, [])) or 1
+                key = sh['id'] if seen[sh['id']] == 1 else f"{sh['id']}#{seen[sh['id']]}"; parts = len(cover.get(key, [])) or ((PROJ or {}).get('frames_per_shot', 1))
                 for p in range(parts): jobs.append((f0 + int(n * (p + 0.5) / parts), key + (f' {p + 1}/{parts}' if parts > 1 else '')))
                 f0 += n
             for k, (fr, name) in enumerate(jobs):
