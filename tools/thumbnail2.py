@@ -3,10 +3,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 ANTON = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
 ARCH = '/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf'
-ST = Image.open('upload/thumb_stills.jpg'); MT = Image.open('upload/thumb_matte.jpg')
+ST = Image.open('upload/thumb_stills.jpg'); MT = Image.open('upload/thumb_matte.jpg'); MT3 = Image.open('upload/thumb_matte3.jpg')
 still = lambda k: ST.crop((0, k * 1080, 1920, (k + 1) * 1080)).convert('RGB')
-def cutout(k):
-    a = np.asarray(MT.crop((0, k * 1080, 1920, (k + 1) * 1080)).convert('RGB')).astype(np.float32) / 255
+def cutout(k, src=None):
+    a = np.asarray((src or MT).crop((0, k * 1080, 1920, (k + 1) * 1080)).convert('RGB')).astype(np.float32) / 255
     key = np.median(np.concatenate([a[:20, :20].reshape(-1, 3), a[:20, -20:].reshape(-1, 3)]), axis=0)
     # alpha from how far a pixel is from the key colour, unmix the magenta out of soft edges / glow
     d = np.linalg.norm(a - key, axis=2); alpha = np.clip((d - 0.12) / 0.35, 0, 1)
@@ -60,4 +60,10 @@ c = bg(7, tint=(60, 200, 90), dark=0.5); se = fit(cutout(4), 760); put(c, sticke
 text(c, (40, 60), '€1.69', 210, (120, 255, 120)); text(c, (40, 300), 'HEATER', 170, (255, 255, 255))
 stamp(c, (250, 620), 'BANNED BULB', 50, 5)
 c.convert('RGB').save('upload/thumbnail_C2.jpg', quality=93)
+# C3: laughing, euro-eyed Siegfried, both arms up, bulb glowing
+c3 = bg(7, tint=(60, 200, 90), dark=0.5); se = fit(cutout(0, MT3), 690); x0, y0 = 1280 - se.width - 45, 720 - se.height + 50
+c3 = glow(c3, int(x0 + se.width * 0.86), int(y0 + se.height * 0.17), 170, (255, 225, 120), 220); put(c3, sticker(se), (x0, y0))
+text(c3, (40, 50), '€1.69', 230, (120, 255, 120)); text(c3, (40, 315), 'HEATER', 175, (255, 255, 255))
+stamp(c3, (250, 630), 'BANNED BULB', 52, 5)
+c3.convert('RGB').save('upload/thumbnail_C3.jpg', quality=93)
 print('ok')
