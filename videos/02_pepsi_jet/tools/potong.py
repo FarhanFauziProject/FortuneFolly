@@ -39,6 +39,6 @@ json.dump({'fps': FPS, 'shots': shots}, open(os.path.join(WEB, 'timeline.json'),
 vt = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_timeline.json'))); dl = [d for d in json.load(open(os.path.join(WEB, 'dialog.json'))) if d['line'] not in SPEAK]
 for l in vt['lines']:
     k = SPEAK.get(l['id'])
-    if k: dl.append({'key': k, 'actor': 0, 'a': round(max(0, l['a'] - start[k]), 3), 'b': round(l['b'] - start[k], 3), 'line': l['id'], 'text': l['text']})
+    if k: dl.append({'key': k, 'actor': 0, 'a': round(l['a'] - start[k], 3), 'b': round(l['b'] - start[k], 3), 'line': l['id'], 'text': l['text']})
 json.dump(dl, open(os.path.join(WEB, 'dialog.json'), 'w'), indent=1)
 durs = [s['dur'] for s in shots]; print(len(shots), 'shots,', round(f / FPS, 2), 's, longest', max(durs), 'avg', round(sum(durs) / len(durs), 2), '| cuts/min', round(len(shots) / (f / FPS / 60), 1))
