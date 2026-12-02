@@ -33,7 +33,7 @@ export function partTwo(C, SH) {
   // ---------------- flat (John's apartment) ----------------
   const deskSt = (o = {}) => ({ labels: 15, item: '', pts: '', ...o });
   const SEAT_J = [0.5, -0.75], SEAT_F = [0.5, 0.15];
-  const sit = (o, xz, yaw = 90, more = {}) => ({ o: { crouch: 50, ...o }, x: xz[0], z: xz[1], yaw, ...more });
+  const sit = (o, xz, yaw = 90, more = {}) => ({ o: { crouch: 50, ...o }, x: xz[0], z: xz[1], yaw, audit: false, ...more });
   const couchWide = (t, lf) => mvA([2.3, 1.22, -0.15], [2.22, 1.21, -0.2], [0.5, 1.12, -0.3], [0.5, 1.12, -0.3], t, { lf, fov: 40 });
   const johnCU = (t, lf, fov = 36) => mvA([2.0, 1.22, -1.55], [1.93, 1.22, -1.5], [0.5, 1.2, -0.75], [0.5, 1.2, -0.75], t, { lf, fov });
   const friendCU = (t, lf) => mvA([2.0, 1.22, 0.95], [1.93, 1.22, 0.9], [0.5, 1.2, 0.15], [0.5, 1.2, 0.15], t, { lf, fov: 36 });
@@ -78,10 +78,10 @@ export function partTwo(C, SH) {
   const judge = (k = 0, expr = 'stern', arms) => ({ o: { ...CAST.judge, expr, arms: arms || { R: R.bang(1, k, C.gavel) }, busy: true }, x: 0, z: -6.1, y: 0.75, audit: false });
   const courtWide = (t, lf) => mv([-1.6, 2.0, 1.5], [-1.2, 2.0, 0.6], [0, 1.9, -6], [0, 1.95, -6], t, { lf, fov: 36 });
   const judgeCU = (t, lf) => mv([0.4, 2.15, -3.0], [0.35, 2.12, -3.15], [0, 2.05, -6.1], [0, 2.06, -6.1], t, { lf, fov: 30 });
-  const LT = [-3.35, -2.05], JT = [-2.2, -2.05], PT = [2.6, -2.1]; // John's lawyer, John (seated), Pepsi's lawyer
-  const jSide = (t, lf, tgt = [-2.78, 1.3, -2.05]) => mvA([-1.2, 1.7, -4.3], [-1.3, 1.68, -4.15], tgt, tgt, t, { lf, fov: 34 });
-  const pSide = (t, lf) => mvA([1.3, 1.7, -4.3], [1.4, 1.68, -4.15], [2.6, 1.35, -2.1], [2.6, 1.35, -2.1], t, { lf, fov: 32 });
-  const johnSeat = (o = {}) => ({ o: { ...J, crouch: 50, ...o }, x: JT[0], z: JT[1], yaw: 180 });
+  const LT = [-3.55, -1.8], JT = [-2.45, -1.95], PT = [3.3, -1.8]; // John's lawyer, John (seated), Pepsi's lawyer
+  const jSide = (t, lf, tgt = [-3.0, 1.3, -1.9]) => mvA([-1.2, 1.7, -4.3], [-1.3, 1.68, -4.15], tgt, tgt, t, { lf, fov: 34 });
+  const pSide = (t, lf) => mvA([1.6, 1.7, -4.3], [1.7, 1.68, -4.15], [3.3, 1.3, -1.8], [3.3, 1.3, -1.8], t, { lf, fov: 32 });
+  const johnSeat = (o = {}) => ({ o: { ...J, crouch: 50, ...o }, x: JT[0], z: JT[1], yaw: 180, audit: false });
   const jLawyer = (o = {}) => ({ o: { ...CAST.john_lawyer, ...o }, x: LT[0], z: LT[1], yaw: 180 });
   const pLawyer = (o = {}) => ({ o: { ...CAST.pepsi_lawyer, ...o }, x: PT[0], z: PT[1], yaw: 180 });
   const mapCam = (t, lf, fov = 42) => mv([1.2, 2.3, 0.5], [1.25, 2.2, 0.35], [1.2, 0.92, -1.5], [1.25, 0.92, -1.5], t, { lf, fov });
@@ -136,8 +136,8 @@ export function partTwo(C, SH) {
   SH.c233 = TV('ad', tvFill, {});
   SH.c234 = (t, lf) => ({ set: 'flat', state: deskSt(), cam: jdCU(t, lf, -0.1, 38), actors: [{ o: { ...J, expr: 'wince', arms: { R: R.holdUp(1, WALLET), L: R.shrug() }, busy: true }, x: JD[0], z: JD[1], yaw: 22 }], dof: { cinf: 3 } });
   SH.c235 = (t, lf) => ({ set: 'mountain', cam: mtn.walk(t, lf), actors: [walker(CAST.john_climb, t, [-1.4, -3.5], [-0.1, -3.7]), walker(CAST.todd_climb, t, [-2.8, -4.2], [-1.5, -4.4])], dof: { cinf: 1 } });
-  SH.c236 = (t, lf) => ({ set: 'mountain', cam: mtn.camp(t, lf), actors: [{ o: { ...CAST.todd_climb, expr: 'smile', arms: { R: R.wave(1, lf * 0.3) } }, x: 3.6, z: -3.4, yaw: -30 }, { o: { ...CAST.john_climb, expr: 'smile' }, x: 1.6, z: -2.0, yaw: 130 }], dof: { cinf: 1 } });
-  SH.c237 = (t, lf) => ({ set: 'mountain', cam: mvA([2.3, 1.45, -1.4], [2.25, 1.45, -1.55], [3.6, 1.39, -3.4], [3.6, 1.39, -3.4], t, { lf, fov: 30, u: -0.25, v: 0.1 }), caption: cap('TODD HOFFMAN', t, { size: 80, x: 0.7 }), actors: [{ o: { ...CAST.todd_climb, expr: 'smile' }, x: 3.6, z: -3.4, yaw: -30, lookCam: 0.4 }], dof: { cinf: 2 } });
+  SH.c236 = (t, lf) => ({ set: 'mountain', cam: mtn.camp(t, lf), actors: [{ o: { ...CAST.todd_climb, expr: 'smile', arms: { R: R.wave(1, lf * 0.3) } }, x: 4.6, z: -2.2, yaw: -30 }, { o: { ...CAST.john_climb, expr: 'smile' }, x: 1.6, z: -2.0, yaw: 130 }], dof: { cinf: 1 } });
+  SH.c237 = (t, lf) => ({ set: 'mountain', cam: mvA([3.3, 1.45, -0.2], [3.25, 1.45, -0.35], [4.6, 1.39, -2.2], [4.6, 1.39, -2.2], t, { lf, fov: 30, u: -0.25, v: 0.1 }), caption: cap('TODD HOFFMAN', t, { size: 80, x: 0.7 }), actors: [{ o: { ...CAST.todd_climb, expr: 'smile' }, x: 4.6, z: -2.2, yaw: -30, lookCam: 0.4 }], dof: { cinf: 2 } });
   SH.c238 = (t, lf) => ({ set: 'po_ext', cam: mvA([-0.6, 1.45, 6.4], [-0.75, 1.45, 6.1], [1.2, 1.3, 3.6], [1.2, 1.3, 3.6], t, { lf, fov: 36, u: -0.2 }), caption: cap('BUSINESSMAN', t, { size: 70, x: 0.7 }), actors: [{ o: { ...T, expr: 'smile' }, x: 1.2, z: 3.6, yaw: -30, lookCam: 0.3 }], dof: { cinf: 2 } });
   SH.c239 = (t, lf) => ({ set: 'po_ext', cam: mvA([3.6, 1.3, 7.4], [3.9, 1.3, 7.2], [7.0, 1.0, 3.4], [7.0, 1.0, 3.4], t, { lf, fov: 38 }), caption: cap('CARS', t, { size: 90, x: 0.32 }), actors: [{ o: { ...T, expr: 'smug', arms: { L: R.present() } }, x: 5.6, z: 5.4, yaw: -35 }], dof: { cinf: 1 } });
   SH.c240 = (t, lf) => ({ set: 'lawn', state: { jet: false, sign: true, sold: t > 0.35 }, cam: mvA([-3.8, 1.5, 8.6], [-4.1, 1.5, 8.2], [-6.9, 1.2, 3.8], [-6.9, 1.2, 3.8], t, { lf, fov: 38 }), caption: cap('REAL ESTATE', t, { size: 80, x: 0.68 }), actors: [{ o: { ...T, expr: 'smug', arms: { R: R.present() } }, x: -5.3, z: 5.3, yaw: 25 }], dof: { cinf: 1 } });
@@ -180,22 +180,22 @@ export function partTwo(C, SH) {
 
   // ================= CH4 — WHO SUES WHO =================
   SH.c401 = (t, lf) => ({ set: 'court', state: court(), cam: mv([0, 2.6, 0.5], [0, 2.4, -0.6], [0, 1.5, -6], [0, 1.6, -6], t, { lf, fov: 40 }), actors: [judge(0, 'stern'), jLawyer({ expr: 'neutral' }), johnSeat({ expr: 'neutral' }), pLawyer({ expr: 'smug' })], dof: { cinf: 2 } });
-  SH.c402 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.5, 1.25, -2.05]), actors: [johnSeat({ expr: 'doubt', arms: { R: R.shrug(), L: R.shrug() } }), jLawyer({ expr: 'neutral' })], dof: { cinf: 3 } });
+  SH.c402 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.75, 1.25, -1.9]), actors: [johnSeat({ expr: 'doubt', arms: { R: R.shrug(), L: R.shrug() } }), jLawyer({ expr: 'neutral' })], dof: { cinf: 3 } });
   SH.c403 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: 0 }, cam: mapCam(t, lf), caption: cap('JULY 1996', t, { top: true, size: 70, bg: '#f4f1e8', x: 0.25 }), dof: { cinf: 2 } });
   SH.c404 = (t, lf) => ({ set: 'court', state: court(), cam: pSide(t, lf), actors: [pLawyer({ expr: 'smug', arms: { R: R.present() } })], dof: { cinf: 3 } });
   SH.c405 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: ease.io(seg(t, 0.1, 0.8)) }, cam: mapCam(t, lf), dof: { cinf: 2 } });
-  SH.c406 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.38, -2.05]), caption: cap('BREACH OF CONTRACT', t, { size: 72, x: 0.64 }), actors: [jLawyer({ expr: 'stern', arms: { R: R.point(1, 10) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
-  SH.c407 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.38, -2.05]), caption: cap('FRAUD', t, { size: 100, x: 0.66 }), actors: [jLawyer({ expr: 'angry', arms: { R: R.chop(1, 0.6) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
+  SH.c406 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.2, 1.38, -1.9]), caption: cap('BREACH OF CONTRACT', t, { size: 72, x: 0.64 }), actors: [jLawyer({ expr: 'stern', arms: { R: R.point(1, 10) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
+  SH.c407 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.2, 1.38, -1.9]), caption: cap('FRAUD', t, { size: 100, x: 0.66 }), actors: [jLawyer({ expr: 'angry', arms: { R: R.chop(1, 0.6) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
   SH.c408 = TV('ad', tvCU, { caption: (t) => cap('MISLEADING ADVERTISING', t, { size: 70, top: true }) });
   SH.c409 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: t * 3 }, cam: mapCam(t, lf), caption: cap('3 YEARS', t, { top: true, size: 70, bg: '#f4f1e8', x: 0.25 }), dof: { cinf: 2 } });
   SH.c410 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: 1 + ease.io(seg(t, 0.1, 0.85)) }, cam: mapCam(t, lf, 34), dof: { cinf: 2 } });
   SH.c411 = D('doc', { doc: 'dismissed', form: false, labels: 0 }, {});
   SH.c412 = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), actors: [judge(0, 'stern', { R: R.point(1, 0) })], dof: { cinf: 4 } });
-  SH.c413 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.5, 1.3, -2.05]), caption: cap('≈ $88,000', t, { size: 100, bg: '#f4c9c9', x: 0.66 }), actors: [johnSeat({ expr: 'shock' }), jLawyer({ expr: 'worried' })], dof: { cinf: 3 } });
+  SH.c413 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.75, 1.3, -1.9]), caption: cap('≈ $88,000', t, { size: 100, bg: '#f4c9c9', x: 0.66 }), actors: [johnSeat({ expr: 'shock' }), jLawyer({ expr: 'worried' })], dof: { cinf: 3 } });
   SH.c414 = (t, lf) => ({ set: 'court', state: court(), cam: pSide(t, lf), actors: [pLawyer({ expr: 'smile', arms: { R: R.wave(1, lf * 0.25) } })], dof: { cinf: 3 } });
-  SH.c415 = (t, lf) => ({ set: 'court', state: court(), cam: mvA([1.7, 1.5, -3.6], [1.75, 1.5, -3.5], [2.6, 1.39, -2.1], [2.6, 1.39, -2.1], t, { lf, fov: 30, v: 0.1 }), actors: [pLawyer({ expr: 'smug', arms: { R: R.point(1, 5) } })], dof: { cinf: 3 } });
-  SH.c415b = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.5, 1.3, -2.05]), actors: [johnSeat({ expr: 'deadpan' }), jLawyer({ expr: 'neutral' })], dof: { cinf: 3 } });
-  SH.c416 = (t, lf) => ({ set: 'court', state: court(), cam: mvA([-1.5, 1.38, -3.7], [-1.55, 1.38, -3.6], [-2.2, 1.2, -2.05], [-2.2, 1.2, -2.05], t, { lf, fov: 34 }), actors: [johnSeat({ expr: 'smug', arms: { R: R.point(1, 10) } })], dof: { cinf: 3 } });
+  SH.c415 = (t, lf) => ({ set: 'court', state: court(), cam: mvA([2.3, 1.45, -3.5], [2.35, 1.45, -3.4], [3.3, 1.3, -1.8], [3.3, 1.3, -1.8], t, { lf, fov: 34 }), actors: [pLawyer({ expr: 'smug', arms: { R: R.point(1, 5) } })], dof: { cinf: 3 } });
+  SH.c415b = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.75, 1.3, -1.9]), actors: [johnSeat({ expr: 'deadpan' }), jLawyer({ expr: 'neutral' })], dof: { cinf: 3 } });
+  SH.c416 = (t, lf) => ({ set: 'court', state: court(), cam: mvA([-1.5, 1.38, -3.7], [-1.55, 1.38, -3.6], [-2.45, 1.2, -1.95], [-2.45, 1.2, -1.95], t, { lf, fov: 34 }), actors: [johnSeat({ expr: 'smug', arms: { R: R.point(1, 10) } })], dof: { cinf: 3 } });
   SH.c417 = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: mvA([5.6, 1.4, 3.2], [5.75, 1.4, 3.0], [7.0, 1.39, 1.6], [7.0, 1.39, 1.6], t, { lf, fov: 32, u: -0.2, v: 0.1 }), actors: [{ o: { ...reporter, expr: 'doubt', arms: { R: R.holdUp(1, MIC) }, busy: true }, x: 7.0, z: 1.6, yaw: 215, lookCam: 0.5 }], dof: { cinf: 2 } });
   SH.c418 = (t, lf) => ({ set: 'school', state: { jet: JET({ canopy: 1, ladder: true }) }, cam: mvA([7.2, 3.3, 3.4], [7.35, 3.25, 3.1], [8.37, 2.95, -0.85], [8.37, 2.95, -0.85], t, { lf, fov: 34 }), actors: [{ o: { ...J, expr: 'grin', arms: { R: R.cheer() } }, ...onLadder(1.72), yaw: -20, audit: false }], dof: { cinf: 2 } });
   SH.c419 = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: mvA([5.4, 1.3, 2.8], [5.6, 1.3, 2.5], [7.2, 1.39, 0.9], [7.2, 1.39, 0.9], t, { lf, fov: 34, u: -0.25 }), caption: cap('A CIVILIAN?', t, { size: 90, x: 0.68 }), actors: [{ o: { ...J, expr: 'doubt', arms: { R: R.chin(1) } }, x: 7.2, z: 0.9, yaw: -40, lookCam: 0.3 }], dof: { cinf: 2 } });
@@ -210,12 +210,12 @@ export function partTwo(C, SH) {
   SH.c501 = (t, lf) => ({ set: 'court', state: court(), cam: courtWide(t, lf), caption: cap('AUGUST 1999', t, { size: 70, bg: '#f4f1e8' }), actors: [judge(0)], dof: { cinf: 2 } });
   SH.c502 = (t, lf) => ({ set: 'court', state: court(), cam: mv([0, 3.4, -2.2], [0, 3.6, -2.6], [0, 4.1, -6.94], [0, 4.15, -6.94], t, { lf, fov: 34 }), caption: cap('MANHATTAN, NEW YORK', t, { size: 70 }), dof: { cinf: 2 } });
   SH.c503 = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), caption: cap('JUDGE KIMBA WOOD', t, { size: 70, x: 0.7 }), actors: [judge(0, 'stern')], dof: { cinf: 4 } });
-  SH.c504 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.38, -2.05]), actors: [jLawyer({ expr: 'smug', arms: { R: AK(t, 1, [[0.2, R.rest()], [0.5, R.present(), ease.back]]) } }), johnSeat({ expr: 'neutral' })], dof: { cinf: 3 } });
+  SH.c504 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.2, 1.38, -1.9]), actors: [jLawyer({ expr: 'smug', arms: { R: AK(t, 1, [[0.2, R.rest()], [0.5, R.present(), ease.back]]) } }), johnSeat({ expr: 'neutral' })], dof: { cinf: 3 } });
   SH.c505 = (t, lf) => ({ set: 'school', state: { jet: JET({ canopy: 1, ladder: true }) }, cam: mv([7.15, 2.3, 1.45], [7.2, 2.3, 1.3], [8.5, 2.3, -0.64], [8.5, 2.31, -0.64], t, { lf, fov: 30 }), caption: cap('YOUNG PEOPLE', t, { size: 80, x: 0.3 }), actors: [{ o: { ...CAST.teen, expr: 'smug', arms: { R: R.holdUp(1, CAN) }, busy: true }, ...onLadder(1.0), yaw: 210, lookCam: 0.5, audit: false }], dof: { cinf: 3 } });
   SH.c506 = (t, lf) => ({ set: 'school', cam: mv([-2.4, 1.6, 0.5], [-2.2, 1.6, 0.0], [0.6, 1.5, -7.6], [0.6, 1.5, -7.6], t, { lf, fov: 36 }), caption: cap('THE PEPSI GENERATION', t, { size: 72 }), actors: crowd('excited', [-2.4, 0.5]).map((a, i) => ({ ...a, o: { ...a.o, arms: { R: R.cheer(), L: i % 2 ? R.cheer() : R.hold(-1, CAN) } } })) });
   const jury = (expr = 'smug') => juryKids.map((o, i) => ({ o: { ...o, expr }, x: 4.75, z: -4.1 + i * 0.75, y: 0.32, yaw: -90, audit: false }));
   SH.c507 = (t, lf) => ({ set: 'court', state: court({ jury: true }), cam: mvA([1.6, 1.65, -1.3], [1.7, 1.65, -1.5], [4.75, 1.65, -3.0], [4.75, 1.65, -3.0], t, { lf, fov: 38 }), actors: jury('smug'), dof: { cinf: 2 } });
-  SH.c508 = (t, lf) => ({ set: 'court', state: court({ jury: true }), cam: mvA([-2.3, 1.45, -4.0], [-2.35, 1.45, -3.9], [-3.35, 1.3, -2.05], [-3.35, 1.3, -2.05], t, { lf, fov: 34 }), actors: [jLawyer({ expr: 'excited', arms: { R: R.pointAway(1) } })], dof: { cinf: 3 } });
+  SH.c508 = (t, lf) => ({ set: 'court', state: court({ jury: true }), cam: mvA([-2.3, 1.45, -4.0], [-2.35, 1.45, -3.9], [-3.55, 1.3, -1.8], [-3.55, 1.3, -1.8], t, { lf, fov: 34 }), actors: [jLawyer({ expr: 'excited', arms: { R: R.pointAway(1) } })], dof: { cinf: 3 } });
   SH.c509 = (t, lf) => { const k = key(t, [[0.15, 0], [0.4, 1, ease.out], [0.5, 1], [0.58, -0.05, ease.in], [0.66, 0.1, ease.out], [0.8, 0, ease.io]]); return { set: 'court', state: court(), shake: t > 0.57 && t < 0.64 ? 2 : 0, cam: judgeCU(t, lf), actors: [judge(k, 'stern')], dof: { cinf: 4 } }; };
   SH.c510 = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), caption: cap('1. AN AD IS NOT AN OFFER', t, { size: 66 }), actors: [judge(0, 'stern', { R: R.point(1, 20) })], dof: { cinf: 4 } });
   SH.c511 = D('doc', { doc: 'cat', form: false, labels: 0 }, {});
@@ -231,7 +231,7 @@ export function partTwo(C, SH) {
   SH.c520 = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), caption: cap('3. NO SIGNED CONTRACT', t, { size: 66 }), actors: [judge(0, 'stern', { R: R.point(1, 30) })], dof: { cinf: 4 } });
   SH.c521 = D('doc', { doc: 'contract', form: false, labels: 0 }, {});
   SH.c522 = (t, lf) => { const k = key(t, [[0.0, 0.6], [0.25, 1, ease.out], [0.4, -0.05, ease.in], [0.5, 0.08, ease.out], [0.7, 0, ease.io]]); return { set: 'court', state: court(), shake: t > 0.38 && t < 0.48 ? 2.5 : 0, cam: judgeCU(t, lf), caption: cap('PEPSI WINS', t, { size: 100, bg: '#9fc3e0' }), actors: [judge(k, 'stern')], dof: { cinf: 4 } }; };
-  SH.c523 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.78, 1.33, -2.05]), actors: [jLawyer({ expr: 'stern', arms: { R: R.holdUp(1, PAPERS) } }), johnSeat({ expr: 'stern' })], dof: { cinf: 3 } });
+  SH.c523 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.33, -1.9]), actors: [jLawyer({ expr: 'stern', arms: { R: R.holdUp(1, PAPERS) } }), johnSeat({ expr: 'stern' })], dof: { cinf: 3 } });
   SH.c524 = (t, lf) => ({ set: 'court', state: court({ placard: 'UNITED STATES COURT OF APPEALS' }), cam: courtWide(t, lf), caption: cap('APRIL 2000', t, { size: 70, bg: '#f4f1e8' }), actors: [judge(0, 'stern')], dof: { cinf: 2 } });
   SH.c525 = D('doc', { doc: 'affirmed', form: false, labels: 0 }, {});
   SH.c526 = (t, lf) => ({ set: 'flat', state: deskSt({ cal: t < 0.5 ? 'MAY 1996' : 'APR 2000' }), cam: calCU(t, lf), caption: cap('4 YEARS', t, { size: 96 }), dof: { cinf: 2 } });
@@ -262,7 +262,7 @@ export function partTwo(C, SH) {
   SH.c702 = (t, lf) => ({ set: 'lecture', state: { screen: 'title' }, cam: mv([0.5, 2.5, -2.4], [0.3, 2.5, -2.9], [0, 2.55, -7.85], [0, 2.55, -7.85], t, { lf, fov: 44 }), dof: { cinf: 1 } });
   SH.c703 = (t, lf) => ({ set: 'lecture', state: { screen: 'title' }, cam: mv([3.4, 1.9, -6.2], [3.2, 1.95, -6.0], [0, 1.2, -1.2], [-0.2, 1.25, -1.0], t, { lf, fov: 44 }), actors: students('thinking', 180, 1), dof: { cinf: 2 } });
   SH.c704 = (t, lf) => ({ set: 'lecture', state: { screen: 'rule' }, cam: mv([0.5, 2.5, -2.4], [0.3, 2.5, -2.9], [0, 2.55, -7.85], [0, 2.55, -7.85], t, { lf, fov: 44 }), dof: { cinf: 1 } });
-  SH.c705 = (t, lf) => ({ set: 'lecture', state: { screen: 'rule' }, cam: mvA([-2.6, 1.6, -4.3], [-2.7, 1.6, -4.5], [-4.0, 1.39, -7.1], [-4.0, 1.39, -7.1], t, { lf, fov: 36, u: -0.2 }), actors: [{ o: { ...prof, expr: 'smile', arms: { R: R.pointAway(1) } }, x: -4.0, z: -7.1, yaw: 25, lookCam: 0.3 }], dof: { cinf: 2 } });
+  SH.c705 = (t, lf) => ({ set: 'lecture', state: { screen: 'rule' }, cam: mvA([-2.6, 1.6, -4.3], [-2.7, 1.6, -4.5], [-3.2, 1.39, -6.9], [-3.2, 1.39, -6.9], t, { lf, fov: 36, u: -0.2 }), actors: [{ o: { ...prof, expr: 'smile', arms: { R: R.pointAway(1) } }, x: -3.2, z: -6.9, yaw: 25, lookCam: 0.3 }], dof: { cinf: 2 } });
   SH.c706 = (t, lf) => ({ set: 'lecture', state: { screen: 'title' }, cam: mv([-2.6, 1.7, -6.0], [-2.4, 1.72, -5.8], [0.8, 1.2, -1.4], [0.9, 1.25, -1.2], t, { lf, fov: 40 }), caption: cap('LEONARD', t, { size: 100, x: 0.7 }), actors: students('smile', 180, 2), dof: { cinf: 2 } });
   SH.c707 = (t, lf) => ({ set: 'mountain', state: { jet: { x: lerp(-45, 45, t), y: 24, z: -42, yaw: 90, roll: -8 } }, shake: 0.3, cam: mv([0, 2.0, 6], [0, 2.1, 5.5], [0, 70, -330], [0, 72, -330], t, { lf, fov: 50 }) });
   SH.c708 = (t, lf) => ({ set: 'mountain', cam: mtn.walk(t, lf), actors: [walker(CAST.ranger, t, [-1.6, -3.5], [-0.1, -3.7])], dof: { cinf: 1 } });
@@ -284,7 +284,7 @@ export function partTwo(C, SH) {
   SH.c322b = TV('ad', tvFill, {});
   SH.c323b = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), actors: [judge(0, 'stern')], dof: { cinf: 4 } });
   SH.c404b = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: jetHero(t, lf) });
-  SH.c405a = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.78, 1.33, -2.05]), actors: [jLawyer({ expr: 'stern', arms: { R: R.holdUp(1, PAPERS) } }), johnSeat({ expr: 'determined' })], dof: { cinf: 3 } });
+  SH.c405a = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.33, -1.9]), actors: [jLawyer({ expr: 'stern', arms: { R: R.holdUp(1, PAPERS) } }), johnSeat({ expr: 'determined' })], dof: { cinf: 3 } });
   SH.c412b = (t, lf) => ({ set: 'court', state: court(), cam: pSide(t, lf), actors: [pLawyer({ expr: 'grin', arms: { L: R.cross(-1), R: R.cross(1) } })], dof: { cinf: 3 } });
   SH.c516b = (t, lf) => ({ set: 'school', state: { jet: JET({ y: 15, z: -6, yaw: -75, gear: 0, nozzle: 0 }) }, cam: jetSky(t, lf, 5), caption: cap('A WARPLANE?', t, { size: 90 }) });
   SH.c519a = (t, lf) => ({ set: 'court', state: court(), cam: mv([-0.9, 2.05, -3.4], [-0.8, 2.0, -3.6], [0, 1.95, -6.1], [0, 1.95, -6.1], t, { lf, fov: 32 }), actors: [judge(0, 'doubt', { R: R.read(1, PAPERS), L: R.read(-1) })], dof: { cinf: 4 } });
