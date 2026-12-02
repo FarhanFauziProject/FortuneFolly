@@ -3,7 +3,7 @@ import * as P from './paint.js';
 import * as C from './cast.js';
 import * as S from './sets.js';
 import { buildShots } from './shots.js';
-import { applyCoverage } from './coverage.js';
+import { applyCoverage, variantCam } from './coverage.js';
 import * as D from './dress.js';
 
 const W = 1920, H = 1080;
@@ -219,5 +219,14 @@ window.renderFrame = (f) => {
   renderer.setRenderTarget(null); renderer.render(mixScene, fsCam);
   drawCaption(st.caption); if (st.caption) { renderer.autoClear = false; renderer.render(capScene, fsCam); renderer.autoClear = true; }
   return true;
+};
+// thumbnail stills: one shot at time t, optional coverage variant and actor overrides, no caption, no dissolve
+window.renderThumb = (s) => {
+  const lf = Math.round((s.t || 0.5) * 300), st = (BUILD[s.id] || BUILD._missing)(s.t ?? 0.5, lf); st.key = s.id; st.caption = null;
+  if (s.variant) st.cam = variantCam(st.cam, s.variant, st.actors);
+  if (s.cam) st.cam = { ...st.cam, ...s.cam };
+  if (s.actors && st.actors) s.actors.forEach((o, i) => { if (o && st.actors[i]) st.actors[i] = { ...st.actors[i], o: { ...st.actors[i].o, ...o } }; });
+  if (s.hide && st.actors) st.actors = st.actors.filter((a, i) => !s.hide.includes(i));
+  renderState(st, lf, rtA); mixU.k.value = 0; renderer.setRenderTarget(null); renderer.render(mixScene, fsCam); return true;
 };
 loadTimeline().then(() => { window.ready = true; }).catch((e) => { window.err = 'timeline: ' + e.message; console.log(e.stack); });

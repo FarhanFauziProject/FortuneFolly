@@ -1,0 +1,10 @@
+[
+ {"id": "st5", "t": 0.65, "variant": "face1", "actors": [null, {"expr": "grin", "talk": 0}]},
+ {"id": "st5", "t": 0.65, "variant": "face1", "actors": [null, {"expr": "smug", "talk": 0}]},
+ {"id": "co3", "t": 0.45, "variant": "face0", "actors": [{"expr": "shock", "talk": 0}]},
+ {"id": "co6", "t": 0.6, "actors": [{"expr": "smug", "talk": 0}]},
+ {"id": "ws10", "t": 0.5},
+ {"id": "cr8", "t": 0.2},
+ {"id": "co1", "t": 0.5},
+ {"id": "ki8", "t": 0.6, "actors": [{"expr": "grin", "euro": 1, "talk": 0}]}
+]

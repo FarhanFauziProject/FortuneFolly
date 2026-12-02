@@ -70,6 +70,19 @@ def main():
             print('Error:', page.evaluate('window.err')); sys.exit(1)
         total, fps = page.evaluate('window.TOTAL'), page.evaluate('window.FPS || 30')
 
+        if mode == 'sheet' and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs', 'thumb.json')):
+            # thumbnail candidates: full-size stills stacked into cek_glitch.jpg (the agent sends that file back)
+            import io, json
+            from PIL import Image
+            specs = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs', 'thumb.json'))); ims = []
+            for k, s in enumerate(specs):
+                data = page.evaluate("(s)=>{window.renderThumb(s);return document.getElementById('c').toDataURL('image/png')}", s)
+                ims.append(Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')); print(f'thumb {k + 1}/{len(specs)}', flush=True)
+            sheet = Image.new('RGB', (1920, 1080 * len(ims)))
+            for k, im in enumerate(ims): sheet.paste(im.resize((1920, 1080)), (0, k * 1080))
+            out = os.path.join(OUT, 'cek_glitch.jpg'); sheet.save(out, quality=93); print('Selesai:', out)
+            browser.close(); return
+
         if mode == 'sheet':
             import io, json
             from PIL import Image, ImageDraw
