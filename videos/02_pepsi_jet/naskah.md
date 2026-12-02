@@ -69,7 +69,7 @@ Seven million points, times ten cents. Seven hundred thousand dollars.
 
 A Harrier jet costs the U.S. Marines tens of millions. In court, the figure used will be about twenty-three million dollars.
 
-[curious] So for seven hundred thousand, Pepsi is offering a twenty-three-million-dollar aircraft. On television. With no "just kidding" anywhere on the screen.
+[curious] So, the way John reads it, Pepsi is offering a twenty-three-million-dollar aircraft... for seven hundred thousand. On television. With no "just kidding" anywhere on the screen.
 
 John doesn't have seven hundred thousand dollars. But on a climbing trip he has met someone who might.
 
@@ -111,7 +111,7 @@ Pepsi's ad agency answers that no reasonable person could have read the commerci
 
 [long pause] Here's the strange part. The first lawsuit isn't filed by John.
 
-In July 1996, Pepsi goes to court in New York and asks a judge to declare that it owes nobody a jet.
+In July 1996, Pepsi goes to court in New York and asks a judge to declare that it doesn't owe John a jet.
 
 A few weeks later, John files his own lawsuit, in Florida. Breach of contract. Fraud. Misleading advertising.
 

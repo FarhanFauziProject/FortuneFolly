@@ -5,3 +5,6 @@ __pycache__/
 /vo.m4a
 audio/vo1.mp3
 audio/vo2.mp3
+videos/*/audio/vo1.mp3
+videos/*/audio/vo2.mp3
+videos/*/audio/vo.mp3
