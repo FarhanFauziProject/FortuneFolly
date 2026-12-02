@@ -1,5 +1,5 @@
 {
- "id": "2026-12-02-lab-gerak-1",
+ "id": "2026-12-02-lab-gerak-2",
  "job": "cek",
- "catatan": "Lab gerak rig v2: 8 frame per shot (jalan, putar badan, ngobrol + lip-sync, pose, palu hakim)"
+ "catatan": "Ulang lab gerak: dress.js butuh cast.js (sudah disalin)"
 }

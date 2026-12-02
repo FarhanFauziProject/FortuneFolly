@@ -80,7 +80,10 @@ def main():
         page.on('pageerror', lambda e: (print('PAGE ERROR:', e), logs.append('PAGE ERROR: ' + str(e))))
         page.on('console', lambda m: logs.append(f'{m.type}: {m.text}'))
         page.goto(URL)
-        page.wait_for_function('window.ready || window.err', timeout=300000)
+        try:
+            page.wait_for_function('window.ready || window.err', timeout=300000)
+        except Exception as e:
+            report('timeout waiting for the page: ' + str(e)); raise
         if page.evaluate('window.err'):
             print('Error:', page.evaluate('window.err')); report('window.err: ' + str(page.evaluate('window.err'))); sys.exit(1)
         total, fps = page.evaluate('window.TOTAL'), page.evaluate('window.FPS || 30')
