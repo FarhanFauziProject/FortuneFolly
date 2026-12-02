@@ -343,7 +343,7 @@ function drawTorso(g, o, th, skin, top, pants, outfit, breath) {
 // ---------- head ----------
 function drawHead(g, o, E, th, thH, skin) {
   const hx = CX + 10 * sinD(th), hy = HEAD.y, tilt = ((o.headTilt || 0) + (E.tilt || 0)) * D2R, nod = o.nod || 0;
-  g.save(); g.translate(hx, hy + 130); g.rotate(tilt); g.translate(-hx, -(hy + 130)); g.translate(hx, hy + nod * 0.4);
+  g.save(); g.translate(hx, hy + 130); g.rotate(tilt); g.translate(-hx, -(hy + 130)); g.translate(hx, hy + nod * 1.3);
   const H = HAIR[(o.hair && o.hair.style) || 'none'] || HAIR.none, hcol = (o.hair && o.hair.col) || '#3a2a20';
   const outline = blendOutline(HEAD_F, HEAD_P, thH);
   const headPath = (g) => smooth(g, outline);
