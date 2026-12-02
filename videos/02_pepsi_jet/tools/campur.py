@@ -24,7 +24,8 @@ def line_file(name):
         if os.path.exists(p): return p
     return None
 ins, flt, labs = [], [], []
-for d in dialog:
+vo = os.path.join(PROJ, 'audio', 'vo.mp3')
+for d in ([] if os.path.exists(vo) else dialog):  # vo.mp3 (tools/vo_build.py) already contains the dialogue lines
     p = line_file(d['line'])
     if not p: print('  (tidak ada audio untuk', d['line'] + ')'); continue
     k = len(labs); ins += ['-i', p]
@@ -34,10 +35,13 @@ if os.path.exists(vo):
     k = len(labs); ins += ['-i', vo]; flt.append(f"[{k}:a]aformat=channel_layouts=stereo[d{k}]"); labs.append(f'[d{k}]')
 cues = os.path.join(PROJ, 'audio', 'cues.json')
 if os.path.exists(cues):
+    # cue: {t: seconds on the video (or shot + at), sfx: 'openverse/name' | 'real/name', gain, dur (optional: trimmed, faded in/out)}
     for c in json.load(open(cues, encoding='utf8')).get('cues', []):
-        p = os.path.join(ROOT, 'assets', 'sfx', 'real', c['sfx'] + '.mp3')
-        if not os.path.exists(p): continue
-        k = len(labs); ins += ['-i', p]; flt.append(f"[{k}:a]aformat=channel_layouts=stereo,volume={c.get('gain', 0.5)},adelay={int((start[c['shot']] + c['at']) * 1000)}:all=1[d{k}]"); labs.append(f'[d{k}]')
+        name = c['sfx'] if '/' in c['sfx'] else 'real/' + c['sfx']; p = os.path.join(ROOT, 'assets', 'sfx', *name.split('/')) + '.mp3'
+        if not os.path.exists(p): print('  (SFX tidak ada:', name + ')'); continue
+        t = c['t'] if 't' in c else start[c['shot']] + c.get('at', 0); k = len(labs); ins += (['-stream_loop', '-1'] if c.get('dur') else []) + ['-i', p]
+        cut = f"atrim=0:{c['dur']},afade=t=in:d=0.25,afade=t=out:st={max(0, c['dur'] - 0.5):.2f}:d=0.5," if c.get('dur') else ''
+        flt.append(f"[{k}:a]aformat=channel_layouts=stereo,{cut}volume={c.get('gain', 0.5)},adelay={int(t * 1000)}:all=1[d{k}]"); labs.append(f'[d{k}]')
 mix = os.path.join(OUT, 'suara.m4a')
 if labs:
     flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transition=0,apad=whole_dur={TOTAL:.3f},atrim=0:{TOTAL:.3f},alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
