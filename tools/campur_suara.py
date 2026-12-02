@@ -4,6 +4,10 @@
 #   python tools/campur_suara.py --cek-saja -> hanya cek level per 3 detik
 import json, os, subprocess, sys, array
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_pj = os.path.join(ROOT, 'proyek.json')
+if os.path.exists(_pj):  # another video is active: its own mixer does the job (keeps out/video_final.mp4 of Heatball safe)
+    _p = json.load(open(_pj, encoding='utf8'))
+    sys.exit(subprocess.call([sys.executable, os.path.join(ROOT, _p['campur'])] + sys.argv[1:]))
 try:
     import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
 except Exception:

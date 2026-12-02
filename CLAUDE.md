@@ -24,6 +24,10 @@ jawab singkat dalam bahasa Indonesia dan JALANKAN perintahnya sendiri, jangan me
 Push hasil cek dengan:
 `git add qa/...; git -c user.name=Farhan -c user.email=farhan@users.noreply.github.com commit -m "QA: ..."; git push`
 
+## Proyek aktif
+- `proyek.json` di folder ini menentukan video yang sedang dikerjakan (sekarang video 2 Pepsi). Semua perintah render/campur suara
+  memakai proyek itu dan hasilnya di `out\pepsi\`. Hapus `proyek.json` hanya kalau Farhan minta kembali ke video Heatball.
+
 ## Aturan
 - Render hanya di laptop ini (GPU). Render penuh ~15–30 menit; jangan dihentikan, beri tahu progresnya.
 - Kalau error: baca pesan terakhirnya, coba perbaiki yang jelas (mis. `pip install`), kalau tidak jelas laporkan
