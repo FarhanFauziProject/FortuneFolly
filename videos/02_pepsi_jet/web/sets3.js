@@ -43,7 +43,7 @@ export function mountain() {
   for (const [x, z] of [[1.6, -2.6], [1.8, -2.7]]) { R(cyl(0.02, 0.02, 0.75, 6), col('#2b2f33'), x, 0.35, z, G, 0.15, 0, 0.1); add(box(0.24, 0.04, 0.03), col('#9aa0a6'), x, 0.72, z, G); }
   for (let i = 0; i < 4; i++) R(new THREE.TorusGeometry(0.22 - i * 0.012, 0.02, 6, 20), col('#d9622b'), 3.9, 0.03 + i * 0.03, -2.9, G, Math.PI / 2, 0, 0, false);
   // park sign (plain wooden sign, our own design)
-  const sg = grp(G, -6.0, 0, -1.5, 0.5); for (const s of [-1, 1]) add(box(0.12, 1.6, 0.12), col('#5a3a24'), s * 1.0, 0.8, 0, sg); add(rbox(2.4, 0.9, 0.1, 0.03), col('#6b4a2e'), 0, 1.35, 0.02, sg);
+  const sg = grp(G, -9.0, 0, -0.5, 0.5); for (const s of [-1, 1]) add(box(0.12, 1.6, 0.12), col('#5a3a24'), s * 1.0, 0.8, 0, sg); add(rbox(2.4, 0.9, 0.1, 0.03), col('#6b4a2e'), 0, 1.35, 0.02, sg);
   plane(2.2, 0.78, toon({ map: sign(2.2, 0.78, '#6b4a2e', '#f4ecd0', [{ t: 'DENALI', size: 120, y: 0.4 }, { t: 'NATIONAL PARK', size: 70, y: 0.78 }], false) }), 0, 1.35, 0.08, sg);
   // a dotted route line up the giant (shown for the 'fastest way up' joke)
   const route = grp(G, 0, 0, 0); route.visible = false; for (let i = 0; i < 30; i++) { const k = i / 29, y = 30 + k * 560, r = 380 * (1 - y / 600); noInk(add(new THREE.SphereGeometry(5, 8, 6), glow('#e0571f'), Math.sin(k * 11) * r * 0.25, y, -650 + r * 0.97, route, false)); }

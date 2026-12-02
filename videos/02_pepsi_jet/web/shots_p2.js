@@ -54,7 +54,7 @@ export function partTwo(C, SH) {
   const D = (name, st = {}, extra = {}) => (t, lf) => ({ set: 'flat', state: deskSt(st), cam: ins[name](t, lf), dof: { cinf: 4 }, ...(typeof extra === 'function' ? extra(t) : extra) });
   const tvCU = (t, lf) => mv([2.02, 0.84, -0.42], [2.16, 0.81, -0.42], [2.647, 0.76, -0.42], [2.647, 0.76, -0.42], t, { lf, fov: 34, hand: 0.003 });
   const tvFill = (t, lf) => mv([2.24, 0.78, -0.42], [2.3, 0.77, -0.42], [2.647, 0.76, -0.42], [2.647, 0.76, -0.42], t, { lf, fov: 30, hand: 0.002 });
-  const tvSmall = (t, lf) => mv([2.16, 0.68, -0.42], [2.24, 0.665, -0.42], [2.647, 0.655, -0.42], [2.647, 0.655, -0.42], t, { lf, fov: 30, hand: 0.001 });
+  const tvSmall = (t, lf) => mv([2.16, 0.72, -0.42], [2.24, 0.71, -0.42], [2.647, 0.70, -0.42], [2.647, 0.70, -0.42], t, { lf, fov: 30, hand: 0.001 });
   const TV = (mode, cam = tvCU, o = {}) => (t, lf) => ({ set: 'flat', state: deskSt({ tv: typeof mode === 'function' ? mode(t) : mode }), cam: cam(t, lf), dof: { cinf: 2 }, ...o, caption: o.caption ? o.caption(t) : undefined });
   const PAD = [2.523, 1.25, -2.42];
   const fcCU = (t, lf, dy = 0) => mvA([1.3, 1.3 + dy, -1.1], [1.36, 1.3 + dy, -1.18], [PAD[0], PAD[1] + dy, PAD[2]], [PAD[0], PAD[1] + dy, PAD[2]], t, { lf, fov: dy ? 34 : 42 });
@@ -92,7 +92,7 @@ export function partTwo(C, SH) {
     walk: (t, lf) => mvA([2.6, 1.3, 1.2], [2.6, 1.32, 0.6], [-0.5, 1.2, -4.0], [-0.5, 1.2, -4.6], t, { lf, fov: 38 }),
     summit: (t, lf) => mvA([-3.4, 1.4, -3.8], [-3.6, 1.45, -4.2], [-7, 3.6, -9], [-7, 3.7, -9], t, { lf, fov: 38 }),
     giant: (t, lf) => mv([0, 1.6, 8], [0, 1.7, 6.5], [0, 230, -650], [0, 245, -650], t, { lf, fov: 52 }),
-    sign: (t, lf) => mvA([-4.2, 1.45, 2.2], [-4.25, 1.45, 1.9], [-6.0, 1.35, -1.5], [-6.0, 1.35, -1.5], t, { lf, fov: 38, u: -0.42 }),
+    sign: (t, lf) => mvA([-7.2, 1.45, 3.2], [-7.25, 1.45, 2.9], [-9.0, 1.35, -0.5], [-9.0, 1.35, -0.5], t, { lf, fov: 38, u: -0.42 }),
   };
   const lawnWide = (t, lf) => mvA([9.5, 2.2, 13], [8.8, 2.1, 12.2], [1.0, 1.6, -3.0], [1.0, 1.6, -3.0], t, { lf, fov: 42 });
   const briefCU = (t, lf) => mvA([0.35, 1.32, 0.6], [0.32, 1.32, 0.35], [0, 1.3, -2.75], [0, 1.3, -2.75], t, { lf, fov: 24 });
@@ -181,13 +181,13 @@ export function partTwo(C, SH) {
   // ================= CH4 — WHO SUES WHO =================
   SH.c401 = (t, lf) => ({ set: 'court', state: court(), cam: mv([0, 2.6, 0.5], [0, 2.4, -0.6], [0, 1.5, -6], [0, 1.6, -6], t, { lf, fov: 40 }), actors: [judge(0, 'stern'), jLawyer({ expr: 'neutral' }), johnSeat({ expr: 'neutral' }), pLawyer({ expr: 'smug' })], dof: { cinf: 2 } });
   SH.c402 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-2.5, 1.25, -2.05]), actors: [johnSeat({ expr: 'doubt', arms: { R: R.shrug(), L: R.shrug() } }), jLawyer({ expr: 'neutral' })], dof: { cinf: 3 } });
-  SH.c403 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: 0 }, cam: mapCam(t, lf), caption: cap('JULY 1996', t, { top: true, size: 70, bg: '#f4f1e8' }), dof: { cinf: 2 } });
+  SH.c403 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: 0 }, cam: mapCam(t, lf), caption: cap('JULY 1996', t, { top: true, size: 70, bg: '#f4f1e8', x: 0.25 }), dof: { cinf: 2 } });
   SH.c404 = (t, lf) => ({ set: 'court', state: court(), cam: pSide(t, lf), actors: [pLawyer({ expr: 'smug', arms: { R: R.present() } })], dof: { cinf: 3 } });
   SH.c405 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: ease.io(seg(t, 0.1, 0.8)) }, cam: mapCam(t, lf), dof: { cinf: 2 } });
   SH.c406 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.38, -2.05]), caption: cap('BREACH OF CONTRACT', t, { size: 72, x: 0.64 }), actors: [jLawyer({ expr: 'stern', arms: { R: R.point(1, 10) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
   SH.c407 = (t, lf) => ({ set: 'court', state: court(), cam: jSide(t, lf, [-3.0, 1.38, -2.05]), caption: cap('FRAUD', t, { size: 100, x: 0.66 }), actors: [jLawyer({ expr: 'angry', arms: { R: R.chop(1, 0.6) } }), johnSeat({ expr: 'smug' })], dof: { cinf: 3 } });
   SH.c408 = TV('ad', tvCU, { caption: (t) => cap('MISLEADING ADVERTISING', t, { size: 70, top: true }) });
-  SH.c409 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: t * 3 }, cam: mapCam(t, lf), caption: cap('3 YEARS', t, { top: true, size: 70, bg: '#f4f1e8' }), dof: { cinf: 2 } });
+  SH.c409 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: t * 3 }, cam: mapCam(t, lf), caption: cap('3 YEARS', t, { top: true, size: 70, bg: '#f4f1e8', x: 0.25 }), dof: { cinf: 2 } });
   SH.c410 = (t, lf) => ({ set: 'hq', state: { banner: 0, courts: 1 + ease.io(seg(t, 0.1, 0.85)) }, cam: mapCam(t, lf, 34), dof: { cinf: 2 } });
   SH.c411 = D('doc', { doc: 'dismissed', form: false, labels: 0 }, {});
   SH.c412 = (t, lf) => ({ set: 'court', state: court(), cam: judgeCU(t, lf), actors: [judge(0, 'stern', { R: R.point(1, 0) })], dof: { cinf: 4 } });
@@ -198,14 +198,14 @@ export function partTwo(C, SH) {
   SH.c416 = (t, lf) => ({ set: 'court', state: court(), cam: mvA([-1.5, 1.38, -3.7], [-1.55, 1.38, -3.6], [-2.2, 1.2, -2.05], [-2.2, 1.2, -2.05], t, { lf, fov: 34 }), actors: [johnSeat({ expr: 'smug', arms: { R: R.point(1, 10) } })], dof: { cinf: 3 } });
   SH.c417 = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: mvA([5.6, 1.4, 3.2], [5.75, 1.4, 3.0], [7.0, 1.39, 1.6], [7.0, 1.39, 1.6], t, { lf, fov: 32, u: -0.2, v: 0.1 }), actors: [{ o: { ...reporter, expr: 'doubt', arms: { R: R.holdUp(1, MIC) }, busy: true }, x: 7.0, z: 1.6, yaw: 215, lookCam: 0.5 }], dof: { cinf: 2 } });
   SH.c418 = (t, lf) => ({ set: 'school', state: { jet: JET({ canopy: 1, ladder: true }) }, cam: mvA([7.2, 3.3, 3.4], [7.35, 3.25, 3.1], [8.37, 2.95, -0.85], [8.37, 2.95, -0.85], t, { lf, fov: 34 }), actors: [{ o: { ...J, expr: 'grin', arms: { R: R.cheer() } }, ...onLadder(1.72), yaw: -20, audit: false }], dof: { cinf: 2 } });
-  SH.c419 = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: mvA([5.4, 1.3, 2.8], [5.6, 1.3, 2.5], [7.2, 1.39, 0.9], [7.2, 1.39, 0.9], t, { lf, fov: 34, u: -0.25 }), caption: cap('A CIVILIAN?', t, { size: 90, x: 0.68 }), actors: [{ o: { ...J, expr: 'doubt', arms: { R: R.scratch(1, lf * 0.2) } }, x: 7.2, z: 0.9, yaw: -40, lookCam: 0.3 }], dof: { cinf: 2 } });
+  SH.c419 = (t, lf) => ({ set: 'school', state: { jet: JET() }, cam: mvA([5.4, 1.3, 2.8], [5.6, 1.3, 2.5], [7.2, 1.39, 0.9], [7.2, 1.39, 0.9], t, { lf, fov: 34, u: -0.25 }), caption: cap('A CIVILIAN?', t, { size: 90, x: 0.68 }), actors: [{ o: { ...J, expr: 'doubt', arms: { R: R.chin(1) } }, x: 7.2, z: 0.9, yaw: -40, lookCam: 0.3 }], dof: { cinf: 2 } });
   SH.c420 = (t, lf) => ({ set: 'pentagon', cam: mv([-52, 40, 74], [-46, 35, 65], [0, 0, 0], [0, 1, 0], t, { lf, fov: 34, hand: 0.05 }), caption: cap('SEPTEMBER 1997', t, { size: 80 }) });
   SH.c421 = (t, lf) => ({ set: 'briefing', cam: briefCU(t, lf), caption: cap('NOT IN FLYING CONDITION', t, { size: 68 }), actors: [officer()], dof: { cinf: 3 } });
   SH.c422 = (t, lf) => ({ set: 'school', state: { jet: JET({ canopy: 0 }) }, cam: mv([6.6, 0.9, 3.9], [6.9, 0.95, 3.5], [11, 2.0, -3.5], [11, 2.0, -3.5], t, { lf, fov: 36 }), caption: cap('DEMILITARIZED FIRST', t, { size: 76, bg: '#f4c9c9' }) });
   SH.c423 = (t, lf) => ({ set: 'briefing', cam: mvA([0.6, 1.5, 1.6], [0.5, 1.48, 1.2], [0, 1.39, -2.75], [0, 1.39, -2.75], t, { lf, fov: 30, v: 0.05 }), actors: [officer({ arms: { R: R.chop(1, 0.5) } })], dof: { cinf: 3 } });
   SH.c423b = (t, lf) => ({ set: 'school', state: { jet: JET({ y: lerp(4, 0.6, ease.out(t)) }) }, shake: 0.6, cam: mv([2.0, 1.2, 8.0], [2.3, 1.22, 7.6], [6.5, 2.8, -4.5], [6.7, 2.7, -4.5], t, { lf, fov: 40 }), caption: cap('NO LANDING AT SCHOOLS', t, { size: 64, bg: '#f4c9c9' }), actors: crowd('shock', [11, -3.5]) });
   SH.c424 = (t, lf) => ({ set: 'lawn', state: {}, cam: lawnWide(t, lf), dof: { cinf: 1 } });
-  SH.c425 = (t, lf) => ({ set: 'lawn', state: {}, cam: mvA([7.3, 1.0, 3.8], [7.1, 1.0, 3.6], [5.6, 0.85, 2.6], [5.6, 0.85, 2.6], t, { lf, fov: 40, u: 0.35 }), actors: [{ o: { ...J, expr: 'smug', arms: { L: R.cross(-1), R: R.cross(1) } }, x: 4.3, z: 2.0, yaw: 60 }], dof: { cinf: 2 } });
+  SH.c425 = (t, lf) => ({ set: 'lawn', state: {}, cam: mvA([7.3, 1.0, 3.8], [7.1, 1.0, 3.6], [5.6, 0.85, 2.6], [5.6, 0.85, 2.6], t, { lf, fov: 40, u: 0.35 }), actors: [{ o: { ...J, expr: 'smug', arms: { L: R.cross(-1), R: R.cross(1) } }, x: 3.5, z: 1.3, yaw: 60 }], dof: { cinf: 2 } });
   // ================= CH5 — THE PEPSI GENERATION =================
   SH.c501 = (t, lf) => ({ set: 'court', state: court(), cam: courtWide(t, lf), caption: cap('AUGUST 1999', t, { size: 70, bg: '#f4f1e8' }), actors: [judge(0)], dof: { cinf: 2 } });
   SH.c502 = (t, lf) => ({ set: 'court', state: court(), cam: mv([0, 3.4, -2.2], [0, 3.6, -2.6], [0, 4.1, -6.94], [0, 4.15, -6.94], t, { lf, fov: 34 }), caption: cap('MANHATTAN, NEW YORK', t, { size: 70 }), dof: { cinf: 2 } });
@@ -242,7 +242,7 @@ export function partTwo(C, SH) {
 
   // ================= CH6 — JUST KIDDING =================
   SH.c601 = TV((t) => (t < 0.35 ? 'off' : t < 0.5 ? 'static' : 'ad'), tvCU, {});
-  SH.c602 = TV('news', tvFill, {});
+  SH.c602 = TV('news', tvCU, {});
   SH.c603 = (t, lf) => ({ set: 'hq', state: { banner: 1, mics: true }, cam: mvA([0.4, 1.5, -1.2], [0.45, 1.49, -1.35], [0.85, 1.3, -3.35], [0.85, 1.3, -3.35], t, { lf, fov: 34 }), actors: [spokes({ expr: 'neutral' })], dof: { cinf: 3 } });
   SH.c604 = (t, lf) => ({ set: 'hq', state: { banner: 1, mics: true }, cam: spokesCU(t, lf), actors: [spokes({ expr: 'smug' })], dof: { cinf: 4 } });
   SH.c605 = (t, lf) => ({ set: 'hq', state: { banner: 1, mics: true }, cam: spokesCU(t, lf), actors: [spokes({ expr: 'excited', arms: { R: R.open(), L: R.open() } })], dof: { cinf: 4 } });
@@ -264,15 +264,15 @@ export function partTwo(C, SH) {
   SH.c704 = (t, lf) => ({ set: 'lecture', state: { screen: 'rule' }, cam: mv([0.5, 2.5, -2.4], [0.3, 2.5, -2.9], [0, 2.55, -7.85], [0, 2.55, -7.85], t, { lf, fov: 44 }), dof: { cinf: 1 } });
   SH.c705 = (t, lf) => ({ set: 'lecture', state: { screen: 'rule' }, cam: mvA([-2.6, 1.6, -4.3], [-2.7, 1.6, -4.5], [-4.0, 1.39, -7.1], [-4.0, 1.39, -7.1], t, { lf, fov: 36, u: -0.2 }), actors: [{ o: { ...prof, expr: 'smile', arms: { R: R.pointAway(1) } }, x: -4.0, z: -7.1, yaw: 25, lookCam: 0.3 }], dof: { cinf: 2 } });
   SH.c706 = (t, lf) => ({ set: 'lecture', state: { screen: 'title' }, cam: mv([-2.6, 1.7, -6.0], [-2.4, 1.72, -5.8], [0.8, 1.2, -1.4], [0.9, 1.25, -1.2], t, { lf, fov: 40 }), caption: cap('LEONARD', t, { size: 100, x: 0.7 }), actors: students('smile', 180, 2), dof: { cinf: 2 } });
-  SH.c707 = (t, lf) => ({ set: 'mountain', state: { jet: { x: lerp(-70, 70, t), y: 34, z: -70, yaw: 90, roll: -8 } }, shake: 0.3, cam: mv([0, 2.0, 6], [0, 2.1, 5.5], [0, 70, -330], [0, 72, -330], t, { lf, fov: 50 }) });
+  SH.c707 = (t, lf) => ({ set: 'mountain', state: { jet: { x: lerp(-45, 45, t), y: 24, z: -42, yaw: 90, roll: -8 } }, shake: 0.3, cam: mv([0, 2.0, 6], [0, 2.1, 5.5], [0, 70, -330], [0, 72, -330], t, { lf, fov: 50 }) });
   SH.c708 = (t, lf) => ({ set: 'mountain', cam: mtn.walk(t, lf), actors: [walker(CAST.ranger, t, [-1.6, -3.5], [-0.1, -3.7])], dof: { cinf: 1 } });
   SH.c709 = (t, lf) => ({ set: 'mountain', cam: mvA([1.6, 1.45, -0.2], [1.5, 1.45, -0.4], [0.4, 1.39, -2.6], [0.4, 1.39, -2.6], t, { lf, fov: 30, u: -0.25, v: 0.1 }), caption: cap('CHIEF MOUNTAINEERING', t, { size: 58, x: 0.7, sub: 'RANGER' }), actors: [{ o: { ...CAST.ranger, expr: 'smile' }, x: 0.4, z: -2.6, yaw: 30, lookCam: 0.3 }], dof: { cinf: 2 } });
-  SH.c710 = (t, lf) => ({ set: 'mountain', cam: mtn.sign(t, lf), caption: cap('DENALI NATIONAL PARK', t, { size: 64, sub: 'ALASKA' }), actors: [{ o: { ...CAST.ranger, expr: 'smile' }, x: -3.9, z: -0.9, yaw: 10 }], dof: { cinf: 1 } });
+  SH.c710 = (t, lf) => ({ set: 'mountain', cam: mtn.sign(t, lf), caption: cap('DENALI NATIONAL PARK', t, { size: 64, sub: 'ALASKA' }), actors: [{ o: { ...CAST.ranger, expr: 'smile' }, x: -6.9, z: 0.1, yaw: 10 }], dof: { cinf: 1 } });
   SH.c711 = (t, lf) => ({ set: 'mountain', cam: mtn.giant(t, lf), caption: cap('TALLEST IN NORTH AMERICA', t, { size: 64, top: true }) });
   SH.c712 = (t, lf) => ({ set: 'briefing', state: { sign: 'NATIONAL PARK SERVICE' }, cam: mvA([1.2, 1.5, 1.0], [1.1, 1.5, 0.7], [0, 1.39, -2.75], [0, 1.39, -2.75], t, { lf, fov: 36, u: -0.2 }), caption: cap('NATIONAL PARK SERVICE', t, { size: 60, x: 0.68, sub: 'WASHINGTON, D.C.' }), actors: [{ o: { ...CAST.ranger, expr: 'smile' }, x: 0, z: -2.75, yaw: 0, lookCam: 0.3 }], dof: { cinf: 2 } });
   SH.c713 = (t, lf) => ({ set: 'mountain', cam: mvA([0.3, 1.4, 1.3], [0.25, 1.4, 1.0], [0.2, 1.25, -2.3], [0.2, 1.25, -2.3], t, { lf, fov: 34 }), actors: [{ o: { ...CAST.climber, expr: 'excited', arms: { L: R.point(-1, 55) } }, x: -0.55, z: -2.2, yaw: 60 }, { o: { ...CAST.ranger, expr: 'smile' }, x: 0.95, z: -2.4, yaw: -70 }], dof: { cinf: 2 } });
   SH.c714 = (t, lf) => ({ set: 'mountain', cam: mvA([1.3, 1.45, 0.6], [1.2, 1.45, 0.4], [-0.3, 1.39, -2.6], [-0.3, 1.39, -2.6], t, { lf, fov: 32, v: 0.1, u: 0.15 }), actors: [{ o: { ...CAST.ranger, expr: 'grin' }, x: -0.3, z: -2.6, yaw: 40, lookCam: 0.4 }], dof: { cinf: 2 } });
-  SH.c715 = (t, lf) => ({ set: 'mountain', state: { jet: { x: lerp(40, -60, t), y: lerp(26, 70, t), z: lerp(-50, -170, t), yaw: -130, pitch: -14, roll: 12 } }, cam: mv([0, 1.8, 6], [0, 1.9, 5.6], [0, 70, -330], [-10, 76, -330], t, { lf, fov: 48 }) });
+  SH.c715 = (t, lf) => ({ set: 'mountain', state: { jet: { x: lerp(30, -40, t), y: lerp(18, 50, t), z: lerp(-30, -110, t), yaw: -130, pitch: -14, roll: 12 } }, cam: mv([0, 1.8, 6], [0, 1.9, 5.6], [0, 70, -330], [-10, 76, -330], t, { lf, fov: 48 }) });
   SH.c716 = TV('kidding', tvCU, {});
   SH.c717 = TV('kidding', tvSmall, { caption: (t) => cap('TWO WORDS', t, { size: 80, top: true, bg: '#f4f1e8' }) });
   SH.c718 = (t, lf) => ({ set: 'flat', state: deskSt({ tv: 'kidding' }), fade: seg(t, 0.55, 1), cam: mv([2.3, 0.8, -0.42], [0.9, 1.25, 0.6], [2.647, 0.76, -0.42], [2.647, 0.85, -0.42], t, { lf, fov: 34, ease: ease.io }), dof: { cinf: 2 } });
