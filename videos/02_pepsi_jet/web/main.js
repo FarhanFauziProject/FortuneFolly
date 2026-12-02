@@ -3,6 +3,7 @@ import * as P from './paint.js';
 import * as C from './cast2.js';
 import * as M from './motion.js';
 import * as S from './sets.js';
+import * as S2 from './sets2.js';
 import { buildShots } from './shots.js';
 import { applyCoverage, variantCam } from './coverage.js';
 import * as D from './dress.js';
@@ -19,12 +20,15 @@ const camera = new THREE.PerspectiveCamera(36, W / H, 0.05, 800);
 // ---------- sets ----------
 const SETS = { warehouse: S.warehouse(), workshop: S.workshop(), geneva: S.geneva(), kitchen: S.kitchen(), court: S.court(), store: S.store(), firestation: S.firestation() };
 D.dressAll(SETS);
+for (const k of S2.SETS2) SETS[k] = S2.BUILDERS[k]();
 for (const k in SETS) { SETS[k].visible = false; scene.add(SETS[k]); }
 const hemi = new THREE.HemisphereLight('#ffffff', '#444444', 1); scene.add(hemi);
 scene.fog = new THREE.Fog('#c9b9a6', 22, 70);
-const sky = S.add(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+const skyU = { a: { value: new THREE.Vector3(0.98, 0.72, 0.45) }, b: { value: new THREE.Vector3(0.36, 0.52, 0.82) } };
+const sky = S.add(new THREE.SphereGeometry(400, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU,
   vertexShader: `varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec3 vP; void main(){ vec3 a=vec3(.98,.72,.45), b=vec3(.36,.52,.82); gl_FragColor=vec4(pow(mix(a,b,smoothstep(-.02,.35,vP.y)),vec3(2.2)),1.); }` }), 0, 0, 0, scene, false);
+  fragmentShader: `uniform vec3 a, b; varying vec3 vP; void main(){ gl_FragColor=vec4(pow(mix(a,b,smoothstep(-.02,.35,vP.y)),vec3(2.2)),1.); }` }), 0, 0, 0, scene, false);
+const SKY0 = [[0.98, 0.72, 0.45], [0.36, 0.52, 0.82]];
 sky.userData.sky = true; sky.renderOrder = -1;
 // dust motes (visible in every set, subtle)
 const dustGeo = new THREE.BufferGeometry(); const dp = []; for (let i = 0; i < 700; i++) dp.push((S.rnd() - 0.5) * 14, S.rnd() * 5, 3 - S.rnd() * 14); dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
@@ -113,7 +117,8 @@ function renderState(st, f, target) {
   for (const k in SETS) SETS[k].visible = k === st.set && !st.matte; // matte: characters only, on a flat colour (thumbnail cut-outs)
   const set = SETS[st.set], L = set.userData.look;
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
-  scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky && !st.matte; dust.visible = !st.matte;
+  scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky && !st.matte; dust.visible = !st.matte && !L.noDust;
+  const sc = L.skyCols || SKY0; skyU.a.value.set(...sc[0]); skyU.b.value.set(...sc[1]);
   if (set.update) set.update(st.state || {}, f);
   const c = st.cam; camera.position.set(...c.pos); if (st.shake) { const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), amp = st.shake * Math.min(0.05, 0.012 * d); camera.position.add(new THREE.Vector3(Math.sin(f * 1.3) * amp, Math.sin(f * 1.7 + 1) * amp * 0.8, 0)); } camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);

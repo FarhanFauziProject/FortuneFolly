@@ -329,10 +329,12 @@ export function court() {
   const score = liveTex(800, 300, (g, w, h, c, hb) => { g.fillStyle = '#121416'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8c21c'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20); g.fillStyle = '#ffde6a'; g.font = 'bold 54px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('COURTS', 200, 90); g.fillText('HEATBALL', 600, 90); g.font = 'bold 140px Arial Black, Arial'; g.fillText(String(c), 200, 240); g.fillText(String(hb), 600, 240); });
   score.set('0-0', 0, 0);
   const sb = plane(2.4, 0.9, new THREE.MeshBasicMaterial({ map: score }), 4.2, 3.4, -6.9, G); sb.userData.noInk = true;
+  const heatOnly = [sb, easel, dome];
   const key = new THREE.DirectionalLight('#fff4e2', 1.5); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); key.shadow.bias = -0.0006; G.add(key);
   const fill = new THREE.PointLight('#ffe2b8', 8, 14, 1.4); fill.position.set(0, 4.5, -2); G.add(fill);
   G.userData = { look: { hemi: ['#f4e9d6', '#4a3a2c', 1.05], fog: ['#3a2e24', 14, 34], sat: 1.05, gain: '#ffffff' }, placard, score, ev };
-  G.update = (st) => { if (st.placard) placard.set(st.placard, st.placard); const s = st.score || [0, 0]; score.set(s.join('-'), s[0], s[1]); ev.setLit(!!st.evLit, 0.6); };
+  G.update = (st) => { if (st.placard) placard.set(st.placard, st.placard); const s = st.score || [0, 0]; score.set(s.join('-'), s[0], s[1]); ev.setLit(!!st.evLit, 0.6);
+    const us = !!st.us; heatOnly.forEach((m) => { m.visible = !us; }); ev.visible = !us; };
   return G;
 }
 
@@ -392,3 +394,5 @@ export function firestation() {
   G.update = (st, f) => { const fl = 1 + Math.sin(f * 0.23) * 0.03; cbl.intensity = 5 * fl; };
   return G;
 }
+
+export { room, table, chair, windowSky, plane, fitText, sceneries };

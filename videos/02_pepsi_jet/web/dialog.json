@@ -1,3 +1,26 @@
-[{"key": "lab2", "actor": 0, "a": 0.5, "b": 3.7, "line": "d10_rudi", "text": "So we just... call them heaters?"},
- {"key": "lab2", "actor": 1, "a": 4.1, "b": 6.35, "line": "d11_sieg", "text": "Exactly."},
- {"key": "lab5", "actor": 0, "a": 0.4, "b": 3.7, "line": "d16_judge", "text": "It looks like a lamp. So it is a lamp."}]
+[
+ {
+  "key": "co9",
+  "actor": 1,
+  "a": 0.14,
+  "b": 1.856,
+  "line": "d01_clerk",
+  "text": "Anything valuable in there?"
+ },
+ {
+  "key": "co10",
+  "actor": 0,
+  "a": 0.096,
+  "b": 1.309,
+  "line": "d02_john",
+  "text": "Just a fighter jet."
+ },
+ {
+  "key": "c122",
+  "actor": 0,
+  "a": 0.099,
+  "b": 1.68,
+  "line": "d03_teen",
+  "text": "Parking's free, right?"
+ }
+]
