@@ -1,0 +1,7 @@
+[
+ {"id": "st5", "t": 0.65, "variant": "face1", "matte": "#ff00ff", "hide": [0], "actors": [null, {"expr": "grin", "talk": 0}]},
+ {"id": "st5", "t": 0.65, "variant": "face1", "matte": "#ff00ff", "hide": [0], "actors": [null, {"expr": "smug", "talk": 0}]},
+ {"id": "co3", "t": 0.45, "variant": "face0", "matte": "#ff00ff", "actors": [{"expr": "shock", "talk": 0}]},
+ {"id": "co6", "t": 0.6, "matte": "#ff00ff", "actors": [{"expr": "grin", "talk": 0}]},
+ {"id": "ki8", "t": 0.6, "variant": "face0", "matte": "#ff00ff", "actors": [{"expr": "grin", "euro": 1, "talk": 0}]}
+]

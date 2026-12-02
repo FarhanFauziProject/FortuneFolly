@@ -132,10 +132,10 @@ function autoFocus(st, acts) {
   return Math.max(0.3, -new THREE.Vector3(...st.cam.look).applyMatrix4(inv).z);
 }
 function renderState(st, f, target) {
-  for (const k in SETS) SETS[k].visible = k === st.set;
+  for (const k in SETS) SETS[k].visible = k === st.set && !st.matte; // matte: characters only, on a flat colour (thumbnail cut-outs)
   const set = SETS[st.set], L = set.userData.look;
   hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2];
-  scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky;
+  scene.fog.color.set(L.fog[0]); scene.fog.near = L.fog[1]; scene.fog.far = L.fog[2]; sky.visible = !!L.sky && !st.matte; dust.visible = !st.matte;
   if (set.update) set.update(st.state || {}, f);
   const c = st.cam; camera.position.set(...c.pos); if (st.shake) { const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]), amp = st.shake * Math.min(0.05, 0.012 * d); camera.position.add(new THREE.Vector3(Math.sin(f * 1.3) * amp, Math.sin(f * 1.7 + 1) * amp * 0.8, 0)); } camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ((c.roll || 0) * Math.PI / 180);
   camera.fov = c.fov || 36; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); D.faceCamera(set, camera);
@@ -146,9 +146,9 @@ function renderState(st, f, target) {
     const cd = cards[i] || (cards[i] = new Card());
     cd.draw(keyOf(a), a); cd.mesh.visible = true; const s = a.s || 1; cd.mesh.scale.set(s * (a.flip ? -1 : 1), s * (1 + 0.009 * Math.sin(f * 0.085 + i * 1.7)), s); // idle breathing
     cd.mesh.position.set(a.x, (a.y || 0) + (a.bob || 0), a.z); cd.mesh.rotation.set(0, Math.atan2(camera.position.x - a.x, camera.position.z - a.z), 0);
-    cd.blob.visible = !a.y; cd.blob.position.set(a.x, 0.015, a.z); cd.blob.scale.set(0.9 * s, 0.5 * s, 1);
+    cd.blob.visible = !a.y && !st.matte; cd.blob.position.set(a.x, 0.015, a.z); cd.blob.scale.set(0.9 * s, 0.5 * s, 1);
   });
-  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(st.matte ? st.matte : 0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   const fog = scene.fog; scene.fog = null; renderer.shadowMap.autoUpdate = false;
   swapForNd(true); renderer.setRenderTarget(rtNd); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera); swapForNd(false);
   scene.fog = fog; renderer.shadowMap.autoUpdate = true;
@@ -227,6 +227,7 @@ window.renderThumb = (s) => {
   if (s.cam) st.cam = { ...st.cam, ...s.cam };
   if (s.actors && st.actors) s.actors.forEach((o, i) => { if (o && st.actors[i]) st.actors[i] = { ...st.actors[i], o: { ...st.actors[i].o, ...o } }; });
   if (s.hide && st.actors) st.actors = st.actors.filter((a, i) => !s.hide.includes(i));
+  if (s.matte) { st.matte = s.matte; st.dof = { lock: true, focus: 5, cinf: 0 }; st.gain = '#ffffff'; }
   renderState(st, lf, rtA); mixU.k.value = 0; renderer.setRenderTarget(null); renderer.render(mixScene, fsCam); return true;
 };
 loadTimeline().then(() => { window.ready = true; }).catch((e) => { window.err = 'timeline: ' + e.message; console.log(e.stack); });
