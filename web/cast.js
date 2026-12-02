@@ -31,6 +31,8 @@ const EXPR = {
   stern: { lid: 0.45, brow: 14, mouth: 'frown' },
   shock: { lid: 0, brow: -18, mouth: 'o', small: true },
   doubt: { lid: 0.4, brow: 10, mouth: 'flat', tilt: true },
+  laugh: { lid: 0, brow: -16, mouth: 'laugh' },       // big open laugh (thumbnails, big wins)
+  scheme: { lid: 0.3, brow: 20, mouth: 'laugh' },      // V-brows + wide grin: up to something
 };
 
 export function person(g, o) {
@@ -107,6 +109,7 @@ export function person(g, o) {
     g.clip(); g.fillStyle = '#fbfaf4'; g.fillRect(cx - mw, my - 8, mw * 2, 11); g.fillStyle = '#d9616a'; g.beginPath(); g.ellipse(cx, my + mh * 1.7 + smileK * 0.5, mw * 0.65, mh * 0.6, 0, 0, Math.PI * 2); g.fill(); g.restore();
     g.beginPath(); g.moveTo(cx - mw, my); g.quadraticCurveTo(cx, my + mh * 2 + smileK, cx + mw, my); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
   } else if (E.mouth === 'o') shape(g, '#6b1f1c', (g) => g.ellipse(cx, my + 4, 18, 22, 0, 0, Math.PI * 2), 8);
+  else if (E.mouth === 'laugh') { shape(g, '#5a1714', (g) => { g.moveTo(cx - 62, my - 10); g.quadraticCurveTo(cx, my - 18, cx + 62, my - 10); g.quadraticCurveTo(cx + 40, my + 82, cx, my + 84); g.quadraticCurveTo(cx - 40, my + 82, cx - 62, my - 10); g.closePath(); }, 9); g.save(); g.beginPath(); g.moveTo(cx - 62, my - 10); g.quadraticCurveTo(cx, my - 18, cx + 62, my - 10); g.quadraticCurveTo(cx + 40, my + 82, cx, my + 84); g.quadraticCurveTo(cx - 40, my + 82, cx - 62, my - 10); g.clip(); g.fillStyle = '#fbfaf4'; g.fillRect(cx - 64, my - 20, 128, 26); g.fillStyle = '#d9616a'; g.beginPath(); g.ellipse(cx, my + 72, 40, 24, 0, 0, Math.PI * 2); g.fill(); g.restore(); g.lineWidth = 9; }
   else if (E.mouth === 'grin') shape(g, '#6b1f1c', (g) => { g.moveTo(cx - 46, my - 6); g.quadraticCurveTo(cx, my + 50, cx + 46, my - 6); g.closePath(); }, 8), (() => { g.fillStyle = '#fff'; g.fillRect(cx - 34, my - 4, 68, 10); })();
   else { g.beginPath(); const c = { smile: 18, flat: 2, frown: -14, smirk: 8 }[E.mouth]; g.moveTo(cx - 34, my); g.quadraticCurveTo(cx + (E.mouth === 'smirk' ? 16 : 0), my + c, cx + 34, my - (E.mouth === 'smirk' ? 10 : 0)); g.stroke(); }
   if (o.hat) o.hat(g, cx, hy);

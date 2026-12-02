@@ -1,0 +1,6 @@
+[
+ {"id": "co6", "t": 0.6, "matte": "#ff00ff", "cam": {"pos": [-0.9, 1.5, 4.35], "look": [-0.9, 1.32, 2.5], "fov": 36}, "actors": [{"expr": "laugh", "euro": 1, "talk": 0, "arms": {"R": [150, 20], "L": [120, 40]}}]},
+ {"id": "co6", "t": 0.6, "matte": "#ff00ff", "cam": {"pos": [-0.9, 1.5, 4.35], "look": [-0.9, 1.32, 2.5], "fov": 36}, "actors": [{"expr": "scheme", "euro": 1, "talk": 0, "arms": {"R": [150, 20], "L": [40, 70]}}]},
+ {"id": "co6", "t": 0.6, "matte": "#ff00ff", "cam": {"pos": [-0.9, 1.5, 4.35], "look": [-0.9, 1.32, 2.5], "fov": 36}, "actors": [{"expr": "scheme", "talk": 0, "arms": {"R": [150, 20], "L": [40, 70]}}]},
+ {"id": "co3", "t": 0.45, "variant": "face0", "matte": "#ff00ff", "actors": [{"expr": "shock", "talk": 0}]}
+]
