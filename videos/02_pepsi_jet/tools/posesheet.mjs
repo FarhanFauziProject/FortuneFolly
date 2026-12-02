@@ -3,7 +3,7 @@ import { createRequire } from 'module';
 const require = createRequire('/tmp/canvastest/');
 const { createCanvas } = require('@napi-rs/canvas');
 import * as C from '../web/cast2.js';
-import { CAST } from '../web/castlist.js';
+import { CAST, ROLE } from '../web/castlist.js';
 import * as M from '../web/motion.js';
 
 const [, , which = 'turn', out = '/tmp/sheet.png'] = process.argv;
@@ -23,7 +23,14 @@ function grid(rows, cols, cw, ch, draw, label) {
 function put(g, o, cw, ch, k = 0.42, dx = 0) { g.save(); g.translate(cw / 2 - 300 * k + dx, ch - 18 - 980 * k); g.scale(k, k); C.person(g, o); g.restore(); }
 
 let cv;
-if (which === 'turn') {
+if (which === 'cast') {
+  // lineup for review: every character at a 3/4 angle with its name, plus a front view
+  const names = Object.keys(CAST), cols = 6, rows = Math.ceil(names.length / cols), cw = 330, chh = 560;
+  cv = grid(rows, cols, cw, chh, (g, r, c) => { const n = names[r * cols + c]; if (!n) return;
+    put(g, { ...CAST[n], turn: 0, expr: 'neutral' }, cw, chh - 30, 0.36, -70);
+    put(g, { ...CAST[n], turn: 35, expr: 'smile' }, cw, chh - 30, 0.36, 75);
+    g.fillStyle = '#222'; g.font = 'bold 19px sans-serif'; g.textAlign = 'center'; g.fillText(ROLE[n] || n, cw / 2, chh - 10); g.textAlign = 'left'; }, () => '');
+} else if (which === 'turn') {
   const names = Object.keys(CAST), turns = [0, 30, 60, 90, 135, 180, -45, -90];
   cv = grid(names.length, turns.length, 260, 460, (g, r, c) => put(g, { ...CAST[names[r]], turn: turns[c], expr: 'neutral' }, 260, 460), (r, c) => `${names[r]} ${turns[c]}°`);
 } else if (which === 'expr') {
