@@ -15,7 +15,7 @@ export function act(a, i, f, all, st, cam) {
   let yaw = a.yaw;
   if (a.gait) yaw = a.gait.yaw;
   // facing someone: actors 'cheat out' toward the camera a little, like on stage, so faces stay readable
-  if (yaw === undefined && a.faceTo) { const y0 = Math.atan2(a.faceTo[0] - a.x, a.faceTo[1] - a.z) * R2D; yaw = y0 + angDiff(y0, camYaw) * (a.cheat ?? 0.35); }
+  if (yaw === undefined && a.faceTo) { const y0 = Math.atan2(a.faceTo[0] - a.x, a.faceTo[1] - a.z) * R2D; yaw = y0 + angDiff(y0, camYaw) * (a.cheat ?? 0.5); }
   if (yaw === undefined) yaw = camYaw + (o.turn || 0);
   o.turn = angDiff(camYaw, yaw);
   let headTurn = o.headTurn || 0;
