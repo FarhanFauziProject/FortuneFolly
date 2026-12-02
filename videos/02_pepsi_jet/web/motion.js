@@ -152,7 +152,7 @@ export const ARM = {
   pocket: (s) => ({ ik: [s * 96, 716, 26], pole: [s, 0.2, -0.6], hand: 'none' }),
   clap: (s, k = 0) => ({ ik: [s * (8 + 38 * k), 560, 132], pole: [s, 0.6, -0.1], hand: 'open', handDir: [-s, 0.1, 0.4] }),
   salute: (s) => ({ ik: [s * 54, 186, 118], pole: [s, -0.1, 0.1], hand: 'open', handDir: [-s * 0.3, -0.2, 1] }),
-  bang: (s, k = 0, prop) => ({ ik: [s * (60 + 110 * Math.max(0, k)), 560 - 230 * k, 170 - 50 * Math.max(0, k)], pole: [s, 0.4, -0.3], hand: 'grip', prop }), // raised beside the head, not in front of the face
+  bang: (s, k = 0, prop) => ({ ik: [s * (60 + 150 * Math.max(0, k)), 560 - 290 * k, 170 - 70 * Math.max(0, k)], pole: [s, 0.2, -0.5], hand: 'grip', prop }), // raised beside the head, not in front of the face
 };
 // pick arms by near/far side for a character turned by `turn` degrees (near = the arm closer to the camera)
 export const nearSide = (turn) => (Math.sin(turn * Math.PI / 180) > 0 ? 'L' : 'R');
