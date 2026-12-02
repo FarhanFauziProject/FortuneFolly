@@ -55,6 +55,8 @@ export function can3d(P, x, y, z, s = 1, ry = 0) { const g = grp(P, x, y, z, ry)
 // the rival: an unbranded red curvy bottle
 const bottleGeo = (() => { let g; return () => g || (g = new THREE.LatheGeometry([[0, 0], [0.034, 0], [0.036, 0.02], [0.03, 0.06], [0.036, 0.1], [0.034, 0.14], [0.022, 0.19], [0.014, 0.22], [0.014, 0.245], [0, 0.245]].map(([a, b]) => new THREE.Vector2(a, b)), 18)); })();
 export function bottle3d(P, x, y, z, s = 1) { const g = grp(P, x, y, z); g.scale.setScalar(s); add(bottleGeo(), col('#7a1d18'), 0, 0, 0, g); add(cyl(0.0372, 0.0372, 0.03, 18, 1, true), toon({ map: T().rivalLabel, side: THREE.DoubleSide }), 0, 0.085, 0, g); add(cyl(0.0145, 0.0145, 0.012, 12), col('#c42b22'), 0, 0.25, 0, g); return g; }
+const pLabel = () => T().pLabel || (T().pLabel = ctex(256, 64, (g, w, h) => { g.fillStyle = '#1f4fa0'; g.fillRect(0, 0, w, h); g.fillStyle = '#c42b22'; g.fillRect(0, h * 0.74, w, 9); g.fillStyle = '#fff'; g.font = 'bold 30px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (const x of [0.25, 0.75]) g.fillText('PEPSI', w * x, h * 0.4); }));
+export function pbottle3d(P, x, y, z, s = 1) { const g = grp(P, x, y, z); g.scale.setScalar(s); add(bottleGeo(), col('#3a2414'), 0, 0, 0, g); add(cyl(0.0372, 0.0372, 0.045, 18), toon({ map: pLabel() }), 0, 0.09, 0, g); add(cyl(0.0145, 0.0145, 0.012, 12), col('#1f4fa0'), 0, 0.25, 0, g); return g; }
 const flag = (P, x, z, h = 7) => { const g = grp(P, x, 0, z); add(cyl(0.05, 0.07, h, 10), col('#d8d8d2'), 0, h / 2, 0, g); add(new THREE.SphereGeometry(0.09, 10, 8), M.gold, 0, h + 0.05, 0, g); const f = R(new THREE.PlaneGeometry(1.9, 1.0, 12, 1), toon({ map: T().usflag, side: THREE.DoubleSide }), 0.97, h - 0.6, 0, g, 0, 0, 0, false); const pos = f.geometry.attributes.position, x0 = []; for (let i = 0; i < pos.count; i++) x0.push(pos.getX(i)); f.userData.wave = (t) => { for (let i = 0; i < pos.count; i++) { const u = (x0[i] + 0.95) / 1.9; pos.setZ(i, Math.sin(t * 0.12 + u * 5) * 0.12 * u); } pos.needsUpdate = true; f.geometry.computeVertexNormals(); }; return f; };
 const sedan = (P, x, z, ry, c = '#7a2a2a') => { const g = grp(P, x, 0, z, ry); add(rbox(1.8, 0.6, 4.5, 0.12), col(c), 0, 0.62, 0, g); add(rbox(1.6, 0.5, 2.3, 0.14), col(c), 0, 1.12, -0.2, g); const gl = add(rbox(1.62, 0.36, 2.0, 0.1), col('#2c3a48'), 0, 1.14, -0.2, g); gl.scale.set(1.01, 1, 1.01); for (const [wx, wz] of [[-0.82, 1.4], [0.82, 1.4], [-0.82, -1.45], [0.82, -1.45]]) R(cyl(0.33, 0.33, 0.24, 18), col('#1d1f22'), wx, 0.33, wz, g, 0, 0, Math.PI / 2); add(box(1.7, 0.12, 0.08), col('#c9cdd2'), 0, 0.5, 2.27, g); for (const s of [-1, 1]) noInk(add(box(0.3, 0.12, 0.04), glow('#fff4d0'), s * 0.6, 0.72, 2.26, g, false)); return g; };
 const rainBox = (G, cx, cz, w, d, h = 7, n = 1500) => {
@@ -86,15 +88,16 @@ export function po_ext() {
   add(box(3.2, 0.15, 1.2), col('#bdb8ac'), 0, 0.075, 0.5, F); add(box(2.6, 0.15, 0.6), col('#c9c4b8'), 0, 0.225, 0.2, F);
   const door = noInk(add(box(2.0, 2.5, 0.06), col('#2c3a48'), 0, 1.55, 0.03, F)); add(box(0.08, 2.5, 0.1), col('#c9cdd2'), 0, 1.55, 0.06, F);
   for (const s of [-1, 1]) add(box(0.1, 0.5, 0.06), col('#c9cdd2'), s * 0.25, 1.5, 0.1, F);
-  plane(5.2, 0.7, toon({ map: sign(5.2, 0.7, '#1f3570', '#f4f1e8', [{ t: 'UNITED STATES POST OFFICE', size: 78 }], false) }), 0, 3.0, 0.05, F);
   add(box(0.4, 3.2, 0.4), col('#d8cfc0'), -1.35, 1.6, 0.15, F); add(box(0.4, 3.2, 0.4), col('#d8cfc0'), 1.35, 1.6, 0.15, F);
+  add(box(5.6, 0.62, 0.6), col('#d8cfc0'), 0, 3.51, 0.2, F); add(box(5.8, 0.1, 0.7), col('#c9c0b0'), 0, 3.86, 0.2, F);
+  plane(5.2, 0.5, toon({ map: sign(5.2, 0.5, '#1f3570', '#f4f1e8', [{ t: 'UNITED STATES POST OFFICE', size: 66 }], false) }), 0, 3.5, 0.51, F);
   const fl = flag(G, -6.5, -2.4, 6.5);
   // blue collection mailbox at the curb
   const mb = grp(G, 2.6, 0.0, -0.1); add(rbox(0.55, 0.95, 0.6, 0.06), col('#24408a'), 0, 0.75, 0, mb); add(new THREE.CylinderGeometry(0.3, 0.3, 0.55, 20, 1, false, 0, Math.PI), col('#24408a'), 0, 1.22, 0, mb).rotation.set(0, 0, Math.PI / 2);
   for (const s of [-1, 1]) for (const zz of [-1, 1]) add(box(0.05, 0.3, 0.05), col('#1d2a5a'), s * 0.22, 0.15, zz * 0.24, mb);
   plane(0.42, 0.2, toon({ map: sign(4.2, 2, '#24408a', '#f4f1e8', [{ t: 'U.S. MAIL', size: 120 }], false) }), 0, 0.95, 0.31, mb); add(box(0.4, 0.05, 0.02), col('#11182c'), 0, 1.12, 0.305, mb);
   // street life: cars, lamp posts, trees
-  sedan(G, -4.5, 3.2, Math.PI / 2, '#6a2a2a'); sedan(G, 7.5, 3.2, Math.PI / 2, '#2f4f6a'); sedan(G, -14, 6.5, -Math.PI / 2, '#5a5a52');
+  sedan(G, -10.5, 3.2, Math.PI / 2, '#6a2a2a'); sedan(G, 7.5, 3.2, Math.PI / 2, '#2f4f6a'); sedan(G, -14, 6.5, -Math.PI / 2, '#5a5a52');
   for (const x of [-9, 9]) { add(cyl(0.07, 0.09, 4.5, 10), col('#2b2f33'), x, 2.25, 0.6, G); add(box(0.7, 0.12, 0.25), col('#2b2f33'), x - 0.3, 4.5, 0.6, G); noInk(add(box(0.4, 0.06, 0.18), glow('#ffe6b0'), x - 0.5, 4.42, 0.6, G, false)); }
   for (const x of [-12, 12]) { add(cyl(0.12, 0.16, 2.4, 10), col('#4a3220'), x, 1.2, -1, G); for (let i = 0; i < 4; i++) add(new THREE.IcosahedronGeometry(1.1 - i * 0.12, 1), col(i % 2 ? '#3f6a3c' : '#4f7a46'), x + (rnd() - 0.5) * 0.6, 2.8 + i * 0.5, -1 + (rnd() - 0.5) * 0.6, G); }
   // buildings across the street and skyline at the end of the street (looking toward -x)
@@ -103,9 +106,10 @@ export function po_ext() {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7f8c99'); gr.addColorStop(1, '#c4ccd2'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 26; i++) { const bw = 30 + rnd() * 40, bh = 60 + rnd() * 160, bx = i * 40 - 10; g.fillStyle = ['#6e7a86', '#64707c', '#7a8692'][i % 3]; g.fillRect(bx, h - bh, bw, bh); g.fillStyle = 'rgba(230,220,180,.35)'; for (let yy = h - bh + 8; yy < h - 8; yy += 14) for (let xx = bx + 5; xx < bx + bw - 6; xx += 10) if (rnd() < 0.5) g.fillRect(xx, yy, 5, 7); }
     // a needle-like tower (our own silhouette of a city landmark)
-    const nx = w * 0.62; g.fillStyle = '#56616c'; g.fillRect(nx - 5, h - 330, 10, 330); g.beginPath(); g.moveTo(nx - 60, h - 300); g.lineTo(nx + 60, h - 300); g.lineTo(nx + 30, h - 280); g.lineTo(nx - 30, h - 280); g.fill(); g.fillRect(nx - 2, h - 370, 4, 70);
-    g.beginPath(); g.moveTo(nx - 26, h); g.lineTo(nx - 6, h - 280); g.lineTo(nx + 6, h - 280); g.lineTo(nx + 26, h); g.fill();
-  }) }), -70, 22, 0, G, Math.PI / 2); noInk(sky);
+    const nx = w * 0.5; g.fillStyle = '#4c5762'; g.beginPath(); g.moveTo(nx - 30, h); g.lineTo(nx - 7, h - 250); g.lineTo(nx + 7, h - 250); g.lineTo(nx + 30, h); g.fill();
+    g.beginPath(); g.moveTo(nx - 70, h - 262); g.lineTo(nx + 70, h - 262); g.lineTo(nx + 40, h - 240); g.lineTo(nx - 40, h - 240); g.fill(); g.beginPath(); g.moveTo(nx - 46, h - 262); g.lineTo(nx + 46, h - 262); g.lineTo(nx + 30, h - 276); g.lineTo(nx - 30, h - 276); g.fill();
+    g.fillRect(nx - 2, h - 318, 4, 46); g.fillStyle = 'rgba(255,230,170,.45)'; g.fillRect(nx - 60, h - 256, 120, 4);
+  }), fog: false }), -70, 22, 2, G, Math.PI / 2); noInk(sky);
   anim(G, rainBox(G, 0, 1, 30, 14, 8, 1800)); anim(G, (f) => fl.userData.wave(f));
   lightSet(G, { key: ['#dfe8f0', 0.9, [-6, 12, 8]], fill: ['#ffe6c0', 3, [0, 3.5, -2.5], 10] });
   Object.assign(G.userData, { look: { hemi: ['#c9d4de', '#4a4e54', 1.15], fog: ['#a9b4be', 14, 70], sky: true, skyCols: [[0.72, 0.76, 0.8], [0.5, 0.56, 0.62]], noDust: true, sat: 0.85, gain: '#eef3f8' }, door, mb });
@@ -127,17 +131,22 @@ export function po() {
   add(box(W / 2 - 1.2, H, 0.2), col('#e6dfcc'), -(W / 4 + 0.6), H / 2, FZ, G); add(box(W / 2 - 1.2, H, 0.2), col('#e6dfcc'), W / 4 + 0.6, H / 2, FZ, G); add(box(2.4, H - 2.5, 0.2), col('#e6dfcc'), 0, 2.5 + (H - 2.5) / 2, FZ, G);
   const street = windowSky(G, 0, 1.25, FZ - 0.02, 2.4, 2.5, Math.PI, '#9aa6b2', '#c8d0d6', 'city'); street.position.z = FZ + 0.12;
   add(box(0.08, 2.5, 0.12), col('#c9cdd2'), 0, 1.25, FZ - 0.05, G);
+  poster(G, -2.3, 1.75, FZ - 0.11, 0.9, 1.2, Math.PI, (g, w, h) => { const k = w / 380; g.scale(k, k); w = 380; h /= k; g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f3570'; g.fillRect(0, 0, w, 70); g.fillStyle = '#fff'; g.font = 'bold 40px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('USE ZIP CODES', w / 2, 50);
+    g.fillStyle = '#c42b22'; g.font = 'bold 86px Arial Black, Arial'; g.fillText('98101', w / 2, 200); g.fillStyle = '#1f3570'; g.font = 'bold 28px Arial'; g.fillText('FASTER MAIL', w / 2, 260); g.strokeStyle = '#1f3570'; g.lineWidth = 6; g.strokeRect(60, 300, w - 120, 110); g.beginPath(); g.moveTo(60, 300); g.lineTo(w / 2, 360); g.lineTo(w - 60, 300); g.stroke(); });
+  poster(G, 2.4, 1.75, FZ - 0.11, 0.9, 1.2, Math.PI, (g, w, h) => { const k = w / 380; g.scale(k, k); w = 380; h /= k; g.fillStyle = '#e9f0f6'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c120e'; g.font = 'bold 34px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('STAMP', w / 2, 52); g.fillText('COLLECTING', w / 2, 92);
+    const cs = ['#c42b22', '#2f5fa8', '#e0b020', '#3d6b4a', '#7a3e8a', '#d9622b']; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const x = 52 + c * 92, y = 130 + r * 92; g.fillStyle = '#fff'; g.fillRect(x, y, 80, 80); g.fillStyle = cs[(r * 3 + c) % 6]; g.fillRect(x + 8, y + 8, 64, 64); g.fillStyle = '#fff'; g.font = 'bold 22px Arial'; g.fillText('32¢', x + 40, y + 48); } });
+  const bench = grp(G, -3.9, 0, FZ - 0.45, Math.PI); add(box(1.6, 0.06, 0.45), col('#8a6a3a'), 0, 0.45, 0, bench); add(box(1.6, 0.4, 0.05), col('#8a6a3a'), 0, 0.75, -0.2, bench); for (const sx of [-0.7, 0.7]) add(box(0.06, 0.45, 0.4), col('#2b2f33'), sx, 0.225, 0, bench);
   // counter with three windows
-  const CZ = -3.2; add(rbox(7, 1.05, 0.8, 0.03), col('#b08458'), 0, 0.525, CZ, G); add(box(7.2, 0.06, 0.95), col('#e9e2cc'), 0, 1.08, CZ, G);
-  for (const x of [-3.4, -1.15, 1.15, 3.4]) add(box(0.08, 1.3, 0.08), col('#c9cdd2'), x, 1.76, CZ - 0.25, G);
-  add(box(7, 0.08, 0.1), col('#c9cdd2'), 0, 2.42, CZ - 0.25, G);
-  [-2.3, 0, 2.3].forEach((x, i) => plane(1.2, 0.26, toon({ map: sign(4.6, 1, i === 1 ? '#1f3570' : '#5a6a78', '#f4f1e8', [{ t: `WINDOW ${i + 1}`, size: 90 }], false) }), x, 2.62, CZ - 0.25, G));
+  const CZ = -3.2; add(rbox(7, 0.72, 0.8, 0.03), col('#b08458'), 0, 0.36, CZ, G); add(box(7.2, 0.06, 0.95), col('#e9e2cc'), 0, 0.75, CZ, G);
+  for (const x of [-3.4, -1.15, 1.15, 3.4]) add(box(0.08, 1.5, 0.08), col('#c9cdd2'), x, 1.53, CZ - 0.25, G);
+  add(box(7, 0.08, 0.1), col('#c9cdd2'), 0, 2.3, CZ - 0.25, G);
+  [-2.3, 0, 2.3].forEach((x, i) => plane(1.2, 0.26, toon({ map: sign(4.6, 1, i === 1 ? '#1f3570' : '#5a6a78', '#f4f1e8', [{ t: `WINDOW ${i + 1}`, size: 90 }], false) }), x, 2.5, CZ - 0.25, G));
   // scale with display, stamps, envelopes
-  const scaleG = grp(G, 0.45, 1.11, CZ + 0.05); add(rbox(0.4, 0.08, 0.32, 0.02), col('#2b2f35'), 0, 0.04, 0, scaleG); add(box(0.34, 0.02, 0.28), col('#c9cdd2'), 0, 0.09, 0, scaleG);
+  const scaleG = grp(G, 0.45, 0.78, CZ + 0.05); add(rbox(0.4, 0.08, 0.32, 0.02), col('#2b2f35'), 0, 0.04, 0, scaleG); add(box(0.34, 0.02, 0.28), col('#c9cdd2'), 0, 0.09, 0, scaleG);
   const disp = liveTex(256, 96, (g, w, h, txt) => { g.fillStyle = '#123018'; g.fillRect(0, 0, w, h); g.fillStyle = '#7dff8a'; g.font = 'bold 64px Courier New, monospace'; g.textAlign = 'center'; g.fillText(txt, w / 2, 70); });
   disp.set('0.0', '0.0 oz'); const dm = R(new THREE.PlaneGeometry(0.2, 0.075), new THREE.MeshBasicMaterial({ map: disp }), 0, 0.07, 0.165, scaleG, -0.4); noInk(dm);
-  for (let i = 0; i < 5; i++) add(box(0.22, 0.012, 0.11), col(['#f4f1e8', '#e9dcc0'][i % 2]), -0.6 + i * 0.03, 1.112 + i * 0.012, CZ + 0.1, G);
-  add(rbox(0.14, 0.1, 0.1, 0.02), col('#c42b22'), -1.2, 1.16, CZ - 0.1, G);
+  for (let i = 0; i < 5; i++) add(box(0.22, 0.012, 0.11), col(['#f4f1e8', '#e9dcc0'][i % 2]), -0.6 + i * 0.03, 0.782 + i * 0.012, CZ + 0.1, G);
+  add(rbox(0.14, 0.1, 0.1, 0.02), col('#c42b22'), -1.2, 0.83, CZ - 0.1, G);
   // back wall: P.O. boxes and posters, clock, flag
   plane(4.2, 2.2, toon({ map: ctex(512, 268, (g, w, h) => { g.fillStyle = '#8a6a3a'; g.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 14; c++) { const x = 6 + c * 36, y = 6 + r * 32; g.fillStyle = '#c9a85a'; g.fillRect(x, y, 32, 28); g.fillStyle = '#4a3418'; g.fillRect(x + 4, y + 4, 24, 12); g.fillStyle = '#e9d9a0'; g.fillRect(x + 22, y + 19, 4, 4); } }) }), -3.2, 1.55, -D + 3.04, G);
   poster(G, 1.6, 1.8, -D + 3.04, 1.0, 1.3, 0, (g, w, h) => { g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f3570'; g.font = 'bold 40px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('STAMPS', w / 2, 60); g.fillStyle = '#c42b22'; g.fillRect(40, 90, w - 80, 160); g.fillStyle = '#fff'; g.font = 'bold 70px Georgia'; g.fillText('32¢', w / 2, 200); g.fillStyle = '#1f3570'; g.font = 'bold 26px Arial'; g.fillText('FIRST CLASS 1996', w / 2, h - 40); });
@@ -179,7 +188,7 @@ export function flat() {
   for (let i = 0; i < 6; i++) can3d(desk, -0.35 + (i % 3) * 0.075, i < 3 ? 0 : 0.122, -0.28 + (i < 3 ? 0 : 0.0) + (i % 3 === 1 ? 0.01 : 0), 1, i * 0.7);
   add(cyl(0.04, 0.035, 0.1, 14), col('#c42b22'), -0.62, 0.05, 0.1, desk); for (let i = 0; i < 3; i++) R(cyl(0.004, 0.004, 0.14, 6), col(['#1f3d7a', '#2b2f35', '#c42b22'][i]), -0.62 + (i - 1) * 0.012, 0.13, 0.1, desk, 0, 0, (i - 1) * 0.15);
   // the order: 15 labels, order form (live, the item gets written), check, envelope
-  const labels = grp(desk, -0.05, 0, 0.05); labels.userData.dynamic = true;
+  const labels = grp(desk, -0.15, 0, 0.05); labels.userData.dynamic = true;
   for (let i = 0; i < 15; i++) { const m = R(new THREE.PlaneGeometry(0.06, 0.045), toon({ map: T().label }), (i % 5) * 0.066 - 0.13, 0.002 + i * 0.0004, Math.floor(i / 5) * 0.052 - 0.05, labels, -Math.PI / 2, 0, (rnd() - 0.5) * 0.4, false); m.userData.i = i; }
   const form = liveTex(512, 680, (g, w, h, item, pts) => {
     g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f4fa0'; g.fillRect(0, 0, w, 90); g.fillStyle = '#fff'; g.font = 'bold 44px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('PEPSI STUFF', w / 2, 52); g.font = 'bold 22px Arial'; g.fillText('ORDER FORM', w / 2, 80);
@@ -193,7 +202,11 @@ export function flat() {
   form.set('', '', '');
   const formM = R(new THREE.PlaneGeometry(0.2, 0.266), toon({ map: form }), 0.12, 0.0025, 0.12, desk, -Math.PI / 2, 0, 0.12, false);
   const checkM = R(new THREE.PlaneGeometry(0.2, 0.086), toon({ map: T().check }), 0.36, 0.003, 0.3, desk, -Math.PI / 2, 0, -0.08, false);
-  const env = grp(desk, -0.4, 0.004, 0.22, 0.2); add(box(0.24, 0.008, 0.11), col('#efe6cf'), 0, 0, 0, env); R(new THREE.PlaneGeometry(0.24, 0.06), col('#e6dcc0'), 0, 0.0045, -0.03, env, -Math.PI / 2, 0, 0, false);
+  const env = grp(desk, -0.4, 0.004, 0.22, 0.2); add(box(0.24, 0.008, 0.11), col('#efe6cf'), 0, 0, 0, env);
+  R(new THREE.PlaneGeometry(0.236, 0.106), toon({ map: ctex(512, 230, (g, w, h) => { g.fillStyle = '#efe6cf'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a2a2a'; g.font = '18px Georgia'; g.fillText('J. LEONARD', 14, 28); g.fillText('SEATTLE, WA', 14, 50);
+    g.fillStyle = '#c42b22'; g.fillRect(w - 78, 12, 62, 72); g.strokeStyle = '#f4f1e8'; g.setLineDash([4, 4]); g.lineWidth = 3; g.strokeRect(w - 74, 16, 54, 64); g.setLineDash([]); g.fillStyle = '#fff'; g.font = 'bold 22px Georgia'; g.textAlign = 'center'; g.fillText('32¢', w - 47, 56);
+    g.strokeStyle = 'rgba(60,60,70,.55)'; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(w - 150, 22 + i * 12); g.bezierCurveTo(w - 130, 14 + i * 12, w - 110, 30 + i * 12, w - 90, 22 + i * 12); g.stroke(); }
+    g.fillStyle = '#1f2a8a'; g.font = 'italic bold 34px Georgia'; g.fillText('PEPSI STUFF', w / 2 + 20, 140); g.font = 'italic 24px Georgia'; g.fillText('Order Department', w / 2 + 20, 176); }) }), 0, 0.0045, 0, env, -Math.PI / 2, 0, 0, false);
   const pen = grp(desk, 0.05, 0.006, 0.2); R(cyl(0.004, 0.004, 0.13, 8), col('#1f3d7a'), 0, 0, 0, pen, 0, 0, Math.PI / 2);
   // CRT TV on a stand (front right), screen is live (static / the ad / a channel)
   const tvG = grp(G, 2.9, 0, -0.4, -Math.PI / 2); add(rbox(0.8, 0.5, 0.5, 0.03), col('#5a3a24'), 0, 0.25, 0, tvG); add(rbox(0.62, 0.48, 0.5, 0.05), col('#2b2f35'), 0, 0.74, 0, tvG); add(rbox(0.5, 0.08, 0.32, 0.02), col('#1d1f22'), 0, 0.55, 0.05, tvG);
@@ -239,6 +252,10 @@ export function teen() {
   poster(G, -0.1, 1.8, -2.47, 0.7, 0.9, 0, (g, w, h) => { g.fillStyle = '#1d1f22'; g.fillRect(0, 0, w, h); g.fillStyle = '#e0571f'; g.font = 'bold 54px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('SKATE', w / 2, 90); g.strokeStyle = '#f4f1e8'; g.lineWidth = 10; g.beginPath(); g.ellipse(w / 2, h * 0.62, 90, 26, -0.3, 0, 7); g.stroke(); });
   poster(G, -2.97, 1.7, -0.4, 0.8, 1.0, Math.PI / 2, (g, w, h) => { g.fillStyle = '#e9c44a'; g.fillRect(0, 0, w, h); g.fillStyle = '#1d1f22'; g.font = 'bold 46px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MONSTER', w / 2, 80); g.fillText('TRUCKS', w / 2, 130); g.beginPath(); g.arc(w * 0.3, h * 0.75, 40, 0, 7); g.arc(w * 0.7, h * 0.75, 40, 0, 7); g.fill(); });
   plant(G, 0.4, -2.2, 0.8);
+  plane(6, 2.6, col('#9cc3e0'), 0, 1.3, 3, G, Math.PI); add(box(6, 0.12, 0.03), col('#e9e2cc'), 0, 0.06, 2.98, G);
+  add(box(1.0, 2.1, 0.06), col('#b08458'), 1.6, 1.05, 2.96, G); add(box(1.12, 0.08, 0.08), col('#e9e2cc'), 1.6, 2.14, 2.95, G); add(cyl(0.035, 0.035, 0.05, 10), col('#c9a85a'), 1.22, 1.0, 2.92, G).rotation.x = Math.PI / 2;
+  poster(G, -0.6, 1.65, 2.97, 0.75, 1.0, Math.PI, (g, w, h) => { g.fillStyle = '#2f5fa8'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffde3a'; g.font = 'bold 40px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('BMX', w / 2, 70); g.strokeStyle = '#f4f1e8'; g.lineWidth = 8; for (const x of [w * 0.3, w * 0.7]) { g.beginPath(); g.arc(x, h * 0.62, 34, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(w * 0.3, h * 0.62); g.lineTo(w * 0.5, h * 0.45); g.lineTo(w * 0.7, h * 0.62); g.stroke(); });
+  add(rbox(1.1, 0.75, 0.5, 0.03), col('#e9e2cc'), -2.0, 0.375, 2.7, G); add(rbox(0.36, 0.22, 0.24, 0.03), col('#2b2f33'), -2.1, 0.86, 2.7, G); for (const sx of [-0.1, 0.1]) add(cyl(0.06, 0.06, 0.02, 14), col('#5a5e64'), -2.1 + sx, 0.86, 2.57, G).rotation.x = Math.PI / 2;
   lightSet(G, { key: ['#fff4dc', 1.5, [-4, 7, 3]], fill: ['#fff1d8', 5, [0, 2.4, 0], 9] });
   Object.assign(G.userData, { look: { hemi: ['#f8f4ea', '#6a6a60', 1.2], fog: ['#c9d4de', 10, 28], sat: 1.15, gain: '#ffffff' } });
   return finish(G, null);
@@ -271,16 +288,20 @@ export function hq() {
   for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) { dm.position.set(0.5 + c * 0.16 + (r % 2) * 0.05, 0.061, -0.7 + r * 0.32); dm.rotation.y = rnd() * 6; dm.scale.setScalar(1.6); dm.updateMatrix(); canI.setMatrixAt(ci++, dm.matrix); }
   for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++) { dm.position.set(-1.9 + c * 0.15 + (r % 2) * 0.05, 0, -0.85 + r * 0.32); dm.rotation.y = 0; dm.scale.setScalar(1.25); dm.updateMatrix(); botI.setMatrixAt(bi++, dm.matrix); }
   canI.count = ci; botI.count = bi; canI.castShadow = botI.castShadow = true; armies.add(canI, botI);
+  const botM = []; for (let i = 0; i < bi; i++) { const m = new THREE.Matrix4(); botI.getMatrixAt(i, m); botM.push(m); }
+  const PNW = [-2.0, -1.0], hid = new THREE.Matrix4().makeScale(0, 0, 0); let pinNow = null;
+  const setPin = (on) => { if (on === pinNow) return; pinNow = on; botM.forEach((m, i) => { const p = new THREE.Vector3().setFromMatrixPosition(m); botI.setMatrixAt(i, on && Math.hypot(p.x - PNW[0], p.z - PNW[1]) < 0.6 ? hid : m); }); botI.instanceMatrix.needsUpdate = true; };
+  const pnwCans = grp(G, -2.0, 0.91, -2.6); for (let i = 0; i < 7; i++) can3d(pnwCans, Math.cos(i * 0.9) * (i ? 0.13 : 0), 0, Math.sin(i * 0.9) * (i ? 0.11 : 0), 1.6, i);
   // banner + chart
   const bannerT = sign(5, 1.2, '#1f4fa0', '#ffffff', [{ t: 'PEPSI STUFF', size: 120 }], false);
-  const banner = grp(G, 0, 3.0, -4.95); const bm = R(new THREE.PlaneGeometry(4, 0.95), toon({ map: bannerT }), 0, -0.475, 0.02, banner, 0, 0, 0, false); add(cyl(0.03, 0.03, 4.2, 8), col('#b9a46a'), 0, 0, 0.05, banner).rotation.z = Math.PI / 2;
+  const banner = grp(G, 0, 3.0, -4.84); const bm = R(new THREE.PlaneGeometry(4, 0.95), toon({ map: bannerT }), 0, -0.475, 0.02, banner, 0, 0, 0, false); add(cyl(0.03, 0.03, 4.2, 8), col('#b9a46a'), 0, 0, 0.05, banner).rotation.z = Math.PI / 2;
   const chart = grp(G, 3.6, 0, -4.2, -0.5); for (const s of [-1, 1]) R(box(0.05, 2.0, 0.05), col('#7a5434'), s * 0.55, 1.0, 0, chart, 0, 0, s * 0.06); add(box(1.3, 1.0, 0.03), col('#fbf8ee'), 0, 1.5, 0.05, chart);
   plane(1.2, 0.9, toon({ map: ctex(480, 360, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c120e'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; g.fillText('MARKET SHARE', w / 2, 44); g.fillStyle = '#b8231c'; g.fillRect(90, 100, 120, 200); g.fillStyle = '#1f4fa0'; g.fillRect(270, 170, 120, 130); g.fillStyle = '#1c120e'; g.fillRect(60, 300, 360, 4); g.font = 'bold 30px Arial'; g.fillText('THEM', 150, 340); g.fillText('US', 330, 340); }) }), 0, 1.5, 0.07, chart);
   for (const x of [-3.6, 3.6]) chair(G, x, 0.6, Math.PI, col('#2b2f35')); plant(G, -4.4, -4.2, 1.3);
   pendant(G, G, 0, 3.4, -1.6, 0.6, '#2b2f33', '#ffe2b0', 1.6);
   lightSet(G, { key: ['#fff3e0', 1.3, [2, 7, 6]], fill: ['#ffe7c2', 5, [0, 2.8, -1], 12] });
-  Object.assign(G.userData, { look: { hemi: ['#f4ead8', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 1.05, gain: '#ffffff' }, banner, pin, pnw });
-  return finish(G, (st) => { const u = st.banner ?? 1; bm.scale.y = Math.max(0.001, u); bm.position.y = -0.475 * u; banner.visible = u > 0.001; pin.visible = !!st.pin; pnw.visible = !!st.pin; });
+  Object.assign(G.userData, { look: { hemi: ['#f4ead8', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 1.05, gain: '#ffffff' }, banner, pin, pnw, pnwCans });
+  return finish(G, (st) => { const u = st.banner ?? 1; bm.scale.y = Math.max(0.001, u); bm.position.y = -0.475 * u; banner.visible = u > 0.001; pin.visible = !!st.pin; pnw.visible = !!st.pin; pnwCans.visible = !!st.pin; setPin(!!st.pin); });
 }
 
 // ====================================================================
@@ -289,10 +310,12 @@ export function hq() {
 export function market() {
   const G = new THREE.Group(); G.name = 'market';
   room(G, 9, 12, 3.6, col('#e9ece6'), toon({ map: T().lino }), { front: 3, ceiling: col('#f2f4f0') });
-  const shelf = (sx, fill) => { add(box(0.7, 2.0, 8), col('#c9cdd2'), sx, 1.0, -3.5, G); for (let l = 0; l < 4; l++) { add(box(0.75, 0.04, 8), col('#9aa0a6'), sx + (sx > 0 ? -0.02 : 0.02), 0.18 + l * 0.5, -3.5, G); fill(sx + (sx > 0 ? -0.2 : 0.2), 0.2 + l * 0.5); } };
+  const shelf = (sx, fill) => { const o = Math.sign(sx); add(box(0.06, 2.05, 8), col('#c9cdd2'), sx + o * 0.33, 1.02, -3.5, G); add(box(0.72, 0.14, 8), col('#9aa0a6'), sx, 0.07, -3.5, G); add(box(0.74, 0.05, 8), col('#c9cdd2'), sx, 2.05, -3.5, G);
+    for (const z of [-7.5, 0.5]) add(box(0.72, 2.05, 0.05), col('#c9cdd2'), sx, 1.02, z, G);
+    for (let l = 0; l < 4; l++) { add(box(0.75, 0.04, 8), col('#9aa0a6'), sx - o * 0.02, 0.18 + l * 0.5, -3.5, G); add(box(0.04, 0.07, 8), col(l % 2 ? '#c42b22' : '#1f4fa0'), sx - o * 0.385, 0.2 + l * 0.5, -3.5, G); fill(sx - o * 0.12, 0.2 + l * 0.5, l); } };
   const packM = [toon({ map: T().pack }), toon({ map: T().pack }), col('#1f4fa0'), col('#1f4fa0'), toon({ map: T().pack }), toon({ map: T().pack })];
   shelf(1.6, (x, y) => { for (let i = 0; i < 18; i++) { const b = add(box(0.3, 0.22, 0.42), packM, x, y + 0.11, -7.2 + i * 0.43, G); b.rotation.y = -Math.PI / 2 + (rnd() - 0.5) * 0.06; } });
-  shelf(-1.6, (x, y) => { for (let i = 0; i < 40; i++) bottle3d(G, x + (rnd() - 0.5) * 0.18, y, -7.3 + i * 0.2, 1.6); });
+  shelf(-1.6, (x, y, l) => { for (let i = 0; i < 30; i++) (l % 2 ? bottle3d : pbottle3d)(G, x + (rnd() - 0.5) * 0.14, y, -7.25 + i * 0.26, 1.6); });
   plane(1.6, 0.4, toon({ map: sign(4, 1, '#1f3570', '#ffffff', [{ t: 'SOFT DRINKS · 7', size: 90 }], false), side: THREE.DoubleSide }), 0, 3.0, -1.0, G);
   // PEPSI STUFF end cap with a catalog stand
   const ec = grp(G, -3.2, 0, 1.5, 0.4); add(rbox(1.2, 0.9, 0.8, 0.03), col('#1f4fa0'), 0, 0.45, 0, ec); for (let i = 0; i < 6; i++) add(box(0.3, 0.22, 0.42), packM, -0.35 + (i % 3) * 0.35, 1.01 + Math.floor(i / 3) * 0.23, 0, ec).rotation.y = Math.PI / 2;
@@ -309,7 +332,7 @@ export function market() {
 // ====================================================================
 export function harrier() {
   const H = new THREE.Group(); H.name = 'harrier';
-  const grey = col('#8d969e'), dark = col('#5f676f'), black = col('#26292c'), glass = toon({ color: '#2d4256' });
+  const grey = col('#8d969e'), dark = col('#5f676f'), black = col('#26292c'), glass = toon({ color: '#2d4256', side: THREE.DoubleSide });
   const prof = [[0, -7.0], [0.32, -6.6], [0.5, -5.2], [0.72, -3.0], [0.86, -0.5], [0.9, 1.5], [0.82, 3.2], [0.66, 4.6], [0.42, 5.8], [0.16, 6.8], [0, 7.1]].map(([r, z]) => new THREE.Vector2(r, z));
   // the lathe runs along +y; turning it +90 deg about x points the nose to +z
   const fus = R(new THREE.LatheGeometry(prof, 24), grey, 0, 1.75, 0, H, Math.PI / 2, 0, 0); fus.scale.set(1.05, 1, 0.85);
@@ -364,7 +387,7 @@ export function school() {
   // the Harrier
   const jet = harrier(); G.add(jet); jet.position.set(10, 0, -1.5); jet.rotation.y = -Math.PI / 2 + 0.4; jet.userData.dynamic = true;
   // ladder at the cockpit (shown after landing)
-  const ladder = grp(jet, 1.45, 0, 3.6); for (const s of [-1, 1]) R(box(0.05, 2.5, 0.05), col('#c9cdd2'), s * 0.2, 1.2, 0, ladder, 0, 0, s * 0.02); for (let i = 0; i < 6; i++) add(box(0.4, 0.04, 0.05), col('#c9cdd2'), 0, 0.3 + i * 0.38, 0, ladder); ladder.rotation.z = -0.35;
+  const ladder = grp(jet, 1.45, 0, 3.6); for (const s of [-1, 1]) R(box(0.05, 2.5, 0.05), col('#c9cdd2'), s * 0.2, 1.2, 0, ladder, 0, 0, s * 0.02); for (let i = 0; i < 6; i++) add(box(0.4, 0.04, 0.05), col('#c9cdd2'), 0, 0.3 + i * 0.38, 0, ladder); ladder.rotation.z = 0.33;
   // papers blown by the jet wash
   const papers = grp(G, 0, 0, 0); papers.userData.dynamic = true; for (let i = 0; i < 14; i++) { const p = R(new THREE.PlaneGeometry(0.22, 0.28), toon({ color: '#f7f3e6', side: THREE.DoubleSide }), 0, 0, 0, papers, 0, 0, 0, false); p.userData.seed = [rnd(), rnd(), rnd()]; }
   // film crew (for the 'making the commercial' shot)

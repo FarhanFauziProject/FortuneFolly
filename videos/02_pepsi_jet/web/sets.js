@@ -319,7 +319,7 @@ export function court() {
   table(G, -2.6, -2.6, 2, 0.8, 0.76); table(G, 2.6, -2.6, 2, 0.8, 0.76); chair(G, -2.6, -2.0, Math.PI); chair(G, 2.6, -2.0, Math.PI);
   add(box(0.3, 0.06, 0.22), M.cream, -2.4, 0.81, -2.6, G); add(box(0.4, 0.1, 0.3), M.dark, 2.4, 0.83, -2.6, G);
   // evidence pedestal with dome
-  add(new THREE.CylinderGeometry(0.25, 0.3, 1.0, 20), M.woodDark, 0, 0.5, -3.6, G); const ev = bulb(G, 0, 1.0, -3.6, 1.5, false);
+  const ped = add(new THREE.CylinderGeometry(0.25, 0.3, 1.0, 20), M.woodDark, 0, 0.5, -3.6, G); const ev = bulb(G, 0, 1.0, -3.6, 1.5, false);
   const dome = add(new THREE.SphereGeometry(0.22, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.glass, 0, 1.0, -3.6, G, false); dome.scale.y = 1.4; dome.userData.noInk = true; dome.userData.ndSkip = true;
   // chart easel HEAT vs LIGHT
   const easel = new THREE.Group(); easel.position.set(-4.4, 0, -3.8); easel.rotation.y = 0.5; G.add(easel);
@@ -329,12 +329,12 @@ export function court() {
   const score = liveTex(800, 300, (g, w, h, c, hb) => { g.fillStyle = '#121416'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8c21c'; g.lineWidth = 10; g.strokeRect(10, 10, w - 20, h - 20); g.fillStyle = '#ffde6a'; g.font = 'bold 54px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('COURTS', 200, 90); g.fillText('HEATBALL', 600, 90); g.font = 'bold 140px Arial Black, Arial'; g.fillText(String(c), 200, 240); g.fillText(String(hb), 600, 240); });
   score.set('0-0', 0, 0);
   const sb = plane(2.4, 0.9, new THREE.MeshBasicMaterial({ map: score }), 4.2, 3.4, -6.9, G); sb.userData.noInk = true;
-  const heatOnly = [sb, easel, dome];
+  const heatOnly = [sb, easel, dome, ped];
   const key = new THREE.DirectionalLight('#fff4e2', 1.5); key.position.set(-3, 8, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); key.shadow.bias = -0.0006; G.add(key);
   const fill = new THREE.PointLight('#ffe2b8', 8, 14, 1.4); fill.position.set(0, 4.5, -2); G.add(fill);
   G.userData = { look: { hemi: ['#f4e9d6', '#4a3a2c', 1.05], fog: ['#3a2e24', 14, 34], sat: 1.05, gain: '#ffffff' }, placard, score, ev };
   G.update = (st) => { if (st.placard) placard.set(st.placard, st.placard); const s = st.score || [0, 0]; score.set(s.join('-'), s[0], s[1]); ev.setLit(!!st.evLit, 0.6);
-    const us = !!st.us; heatOnly.forEach((m) => { m.visible = !us; }); ev.visible = !us; };
+    const us = !!st.us; heatOnly.forEach((m) => { m.visible = !us; }); ev.visible = !us; if (G.userData.usSwap) G.userData.usSwap(us); };
   return G;
 }
 

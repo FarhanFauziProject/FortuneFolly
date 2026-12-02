@@ -113,9 +113,14 @@ def main():
                 key = sh['id'] if seen[sh['id']] == 1 else f"{sh['id']}#{seen[sh['id']]}"; parts = len(cover.get(key, [])) or ((PROJ or {}).get('frames_per_shot', 1))
                 for p in range(parts): jobs.append((f0 + int(n * (p + 0.5) / parts), key + (f' {p + 1}/{parts}' if parts > 1 else '')))
                 f0 += n
+            sbdir = os.path.join(OUT, 'sb'); os.makedirs(sbdir, exist_ok=True)  # full-size stills too, so each cut can be checked up close
+            for f in os.listdir(sbdir):
+                if f.endswith('.jpg'): os.remove(os.path.join(sbdir, f))
             for k, (fr, name) in enumerate(jobs):
                 data = page.evaluate(GRAB, fr)
-                im = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).resize((480, 270))
+                big = Image.open(io.BytesIO(base64.b64decode(data.split(',')[1]))).convert('RGB')
+                big.resize((960, 540)).save(os.path.join(sbdir, f"{k + 1:02d}_{name.split(' ')[0].replace('#', '_')}.jpg"), quality=88)
+                im = big.resize((480, 270))
                 d = ImageDraw.Draw(im); d.rectangle([0, 0, 190, 22], fill='#000'); d.text((4, 4), f"{k + 1}. {name}  {fr / fps:.1f}s", fill='#ff0')
                 tiles.append(im); print(f'shot {k + 1}/{len(jobs)}', flush=True)
             cols = PROJ.get('frames_per_shot', 6) if PROJ else 6; cols = cols if cols > 1 else 6; rows = (len(tiles) + cols - 1) // cols; sheet = Image.new('RGB', (cols * 480, rows * 270), '#000')

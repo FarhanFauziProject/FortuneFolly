@@ -148,7 +148,7 @@ const capScene = fs(new THREE.MeshBasicMaterial({ map: capT, transparent: true, 
 function drawCaption(c) {
   const key = c ? JSON.stringify(c) : ''; if (key === capKey) return; capKey = key; capG.clearRect(0, 0, W, H); if (c) {
   const k = c.k ?? 1, pop = k < 0.12 ? 0.6 + 0.4 * Math.sin(k / 0.12 * Math.PI / 2) * 1.12 : k > 0.88 ? 1 : 1, alpha = Math.min(1, k / 0.06, (1 - k) / 0.1);
-  const y = c.top ? 170 : H - 200; capG.save(); capG.globalAlpha = Math.max(0, alpha); capG.translate(W / 2, y); capG.scale(pop, pop); capG.rotate(c.tilt ?? -0.025);
+  const y = c.top ? 170 : H - 200; capG.save(); capG.globalAlpha = Math.max(0, alpha); capG.translate(W * (c.x ?? 0.5), y); capG.scale(pop, pop); capG.rotate(c.tilt ?? -0.025);
   capG.font = `900 ${c.size || 120}px Arial Black, Arial`; capG.textAlign = 'center'; capG.textBaseline = 'middle'; const tw = capG.measureText(c.text).width;
   capG.fillStyle = c.bg || '#ffde3a'; capG.strokeStyle = '#1c120e'; capG.lineWidth = 12; const bh = (c.size || 120) * 1.25; capG.beginPath(); capG.roundRect(-tw / 2 - 40, -bh / 2, tw + 80, bh, 22); capG.fill(); capG.stroke();
   capG.fillStyle = c.col || '#1c120e'; capG.fillText(c.text, 0, 6);
