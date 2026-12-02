@@ -137,7 +137,7 @@ export const ARM = {
   scratch: (s, ph = 0) => ({ ik: [s * (82 + 8 * Math.sin(ph)), 112 + 6 * Math.cos(ph * 1.3), 40], pole: [s, 0.6, 0], hand: 'relax' }),
   point: (s, up = 0) => ({ fwd: 70 + up, out: 28, bend: 6, tw: 0, hand: 'point' }),
   pointAway: (s) => ({ fwd: 25, out: 80, bend: 4, tw: 0, hand: 'point' }),
-  wave: (s, ph = 0) => ({ fwd: 12, out: 115 + 10 * Math.sin(ph), bend: 55 + 18 * Math.sin(ph), tw: -25, hand: 'open' }),
+  wave: (s, ph = 0) => ({ fwd: 20, out: 75, bend: 105, tw: -80 + 28 * Math.sin(ph), hand: 'open' }),
   shrug: () => ({ fwd: 18, out: 34, bend: 98, tw: -42, hand: 'open' }),
   present: () => ({ fwd: 42, out: 42, bend: 26, tw: -25, hand: 'open' }),
   open: () => ({ fwd: 34, out: 22, bend: 52, tw: -18, hand: 'open' }),

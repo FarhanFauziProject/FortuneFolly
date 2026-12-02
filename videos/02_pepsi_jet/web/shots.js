@@ -28,7 +28,7 @@ export function buildShots(C, fps) {
       { o: { ...CAST.todd, expr: t < 0.55 ? 'neutral' : 'smug', arms: { L: R.cross(-1), R: R.cross(1) } }, x: 0.6, z: 2.1, faceTo: [-0.75, 2.45] }], dof: { cinf: 4 } });
   // L3: walk toward the camera, turn, walk away (front, 3/4, profile and back views)
   SH.lab3 = (t, lf) => {
-    const A0 = [1.9, 0.4], A1 = [0.2, 3.5], B1 = [-1.4, 0.3], yB = yawTo(A1, B1);
+    const A0 = [1.9, 0.4], A1 = [0.2, 3.5], B1 = [1.3, -0.9], yB = yawTo(A1, B1);
     const w = t < 0.5 ? M.walk(t, 0.04, 0.44, A0, A1, { yaw1: yB }) : M.walk(t, 0.56, 0.96, A1, B1, { yaw0: yB });
     return { set: 'warehouse', cam: mv([0.4, 1.75, 7.2], [0.2, 1.7, 7.0], [0.3, 1.15, 1.6], [0.0, 1.15, 1.6], t, { lf, fov: 42 }), actors: [{ o: { ...CAST.todd, expr: 'neutral' }, x: w.x, z: w.z, gait: w }], dof: { cinf: 2 } };
   };
@@ -44,7 +44,7 @@ export function buildShots(C, fps) {
   SH.lab5 = (t, lf) => {
     const k = key(t, [[0.72, 0], [0.84, 1, ease.out], [0.88, 1], [0.905, -0.05, ease.in], [0.95, 0.12, ease.out], [1, 0, ease.io]]);
     return { set: 'court', cam: mv([0.35, 2.12, -2.5], [0.25, 2.1, -2.75], [0, 2.05, -6.1], [0, 2.08, -6.1], t, { lf, fov: 30 }), state: { placard: 'U.S. DISTRICT COURT · NEW YORK · 1999' },
-      actors: [{ o: { ...CAST.judge, expr: t > 0.7 ? 'stern' : 'doubt', arms: { R: R.bang(1, k, C.gavel) }, busy: true }, x: 0, z: -6.1, y: 0.75 }], dof: { cinf: 5 } };
+      actors: [{ o: { ...CAST.judge, expr: t > 0.7 ? 'stern' : 'doubt', arms: { R: R.bang(1, k, C.gavel) }, busy: true }, x: 0, z: -6.1, y: 0.75, audit: false /* stand-in bench of the old set */ }], dof: { cinf: 5 } };
   };
   return SH;
 }
