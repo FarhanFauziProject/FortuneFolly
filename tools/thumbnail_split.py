@@ -68,35 +68,41 @@ def price(cv, x, y, R):
     tag = tag.rotate(10, expand=True, resample=Image.BICUBIC); L = layer(); L.paste(tag, (int(x), int(y)), tag)
     d = ImageDraw.Draw(L); return L
 
-# backgrounds: red side / green side, split by a slanted white bar
-left = radial(int(W * 0.25), int(H * 0.5), int(H * 0.85), (130, 14, 20), (18, 2, 5)); right = radial(int(W * 0.75), int(H * 0.5), int(H * 0.85), (18, 115, 44), (2, 18, 8))
-m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(W * 0.5 + 70, 0), (W, 0), (W, H), (W * 0.5 - 70, H)], fill=255)
-cv = Canvas(Image.composite(right, left, m))
-BL, BR, BY, BRAD = int(W * 0.26), int(W * 0.76), int(H * 0.54), int(H * 0.22)
-rays(cv, BL, BY, int(H * 0.62), (255, 120, 110)); rays(cv, BR, BY, int(H * 0.62), (170, 255, 150))
-eu_ring(cv, BL, BY - int(BRAD * 0.1), int(BRAD * 1.55))
-bulb(cv, BL, BY, BRAD); bulb(cv, BR, BY, BRAD, heat=True)
-string = layer(); ImageDraw.Draw(string).line([(BR - BRAD * 0.42, BY + BRAD * 0.85), (BR - BRAD * 0.95, BY + BRAD * 1.0)], fill=(240, 230, 210, 255), width=7); cv.over(string)
-cv.over(price(cv, BR - BRAD * 1.95, BY + BRAD * 0.78, BRAD))
-zz = [(W * 0.5 + 70 - 140 * k / 8 + (28 if k % 2 else -28), -10 + (H + 20) * k / 8) for k in range(9)]
-bar = layer(); ImageDraw.Draw(bar).line(zz, fill=(255, 240, 200, 255), width=40, joint='curve'); cv.over(bar, 18)
-bar = layer(); ImageDraw.Draw(bar).line(zz, fill=(255, 255, 255, 255), width=16, joint='curve'); cv.over(bar)
-badge(cv, int(W * 0.40), int(H * 0.74), int(H * 0.11), False); badge(cv, int(W * 0.905), int(H * 0.74), int(H * 0.11), True)
-vg = Image.new('L', (W, H), 0); ImageDraw.Draw(vg).ellipse((-W * 0.2, -H * 0.3, W * 1.2, H * 1.3), fill=255); vg = vg.filter(ImageFilter.GaussianBlur(H * 0.2))
-dark = Image.new('RGBA', (W, H), (0, 0, 0, 150)); dark.putalpha(ImageChops.invert(vg).point(lambda v: int(v * 0.7))); cv.over(dark)
-im = cv.im.resize((1280, 720), Image.LANCZOS)
-import random; random.seed(3); noise = Image.effect_noise((1280, 720), 18).convert('RGB'); im = Image.blend(im.convert('RGB'), noise, 0.04)
-from PIL import ImageEnhance
-im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.18)).enhance(1.06).convert('RGBA')
-def text(xy, s, size, fill, anchor='mm', stroke=14, font=ANTON, depth=0):
+def main():
     global im
-    L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); f = ImageFont.truetype(font, size)
-    d.text((xy[0] + 7 + depth, xy[1] + 9 + depth), s, font=f, fill=(0, 0, 0, 170), stroke_width=stroke, stroke_fill=(0, 0, 0, 170), anchor=anchor)
-    for k in range(depth, 0, -1): d.text((xy[0] + k, xy[1] + k), s, font=f, fill=(12, 10, 8), stroke_width=stroke, stroke_fill=(12, 10, 8), anchor=anchor)
-    d.text(xy, s, font=f, fill=fill, stroke_width=stroke, stroke_fill=(12, 10, 8), anchor=anchor); im = Image.alpha_composite(im, L)
-text((330, 78), 'LAMP', 124, (255, 255, 255), depth=7); text((975, 78), 'HEATER', 124, (255, 214, 40), depth=7)
-text((300, 660), 'BANNED', 72, (255, 90, 90), font=ARCH, stroke=10); text((955, 660), 'LEGAL?', 72, (120, 255, 140), font=ARCH, stroke=10)
-eq = Image.new('RGBA', im.size, (0, 0, 0, 0)); de = ImageDraw.Draw(eq); de.ellipse((640 - 58, 388 - 58, 640 + 58, 388 + 58), fill=(255, 255, 255, 255), outline=(12, 10, 8, 255), width=8)
-for yy in (370, 398): de.rounded_rectangle((640 - 32, yy - 8, 640 + 32, yy + 8), 6, fill=(12, 10, 8, 255))
-im = Image.alpha_composite(im, eq)
-im.convert('RGB').save('upload/thumbnail_E.jpg', quality=93); print('ok')
+    # backgrounds: red side / green side, split by a slanted white bar
+    left = radial(int(W * 0.25), int(H * 0.5), int(H * 0.85), (130, 14, 20), (18, 2, 5)); right = radial(int(W * 0.75), int(H * 0.5), int(H * 0.85), (18, 115, 44), (2, 18, 8))
+    m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(W * 0.5 + 70, 0), (W, 0), (W, H), (W * 0.5 - 70, H)], fill=255)
+    cv = Canvas(Image.composite(right, left, m))
+    BL, BR, BY, BRAD = int(W * 0.26), int(W * 0.76), int(H * 0.54), int(H * 0.22)
+    rays(cv, BL, BY, int(H * 0.62), (255, 120, 110)); rays(cv, BR, BY, int(H * 0.62), (170, 255, 150))
+    eu_ring(cv, BL, BY - int(BRAD * 0.1), int(BRAD * 1.55))
+    bulb(cv, BL, BY, BRAD); bulb(cv, BR, BY, BRAD, heat=True)
+    string = layer(); ImageDraw.Draw(string).line([(BR - BRAD * 0.42, BY + BRAD * 0.85), (BR - BRAD * 0.95, BY + BRAD * 1.0)], fill=(240, 230, 210, 255), width=7); cv.over(string)
+    cv.over(price(cv, BR - BRAD * 1.95, BY + BRAD * 0.78, BRAD))
+    zz = [(W * 0.5 + 70 - 140 * k / 8 + (28 if k % 2 else -28), -10 + (H + 20) * k / 8) for k in range(9)]
+    bar = layer(); ImageDraw.Draw(bar).line(zz, fill=(255, 240, 200, 255), width=40, joint='curve'); cv.over(bar, 18)
+    bar = layer(); ImageDraw.Draw(bar).line(zz, fill=(255, 255, 255, 255), width=16, joint='curve'); cv.over(bar)
+    badge(cv, int(W * 0.40), int(H * 0.74), int(H * 0.11), False); badge(cv, int(W * 0.905), int(H * 0.74), int(H * 0.11), True)
+    vg = Image.new('L', (W, H), 0); ImageDraw.Draw(vg).ellipse((-W * 0.2, -H * 0.3, W * 1.2, H * 1.3), fill=255); vg = vg.filter(ImageFilter.GaussianBlur(H * 0.2))
+    dark = Image.new('RGBA', (W, H), (0, 0, 0, 150)); dark.putalpha(ImageChops.invert(vg).point(lambda v: int(v * 0.7))); cv.over(dark)
+    im = cv.im.resize((1280, 720), Image.LANCZOS)
+    import random; random.seed(3); noise = Image.effect_noise((1280, 720), 18).convert('RGB'); im = Image.blend(im.convert('RGB'), noise, 0.04)
+    from PIL import ImageEnhance
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.18)).enhance(1.06).convert('RGBA')
+    def text(xy, s, size, fill, anchor='mm', stroke=14, font=ANTON, depth=0):
+        global im
+        L = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); f = ImageFont.truetype(font, size)
+        d.text((xy[0] + 7 + depth, xy[1] + 9 + depth), s, font=f, fill=(0, 0, 0, 170), stroke_width=stroke, stroke_fill=(0, 0, 0, 170), anchor=anchor)
+        for k in range(depth, 0, -1): d.text((xy[0] + k, xy[1] + k), s, font=f, fill=(12, 10, 8), stroke_width=stroke, stroke_fill=(12, 10, 8), anchor=anchor)
+        d.text(xy, s, font=f, fill=fill, stroke_width=stroke, stroke_fill=(12, 10, 8), anchor=anchor); im = Image.alpha_composite(im, L)
+    text((330, 78), 'LAMP', 124, (255, 255, 255), depth=7); text((975, 78), 'HEATER', 124, (255, 214, 40), depth=7)
+    text((300, 660), 'BANNED', 72, (255, 90, 90), font=ARCH, stroke=10); text((955, 660), 'LEGAL?', 72, (120, 255, 140), font=ARCH, stroke=10)
+    eq = Image.new('RGBA', im.size, (0, 0, 0, 0)); de = ImageDraw.Draw(eq); de.ellipse((640 - 58, 388 - 58, 640 + 58, 388 + 58), fill=(255, 255, 255, 255), outline=(12, 10, 8, 255), width=8)
+    for yy in (370, 398): de.rounded_rectangle((640 - 32, yy - 8, 640 + 32, yy + 8), 6, fill=(12, 10, 8, 255))
+    im = Image.alpha_composite(im, eq)
+    im.convert('RGB').save('upload/thumbnail_E.jpg', quality=93); print('ok')
+
+
+if __name__ == '__main__':
+    main()
