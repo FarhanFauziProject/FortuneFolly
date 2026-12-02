@@ -43,7 +43,7 @@ export function mountain() {
   for (const [x, z] of [[1.6, -2.6], [1.8, -2.7]]) { R(cyl(0.02, 0.02, 0.75, 6), col('#2b2f33'), x, 0.35, z, G, 0.15, 0, 0.1); add(box(0.24, 0.04, 0.03), col('#9aa0a6'), x, 0.72, z, G); }
   for (let i = 0; i < 4; i++) R(new THREE.TorusGeometry(0.22 - i * 0.012, 0.02, 6, 20), col('#d9622b'), 3.9, 0.03 + i * 0.03, -2.9, G, Math.PI / 2, 0, 0, false);
   // park sign (plain wooden sign, our own design)
-  const sg = grp(G, -3.4, 0, -2.2, 0.35); for (const s of [-1, 1]) add(box(0.12, 1.6, 0.12), col('#5a3a24'), s * 1.0, 0.8, 0, sg); add(rbox(2.4, 0.9, 0.1, 0.03), col('#6b4a2e'), 0, 1.35, 0.02, sg);
+  const sg = grp(G, -6.0, 0, -1.5, 0.5); for (const s of [-1, 1]) add(box(0.12, 1.6, 0.12), col('#5a3a24'), s * 1.0, 0.8, 0, sg); add(rbox(2.4, 0.9, 0.1, 0.03), col('#6b4a2e'), 0, 1.35, 0.02, sg);
   plane(2.2, 0.78, toon({ map: sign(2.2, 0.78, '#6b4a2e', '#f4ecd0', [{ t: 'DENALI', size: 120, y: 0.4 }, { t: 'NATIONAL PARK', size: 70, y: 0.78 }], false) }), 0, 1.35, 0.08, sg);
   // a dotted route line up the giant (shown for the 'fastest way up' joke)
   const route = grp(G, 0, 0, 0); route.visible = false; for (let i = 0; i < 30; i++) { const k = i / 29, y = 30 + k * 560, r = 380 * (1 - y / 600); noInk(add(new THREE.SphereGeometry(5, 8, 6), glow('#e0571f'), Math.sin(k * 11) * r * 0.25, y, -650 + r * 0.97, route, false)); }
@@ -79,9 +79,9 @@ export function lawn() {
   const neck = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.18, 0.78, 0], [0.3, 0.95, 0], [0.22, 1.12, 0], [0.3, 1.24, 0]].map((p) => new THREE.Vector3(...p))), 12, 0.035, 6); add(neck, col('#f27aa8'), 0, 0, 0, fl);
   add(new THREE.SphereGeometry(0.07, 10, 8), col('#f27aa8'), 0.3, 1.26, 0, fl); R(new THREE.ConeGeometry(0.03, 0.12, 8), col('#2b2f33'), 0.4, 1.22, 0, fl, 0, 0, -2.0);
   // real-estate sign (FOR SALE, or SOLD)
-  const re = grp(G, -7.2, 0, 3.4, 0.25); add(box(0.08, 1.6, 0.08), col('#f4f1e8'), 0, 0.8, 0, re); add(box(1.2, 0.06, 0.06), col('#f4f1e8'), 0.5, 1.5, 0, re);
+  const re = grp(G, -7.2, 0, 3.4, 0.25); add(box(0.08, 2.2, 0.08), col('#f4f1e8'), 0, 1.1, 0, re); add(box(1.2, 0.06, 0.06), col('#f4f1e8'), 0.5, 2.1, 0, re);
   const reT = liveTex(256, 160, (g, w, h, sold) => { g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#1f3570'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = '#1f3570'; g.font = 'bold 44px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('FOR SALE', w / 2, 70); if (sold) { g.save(); g.translate(w / 2, 100); g.rotate(-0.12); g.fillStyle = '#c42b22'; g.fillRect(-118, -30, 236, 56); g.fillStyle = '#fff'; g.font = 'bold 46px Arial Black, Arial'; g.fillText('SOLD', 0, 14); g.restore(); } else { g.font = 'bold 26px Arial'; g.fillText('CALL TODAY', w / 2, 120); } });
-  reT.set('0', false); R(new THREE.PlaneGeometry(0.9, 0.56), toon({ map: reT, side: THREE.DoubleSide }), 0.6, 1.15, 0.05, re, 0, 0, 0, false);
+  reT.set('0', false); R(new THREE.PlaneGeometry(0.9, 0.56), toon({ map: reT, side: THREE.DoubleSide }), 0.6, 1.75, 0.05, re, 0, 0, 0, false);
   sun(G, [-25, 35, 25], 2.0, 30);
   Object.assign(G.userData, { look: { hemi: ['#f6efe0', '#6a7a5a', 1.15], fog: ['#cfe0ea', 50, 220], sky: true, skyCols: [[0.86, 0.92, 0.96], [0.3, 0.52, 0.86]], noDust: true, sat: 1.12, gain: '#ffffff' }, jet, fl });
   return finish(G, (st) => { jet.visible = st.jet !== false; fl.visible = st.jet !== false; reT.set(st.sold ? '1' : '0', !!st.sold); re.visible = !!st.sign; });
@@ -94,7 +94,8 @@ export function briefing() {
   const G = new THREE.Group(); G.name = 'briefing';
   const curtain = toon({ map: ctex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#1a2d5e'); gr.addColorStop(0.5, '#2a4382'); gr.addColorStop(1, '#1a2d5e'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); } }, [6, 1]) });
   room(G, 9, 7, 3.4, curtain, toon({ color: '#4a5260' }), { front: 3, ceiling: toon({ color: '#2b2f35' }) });
-  plane(3.2, 0.5, toon({ map: sign(3.2, 0.5, '#1a2d5e', '#e9c44a', [{ t: 'THE PENTAGON · PRESS BRIEFING', size: 52 }], false) }), 0, 2.7, -3.97, G);
+  const hd = liveTex(1024, 160, (g, w, h, txt) => { g.fillStyle = '#1a2d5e'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9c44a'; g.font = 'bold 84px Arial Narrow, Arial'; g.textAlign = 'center'; fitText(g, txt, w / 2, 108, w - 60); }); hd.set('p', 'THE PENTAGON · PRESS BRIEFING');
+  plane(3.2, 0.5, toon({ map: hd }), 0, 2.7, -3.97, G); plane(9, 3.4, curtain, 0, 1.7, 3, G, Math.PI);
   const pod = grp(G, 0, 0, -2.2); add(rbox(1.0, 0.86, 0.55, 0.03), col('#5a3a24'), 0, 0.43, 0, pod); add(box(1.1, 0.06, 0.62), col('#4a2e1a'), 0, 0.89, 0, pod);
   plane(0.62, 0.36, toon({ map: ctex(256, 150, (g, w, h) => { g.fillStyle = '#5a3a24'; g.fillRect(0, 0, w, h); g.fillStyle = '#e9c44a'; g.beginPath(); g.arc(w / 2, h / 2, 62, 0, 7); g.fill(); g.fillStyle = '#1a2d5e'; g.beginPath(); g.arc(w / 2, h / 2, 54, 0, 7); g.fill(); g.fillStyle = '#e9c44a'; g.beginPath(); for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + k * Math.PI * 2 / 5; g.lineTo(w / 2 + Math.cos(a) * 30, h / 2 + Math.sin(a) * 30); g.lineTo(w / 2 + Math.cos(a + Math.PI / 5) * 30 * 0.4, h / 2 + Math.sin(a + Math.PI / 5) * 30 * 0.4); } g.fill(); }) }), 0, 0.52, 0.28, pod);
   for (const s of [-1, 1]) { R(cyl(0.008, 0.008, 0.34, 6), col('#2b2f33'), s * 0.12, 1.05, 0.12, pod, 0.5, 0, s * 0.2); add(new THREE.SphereGeometry(0.03, 8, 6), col('#2b2f33'), s * 0.16, 1.2, 0.2, pod); }
@@ -105,7 +106,7 @@ export function briefing() {
   const k = new THREE.DirectionalLight('#fff4e2', 1.4); k.position.set(2, 6, 6); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 0.5, far: 30 }); G.add(k);
   const p = new THREE.PointLight('#ffe7c2', 5, 10, 1.4); p.position.set(0, 2.6, 0); G.add(p);
   Object.assign(G.userData, { look: { hemi: ['#e8ecf4', '#3a3f4a', 1.15], fog: ['#1a1d24', 12, 30], sat: 1.05, gain: '#ffffff' } });
-  return finish(G, null);
+  return finish(G, (st) => { const t = st.sign || 'THE PENTAGON · PRESS BRIEFING'; hd.set(t, t); });
 }
 
 // ====================================================================
@@ -127,7 +128,7 @@ export function lecture() {
   const rows = []; for (let r = 0; r < 5; r++) { const y = r * 0.32, z = -3.2 + r * 1.25; if (r) add(box(14, y, 1.25), col('#a8895f'), 0, y / 2, z, G); add(box(11, 0.06, 0.5), col('#c9a875'), 0, y + 0.72, z - 0.35, G); add(box(11, 0.7, 0.04), col('#8a6a4a'), 0, y + 0.36, z - 0.59, G);
     for (let i = 0; i < 9; i++) { const x = -4.8 + i * 1.2 + (rnd() - 0.5) * 0.2; if (rnd() < 0.7) { const lp = grp(G, x, y + 0.75, z - 0.35, (rnd() - 0.5) * 0.3); add(box(0.34, 0.015, 0.24), col('#9aa0a6'), 0, 0.008, 0, lp); R(box(0.34, 0.22, 0.012), col('#5f676f'), 0, 0.11, -0.12, lp, -0.25); } else add(box(0.22, 0.012, 0.3), col('#f4f1e8'), x, y + 0.756, z - 0.35, G); }
     rows.push({ y, z }); }
-  wallClock(G, 5.4, 3.4, -7.96, 0, '#2b2f33');
+  wallClock(G, 5.4, 3.4, -7.96, 0, '#2b2f33'); plane(14, 4.6, col('#e6dfcc'), 0, 2.3, 4, G, Math.PI); for (const x of [-3, 3]) add(box(1.6, 2.4, 0.08), col('#8a6a4a'), x, 1.2 + 1.6, 3.96, G);
   for (const z of [-5, -1.5, 2]) noInk(add(box(2.6, 0.05, 0.4), glow('#f4fbff'), 0, 4.57, z, G, false));
   const k = new THREE.DirectionalLight('#fff4e2', 1.2); k.position.set(3, 8, 6); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); Object.assign(k.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 }); G.add(k);
   const p = new THREE.PointLight('#fff1d8', 6, 16, 1.4); p.position.set(0, 3.6, -2); G.add(p);

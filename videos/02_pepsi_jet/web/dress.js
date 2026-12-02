@@ -270,7 +270,8 @@ function dressCourt(G) {
     c.strokeStyle = '#c9a85a'; c.fillStyle = '#c9a85a'; c.lineWidth = 10; c.beginPath(); c.moveTo(cx, cy - 100); c.lineTo(cx, cy + 90); c.moveTo(cx - 110, cy - 70); c.lineTo(cx + 110, cy - 70); c.stroke(); c.fillRect(cx - 60, cy + 84, 120, 16);
     c.lineWidth = 4; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(cx + s * 110, cy - 70); c.lineTo(cx + s * 140, cy + 10); c.moveTo(cx + s * 110, cy - 70); c.lineTo(cx + s * 80, cy + 10); c.stroke(); c.beginPath(); c.ellipse(cx + s * 110, cy + 12, 40, 12, 0, 0, Math.PI); c.fill(); } c.beginPath(); c.arc(cx, cy - 108, 12, 0, 7); c.fill(); });
   const crestUS = grp(G, 0, 3.2, -6.95); R(cyl(0.52, 0.52, 0.06, 40), [col('#c9a85a'), toon({ map: seal }), col('#c9a85a')], 0, 0, 0.03, crestUS, Math.PI / 2, 0, 0);
-  crestUS.visible = false; G.userData.usSwap = (us) => { crest.visible = !us; crestUS.visible = us; const m = us ? usTex : deTex; if (fm.material.map !== m) { fm.material.map = m; fm.material.needsUpdate = true; } };
+  const usWall = grp(G, 0, 0, 3); usWall.visible = false; R(new THREE.PlaneGeometry(12, 5), M.panel, 0, 2.5, 0, usWall, 0, Math.PI, 0); for (const s of [-1, 1]) add(rbox(1.1, 2.6, 0.08, 0.02), col('#4a2e1a'), s * 0.57, 1.3, -0.05, usWall); add(box(2.5, 0.14, 0.12), col('#3a2414'), 0, 2.68, -0.05, usWall); for (const s of [-1, 1]) add(cyl(0.03, 0.03, 0.3, 8), col('#c9a85a'), s * 0.12, 1.25, -0.11, usWall);
+  crestUS.visible = false; G.userData.usSwap = (us) => { crest.visible = !us; crestUS.visible = us; usWall.visible = us; for (const m of G.userData.usHide || []) m.visible = !us; const m = us ? usTex : deTex; if (fm.material.map !== m) { fm.material.map = m; fm.material.needsUpdate = true; } };
   const p0 = cloth.attributes.position.array.slice(); anim(G, (f) => { const p = cloth.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const u = (p0[i] + 0.45) / 0.9; p[i + 2] = Math.sin(u * 5 - f * 0.08) * 0.05 * u; p[i + 1] = p0[i + 1] - u * u * 0.08; } cloth.attributes.position.needsUpdate = true; });
   bookcase(G, -5.7, -5.0, Math.PI / 2, 2.4, 2.6); bookcase(G, 5.7, -5.0, -Math.PI / 2, 2.4, 2.6);
   for (const [x, z, l] of [[-3, -2, 1.0], [3, -2, 1.0], [-3.5, -5, 0.35], [3.5, -5, 0.35]]) { const g = grp(G, x, 5, z); add(cyl(0.006, 0.006, l, 4), col('#2b2f33'), 0, -l / 2, 0, g, false); noInk(add(new THREE.SphereGeometry(0.22, 18, 12), gl('#fff4dc'), 0, -l - 0.15, 0, g, false)); }
@@ -282,7 +283,7 @@ function dressCourt(G) {
   plant(G, 5.5, 1.7, 1.2); plant(G, -5.5, 1.7, 1.2);
   // spectators along the side walls
   const sp = [{ skin: '#efc6a2', top: '#5a6a78', hair: C.hairShort('#6a5a4a') }, { skin: '#c48a64', top: '#7a1e2a', hair: C.hairBun('#2a1b14') }, { skin: '#e2a982', top: '#3d6b4a', hat: C.hatBowler('#3a2a20') }, { skin: '#d9a17b', top: '#2c3446', hair: C.hairCurly('#5a3420'), glasses: true }];
-  sp.forEach((o, i) => extra(G, { pants: '#2c3440', ...o, look: (i < 2 ? 0.6 : -0.6) }, (i < 2 ? -5.2 : 5.2), -1.6 - (i % 2) * 1.1, 0.98));
+  sp.forEach((o, i) => { const m = extra(G, { pants: '#2c3440', ...o, look: (i < 2 ? 0.6 : -0.6) }, (i < 2 ? -5.2 : 5.2), -1.6 - (i % 2) * 1.1, 0.98); (G.userData.usHide || (G.userData.usHide = [])).push(m); if (m.userData.blob) G.userData.usHide.push(m.userData.blob); });
 }
 
 function dressStore(G) {
@@ -487,7 +488,7 @@ function finishCourt(G) {
   decal(G, 0, -1.5, 1.6, 7, 0, (c, w, h) => { c.fillStyle = '#6e1a20'; c.fillRect(0, 0, w, h); c.fillStyle = '#d4a23a'; c.fillRect(10, 0, 10, h); c.fillRect(w - 20, 0, 10, h); });
   for (const s of [-1, 1]) { const rail = grp(G, s * 4.0, 0, 0.6); add(rbox(2.6, 0.08, 0.1, 0.03), M.woodMid, 0, 0.9, 0, rail); for (let i = 0; i < 8; i++) add(cyl(0.03, 0.03, 0.85, 10), M.woodMid, -1.2 + i * 0.34, 0.45, 0, rail); }
   const pv = poster(G, -5.97, 2.4, -2.4, 0.9, 1.2, Math.PI / 2, (c, w, h) => { c.fillStyle = '#2a1c14'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2ead6'; c.font = 'bold 120px Georgia'; c.textAlign = 'center'; c.fillText('§', w / 2, h * 0.5); c.font = 'bold 22px Georgia'; c.fillText('IM NAMEN', w / 2, h * 0.75); c.fillText('DES VOLKES', w / 2, h * 0.85); });
-  const sw = G.userData.usSwap; G.userData.usSwap = (us) => { if (sw) sw(us); pv.visible = !us; }; // German wording off in the U.S. court
+  (G.userData.usHide || (G.userData.usHide = [])).push(pv); // German wording off in the U.S. court
 }
 function finishStore(G) {
   const tile = toon({ map: ctex(256, 256, (c, w, h) => { for (let y = 0; y < h; y += 64) for (let x = 0; x < w; x += 64) { c.fillStyle = (x + y) / 64 % 2 ? '#d9dcd6' : '#e8eae4'; c.fillRect(x, y, 64, 64); c.strokeStyle = '#b9bcb6'; c.lineWidth = 2; c.strokeRect(x, y, 64, 64); } for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(90,90,80,.15)'; c.fillRect(rnd() * w, rnd() * h, 6, 2); } }, [6, 6]) });
@@ -529,7 +530,7 @@ export function sunShafts(SETS) {
   // kitchen: window in the back wall
   for (const y of [2.3, 1.7]) shaft(SETS.kitchen, [-0.05, y, -3.9], [1.65, y, -3.9], [0.1, -0.6, 1], 0.06);
   // court: side light from the two windows
-  for (let i = 0; i < 2; i++) { const x = -3.5 + i * 7; shaft(SETS.court, [x - 0.65, 4.2, -6.9], [x + 0.65, 4.2, -6.9], [0.2, -0.7, 1], 0.05); }
+  for (let i = 0; i < 2; i++) { const x = -3.5 + i * 7; (SETS.court.userData.usHide || (SETS.court.userData.usHide = [])).push(shaft(SETS.court, [x - 0.65, 4.2, -6.9], [x + 0.65, 4.2, -6.9], [0.2, -0.7, 1], 0.05)); }
 }
 
 // z-fighting: two flat-topped pieces whose tops sit at the same height and overlap (e.g. the felt on the Geneva table)

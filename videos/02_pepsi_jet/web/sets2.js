@@ -236,7 +236,7 @@ export function flat() {
       [['1. BUY JET', '$700,000'], ['2. AIR SHOWS', ''], ['3. THRILL RIDES', ''], ['4. PUBLICITY', '']].forEach(([a, b], i) => { if (i < n) { mk(a, 40, 220 + i * 130); if (b) mk(b, 330, 290, '#3d6b4a', 46); } }); if (n > 4) mk('$ $ $', 200, 760, '#3d6b4a', 70); }
     else if (page === 'compare') { mk('HARRIER JET', 40, 90, '#2a2a2a', 44); g.fillStyle = '#c42b22'; g.fillRect(70, 160, 180, 520); g.fillStyle = '#1f4fa0'; g.fillRect(350, 664, 180, 16); g.strokeStyle = '#2a2a2a'; g.lineWidth = 5; g.beginPath(); g.moveTo(40, 684); g.lineTo(560, 684); g.stroke();
       mk('$23,000,000', 30, 140, '#c42b22', 40); mk('$700,000', 340, 640, '#1f4fa0', 40); mk('WORTH', 100, 740, '#2a2a2a', 36); mk('PRICE', 380, 740, '#2a2a2a', 36); }
-    else if (page === 'investors') { mk('INVESTORS', 120, 100, '#c42b22', 56); for (let i = 0; i < 5; i++) { const x = 80 + i * 110, y = 360; g.strokeStyle = '#1f3d7a'; g.lineWidth = 8; g.beginPath(); g.arc(x, y - 90, 30, 0, 7); g.moveTo(x, y - 60); g.lineTo(x, y + 40); g.moveTo(x - 40, y - 20); g.lineTo(x + 40, y - 20); g.moveTo(x, y + 40); g.lineTo(x - 30, y + 110); g.moveTo(x, y + 40); g.lineTo(x + 30, y + 110); g.stroke(); } mk('x 5', 230, 620, '#3d6b4a', 90); }
+    else if (page === 'investors') { mk('INVESTORS', 120, 100, '#c42b22', 56); for (let i = 0; i < 5; i++) { const x = 80 + i * 110, y = 360; g.strokeStyle = '#1f3d7a'; g.lineWidth = 8; g.beginPath(); g.arc(x, y - 90, 30, 0, 7); g.moveTo(x, y - 60); g.lineTo(x, y + 40); g.moveTo(x - 40, y - 20); g.lineTo(x + 40, y - 20); g.moveTo(x, y + 40); g.lineTo(x - 30, y + 110); g.moveTo(x, y + 40); g.lineTo(x + 30, y + 110); g.stroke(); } }
   });
   const fcP = R(new THREE.PlaneGeometry(0.9, 1.2), toon({ map: fcT }), 0, 1.25, 0.04, fc, 0, 0, 0, false); add(box(0.98, 0.06, 0.08), col('#2b2f33'), 0, 1.86, 0.03, fc);
   // wall calendar (time jumps)
@@ -244,14 +244,27 @@ export function flat() {
   calT.set('MAR 1996', 'MAR 1996'); const calM = plane(0.42, 0.5, toon({ map: calT }), -0.3, 1.75, -3.47, G);
   // CRT TV on a stand (front right), screen is live (static / the ad / a channel)
   const tvG = grp(G, 2.9, 0, -0.4, -Math.PI / 2); add(rbox(0.8, 0.5, 0.5, 0.03), col('#5a3a24'), 0, 0.25, 0, tvG); add(rbox(0.62, 0.48, 0.5, 0.05), col('#2b2f35'), 0, 0.74, 0, tvG); add(rbox(0.5, 0.08, 0.32, 0.02), col('#1d1f22'), 0, 0.55, 0.05, tvG);
-  const tv = liveTex(320, 240, (g, w, h, mode, k) => {
-    if (mode === 'static') { const id = g.createImageData(w, h); if (!id || !id.data || typeof id.data.length !== 'number') return; for (let i = 0; i < id.data.length; i += 4) { const v = (Math.random() * 255) | 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
-    else if (mode === 'ad') { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb2e0'); gr.addColorStop(1, '#e8f1f8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#8a3a2a'; g.fillRect(0, h * 0.6, w, h * 0.4); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(w * 0.5, h * 0.45, 70, 14, 0, 0, 7); g.fill(); g.fillRect(w * 0.45, h * 0.3, 30, 26); g.fillStyle = '#ffde3a'; g.font = 'bold 22px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('7,000,000 POINTS', w / 2, h - 18); }
-    else if (mode === 'ad700' || mode === 'kidding') { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb2e0'); gr.addColorStop(1, '#e8f1f8'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#8a3a2a'; g.fillRect(0, h * 0.6, w, h * 0.4); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(w * 0.5, h * 0.45, 70, 14, 0, 0, 7); g.fill(); g.fillRect(w * 0.45, h * 0.3, 30, 26);
-      g.fillStyle = '#ffde3a'; g.font = 'bold 20px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('700,000,000 POINTS', w / 2, h - 30); if (mode === 'kidding') { g.fillStyle = '#ffffff'; g.font = 'bold 13px Arial'; g.fillText('JUST KIDDING', w / 2, h - 10); } }
-    else if (mode === 'news') { g.fillStyle = '#1f3570'; g.fillRect(0, 0, w, h); g.fillStyle = '#c9d6e4'; g.fillRect(20, 30, 130, 90); g.fillStyle = '#5e666e'; g.beginPath(); g.ellipse(85, 82, 28, 6, 0, 0, 7); g.fill(); g.fillRect(78, 68, 14, 10); g.fillStyle = '#e8c9a8'; g.beginPath(); g.arc(230, 110, 34, 0, 7); g.fill(); g.fillStyle = '#2b2f35'; g.fillRect(186, 146, 90, 70); g.fillStyle = '#c42b22'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#fff'; g.font = 'bold 24px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MAN SUES PEPSI FOR JET', w / 2, h - 18); }
+  const jetSil = (g, x, y, k, c = '#6f7880') => { g.save(); g.translate(x, y); g.scale(k, k); g.fillStyle = c; g.beginPath(); g.moveTo(-70, 2); g.quadraticCurveTo(-30, -12, 10, -12); g.lineTo(34, -12); g.quadraticCurveTo(60, -6, 78, 4); g.quadraticCurveTo(40, 12, -10, 12); g.lineTo(-66, 8); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-64, 0); g.lineTo(-84, -30); g.lineTo(-70, -30); g.lineTo(-44, -6); g.closePath(); g.fill(); g.beginPath(); g.moveTo(-6, 4); g.lineTo(-40, 30); g.lineTo(-22, 30); g.lineTo(22, 6); g.closePath(); g.fill();
+    g.fillStyle = '#2d4256'; g.beginPath(); g.ellipse(34, -11, 18, 7, 0, Math.PI, 0); g.fill(); g.restore(); };
+  const adPic = (g, w, h, pts, kid) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4f8fd8'); gr.addColorStop(1, '#cfe6f6'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#6f9a4a'; g.fillRect(0, h * 0.72, w, h * 0.28);
+    g.fillStyle = '#a3472e'; g.fillRect(0, h * 0.34, w * 0.42, h * 0.4); g.fillStyle = '#d8cfc0'; g.fillRect(0, h * 0.3, w * 0.44, 8); g.fillStyle = '#3a4e60'; for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) g.fillRect(8 + c * 32, h * 0.4 + r * 34, 18, 20);
+    jetSil(g, w * 0.66, h * 0.62, 1.05); g.fillStyle = '#26292c'; g.fillRect(w * 0.6, h * 0.67, 5, 16); g.fillRect(w * 0.74, h * 0.67, 5, 16);
+    g.fillStyle = '#1c120e'; g.fillRect(0, h - 44, w, 44); g.fillStyle = '#ffde3a'; g.font = 'bold 21px Arial Black, Arial'; g.textAlign = 'center'; g.fillText(pts + ' PEPSI POINTS', w / 2, kid ? h - 24 : h - 15); if (kid) { g.fillStyle = '#ffffff'; g.font = 'bold 15px Arial'; g.fillText('JUST KIDDING', w / 2, h - 7); } };
+  const tv = liveTex(640, 480, (g, W, H, mode, k) => {
+    if (mode === 'static') { const id = g.createImageData(W, H); if (!id || !id.data || typeof id.data.length !== 'number') return; for (let i = 0; i < id.data.length; i += 4) { const v = (Math.random() * 255) | 0; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); return; }
+    g.save(); g.scale(2, 2); const w = 320, h = 240;
+    if (mode === 'ad') adPic(g, w, h, '7,000,000', false);
+    else if (mode === 'ad700') adPic(g, w, h, '700,000,000', false);
+    else if (mode === 'kidding') adPic(g, w, h, '700,000,000', true);
+    else if (mode === 'news') { g.fillStyle = '#1f3570'; g.fillRect(0, 0, w, h); g.fillStyle = '#2a4382'; for (let i = 0; i < 6; i++) g.fillRect(0, i * 40, w, 2); g.fillStyle = '#cfe6f6'; g.fillRect(16, 22, 138, 96); g.strokeStyle = '#f4f1e8'; g.lineWidth = 4; g.strokeRect(16, 22, 138, 96); jetSil(g, 86, 72, 0.72);
+      g.fillStyle = '#3a3a3e'; g.beginPath(); g.moveTo(176, 200); g.quadraticCurveTo(180, 150, 236, 148); g.quadraticCurveTo(292, 150, 296, 200); g.fill(); g.fillStyle = '#f4f1e8'; g.beginPath(); g.moveTo(222, 150); g.lineTo(236, 176); g.lineTo(250, 150); g.fill(); g.fillStyle = '#c42b22'; g.fillRect(232, 156, 8, 30);
+      g.fillStyle = '#e8c9a8'; g.beginPath(); g.ellipse(236, 104, 34, 40, 0, 0, 7); g.fill(); g.fillStyle = '#5a4030'; g.beginPath(); g.ellipse(236, 78, 36, 22, 0, Math.PI, 0); g.fill(); g.fillRect(200, 76, 8, 22); g.fillRect(264, 76, 8, 22);
+      g.fillStyle = '#1c120e'; g.beginPath(); g.arc(224, 104, 3.5, 0, 7); g.arc(248, 104, 3.5, 0, 7); g.fill(); g.strokeStyle = '#1c120e'; g.lineWidth = 3; g.beginPath(); g.arc(236, 118, 9, 0.2, Math.PI - 0.2); g.stroke();
+      g.fillStyle = '#c42b22'; g.fillRect(0, h - 50, w, 50); g.fillStyle = '#fff'; g.font = 'bold 23px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MAN SUES PEPSI FOR JET', w / 2, h - 18); g.fillStyle = '#ffde3a'; g.fillRect(0, h - 56, 86, 16); g.fillStyle = '#1c120e'; g.font = 'bold 12px Arial'; g.fillText('NEWS', 43, h - 44); }
     else if (mode === 'off') { g.fillStyle = '#1a2024'; g.fillRect(0, 0, w, h); }
     else { g.fillStyle = '#2a3a52'; g.fillRect(0, 0, w, h); }
+    g.restore();
   }); tv.set('off', 'off');
   const scr = R(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshBasicMaterial({ map: tv }), -0.02, 0.76, 0.253, tvG); noInk(scr);
   // couch facing the TV, rug, coffee table
@@ -265,6 +278,8 @@ export function flat() {
   const rope = grp(G, -3.44, 1.3, 0.9, Math.PI / 2); for (let i = 0; i < 5; i++) R(new THREE.TorusGeometry(0.18 - i * 0.008, 0.018, 8, 24), col('#d9622b'), 0, -i * 0.02, 0.02 * i, rope, 0, 0, 0, false);
   bookcase(G, -3.2, -2.2, Math.PI / 2, 1.2, 1.8, '#5a3a24');
   wallClock(G, 0.2, 2.15, -3.47, 0, '#5a3a24');
+  plane(7, 2.7, col('#7d9a8a'), 0, 1.35, 3, G, Math.PI); add(box(7, 0.12, 0.03), col('#e9e2cc'), 0, 0.06, 2.98, G); add(box(1.0, 2.1, 0.06), col('#5a3a24'), -1.8, 1.05, 2.96, G); add(box(1.12, 0.08, 0.08), col('#e9e2cc'), -1.8, 2.14, 2.95, G);
+  for (let i = 0; i < 3; i++) add(rbox(0.5, 0.06, 0.12, 0.02), col(['#d9622b', '#2f5fa8', '#3d6b4a'][i]), 0.6 + i * 0.1, 1.5 - i * 0.02, 2.9, G); add(box(1.2, 0.04, 0.2), col('#5a3a24'), 0.7, 1.42, 2.88, G);
   lightSet(G, { key: ['#d6e2ee', 1.0, [6, 6, -8]], fill: ['#ffe2b8', 4, [0, 2.4, 0], 9] });
   Object.assign(G.userData, { look: { hemi: ['#e8ece6', '#5a5048', 1.05], fog: ['#3a3430', 10, 28], sat: 1.05, gain: '#ffffff' }, calc, form, tv, labels, env, checkM, formM, docM, fc });
   return finish(G, (st) => {
@@ -334,7 +349,7 @@ export function hq() {
   const pinAt = (x, z, label) => { const p = grp(G, x, 0.905, z); add(cyl(0.008, 0.008, 0.36, 6), col('#2b2f33'), 0, 0.18, 0, p); R(new THREE.PlaneGeometry(0.34, 0.11), toon({ map: sign(3.4, 1.1, '#1f3570', '#fff', [{ t: label, size: 72 }], false), side: THREE.DoubleSide }), 0.17, 0.31, 0, p, 0, 0, 0, false); return p; };
   const NY = [1.5, -2.38], FL = [1.28, -0.72], pinNY = pinAt(...NY, 'NEW YORK'), pinFL = pinAt(...FL, 'FLORIDA');
   const folder = grp(G, 0, 0, 0); add(box(0.2, 0.025, 0.14), col('#d9b26a'), 0, 0, 0, folder); add(box(0.08, 0.026, 0.02), col('#c9a15a'), -0.05, 0.001, -0.075, folder);
-  const mics = grp(G, 0.85, 0, -2.95); for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.09; R(cyl(0.006, 0.006, 1.2, 6), col('#2b2f33'), x, 0.6, 0, mics, (i - 1.5) * 0.04); add(new THREE.SphereGeometry(0.035, 10, 8), col(['#2b2f33', '#c42b22', '#1f4fa0', '#2b2f33'][i]), x + (i - 1.5) * 0.02, 1.22, 0.02, mics); }
+  const mics = grp(G, 0.85, 0, -2.95); for (let i = 0; i < 4; i++) { const x = (i - 1.5) * 0.09; R(cyl(0.006, 0.006, 0.94, 6), col('#2b2f33'), x, 0.47, 0, mics, (i - 1.5) * 0.04); add(new THREE.SphereGeometry(0.035, 10, 8), col(['#2b2f33', '#c42b22', '#1f4fa0', '#2b2f33'][i]), x + (i - 1.5) * 0.02, 0.96, 0.02, mics); }
   const pnwCans = grp(G, -2.0, 0.91, -2.6); for (let i = 0; i < 7; i++) can3d(pnwCans, Math.cos(i * 0.9) * (i ? 0.13 : 0), 0, Math.sin(i * 0.9) * (i ? 0.11 : 0), 1.6, i);
   // banner + chart
   const bannerT = sign(5, 1.2, '#1f4fa0', '#ffffff', [{ t: 'PEPSI STUFF', size: 120 }], false);
@@ -342,6 +357,7 @@ export function hq() {
   const chart = grp(G, 3.6, 0, -4.2, -0.5); for (const s of [-1, 1]) R(box(0.05, 2.0, 0.05), col('#7a5434'), s * 0.55, 1.0, 0, chart, 0, 0, s * 0.06); add(box(1.3, 1.0, 0.03), col('#fbf8ee'), 0, 1.5, 0.05, chart);
   plane(1.2, 0.9, toon({ map: ctex(480, 360, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c120e'; g.font = 'bold 34px Arial'; g.textAlign = 'center'; g.fillText('MARKET SHARE', w / 2, 44); g.fillStyle = '#b8231c'; g.fillRect(90, 100, 120, 200); g.fillStyle = '#1f4fa0'; g.fillRect(270, 170, 120, 130); g.fillStyle = '#1c120e'; g.fillRect(60, 300, 360, 4); g.font = 'bold 30px Arial'; g.fillText('THEM', 150, 340); g.fillText('US', 330, 340); }) }), 0, 1.5, 0.07, chart);
   for (const x of [-3.6, 3.6]) chair(G, x, 0.6, Math.PI, col('#2b2f35')); plant(G, -4.4, -4.2, 1.3);
+  plane(10, 3.4, M.panel, 0, 1.7, 3, G, Math.PI);
   pendant(G, G, 0, 3.4, -1.6, 0.6, '#2b2f33', '#ffe2b0', 1.6);
   lightSet(G, { key: ['#fff3e0', 1.3, [2, 7, 6]], fill: ['#ffe7c2', 5, [0, 2.8, -1], 12] });
   Object.assign(G.userData, { look: { hemi: ['#f4ead8', '#4a3a2c', 1.05], fog: ['#3a2e24', 12, 30], sat: 1.05, gain: '#ffffff' }, banner, pin, pnw, pnwCans, folder, mics });
@@ -367,6 +383,7 @@ export function market() {
   // PEPSI STUFF end cap with a catalog stand
   const ec = grp(G, -3.2, 0, 1.5, 0.4); add(rbox(1.2, 0.9, 0.8, 0.03), col('#1f4fa0'), 0, 0.45, 0, ec); for (let i = 0; i < 6; i++) add(box(0.3, 0.22, 0.42), packM, -0.35 + (i % 3) * 0.35, 1.01 + Math.floor(i / 3) * 0.23, 0, ec).rotation.y = Math.PI / 2;
   R(new THREE.PlaneGeometry(1.1, 0.9), toon({ map: sign(4, 3.3, '#c42b22', '#ffffff', [{ t: 'PEPSI STUFF', size: 100, y: 0.3 }, { t: 'COLLECT POINTS', size: 60, y: 0.58 }, { t: 'GET STUFF', size: 60, y: 0.8 }], false), side: THREE.DoubleSide }), 0, 2.0, 0, ec, 0, 0, 0, false);
+  plane(9, 3.6, col('#e9ece6'), 0, 1.8, 3, G, Math.PI);
   for (const z of [-6, -3, 0]) noInk(add(box(2.2, 0.05, 0.3), glow('#f4fbff'), 0, 3.57, z, G, false));
   lightSet(G, { key: ['#f2f8ff', 1.2, [2, 8, 5]], fill: ['#f4fbff', 8, [0, 3.2, -3], 14] });
   Object.assign(G.userData, { look: { hemi: ['#f2f6f8', '#6a7076', 1.2], fog: ['#c8d0d4', 12, 30], sat: 1.08, gain: '#f8fbff' } });
