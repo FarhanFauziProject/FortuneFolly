@@ -1,25 +1,26 @@
 # Upload: video 2 (Pepsi Harrier jet)
 
-## Judul (pakai yang pertama, pasangan thumbnail C)
-- **1.** Pepsi Offered a Fighter Jet as a Joke. He Sent the Money.
-- 2. Pepsi Offered a Fighter Jet. One Student Sent the Money.
-- 3. He Tried to Buy a Fighter Jet With Pepsi Points. He Was Serious.
+## Judul (30-50 huruf, angka spesifik, akhir cerita tidak dibocorkan)
+- **1. Pepsi Offered a Fighter Jet. He Sent $700,008.50** (48 huruf) — utama
+- 2. He Tried to Buy a Fighter Jet From Pepsi (40)
+- 3. He Sent Pepsi $700,008.50 for a Fighter Jet (43)
 
-## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio)
+## Test & Compare (YouTube Studio di komputer, pilih "Title and thumbnail")
+1. `Thumbnail_Pepsi_C.jpg` (PEPSI vs. 1 STUDENT) + judul 1
+2. `Thumbnail_Pepsi_A.jpg` (PEPSI OWES ME A JET) + judul 2
+3. `Thumbnail_Pepsi_B.jpg` (PEPSI SAID "JUST KIDDING") + judul 3
+Jangan ubah judul/thumbnail selama tes (tesnya berhenti). Pemenang dipilih YouTube dari watch time, maksimal 2 minggu.
+Kalau mau thumbnail C saja: pilih "Title only" dengan 3 judul di atas.
+
+## Thumbnail
 Latar gelap dari AI (ElevenLabs, gpt-image-2.5): jet meledak keluar dari keranjang penuh kaleng. John, tulisan, panah dari aset kita. Logo Pepsi dari file Farhan.
-- `Thumbnail_Pepsi_A.jpg`: PEPSI + logo / "OWES ME A JET" (John ketawa)
-- `Thumbnail_Pepsi_B.jpg`: PEPSI + logo / SAID "JUST KIDDING" (John kaget)
-- **`Thumbnail_Pepsi_C.jpg`: PEPSI + logo / "vs. 1 STUDENT" (John licik) — pilihan Farhan, thumbnail utama**
 
-## Deskripsi
-Pepsi put a fighter jet in a TV ad as a joke. A 21-year-old student found a way to actually pay for it.
+## Deskripsi (baris pertama = yang tampil di hasil pencarian)
+A 1996 Pepsi ad put a Harrier fighter jet on screen for 7,000,000 Pepsi Points. A 21-year-old student found a way to actually pay for it.
 
-In 1996 he mailed Pepsi fifteen labels, an order form and a check for $700,008.50.
-In the box marked "item" he wrote: 1 Harrier Jet.
+He mailed Pepsi fifteen labels, an order form and a check for $700,008.50. In the box marked "item" he wrote: 1 Harrier Jet.
 
-Pepsi's commercial had shown a fighter jet for 7,000,000 Pepsi Points. The catalog said points could be bought for
-ten cents each. So he did the math. This is the story of Leonard v. PepsiCo: the cola war, the check, four years of
-court, the Pentagon, and the two words Pepsi ended up adding to its own ad.
+What Pepsi did next ended up in federal court, and it changed Pepsi's own commercial. This is the true story of Leonard v. PepsiCo, the case behind Netflix's "Pepsi, Where's My Jet?": the cola war, the ten-cent loophole, the check, four years of court, and the two words Pepsi added to its ad.
 
 Chapters
 0:00 The envelope
@@ -32,9 +33,7 @@ Chapters
 6:59 The one they teach
 
 About this video
-The characters are cartoons, not likenesses of the real people. The dialogue is dramatized from the facts of the
-case, except the judge's line about landing space, which is quoted from the court's opinion. The commercial is our
-own drawing of the ad described in the ruling, not a copy of it.
+The characters are cartoons, not likenesses of the real people. The dialogue is dramatized from the facts of the case, except the judge's line about landing space, which is quoted from the court's opinion. The commercial is our own drawing of the ad described in the ruling, not a copy of it.
 
 Sources
 - Leonard v. Pepsico, Inc., 88 F. Supp. 2d 116 (S.D.N.Y. 1999), affirmed 210 F.3d 88 (2d Cir. 2000)
@@ -42,10 +41,15 @@ Sources
 - The Hustle, Mental Floss, Salon and Netflix Tudum coverage of the case
 - Bustle and KING 5 on John Leonard's later career with the National Park Service
 
-Sound: voice by ElevenLabs; sound effects are CC0 recordings from Freesound contributors (via Openverse) and
-BigSoundBank.
+Sound: voice by ElevenLabs; sound effects are CC0 recordings from Freesound contributors (via Openverse) and BigSoundBank.
 
-#pepsi #law #business
+#Pepsi #FighterJet #LeonardVsPepsiCo
+
+## Komentar yang di-pin
+Who was right?
+A) Pepsi. It was obviously a joke.
+B) John. The ad never said it was a joke.
+C) Both. Pepsi should have added "just kidding" from day one.
 
 ## Tag
 pepsi harrier jet, leonard v pepsico, pepsi points, pepsi where's my jet, contract law, business stories,
