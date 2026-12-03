@@ -1,5 +1,8 @@
 # Upload: video 2 (Pepsi Harrier jet)
 
+**Status:** dijadwalkan lewat Zernio, tayang 3 Des 2026 jam 23.00 WIB (post 6b113695c31ad1fa2f60506a). Judul 1, thumbnail C,
+subtitle EN, kategori Education, bukan untuk anak, komentar polling otomatis (pin manual di Studio).
+
 ## Judul (30-50 huruf, angka spesifik, akhir cerita tidak dibocorkan)
 - **1. Pepsi Offered a Fighter Jet. He Sent $700,008.50** (48 huruf) — utama
 - 2. He Tried to Buy a Fighter Jet From Pepsi (40)
