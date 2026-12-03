@@ -1,5 +1,6 @@
 """Cut list for part 2 (CH2..END): each shot starts on a VO word (seconds in audio/vo.mp3).
-  python videos/02_pepsi_jet/tools/potong.py   -> web/timeline.json (part 1 kept, part 2 rebuilt) + web/dialog.json
+  python videos/02_pepsi_jet/tools/potong.py   -> web/timeline_v1.json (cut list against audio/vo_v1.mp3)
+Then run tools/sunting.py: it applies the v2 edit (trims + one re-recorded paragraph) and writes timeline.json, dialog.json, cues.json.
 """
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.join(HERE, '..', 'web'); FPS = 30
@@ -29,16 +30,11 @@ END = 483.75
 SPEAK = {'d04_john': 'c205', 'd05_friend': 'c206', 'd06_john': 'c223', 'd07_todd': 'c248', 'd08_john': 'c249', 'd09_john': 'c317', 'd10_todd': 'c318', 'd11_lawyer': 'c415',
          'd12_john': 'c416', 'd13_officer': 'c423', 'd14_jlawyer': 'c508', 'd15_judge': 'c518', 'd16_todd': 'c529', 'd17_john': 'c530', 'd19_climber': 'c713', 'd20_john': 'c714'}
 cuts = [(a.split()[0], float(a.split()[1])) for ln in CUTS.strip().splitlines() for a in ln.split('|')]
-tl = json.load(open(os.path.join(WEB, 'timeline.json'))); p1 = [s for s in tl['shots'] if not s['id'].startswith(('c2', 'c3', 'c4', 'c5', 'c6', 'c7'))]
+tl = json.load(open(os.path.join(WEB, 'timeline_v1.json'))); p1 = [s for s in tl['shots'] if not s['id'].startswith(('c2', 'c3', 'c4', 'c5', 'c6', 'c7'))]
 f = sum(max(2, int(s['dur'] * FPS + 0.5)) for s in p1); shots = list(p1); start = {}
 assert abs(f / FPS - cuts[0][1]) < 0.1, (f / FPS, cuts[0])
 for i, (sid, a) in enumerate(cuts):
     b = cuts[i + 1][1] if i + 1 < len(cuts) else END; fb = int(b * FPS + 0.5); assert fb - f >= 20, (sid, fb - f)
     start[sid] = f / FPS; shots.append({'id': sid, 'dur': round((fb - f) / FPS, 4)}); f = fb
-json.dump({'fps': FPS, 'shots': shots}, open(os.path.join(WEB, 'timeline.json'), 'w'), indent=0)
-vt = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_timeline.json'))); dl = [d for d in json.load(open(os.path.join(WEB, 'dialog.json'))) if d['line'] not in SPEAK]
-for l in vt['lines']:
-    k = SPEAK.get(l['id'])
-    if k: dl.append({'key': k, 'actor': 0, 'a': round(l['a'] - start[k], 3), 'b': round(l['b'] - start[k], 3), 'line': l['id'], 'text': l['text']})
-json.dump(dl, open(os.path.join(WEB, 'dialog.json'), 'w'), indent=1)
+json.dump({'fps': FPS, 'shots': shots}, open(os.path.join(WEB, 'timeline_v1.json'), 'w'), indent=0)
 durs = [s['dur'] for s in shots]; print(len(shots), 'shots,', round(f / FPS, 2), 's, longest', max(durs), 'avg', round(sum(durs) / len(durs), 2), '| cuts/min', round(len(shots) / (f / FPS / 60), 1))

@@ -261,7 +261,7 @@ export function flat() {
       g.fillStyle = '#3a3a3e'; g.beginPath(); g.moveTo(176, 200); g.quadraticCurveTo(180, 150, 236, 148); g.quadraticCurveTo(292, 150, 296, 200); g.fill(); g.fillStyle = '#f4f1e8'; g.beginPath(); g.moveTo(222, 150); g.lineTo(236, 176); g.lineTo(250, 150); g.fill(); g.fillStyle = '#c42b22'; g.fillRect(232, 156, 8, 30);
       g.fillStyle = '#e8c9a8'; g.beginPath(); g.ellipse(236, 104, 34, 40, 0, 0, 7); g.fill(); g.fillStyle = '#5a4030'; g.beginPath(); g.ellipse(236, 78, 36, 22, 0, Math.PI, 0); g.fill(); g.fillRect(200, 76, 8, 22); g.fillRect(264, 76, 8, 22);
       g.fillStyle = '#1c120e'; g.beginPath(); g.arc(224, 104, 3.5, 0, 7); g.arc(248, 104, 3.5, 0, 7); g.fill(); g.strokeStyle = '#1c120e'; g.lineWidth = 3; g.beginPath(); g.arc(236, 118, 9, 0.2, Math.PI - 0.2); g.stroke();
-      g.fillStyle = '#c42b22'; g.fillRect(0, h - 50, w, 50); g.fillStyle = '#fff'; g.font = 'bold 23px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MAN SUES PEPSI FOR JET', w / 2, h - 18); g.fillStyle = '#ffde3a'; g.fillRect(0, h - 56, 86, 16); g.fillStyle = '#1c120e'; g.font = 'bold 12px Arial'; g.fillText('NEWS', 43, h - 44); }
+      g.fillStyle = '#c42b22'; g.fillRect(0, h - 50, w, 50); g.fillStyle = '#fff'; g.font = 'bold 19px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('MAN SUES PEPSI FOR JET', w / 2, h - 19); g.fillStyle = '#ffde3a'; g.fillRect(0, h - 56, 86, 16); g.fillStyle = '#1c120e'; g.font = 'bold 12px Arial'; g.fillText('NEWS', 43, h - 44); }
     else if (mode === 'off') { g.fillStyle = '#1a2024'; g.fillRect(0, 0, w, h); }
     else { g.fillStyle = '#2a3a52'; g.fillRect(0, 0, w, h); }
     g.restore();

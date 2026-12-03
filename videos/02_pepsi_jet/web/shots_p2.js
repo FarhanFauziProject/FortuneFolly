@@ -54,7 +54,7 @@ export function partTwo(C, SH) {
   const D = (name, st = {}, extra = {}) => (t, lf) => ({ set: 'flat', state: deskSt(st), cam: ins[name](t, lf), dof: { cinf: 4 }, ...(typeof extra === 'function' ? extra(t) : extra) });
   const tvCU = (t, lf) => mv([2.02, 0.84, -0.42], [2.16, 0.81, -0.42], [2.647, 0.76, -0.42], [2.647, 0.76, -0.42], t, { lf, fov: 34, hand: 0.003 });
   const tvFill = (t, lf) => mv([2.24, 0.78, -0.42], [2.3, 0.77, -0.42], [2.647, 0.76, -0.42], [2.647, 0.76, -0.42], t, { lf, fov: 30, hand: 0.002 });
-  const tvSmall = (t, lf) => mv([2.16, 0.72, -0.42], [2.24, 0.71, -0.42], [2.647, 0.70, -0.42], [2.647, 0.70, -0.42], t, { lf, fov: 30, hand: 0.001 });
+  const tvSmall = (t, lf) => mv([1.98, 0.72, -0.42], [2.06, 0.71, -0.42], [2.647, 0.70, -0.42], [2.647, 0.70, -0.42], t, { lf, fov: 30, hand: 0.001 });
   const TV = (mode, cam = tvCU, o = {}) => (t, lf) => ({ set: 'flat', state: deskSt({ tv: typeof mode === 'function' ? mode(t) : mode }), cam: cam(t, lf), dof: { cinf: 2 }, ...o, caption: o.caption ? o.caption(t) : undefined });
   const PAD = [2.523, 1.25, -2.42];
   const fcCU = (t, lf, dy = 0) => mvA([1.3, 1.3 + dy, -1.1], [1.36, 1.3 + dy, -1.18], [PAD[0], PAD[1] + dy, PAD[2]], [PAD[0], PAD[1] + dy, PAD[2]], t, { lf, fov: dy ? 34 : 42 });

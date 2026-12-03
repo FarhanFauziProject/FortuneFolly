@@ -78,7 +78,7 @@ export function partOne(C, SH) {
   const execs = (eA = 'stern', eB = 'worried', armsA, armsB) => [
     { o: { ...CAST.spokesman, expr: eA, arms: armsA }, x: 0.85, z: -3.35, faceTo: [0, -1.6], cheat: 0.55 },
     { o: { ...CAST.pepsi_lawyer, expr: eB, arms: armsB || { L: R.cross(-1), R: R.cross(1) } }, x: -1.15, z: -3.35, faceTo: [0, -1.6], cheat: 0.55 }];
-  SH.c103 = (t, lf) => ({ set: 'hq', state: { banner: 0 }, cam: mv([-2.9, 2.35, 2.6], [-2.5, 2.3, 2.2], [0.1, 1.05, -2.2], [0.2, 1.05, -2.2], t, { lf, fov: 44 }), actors: execs('stern', 'worried', { R: R.point(1) }), dof: { cinf: 2 } });
+  SH.c103 = (t, lf) => ({ set: 'hq', state: { banner: 0 }, cam: mv([-2.9, 2.35, 2.6], [-2.5, 2.3, 2.2], [0.1, 1.05, -2.2], [0.2, 1.05, -2.2], t, { lf, fov: 44 }), caption: cap('1995', seg(t, 0.1, 1.2), { top: true, size: 80, bg: '#f4f1e8' }), actors: execs('stern', 'worried', { R: R.point(1) }), dof: { cinf: 2 } });
   SH.c104a = (t, lf) => ({ set: 'hq', state: { banner: 0 }, cam: mv([-1.6, 1.35, 0.1], [-1.2, 1.3, 0.0], [-1.1, 0.95, -1.7], [-0.8, 0.95, -1.7], t, { lf, fov: 38 }), dof: { cinf: 3 } });
   SH.c104b = (t, lf) => ({ set: 'hq', state: { banner: 0 }, cam: mvA([1.95, 1.4, -1.0], [2.1, 1.38, -1.3], [3.57, 1.5, -4.14], [3.57, 1.5, -4.14], t, { lf, fov: 40, u: 0.22, v: 0.12 }), dof: { cinf: 2 } });
   SH.c105 = (t, lf) => ({ set: 'hq', state: { banner: 0 }, cam: mv([0.6, 1.66, -1.45], [0.68, 1.64, -1.6], [0.85, 1.55, -3.35], [0.85, 1.56, -3.35], t, { lf, fov: 32 }),

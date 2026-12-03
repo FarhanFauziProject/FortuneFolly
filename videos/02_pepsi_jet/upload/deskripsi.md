@@ -18,13 +18,13 @@ court, the Pentagon, and the two words Pepsi ended up adding to its own ad.
 
 Chapters
 0:00 The envelope
-0:42 The cola war
-1:46 The kid who did the math
-3:28 The check
-4:23 Who sues who
-5:31 The Pepsi Generation
-6:41 Just kidding
-7:16 The one they teach
+0:41 The cola war
+1:34 The kid who did the math
+3:13 The check
+4:10 Who sues who
+5:15 The Pepsi Generation
+6:25 Just kidding
+6:59 The one they teach
 
 About this video
 The characters are cartoons, not likenesses of the real people. The dialogue is dramatized from the facts of the
@@ -53,7 +53,7 @@ advertising, 1990s, cola wars, money stories
 1. **"Just a fighter jet."** Detik 0:00–0:25 (amplop, 15 label, cek $700.008,50, "1 HARRIER JET", loket pos).
    Teks penutup: "Full story on the channel."
 2. **Matematika 10 sen.** 2:10–2:35 (aturan kecil di formulir, "10¢ A POINT", kalkulator, $700.000 vs $23.000.000).
-3. **"Just kidding."** 6:41–7:10 (juru bicara menolak disclaimer, lalu iklan berubah jadi 700 juta poin + "JUST KIDDING").
+3. **"Just kidding."** 6:25–6:54 (juru bicara menolak disclaimer, lalu iklan berubah jadi 700 juta poin + "JUST KIDDING").
 
 ## Rencana Shorts dari video 1 (Heatball)
 1. Bohlam dijual sebagai "pemanas kecil" (cold open, 0:00–0:30).
