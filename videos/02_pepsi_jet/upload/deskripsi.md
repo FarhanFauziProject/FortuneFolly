@@ -52,7 +52,7 @@ advertising, 1990s, cola wars, money stories
 ## Rencana Shorts (vertikal 9:16, 25–45 detik, dipotong dari video ini)
 1. **"Just a fighter jet."** Detik 0:00–0:25 (amplop, 15 label, cek $700.008,50, "1 HARRIER JET", loket pos).
    Teks penutup: "Full story on the channel."
-2. **Matematika 10 sen.** 2:10–2:35 (aturan kecil di formulir, "10¢ A POINT", kalkulator, $700.000 vs $23.000.000).
+2. **Matematika 10 sen.** 1:58–2:23 (aturan kecil di formulir, "10¢ A POINT", kalkulator, $700.000 vs $23.000.000).
 3. **"Just kidding."** 6:25–6:54 (juru bicara menolak disclaimer, lalu iklan berubah jadi 700 juta poin + "JUST KIDDING").
 
 ## Rencana Shorts dari video 1 (Heatball)
