@@ -1,0 +1,28 @@
+{
+ "file": "out/pepsi/video_final.mp4",
+ "size": 361666543,
+ "urls": [
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287949161_74beb1e23864cc27_pepsi_part01.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085229Z&X-Amz-Expires=3600&X-Amz-Signature=600b556f4a3973c3e16bc06beef7e26999f7901003d1bdd5ea2158f7c820fcbe&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287949526_6ca46aad9077474b_pepsi_part02.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085229Z&X-Amz-Expires=3600&X-Amz-Signature=0ca85deddadc4945769ba9b6087828f1f42ee83b062f14d2cb53259198f8f379&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287949944_e4ad9ddac7b47a02_pepsi_part03.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085229Z&X-Amz-Expires=3600&X-Amz-Signature=dd1a49f5dccd8603c5fccedbbf8b53d27bc70d30438c2089217f5b25f541caf4&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287950266_74610da853d54389_pepsi_part04.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085230Z&X-Amz-Expires=3600&X-Amz-Signature=3073fe44306cfe9df10401a87f4997389638a508ffd1564dc65cf92f0134c721&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287950558_48952bc59c70cfe2_pepsi_part05.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085230Z&X-Amz-Expires=3600&X-Amz-Signature=0cbd0e6ed1c689d8a9d61f0145b9d420273e3551a0af3e42924477dd503e10bf&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287950871_d97d5c34af9bcad0_pepsi_part06.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085230Z&X-Amz-Expires=3600&X-Amz-Signature=81cfaa1771d2d0395ea019fa1225d8610f39e2bbfd83590ea97690bedc4f9834&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287951312_cb31733ca24e3e26_pepsi_part07.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085231Z&X-Amz-Expires=3600&X-Amz-Signature=ff99425f12b9ae062b4decd830ef3d54d21e55a27f8f3f8e6faf22411f7acae2&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287951633_24d2150e88844ba6_pepsi_part08.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085231Z&X-Amz-Expires=3600&X-Amz-Signature=e19a76c0b3f09b3863fcc5d56ed24e414bc3b828c9eebc3eb73de031869e629c&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287952007_11aec5765fdcf86a_pepsi_part09.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085232Z&X-Amz-Expires=3600&X-Amz-Signature=0e52f5fd3d953b01f5563b6dbd437229cf8c60ef9d8a79f9684f166d6e87c557&X-Amz-SignedHeaders=host&x-id=PutObject",
+  "https://late-media.613d73a46130ed0083c059a837d6511b.r2.cloudflarestorage.com/temp/1796287952463_15bbe7613eaa1d2f_pepsi_part10.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=0c2cf252753a4d0cae599921de485cdf%2F20261203%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261203T085232Z&X-Amz-Expires=3600&X-Amz-Signature=ef27b4712a46863311e565abf6164f6cd6419dedf4daf197d74fde909e6a4530&X-Amz-SignedHeaders=host&x-id=PutObject"
+ ],
+ "public": [
+  "https://media.zernio.com/temp/1796287949161_74beb1e23864cc27_pepsi_part01.mp4",
+  "https://media.zernio.com/temp/1796287949526_6ca46aad9077474b_pepsi_part02.mp4",
+  "https://media.zernio.com/temp/1796287949944_e4ad9ddac7b47a02_pepsi_part03.mp4",
+  "https://media.zernio.com/temp/1796287950266_74610da853d54389_pepsi_part04.mp4",
+  "https://media.zernio.com/temp/1796287950558_48952bc59c70cfe2_pepsi_part05.mp4",
+  "https://media.zernio.com/temp/1796287950871_d97d5c34af9bcad0_pepsi_part06.mp4",
+  "https://media.zernio.com/temp/1796287951312_cb31733ca24e3e26_pepsi_part07.mp4",
+  "https://media.zernio.com/temp/1796287951633_24d2150e88844ba6_pepsi_part08.mp4",
+  "https://media.zernio.com/temp/1796287952007_11aec5765fdcf86a_pepsi_part09.mp4",
+  "https://media.zernio.com/temp/1796287952463_15bbe7613eaa1d2f_pepsi_part10.mp4"
+ ]
+}
