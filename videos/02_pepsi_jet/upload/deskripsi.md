@@ -61,13 +61,13 @@ advertising, 1990s, cola wars, money stories
 ## Subtitle
 `subtitle_en.srt` (213 baris, dari naskah, waktu dari VO).
 
-## Rencana Shorts (vertikal 9:16, 25–45 detik, dipotong dari video ini)
-1. **"Just a fighter jet."** Detik 0:00–0:25 (amplop, 15 label, cek $700.008,50, "1 HARRIER JET", loket pos).
-   Teks penutup: "Full story on the channel."
-2. **Matematika 10 sen.** 1:58–2:23 (aturan kecil di formulir, "10¢ A POINT", kalkulator, $700.000 vs $23.000.000).
-3. **"Just kidding."** 6:25–6:54 (juru bicara menolak disclaimer, lalu iklan berubah jadi 700 juta poin + "JUST KIDDING").
-
-## Rencana Shorts dari video 1 (Heatball)
-1. Bohlam dijual sebagai "pemanas kecil" (cold open, 0:00–0:30).
-2. Petugas bea cukai dan lampu meja ("Kleinheizgerät." / "Uh-huh.").
-3. "Three courts. Three losses. And he calls it a success."
+## Shorts (terjadwal lewat Zernio, 3 per hari, jam Amerika)
+| WIB | Jam New York | Short | Zernio post |
+|---|---|---|---|
+| Jum 4 Des 01.00 | Kam 1 PM | Pepsi 1: He Mailed Pepsi a $700,008.50 Check for a Fighter Jet | 6b113b2fc87f10e131e80b91 |
+| Jum 4 Des 04.00 | Kam 4 PM | Pepsi 2: How to Buy a Fighter Jet for $700,000 (the Pepsi Loophole) | 6b113b31bc17e52baa49808f |
+| Jum 4 Des 07.00 | Kam 7 PM | Pepsi 3: Pepsi Had to Change Its Ad Because of One Kid | 6b113b33bc17e52baa498097 |
+| Jum 4 Des 21.00 | Jum 9 AM | Heatball 1: He Sold Banned Light Bulbs as "Heaters" | 6b113b35c87f10e131e80bb4 |
+| Sab 5 Des 01.00 | Jum 1 PM | Heatball 2: Can You Dodge a Ban With a New Label? | 6b113b385b63b1f46d6c6c77 |
+| Sab 5 Des 07.00 | Jum 7 PM | Heatball 3: 3 Courts. 3 Losses. He Called It a Win. | 6b113b3ac87f10e131e80bda |
+Dibuat dengan `tools/shorts.py` (`shorts/pepsi.json`, `shorts/heatball.json`). Deskripsi Shorts Pepsi masih "Full story on the channel"; ganti ke link video Pepsi setelah tayang.
