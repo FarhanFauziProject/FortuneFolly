@@ -9,6 +9,7 @@ $script:mutex = New-Object System.Threading.Mutex($false, 'Global\FortuneFollyAg
 if (-not $script:mutex.WaitOne(0)) { Write-Host 'AGEN sudah jalan di jendela lain. Jendela ini ditutup saja.' -ForegroundColor Yellow; Start-Sleep 8; exit }
 New-Item -ItemType Directory -Force out, qa | Out-Null
 $doneFile = 'out\.agen_done'
+$script:selfHash = (Get-FileHash $PSCommandPath).Hash
 function Log($m) { $l = '[{0}] {1}' -f (Get-Date -Format 'HH:mm:ss'), $m; Write-Host $l; Add-Content -Path 'out\agen.log' -Value $l }
 function Kirim($msg, $files) {
   git add -- $files
@@ -35,6 +36,13 @@ while ($true) {
     if ($j.id -and $done -ne $j.id) {
       Log "Tugas baru dari Claude: $($j.job)  ($($j.id))"
       git pull --quiet
+      # agen.ps1 diperbarui Claude: buka ulang agen versi baru, lalu dia yang mengerjakan tugas ini
+      if ((Get-FileHash $PSCommandPath).Hash -ne $script:selfHash) {
+        Log 'Agen diperbarui, membuka ulang...'
+        $script:mutex.ReleaseMutex()
+        Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath
+        exit
+      }
       Set-Content $doneFile $j.id
       Status $j.id $j.job 'jalan'; Kirim "agen: mulai $($j.job)" @('qa/agen_status.json')
       $ok = $false; $files = @()
@@ -42,6 +50,7 @@ while ($true) {
         'cek'     { python render_local.py sheet; $ok = $?; if ($ok) { Copy-Item out\cek_glitch.jpg qa\cek_glitch.jpg -Force; $files = @('qa/cek_glitch.jpg') } }
         'preview' { python render_local.py preview; if ($?) { $ok = Video }; if ($ok) { $files = @('qa/video_kecil.mp4') } }
         'full'    { python render_local.py full; if ($?) { $ok = Video }; if ($ok) { $files = @('qa/video_kecil.mp4') } }
+        'shorts'  { python tools\shorts.py; $ok = $?; if ($ok) { $files = @('qa/shorts') } }
         'suara'   { $ok = Video; if ($ok) { $files = @('qa/video_kecil.mp4') } }
         default   { Log "Tugas tidak dikenal, dilewati: $($j.job)" }
       }
