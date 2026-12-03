@@ -1,15 +1,19 @@
 # Upload: video 2 (Pepsi Harrier jet)
 
-## Judul (pilih satu, coba A dulu)
-- **A.** He Sent Pepsi $700,000 for a Fighter Jet. Then It Went to Court.
-- **B.** Pepsi Offered a Fighter Jet as a Joke. One Kid Did the Math.
-- **C.** The Student Who Tried to Buy a Harrier Jet With Pepsi Points
+## Judul (pakai yang pertama)
+- **1.** Pepsi Offered a Fighter Jet. One Student Sent the Money.
+- 2. He Tried to Buy a Fighter Jet With Pepsi Points. He Was Serious.
+- 3. The Student Who Took Pepsi to Court Over a Fighter Jet
 
-Thumbnail: `thumb_A.jpg` (PEPSI OWES ME A JET), `thumb_B.jpg` (I ORDERED THE JET), `thumb_C.jpg` ("JUST A FIGHTER JET").
-Pasangan yang disarankan: judul A + thumbnail B, atau judul B + thumbnail A (judul dan thumbnail jangan mengulang kalimat yang sama).
+## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio, biar YouTube yang pilih pemenangnya)
+- `Thumbnail_Pepsi_A.jpg`: "IT WAS IN THE AD" (John licik + jet)
+- `Thumbnail_Pepsi_B.jpg`: "THEN THEY CHANGED IT" (John kaget + TV "JUST KIDDING")
+- `Thumbnail_Pepsi_C.jpg`: "FOR A FIGHTER JET" (John ketawa + cek $700,008.50)
 
 ## Deskripsi
-In 1996 a 21-year-old business student mailed Pepsi fifteen labels, an order form and a check for $700,008.50.
+Pepsi put a fighter jet in a TV ad as a joke. A 21-year-old student found a way to actually pay for it.
+
+In 1996 he mailed Pepsi fifteen labels, an order form and a check for $700,008.50.
 In the box marked "item" he wrote: 1 Harrier Jet.
 
 Pepsi's commercial had shown a fighter jet for 7,000,000 Pepsi Points. The catalog said points could be bought for
