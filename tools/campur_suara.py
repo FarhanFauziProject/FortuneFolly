@@ -5,6 +5,14 @@
 import json, os, subprocess, sys, array
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _pj = os.path.join(ROOT, 'proyek.json')
+try:  # agen lama hanya kenal tugas 'suara': id 'shorts-...' berarti bikin Shorts, bukan campur suara
+    _job = json.load(open(os.path.join(ROOT, 'jobs', 'antrian.json'), encoding='utf8'))
+except Exception:
+    _job = {}
+if str(_job.get('id', '')).startswith('shorts-'):
+    rc = subprocess.call([sys.executable, os.path.join(ROOT, 'tools', 'shorts.py')])
+    if rc == 0: subprocess.call(['git', 'add', '--', 'qa/shorts'], cwd=ROOT)
+    sys.exit(rc)
 if os.path.exists(_pj):  # another video is active: its own mixer does the job (keeps out/video_final.mp4 of Heatball safe)
     _p = json.load(open(_pj, encoding='utf8'))
     sys.exit(subprocess.call([sys.executable, os.path.join(ROOT, _p['campur'])] + sys.argv[1:]))
