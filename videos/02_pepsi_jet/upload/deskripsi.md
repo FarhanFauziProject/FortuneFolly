@@ -5,10 +5,10 @@
 - 2. He Tried to Buy a Fighter Jet With Pepsi Points. He Was Serious.
 - 3. The Student Who Took Pepsi to Court Over a Fighter Jet
 
-## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio, biar YouTube yang pilih pemenangnya)
-- `Thumbnail_Pepsi_A.jpg`: "IT WAS IN THE AD" (John licik + jet)
-- `Thumbnail_Pepsi_B.jpg`: "THEN THEY CHANGED IT" (John kaget + TV "JUST KIDDING")
-- `Thumbnail_Pepsi_C.jpg`: "FOR A FIGHTER JET" (John ketawa + cek $700,008.50)
+## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio)
+- `Thumbnail_Pepsi_A.jpg`: "PEPSI OWES ME A JET" (John licik + jet di keranjang belanja, label 7,000,000 PTS)
+- `Thumbnail_Pepsi_B.jpg`: "ADD TO CART: FIGHTER JET" (John ketawa + jet di keranjang, label $700,008.50)
+- `Thumbnail_Pepsi_C.jpg`: "PEPSI CHANGED THE AD" (John kaget + TV "JUST KIDDING")
 
 ## Deskripsi
 Pepsi put a fighter jet in a TV ad as a joke. A 21-year-old student found a way to actually pay for it.
