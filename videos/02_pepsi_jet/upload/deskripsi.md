@@ -6,10 +6,10 @@
 - 3. The Student Who Took Pepsi to Court Over a Fighter Jet
 
 ## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio)
-Latar: AI (ElevenLabs, gpt-image-2.5) tanpa logo; John dan tulisan dari aset kita.
-- `Thumbnail_Pepsi_A.jpg`: "PEPSI OWES ME A JET" (John licik)
-- `Thumbnail_Pepsi_B.jpg`: "ADD TO CART: FIGHTER JET" (John ketawa)
-- `Thumbnail_Pepsi_C.jpg`: "PEPSI vs. 1 STUDENT" (John kaget)
+Latar: AI (ElevenLabs, gpt-image-2.5). John, tulisan, panah dari aset kita. Logo Pepsi dari file yang dikirim Farhan.
+- `Thumbnail_Pepsi_A.jpg`: logo + "OWES ME A JET" (John licik, panah ke jet)
+- `Thumbnail_Pepsi_B.jpg`: "ADD TO CART: FIGHTER JET" (John ketawa, logo di label harga)
+- `Thumbnail_Pepsi_C.jpg`: logo + "vs. 1 STUDENT" (John kaget, panah ke jet)
 
 ## Deskripsi
 Pepsi put a fighter jet in a TV ad as a joke. A 21-year-old student found a way to actually pay for it.
