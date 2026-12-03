@@ -12,7 +12,9 @@ FONT_T = os.path.join(ROOT, 'assets', 'fonts', 'Anton-Regular.ttf')
 FONT_S = os.path.join(ROOT, 'assets', 'fonts', 'Poppins-Bold.ttf')
 W, H, FPS = 1080, 1920, 30
 GOLD, WHITE, BLACK = (240, 194, 71), (255, 255, 255), (0, 0, 0)
-VY, VH = 626, 668  # video strip
+VW, VH = 1296, 729  # video strip, zoomed 1.2x and cropped to 1080 wide
+VY = (1920 - VH) // 2 - 20
+LOGO = os.environ.get('LOGO')  # optional brand logo next to the first title line (file supplied by Farhan)
 
 
 def ffmpeg():
@@ -45,21 +47,49 @@ def text_layer(lines, path, size, maxw=1000, stroke=8):
     return im
 
 
+def boxed(text, size, pad=(28, 16)):
+    f = font(FONT_T, size); d0 = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+    while d0.textlength(text, font=f) + 2 * pad[0] > 1000 and size > 50:
+        size -= 4; f = font(FONT_T, size)
+    l, t, r, b = d0.textbbox((0, 0), text, font=f); w = r - l + 2 * pad[0]; h = b - t + 2 * pad[1]
+    L = Image.new('RGBA', (w + 16, h + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((8, 8, 8 + w, 8 + h), 16, fill=(255, 224, 0), outline=BLACK, width=9)
+    d.text((8 + pad[0] - l, 8 + pad[1] - t), text, font=f, fill=(13, 13, 13))
+    return L.rotate(-2, expand=True, resample=Image.BICUBIC)
+
+
+def headline(line1, line2, logo=None):
+    top = text_layer([[(line1, WHITE)]], FONT_T, 132, stroke=9)
+    bb = top.getbbox(); top = top.crop((0, bb[1], W, bb[3]))
+    if logo:
+        g = Image.open(logo).convert('RGBA'); g = g.crop(g.getbbox()); g = g.crop((0, 0, g.height, g.height))
+        g = g.resize((top.height, top.height), Image.LANCZOS)
+        ring = Image.new('RGBA', (g.width + 16, g.height + 16), (0, 0, 0, 0)); ImageDraw.Draw(ring).ellipse((0, 0, g.width + 15, g.height + 15), fill=WHITE)
+        ring.alpha_composite(g, (8, 8)); g = ring
+        tb = top.getbbox(); tw = tb[2] - tb[0]; x0 = (W - tw - 20 - g.width) // 2
+        row = Image.new('RGBA', (W, max(top.height, g.height)), (0, 0, 0, 0))
+        row.alpha_composite(top.crop((tb[0], 0, tb[2], top.height)), (x0, (row.height - top.height) // 2)); row.alpha_composite(g, (x0 + tw + 20, (row.height - g.height) // 2)); top = row
+    box = boxed(line2, 104)
+    out = Image.new('RGBA', (W, top.height + box.height + 6), (0, 0, 0, 0))
+    out.alpha_composite(top, (0, 0)); out.alpha_composite(box, ((W - box.width) // 2, top.height + 6))
+    return out
+
+
 def compose(frame, title, sub):
     small = frame.crop((656, 0, 1264, 1080)).resize((68, 120), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
     bg = ImageEnhance.Brightness(small).enhance(0.6).resize((W, H), Image.BILINEAR)
-    fg = frame.resize((1188, VH), Image.BILINEAR).crop((54, 0, 54 + W, VH))
+    fg = frame.resize((VW, VH), Image.BILINEAR).crop(((VW - W) // 2, 0, (VW - W) // 2 + W, VH))
     bg.paste(fg, (0, VY))
-    if title is not None: bg.paste(title, (0, VY - 40 - title.height), title)
-    if sub is not None: bg.paste(sub, (0, 1420 - sub.height // 2), sub)
+    if title is not None: bg.paste(title, (0, VY - 30 - title.height), title)
+    if sub is not None: bg.paste(sub, (0, VY + VH + 85 - sub.height // 2), sub)
     return bg
 
 
 def build(s):
     name, start, dur = s['name'], s['start'], s['dur']
     t1, t2 = s['title']
-    title = text_layer([[(t1, WHITE)], [(t2, GOLD)]], FONT_T, 116, stroke=7)
-    endcard = text_layer([[('FULL STORY', WHITE)], [('ON THE CHANNEL', GOLD)]], FONT_T, 112, stroke=7)
+    title = headline(t1, t2, LOGO if s.get('logo') else None)
+    endcard = headline('FULL STORY', 'ON THE CHANNEL')
     card = dur - 2.6; cache = {}
     def sub_at(t):
         for c in s['subs']:
@@ -67,7 +97,7 @@ def build(s):
                 k = max([i for i, a in enumerate(c['at']) if a <= t] or [0])
                 key = (id(c), k)
                 if key not in cache:
-                    cache[key] = text_layer([[(w, GOLD if i == k else WHITE) for i, w in enumerate(c['words'])]], FONT_S, 88)
+                    cache[key] = text_layer([[(w, GOLD if i == k else WHITE) for i, w in enumerate(c['words'])]], FONT_S, 88, maxw=860)
                 return cache[key]
         return None
     os.makedirs(os.path.join(ROOT, 'out', 'shorts'), exist_ok=True); os.makedirs(os.path.join(ROOT, 'qa', 'shorts'), exist_ok=True)
