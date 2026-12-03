@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 call _setup.bat || exit /b
 echo === Ambil versi terbaru ===
-git pull --quiet
+git pull --rebase --quiet
 echo === Campur suara (SFX asli + VO kalau ada vo.mp3) ke video terakhir ===
 python tools\campur_suara.py || (pause & exit /b)
 echo.

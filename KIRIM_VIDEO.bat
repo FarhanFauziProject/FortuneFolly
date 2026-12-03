@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 call _setup.bat || exit /b
 echo === Ambil versi terbaru ===
-git pull --quiet
+git pull --rebase --quiet
 echo === Kecilkan video ===
 python kecilkan.py || (pause & exit /b)
 echo === Kirim video kecil ke GitHub untuk dicek Claude ===

@@ -35,7 +35,7 @@ while ($true) {
     $done = if (Test-Path $doneFile) { (Get-Content $doneFile -Raw).Trim() } else { '' }
     if ($j.id -and $done -ne $j.id) {
       Log "Tugas baru dari Claude: $($j.job)  ($($j.id))"
-      git pull --quiet
+      git pull --rebase --quiet
       # agen.ps1 diperbarui Claude: buka ulang agen versi baru, lalu dia yang mengerjakan tugas ini
       if ((Get-FileHash $PSCommandPath).Hash -ne $script:selfHash) {
         Log 'Agen diperbarui, membuka ulang...'

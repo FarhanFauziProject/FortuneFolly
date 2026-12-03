@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 call _setup.bat || exit /b
-git pull --quiet
+git pull --rebase --quiet
 echo.
 echo === AGEN FortuneFolly ===
 echo Biarkan jendela ini terbuka. Claude akan memberi tugas (render, cek, kirim video) lewat GitHub.

@@ -2,7 +2,7 @@
 cd /d "%~dp0"
 call _setup.bat || exit /b
 echo === Ambil versi terbaru ===
-git pull --quiet
+git pull --rebase --quiet
 echo === Render 1 gambar per shot untuk cek glitch ===
 python render_local.py sheet || (pause & exit /b)
 if not exist qa mkdir qa
