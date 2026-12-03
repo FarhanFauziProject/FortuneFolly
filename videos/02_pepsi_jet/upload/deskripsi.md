@@ -1,15 +1,15 @@
 # Upload: video 2 (Pepsi Harrier jet)
 
-## Judul (pakai yang pertama)
-- **1.** Pepsi Offered a Fighter Jet. One Student Sent the Money.
-- 2. He Tried to Buy a Fighter Jet With Pepsi Points. He Was Serious.
-- 3. The Student Who Took Pepsi to Court Over a Fighter Jet
+## Judul (pakai yang pertama, pasangan thumbnail C)
+- **1.** Pepsi Offered a Fighter Jet as a Joke. He Sent the Money.
+- 2. Pepsi Offered a Fighter Jet. One Student Sent the Money.
+- 3. He Tried to Buy a Fighter Jet With Pepsi Points. He Was Serious.
 
 ## Thumbnail (upload ketiganya lewat "Test & Compare" di YouTube Studio)
 Latar gelap dari AI (ElevenLabs, gpt-image-2.5): jet meledak keluar dari keranjang penuh kaleng. John, tulisan, panah dari aset kita. Logo Pepsi dari file Farhan.
 - `Thumbnail_Pepsi_A.jpg`: PEPSI + logo / "OWES ME A JET" (John ketawa)
 - `Thumbnail_Pepsi_B.jpg`: PEPSI + logo / SAID "JUST KIDDING" (John kaget)
-- `Thumbnail_Pepsi_C.jpg`: PEPSI + logo / "vs. 1 STUDENT" (John licik)
+- **`Thumbnail_Pepsi_C.jpg`: PEPSI + logo / "vs. 1 STUDENT" (John licik) — pilihan Farhan, thumbnail utama**
 
 ## Deskripsi
 Pepsi put a fighter jet in a TV ad as a joke. A 21-year-old student found a way to actually pay for it.
