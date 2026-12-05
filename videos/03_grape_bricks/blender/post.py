@@ -1,0 +1,115 @@
+"""Tempel overlay 2D (label kuning, angka besar, stempel, hitung naik, kartu akhir) ke frame hasil Blender,
+susun lembar storyboard, dan gabungkan frame + VO jadi video.
+
+  python post.py sheet  <folder_still>  <keluar.jpg>
+  python post.py frames <folder_frame>  <folder_keluar>
+  python post.py video  <folder_frame_overlay> <keluar.mp4> [fps]
+"""
+import json, os, sys, glob, math, subprocess
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'tools'))
+from label import caption
+FONT = os.path.join(HERE, '..', '..', '..', 'assets', 'fonts', 'Anton-Regular.ttf')
+TEX = os.path.join(HERE, 'tex')
+VO = os.path.join(HERE, '..', 'audio', 'vo.mp3')
+
+def pop(k):
+    """skala animasi muncul: 0 -> 1.12 -> 1.0 dalam ~6 frame"""
+    if k >= 8: return 1.0
+    x = k / 8.0
+    return max(0.05, 1.0 + 0.12 * math.sin(x * math.pi) - (1 - x) ** 3)
+
+def big(img, text, k):
+    W, H = img.size; px = int(H * 0.16 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
+    out = img.convert('RGBA'); d = ImageDraw.Draw(out)
+    x, y = W / 2, H * 0.42
+    for dx, dy in [(i, j) for i in range(-6, 7, 3) for j in range(-6, 7, 3)]:
+        d.text((x + dx * H / 1080, y + dy * H / 1080), text, font=f, fill=(20, 20, 20, 255), anchor='mm')
+    d.text((x, y), text, font=f, fill=(246, 211, 60, 255), anchor='mm')
+    return out.convert('RGB')
+
+def stamp(img, name, k):
+    W, H = img.size; st = Image.open(os.path.join(TEX, name)).convert('RGBA')
+    sc = H * 0.32 / st.height * (1.6 - 0.6 * min(1, k / 5))
+    st = st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))))
+    if k < 5: st.putalpha(st.getchannel('A').point(lambda a: int(a * (0.4 + 0.12 * k))))
+    out = img.convert('RGBA'); out.alpha_composite(st, (int(W / 2 - st.width / 2), int(H * 0.45 - st.height / 2)))
+    return out.convert('RGB')
+
+def count(img, target, label, k, n):
+    v = int(int(target) * min(1.0, (k + 1) / max(1, n * 0.7)))
+    img = big(img, f'{v:,}', 99)
+    return caption(img, label, cx=0.5, cy=0.62)
+
+def endcard(img, text):
+    W, H = img.size; out = img.convert('RGBA')
+    sh = Image.new('RGBA', img.size, (10, 10, 14, 170)); out.alpha_composite(sh)
+    d = ImageDraw.Draw(out); f = ImageFont.truetype(FONT, int(H * 0.06))
+    words = text.split(); lines, cur = [], ''
+    for w in words:
+        if f.getlength(cur + ' ' + w) > W * 0.8: lines.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    lines.append(cur)
+    for i, l in enumerate(lines): d.text((W / 2, H * 0.2 + i * H * 0.08), l, font=f, fill=(246, 211, 60, 255), anchor='mm')
+    d.rounded_rectangle((W * 0.3, H * 0.45, W * 0.7, H * 0.85), radius=int(H * 0.02), outline=(246, 211, 60, 255), width=int(H * 0.006))
+    return out.convert('RGB')
+
+def apply(img, shot, k, n):
+    """k = nomor frame di dalam shot (0..n-1). Label muncul sesudah 4 frame."""
+    for ov in shot['ov']:
+        kind = ov[0]
+        if kind == 'cap' and k >= 3: img = caption(img, ov[1], cx=0.5, cy=0.86, size=0.055 * pop(k - 3))
+        elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2)
+        elif kind == 'stamp' and k >= 4: img = stamp(img, ov[1], k - 4)
+        elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
+        elif kind == 'end': img = endcard(img, ov[1])
+    return img
+
+def load_meta(folder):
+    return json.load(open(os.path.join(folder, 'shots.json'), encoding='utf8'))
+
+def sheet(folder, out, cols=6, w=480):
+    meta = load_meta(folder); shots = meta['shots']; h = w * 9 // 16
+    files = sorted(glob.glob(os.path.join(folder, 's*.png')))
+    per = 60; pages = []
+    for p in range(0, len(files), per):
+        chunk = files[p:p + per]; rows = (len(chunk) + cols - 1) // cols
+        S = Image.new('RGB', (cols * w, rows * (h + 26)), (24, 24, 28)); d = ImageDraw.Draw(S)
+        fnt = ImageFont.truetype(FONT, 18)
+        for j, fp in enumerate(chunk):
+            i = int(os.path.basename(fp)[1:4]); s = shots[i]
+            im = Image.open(fp).convert('RGB'); im = apply(im, s, 20, 40).resize((w, h))
+            x, y = (j % cols) * w, (j // cols) * (h + 26)
+            S.paste(im, (x, y + 26)); d.text((x + 6, y + 3), f"{i}  {s['t0']:.1f}s  {s['set']}  {s['at'][:34]}", font=fnt, fill=(240, 220, 120))
+        pth = out.replace('.jpg', f'_{p // per + 1}.jpg'); S.save(pth, quality=82); pages.append(pth)
+    print('lembar:', pages)
+    return pages
+
+def frames(src, dst):
+    meta = load_meta(src); shots = meta['shots']; os.makedirs(dst, exist_ok=True)
+    idx = {}
+    for s in shots:
+        for f in range(s['f0'], s['f1'] + 1): idx[f] = s
+    for fp in sorted(glob.glob(os.path.join(src, 'f*.png'))):
+        f = int(os.path.basename(fp)[1:6]); s = idx.get(f)
+        im = Image.open(fp).convert('RGB')
+        if s: im = apply(im, s, f - s['f0'], s['f1'] - s['f0'] + 1)
+        im.save(os.path.join(dst, os.path.basename(fp)))
+
+def video(src, out, fps=24):
+    files = sorted(glob.glob(os.path.join(src, 'f*.png')))
+    first = int(os.path.basename(files[0])[1:6])
+    lst = os.path.join(src, 'list.txt')
+    with open(lst, 'w') as fh:
+        for fp in files: fh.write(f"file '{os.path.abspath(fp)}'\nduration {1 / fps:.6f}\n")
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{(first - 1) / 24:.3f}', '-i', VO,
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(fps),
+                    '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
+    print('video:', out)
+
+if __name__ == '__main__':
+    m = sys.argv[1]
+    if m == 'sheet': sheet(sys.argv[2], sys.argv[3])
+    elif m == 'frames': frames(sys.argv[2], sys.argv[3])
+    elif m == 'video': video(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 24)

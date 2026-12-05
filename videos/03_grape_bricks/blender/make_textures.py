@@ -401,5 +401,19 @@ def all_extra():
         calendar('Day', [1, 30, 60][k - 1], 1930).save(os.path.join(OUT, f'cal_day{k}.png'))
     print('tekstur tambahan selesai')
 
+def graph_full():
+    g = graph().convert('RGBA'); g.alpha_composite(graph_line()); return g.convert('RGB')
+
+def extras2():
+    graph_full().save(os.path.join(OUT, 'graph_full.png'))
+    sign('FRUIT INDUSTRIES, LTD.', 2000, 300, (40, 60, 40), (246, 226, 160), size=150).save(os.path.join(OUT, 'sign_fruitind.png'))
+    sign('DRY!', 700, 400, (240, 236, 220), (30, 30, 30), size=220).save(os.path.join(OUT, 'sign_dry.png'))
+    sign('PRESS', 500, 220, (240, 236, 220), (30, 30, 30), size=150).save(os.path.join(OUT, 'sign_press.png'))
+    im = Image.new('RGB', (600, 300), (246, 224, 120)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 120, 600, 180), fill=(236, 236, 226)); ctext(d, (300, 150), 'BUTTER  1 LB', F(ANTON, 50), (40, 60, 120)); im.save(os.path.join(OUT, 'butter.png'))
+    for k, (dd) in enumerate([1, 30, 60]):
+        calendar('Day', dd, 1930).save(os.path.join(OUT, f'cal_day{k + 1}.png'))
+    calendar('Week', 3, 1928).save(os.path.join(OUT, 'cal_week3.png'))
+
 if __name__ == '__main__':
-    all_extra()
+    all_extra(); extras2()

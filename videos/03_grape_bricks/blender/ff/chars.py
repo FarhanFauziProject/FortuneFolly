@@ -67,6 +67,7 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         eyes.append(p)
     B.ball(name + '_nose', 0.05, (0, -0.06, -0.035), T.toon('nose_' + skin, SKIN.get(skin, skin)), scale=(1, 0.9, 0.9), ink=ink, coll=coll, parent=face)
     mouth = B.tube(name + '_mouth', [(-0.06, -0.025, -0.11), (0, -0.04, -0.135), (0.06, -0.025, -0.11)], 0.009, blk, coll=coll, parent=face)
+    mouth_o = B.ball(name + '_mouth_o', 0.045, (0, -0.04, -0.125), T.flat('mouthin', '#5a1a1a'), scale=(1.0, 0.35, 0.02), ink=0.006, coll=coll, parent=face)
     if mustache:
         B.ball(name + '_stache', 0.06, (0, -0.05, -0.085), T.toon('hair_' + hair_col, hair_col), scale=(1.4, 0.5, 0.45), ink=ink, coll=coll, parent=face)
     if glasses:
@@ -97,8 +98,13 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         hc = T.toon('hat_' + hat_col, hat_col)
         B.ball(name + '_cloche', 0.275, (0, 0.02, hz + 0.08), hc, scale=(1.02, 1.0, 0.8), ink=ink, coll=coll, parent=head)
         B.cyl(name + '_clobrim', 0.3, 0.02, (0, 0, hz + 0.02), hc, ink=ink, coll=coll, parent=head)
+    if hat == 'straw':
+        hc = T.toon('hat_straw', '#d9b86a')
+        B.cyl(name + '_brim', 0.4, 0.02, (0, 0, hz + 0.17), hc, ink=ink, coll=coll, parent=head)
+        B.cyl(name + '_crown', 0.2, 0.16, (0, 0, hz + 0.25), hc, r2=0.18, ink=ink, coll=coll, parent=head)
+        B.cyl(name + '_band', 0.202, 0.035, (0, 0, hz + 0.2), T.toon('band_red', '#8c2f2f'), ink=0.0, coll=coll, parent=head)
     rig = {'root': root, 'body': body, 'head': head, 'face': face, 'arm_L': arms['L'], 'arm_R': arms['R'],
-           'pupils': eyes, 'mouth': mouth}
+           'pupils': eyes, 'mouth': mouth, 'mouth_o': mouth_o}
     root['ff_rig'] = True
     return rig
 

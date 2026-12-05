@@ -1,0 +1,17 @@
+import bpy, sys, os, math
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from ff import toon as T, cam as K, build as B, assets as A
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scn = bpy.context.scene; T.setup_render(scn, 960, 540); T.world_color(scn, '#cfdbe4', 0.7)
+B.box('floor', (60, 60, 0.1), (0, 0, -0.05), T.toon('fl', '#d9cdb4'), ink=0.0)
+A.load('car_chevy_1928', (-5, 0, 0), (0, 0, 0.5), length=4.1, ink=0.02)
+A.load('truck_ford_model_b', (0, 1, 0), (0, 0, 0.5), length=4.6, ink=0.02)
+A.load('bld_chrysler', (9, 30, 0), size=40, ink=0.15)
+A.load('bld_40_wall_street', (-12, 34, 0), size=36, ink=0.15)
+A.load('stove_1920', (4.5, -1.5, 0), size=1.1, ink=0.01)
+A.load('phone_candlestick', (3.2, -2.5, 0), size=0.35, ink=0.004)
+A.load('typewriter_1930s', (2.4, -2.5, 0), length=0.45, ink=0.004)
+A.load('desk_old_wooden', (6.8, -1.2, 0), length=1.6, ink=0.01)
+K.sun('sun', rot=(math.radians(55), math.radians(-15), math.radians(-160)), energy=3.2)
+cam = K.camera(lens=28); K.aim(cam, (1, -11, 2.6), (1, 2, 2.2))
+scn.render.filepath = os.path.join(HERE, 'out', 'assets_toon2.png'); bpy.ops.render.render(write_still=True)

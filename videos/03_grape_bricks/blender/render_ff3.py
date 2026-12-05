@@ -1,0 +1,42 @@
+"""Render video 3 (Blender) di laptop. Dipanggil agen atau langsung:
+  python videos/03_grape_bricks/blender/render_ff3.py sheet|preview|full
+"""
+import os, sys, subprocess, shutil, glob, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+BL = os.environ.get('BLENDER', r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe')
+OUT = os.path.join(ROOT, 'out', 'ff3'); QA = os.path.join(ROOT, 'qa')
+sys.path.insert(0, HERE)
+import post
+
+def blender(*args, log):
+    t = time.time()
+    with open(log, 'w', encoding='utf-8', errors='replace') as fh:
+        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', *args], stdout=fh, stderr=subprocess.STDOUT)
+    print(f'blender {args[0]} selesai {time.time() - t:.0f} dtk, kode {r.returncode}')
+    return r.returncode == 0
+
+def main(mode):
+    os.makedirs(QA, exist_ok=True)
+    if mode == 'sheet':
+        d = os.path.join(OUT, 'sheet'); shutil.rmtree(d, ignore_errors=True)
+        ok = blender('sheet', d, '960', log=os.path.join(QA, 'ff3_log.txt'))
+        for old in glob.glob(os.path.join(QA, 'ff3_sheet_*.jpg')): os.remove(old)
+        post.sheet(d, os.path.join(QA, 'ff3_sheet.jpg'))
+        return ok
+    if mode in ('preview', 'full'):
+        w, step, fps = ('960', '2', 12) if mode == 'preview' else ('1920', '1', 24)
+        raw = os.path.join(OUT, mode + '_raw'); fin = os.path.join(OUT, mode + '_ov')
+        for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
+        ok = blender('anim', raw, w, step, log=os.path.join(QA, 'ff3_log.txt'))
+        post.frames(raw, fin)
+        shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
+        mp4 = os.path.join(OUT, f'video3_{mode}.mp4'); post.video(fin, mp4, fps)
+        if mode == 'preview':
+            shutil.copy(mp4, os.path.join(QA, 'ff3_preview.mp4'))
+        else:
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
+                            '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
+        return ok
+
+if __name__ == '__main__':
+    sys.exit(0 if main(sys.argv[1]) else 1)
