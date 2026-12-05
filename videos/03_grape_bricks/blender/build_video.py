@@ -240,7 +240,7 @@ for s in SHOTS:
         nm, d, side, dz = s['face']; r = CS.CAST[nm]['root']
         a = r.rotation_euler.z; fwd = Vector((math.sin(a), -math.cos(a), 0)); rgt = Vector((math.cos(a), math.sin(a), 0))
         head = r.location + Vector((0, 0, 1.42 * r.scale.z))
-        d = 1.9 * d; t0 = head - Vector((0, 0, 0.1)); e0 = head + fwd * d + rgt * side * 1.6 + Vector((0, 0, dz + 0.02))
+        d = 2.5 * d; t0 = head - Vector((0, 0, 0.12)); e0 = head + fwd * d + rgt * side * 1.6 + Vector((0, 0, dz + 0.02))
     e1, t1 = move_end(e0, t0, s['mv'])
     for f, e, t in ((f0, e0, t0), (f1, e1, t1)):
         cam.location = e; tgt.location = t; key(cam, 'location', f); key(tgt, 'location', f)
