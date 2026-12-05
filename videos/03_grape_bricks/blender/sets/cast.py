@@ -119,7 +119,7 @@ def build():
     put('wb_str', 'STR', -1.5, 3.2, rot=-1.2, woman=True, hair='bun', hair_col='#4a3326', suit='#2e2c30', shirt='#f4f1e8', hat='cloche', hat_col='#2e2c30')
     put('wb_cap', 'CAP', -1.2, -10, woman=True, hair='bun', hair_col='#4a3326', suit='#2e2c30', shirt='#f4f1e8', hat='cloche', hat_col='#2e2c30')
     put('woodcock', 'CAP', 2.0, -10.4, hair='bald', hair_col='#6a6a6a', suit='#2a3550', tie='#5a2a2a', glasses=True)
-    B.box('CAP_podium', (0.6, 0.4, 1.1), WD.W('CAP', 2.0, -10.85, 0.55), T.toon('podium', '#5a3a22'), ink=0.01)
+    B.box('CAP_podium', (0.6, 0.4, 0.82), WD.W('CAP', 2.0, -10.85, 0.41), T.toon('podium', '#5a3a22'), ink=0.01)
     for i, (x, y, rot) in enumerate([(-0.2, -11.6, 0.4), (0.6, -11.9, 0.0), (1.4, -11.7, -0.4), (-2.3, -11.3, 0.6)]):
         put(f'reporter{i}', 'CAP', x, y, rot=math.pi + rot, hair='short', hair_col=['#2a2018', '#6a4a2a', '#1a1a1a', '#8a6a3a'][i],
             suit=['#5a5048', '#3a4050', '#6a5a48', '#4a4a4a'][i], hat='fedora', hat_col=['#4a4038', '#2a2a2a', '#5a4a3a', '#3a3a3a'][i])
@@ -133,6 +133,7 @@ def build():
     put('sales1', 'RAID', -1.6, 1.3, rot=0.3, hair='short', hair_col='#6a4a2a', suit='#7a6a4a', tie='#2a4a6a')
     put('sales2', 'RAID', -2.2, 0.9, rot=0.5, hair='bald', hair_col='#3a3a3a', suit='#5a6a5a', tie='#6a3a2a')
     put('judge', 'CRT', 0.0, 3.05, hair='bald', hair_col='#d0d0d0', suit='#18181c', shirt='#f4f1e8', tie=None, glasses=True)
+    CAST['judge']['root'].location.z += 0.55   # berdiri di atas dais di belakang meja tinggi: kepala & bahu kelihatan
     CAST['judge']['root'].location.z += 0.4
     put('defendant1', 'CRT', -2.0, 0.95, rot=math.pi, hair='short', hair_col='#3a2a1a', suit='#5a4a3a', tie='#2a3a5a')
     put('defendant2', 'CRT', -1.3, 0.95, rot=math.pi, hair='bald', hair_col='#5a5a5a', suit='#4a4a50', tie='#5a2a2a')

@@ -159,7 +159,7 @@ SHOTS = [
     S('Was the threat real', 'CHI', (5, 2, 1.6), (3.0, 5.2, 1.6), 40, 'orbit', ov=[('big', '?')]),
     P('Nobody ever proved it', 'DESK', desk('news_capone', 55, 'pull', 0.4), ov=[('cap', 'NEVER PROVEN')]),
     S('Some historians think', 'STR', (2.6, 2.0, 1.6), (0.6, 4.6, 1.5), 35, 'push', ov=[('cap', 'FREE ADVERTISING?')]),
-    P('D:d11_customer', 'STR', face('cust_str', side=0.35), act=[('talk', 'cust_str'), ('smile', 'cust_str')]),
+    P('D:d11_customer', 'STR', face('cust_str', side=-0.45), act=[('talk', 'cust_str'), ('smile', 'cust_str')]),
     S('But the real danger', 'CHI', (0, -6, 1.8), (0, 40, 10), 26, 'pull'),
     S('It was coming from Washington', 'CAP', (0, -20, 2.5), (0, 60, 20), 30, 'push'),
     # ================= CH5
