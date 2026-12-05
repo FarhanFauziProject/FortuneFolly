@@ -1,212 +1,223 @@
-# They Banned Wine, So California Sold It as a Brick (naskah v1)
+# They Banned Wine, So California Sold It as a Brick (naskah v2 — versi retensi)
 
 Narasi = teks biasa (dengan tag ElevenLabs v4). Dialog bersuara = baris `>> TOKOH:`.
-Target: ~8,5 menit (~1.250 kata narasi). Fakta: lihat riset.md. Channel: Fortune Folly.
+Target: ~6,5-7 menit. Fakta: lihat riset.md. Channel: Fortune Folly. Versi lama: naskah_v1.md.
 
 Aturan dialog: tokoh NYATA (Willebrandt, Woodcock) hanya mengucapkan kalimat yang tercatat di TIME 1930-1931.
-Kalimat karangan hanya untuk tokoh umum (agen, pelanggan, apoteker, salesman, tetangga).
+Kalimat karangan hanya untuk tokoh umum (agen, pelanggan, apoteker, salesman, tetangga, petugas).
 `LAYAR:` = yang wajib tampil di layar saat kalimat itu dibacakan (perbandingan/angka).
+
+Perubahan dari v1 (retensi Heatball ~22 %):
+- Frame pertama = bata + "peringatan". Tidak ada tanggal/alamat di kalimat pertama.
+- Tiga loop terbuka di 40 detik pertama: (1) pemerintah ikut membiayai, (2) mantan kepala Prohibition jadi pengacaranya, (3) siapa yang akhirnya mematikannya. Semua dibayar, berurutan.
+- Latar sejarah (larangan 1920, kelebihan anggur) dipadatkan jadi 1-2 kalimat, diselipkan, bukan bab sendiri.
+- Twist Willebrandt + pinjaman pemerintah maju dari ~3:00 ke ~1:45.
+- Tidak ada [long pause] di awal bab. Tiap bab ditutup kalimat "tapi/makanya" yang menarik ke bab berikutnya.
+- Re-hook di tengah: kata "INTENT" ditanam di CH3, dibayar di CH6.
 
 ---
 
 ## COLD OPEN
 
-[tense] August 1931. Lower Fifth Avenue, Manhattan. Federal agents kick open the door of a sales office.
+[conspiratorial] This brick came with a warning.
+LAYAR: frame pertama = bata Vino Sano close-up, teks "WARNING" di tengah.
 
-They arrest the manager. They arrest two salesmen. And they seize the evidence.
+Do not dissolve it in a gallon of water. Do not add sugar. Do not shake it every day. And whatever you do... do not pour it off after three weeks.
+LAYAR: empat larangan muncul satu-satu sebagai ikon dicoret: galon air, gula, tangan mengocok, kalender 3 minggu.
 
-[pause] Three thousand... bricks.
-LAYAR: tumpukan 3.000 bata, angka "3,000" muncul.
+[mischievously] Because if you did everything it told you not to do... you got wine.
+LAYAR: cairan ungu di toples berubah jadi gelas wine, teks "≈13% alcohol".
 
-Not drugs. Not whiskey. Bricks of dried grapes, wrapped in paper, about the size of a pound of butter.
-LAYAR: bata di samping sebongkah mentega 1 pon, ukurannya sama.
+>> CUSTOMER: So... I just don't follow the warning?
+>> SALESMAN: I never said that.
 
->> AGENT: [sniffing] Smells like... grape juice.
->> PARTNER: That's the problem.
+This was America during Prohibition. Wine was a federal crime. And this little brick was legal.
 
-[curious] Every brick came with a warning. Do not dissolve it in a gallon of water. Do not add sugar. Do not shake it every day. And whatever you do... do not pour it off after three weeks.
+[curious] Within a few years, the same trick was on billboards. A man in a uniform delivered it to your basement. The woman who used to run Prohibition was defending it.
+LAYAR: tiga panel cepat: billboard, agen membawa tong ke gudang bawah tanah, siluet Willebrandt di depan Capitol.
 
-[mischievously] Because if you did all the things it told you not to do... you got wine.
+[pause] And the United States government had lent the company one point three million dollars.
+LAYAR: cek "$1,300,000" ditandatangani "Federal Farm Board".
 
-And this little brick was only the beginning. Before it was over, the same trick would be sold in kegs, advertised on billboards, defended by the woman who used to run Prohibition... and paid for, in part, by the United States government.
+So who finally shut it down? It wasn't the police. And it wasn't the label.
+LAYAR: label bata disorot lampu senter, lalu lampu pindah ke dalam botol.
 
-## CH1 — THE BRICK
+## CH1 — THE LOOPHOLE
 
-[long pause] January 1920. America bans alcohol. Bars close. Breweries go dark. Wine becomes a crime.
+The ban on alcohol had one soft spot. A farmer could still make "non-intoxicating cider and fruit juices"... at home, for his own use.
+LAYAR: halaman undang-undang, kalimat Section 29 menyala, kata "non-intoxicating" diberi tanda tanya.
 
-But the law has a soft spot. Section 29. A farmer can still make "non-intoxicating cider and fruit juices"... at home, for his own use.
-LAYAR: halaman undang-undang, kalimat Section 29 menyala.
+[sarcastic] Nobody checked how long the juice sat in the basement.
 
-[sarcastic] Non-intoxicating. At home. For his own use. Nobody is checking how long the juice sits in the basement.
+So a California company called Vino Sano pressed grapes into solid blocks. About the size of a pound of butter. Two dollars each.
+LAYAR: bata di samping sebongkah mentega 1 pon (ukuran sama), label harga "$2".
 
-California grape growers read that line and see a business.
+The flavors were printed right on the box. Port. Sherry. Burgundy. Muscatel.
+LAYAR: empat bata dicap stempel rasa, cepat bergantian.
 
-A company called Vino Sano starts pressing grapes into solid blocks. Two dollars a brick. Flavors on the box: Port. Sherry. Burgundy. Muscatel.
-LAYAR: rak bata dengan cap rasa, label harga "$2".
+But in 1927, federal inspectors in New York seized more than a thousand cases of them.
+LAYAR: "1,122 cases" dicap di dus yang ditumpuk sampai langit-langit.
 
-The box says it makes a gallon of "unfermented, non-alcoholic" grape juice. Then it explains, very carefully, how to keep it that way.
+[pause] Not for making wine.
 
->> CUSTOMER: So if I don't follow the warning...
->> SALESMAN: Then I can't tell you what happens. [beat] Three weeks.
+For the label. It promised vitamins. It promised to fight "old age germs." And the name, Vino Sano, means "wholesome wine."
+LAYAR: label membesar, tiga klaim dicoret satu-satu.
 
-The government notices. In 1927, inspectors in New York seize more than a thousand cases of Vino Sano bricks.
-LAYAR: "1,122 cases" dicap di dus-dus yang ditumpuk.
+>> INSPECTOR: Old age germs?
+>> CLERK: [shrugging] It's on the box.
 
-[pause] But not for making wine.
+[mischievously] So Vino Sano changed the label... and kept selling bricks.
 
-For the label. The box claimed vitamins A, B and E. It claimed to fight "old age germs." And the name itself, Vino Sano, means "wholesome wine."
-LAYAR: label membesar, tiga klaim dicoret satu per satu.
+And somebody much bigger was watching.
 
-[sarcastic] So the company changes the label... and keeps selling bricks.
+## CH2 — THE BIG PLAYERS
 
-## CH2 — TOO MANY GRAPES
+California had a grape problem. Home winemakers had sent prices soaring, so growers planted more and more. By the late twenties there were far too many grapes, and prices were collapsing.
+LAYAR: grafik harga anggur naik tajam lalu jatuh; kebun anggur meluas lalu peti-peti menumpuk.
 
-[long pause] Here is the money problem behind it all.
+So in 1929, seven grape co-operatives joined forces and became Fruit Industries.
+LAYAR: tujuh peti bergabung jadi satu gudang bertulisan "FRUIT INDUSTRIES".
 
-Prohibition did not kill California's vineyards. It made them boom. Home winemakers across the country wanted grapes, so growers planted more.
+That same summer, President Hoover's new Federal Farm Board started lending money to struggling farmers.
 
-And then there were too many. Prices fell. Growers were stuck with a mountain of fruit and nowhere legal to sell the thing it was best at becoming.
+[pause] Fruit Industries got one point three million dollars.
+LAYAR: cek "$1,300,000" berpindah dari meja Farm Board ke tangan petani anggur.
 
-In 1929, seven California grape co-operatives join forces. They call themselves Fruit Industries.
-LAYAR: tujuh peti koperasi bergabung jadi satu gudang bertulisan "FRUIT INDUSTRIES".
+But the money wasn't the smart part. The hire was.
+LAYAR: pintu kantor terbuka, nama di kaca pintu belum terlihat.
 
-That same summer, President Hoover creates the Federal Farm Board, a new agency with a big budget to rescue struggling farmers.
+Mabel Walker Willebrandt. For eight years, the Assistant Attorney General in charge of Prohibition. The highest-ranking woman in the federal government.
+LAYAR: kalender 1921 → 1929 berganti cepat, tumpukan berkas perkara makin tinggi di mejanya.
 
-[pause] Struggling farmers... like grape growers.
+She had worked on more than two thousand cases. She knew every word of the dry law.
 
-The Farm Board lends Fruit Industries one point three million dollars.
-LAYAR: cek pemerintah "$1,300,000" berpindah dari meja Farm Board ke tangan petani anggur.
-
-[mischievously] And then Fruit Industries makes its smartest hire.
-
-## CH3 — THE LAWYER
-
-[long pause] Mabel Walker Willebrandt. For eight years, she was the Assistant Attorney General in charge of Prohibition. The highest-ranking woman in the federal government.
-LAYAR: kalender 1921 → 1929 berganti cepat, tumpukan berkas perkara makin tinggi.
-
-She prosecuted bootleggers. She went after smugglers. She knew every word of the dry law.
-
-In May 1929, she resigns.
-
-And soon after, she has a new client. The grape growers of Fruit Industries.
+In 1929 she resigned. And soon, her new client was the grape growers.
+LAYAR: papan nama "ASST. ATTORNEY GENERAL" diturunkan, papan "COUNSEL — FRUIT INDUSTRIES" dipasang.
 
 >> NEIGHBOR: Isn't that the Prohibition lady?
 >> FRIEND: Was.
 
-[curious] Fruit Industries does not want another brick. It wants something bigger. Something with service.
+And with her on the team, Fruit Industries stopped thinking small.
 
-It's called Vine-Glo.
+## CH3 — LEGAL IN YOUR HOME
 
-## CH4 — LEGAL IN YOUR HOME
+Their product was called Vine-Glo. Not a brick. A keg of grape concentrate.
+LAYAR: bata kecil di samping tong 5 galon, perbandingan ukuran.
 
-[long pause] Vine-Glo is not a brick. It's grape concentrate in a wooden keg.
+You ordered it. A man carried the keg into your cellar. Then he kept coming back. To check on it. To filter it. To bottle it.
+LAYAR: agen yang sama masuk-keluar rumah tiga kali, kalender di dinding maju tiap kali.
 
-You order it. A man brings the keg to your house. He puts it in your cellar. And then he comes back. To check on it. To filter it. To bottle it.
-LAYAR: agen Vine-Glo masuk-keluar rumah tiga kali, kalender di dinding maju.
-
-After about sixty days, what's in the bottles is roughly fifteen percent alcohol.
+After about sixty days, what came out was roughly fifteen percent alcohol.
 LAYAR: gelas Vine-Glo "15%" di samping gelas bata "13%".
 
-Fruit Industries wants to launch in New Haven. Washington says no. Then Cleveland. Washington says no again.
+Fruit Industries wanted to launch in New Haven. Washington said no. Cleveland? No again.
 
-So in November 1930, they launch in Milwaukee.
-
-[pause] And they don't whisper about it.
+So in November 1930, they launched in Milwaukee. And they did not whisper.
 LAYAR: billboard raksasa menutup satu sisi jalan.
 
-Billboards. Full-page newspaper ads. Two glasses of wine, glowing. And in huge black letters: "legal in your home."
+Billboards. Full-page newspaper ads. Two glowing glasses of wine. And in huge black letters: "legal in your home."
+LAYAR: iklan (dibangun ulang) membesar, kata "legal in your home" ditebalkan.
 
-Eight varieties. Port. Tokay. Claret. Burgundy. A five-gallon keg, fourteen seventy-five. Ten gallons, twenty-four fifty.
-LAYAR: dua tong berdampingan, label harga "$14.75" dan "$24.50".
+A five-gallon keg, fourteen seventy-five. Ten gallons, twenty-four fifty. Order it at your local drugstore.
+LAYAR: dua tong berdampingan, label harga "$14.75" dan "$24.50"; etalase apotek dengan emblem Vine-Glo.
 
-About two hundred druggists and a hundred grocers take orders.
+>> DRUGGIST: Vine-Glo? Sign here. We deliver.
 
->> DRUGGIST: Vine-Glo? Fill this in. We deliver.
-
-The dry movement is furious. And when someone asks Willebrandt about those big wine kegs, she has an answer.
+The dry movement was furious. Someone asked Willebrandt about those big wine kegs.
 
 >> WILLEBRANDT: They're grape juice kegs.
 
-[sarcastic] Of course they are.
+[sarcastic] Of course they were.
 
-The head of the Prohibition Bureau, Amos Woodcock, is asked whether this is legal. He had once said:
+And the head of the Prohibition Bureau? He had once said:
 
 >> WOODCOCK: Wine may be made in the home for use in the home.
 
-[pause] Now, he says:
+Now he said:
 
 >> WOODCOCK: It is all a question of intent.
 
-And then he declines to comment.
+[pause] Remember that word. Intent. It's going to matter.
+LAYAR: kata "INTENT" dicap di layar, lalu menyusut ke pojok dan tetap kecil di sana.
 
-## CH5 — THE CAPONE PROBLEM
+But first, Vine-Glo had a bigger problem. Chicago.
 
-[long pause] Next stop: Chicago.
+## CH4 — CAPONE
 
-Chicago in 1930 belongs to one man. Al Capone. And Capone sells alcohol. The illegal kind.
+Chicago in 1930 belonged to one man. And Al Capone sold alcohol. The illegal kind.
+LAYAR: peta Chicago diwarnai satu warna dari pinggir ke tengah.
 
-So when a California company starts delivering cheap, legal-looking wine to every neighborhood drugstore... newspapers report a threat.
+So when a California company started selling legal-looking wine at every drugstore... the newspapers reported a threat.
 LAYAR: headline koran "REPORTED CAPONE THREAT" berputar masuk.
 
-The story goes that Capone will kill any Chicago druggist or grocer who sells Vine-Glo.
+Any druggist who sold Vine-Glo, the story went, would be killed.
 
-Fruit Industries responds in public. They will not be scared off. They are going ahead.
+Fruit Industries answered in public. They were not backing down.
 
-[curious] Was the threat real? Nobody ever proved it. Some historians suspect it was the best free advertising Vine-Glo ever got.
+[curious] Was the threat real? Nobody ever proved it. Some historians think it was the best free advertising Vine-Glo ever got.
 
 >> CUSTOMER: If Capone hates it... it must be good.
 
-## CH6 — THE RAID
+But the real danger wasn't coming from Chicago. It was coming from Washington.
 
-[long pause] By 1931, the jokes stop being funny in Washington.
+## CH5 — THE RAID
 
-A federal agency is funding a company selling homemade wine kits. A former Prohibition chief is its lawyer. And the Prohibition Bureau is being asked, again and again, why it does nothing.
+By 1931, the joke had become an embarrassment. A government agency was funding home wine kits. A former Prohibition chief was their lawyer. And reporters kept asking why nobody did anything.
+LAYAR: tiga ikon berjajar: cek Farm Board, Willebrandt, mikrofon wartawan; garis merah menghubungkan ketiganya.
 
-So it does something.
+So in August 1931, federal agents kicked in a door on Fifth Avenue in Manhattan.
 
-August 1931. Back to where we started. Lower Fifth Avenue. Three thousand Vino Sano bricks seized.
-LAYAR: kembali ke adegan pembuka, sudut kamera berbeda.
+Vino Sano's sales office. The brick company.
+LAYAR: pintu didobrak, agen masuk, tumpukan bata.
 
-Vino Sano's national manager sends a telegram to the Attorney General. He alone is responsible, he says. If anyone is charged, charge him.
+They arrested the manager and two salesmen. And they seized three thousand bricks.
+LAYAR: angka "3,000" menghitung naik sementara bata dimasukkan ke truk.
 
-Then he asks Willebrandt to defend his salesmen.
+>> AGENT: [sniffing] Smells like grape juice.
+>> PARTNER: That's the problem.
+
+Vino Sano's national manager wired the Attorney General. He alone was responsible, he said. If anyone was charged, charge him.
+
+Then he asked Willebrandt to defend his salesmen.
 
 >> WILLEBRANDT: Sorry, but I never take Prohibition cases.
 
-[pause] [sarcastic] The lawyer for America's biggest wine-kit company... doesn't take Prohibition cases.
+[pause] [sarcastic] The lawyer for America's biggest wine-kit company... didn't take Prohibition cases.
 
-## CH7 — INTENT
+But a raid only takes bricks. It doesn't kill the idea. That took a judge.
 
-[long pause] The real blow comes from Kansas City.
+## CH6 — INTENT
 
-A smaller grape company, Ukiah Grape Products, is on trial for the same trick. Juice sold unfermented. Agents promising it will taste like pre-war wine. Men visiting homes to "service" the barrels.
+October 1931. Kansas City. Another grape company, Ukiah Grape Products, was on trial for the same trick. Juice sold unfermented. Salesmen promising it would taste like pre-war wine. Men visiting homes to "service" the barrels.
+LAYAR: ruang sidang; di meja bukti: tong, botol, buku servis.
 
-October 1931. Judge Merrill Otis rules against them.
-LAYAR: palu hakim, kalender "Oct 16, 1931".
+Judge Merrill Otis didn't care what the label said.
+LAYAR: label tong ditutup tangan hakim.
 
-His logic is simple. You can't call it juice when your whole business depends on it becoming wine. You can see the intent... in the result.
+He looked at the result. If your whole business only works when the juice becomes wine... then you meant to make wine.
+LAYAR: kata "INTENT" dari pojok layar kembali besar di tengah; palu hakim turun.
 
-[pause] Fruit Industries reads the ruling and sees itself.
+[pause] Intent. Proven by what was in the bottle.
 
-A month later, its managing director announces the company will no longer sell, or "service," Vine-Glo.
+Fruit Industries read the ruling and saw itself. A month later, it announced it would no longer sell, or "service," Vine-Glo.
 LAYAR: stempel "DISCONTINUED" di atas tong Vine-Glo.
 
-The other concentrates stay on the shelves. Sold without service. For "soft drinks," as usual.
+Its other concentrates stayed on the shelves. Sold without service. For "soft drinks," as usual.
 
 [sarcastic] Totally different product. Same grapes.
 
-## ENDING — THE LABEL AND THE INTENT
+## ENDING
 
-[long pause] Two years later, it all becomes pointless.
-
-On December fifth, 1933, America ends Prohibition. Wine is legal again. The bricks, the kegs, the warnings... gone.
+Two years later, none of it mattered. On December fifth, 1933, Prohibition ended. Wine was legal again.
 LAYAR: kalender "Dec 5, 1933", bata dilempar ke tong sampah, botol wine dibuka.
 
-[thoughtful] But for thirteen years, an entire industry survived on one idea. That if the label says juice, it's juice.
+[thoughtful] But for more than a decade, a whole industry survived on one idea. If the label says juice, it's juice.
 
-It worked on customers. It worked on billboards. It even worked on a federal loan.
+It worked on customers. It worked on billboards. It even worked on a government loan.
+LAYAR: tiga panel dari cold open muncul lagi: pelanggan, billboard, cek $1,3 juta.
 
-[pause] It stopped working the day a judge stopped reading the label... and started looking at what was in the bottle.
+[pause] It stopped working the moment someone ignored the label... and looked inside the bottle.
+LAYAR: kembali ke bata dari frame pertama, teks "WARNING" sekarang terbaca "RECIPE".
 
->> NARRATOR-OUTRO: [warm] If you liked this one, the man who sold banned light bulbs as heaters pulled the exact same trick, in Germany, eighty years later. It's right here.
+[warm] Eighty years later, a man in Germany tried the exact same trick with banned light bulbs. That story's right here.
 LAYAR: kartu video Heatball di layar akhir.
