@@ -124,3 +124,18 @@ def world_color(scene, hexcol='#bfd8e6', strength=1.0):
     w.use_nodes = True
     bg = w.node_tree.nodes.get('Background')
     bg.inputs['Color'].default_value = hex2lin(hexcol); bg.inputs['Strength'].default_value = strength
+
+def sky_material(name, top, bottom, horizon=None):
+    """gradien langit datar untuk kubah (bola terbalik) — bawah→atas"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); em = nt.nodes.new('ShaderNodeEmission')
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
+    el = ramp.color_ramp.elements
+    el[0].position = 0.5; el[0].color = hex2lin(bottom)
+    el[1].position = 1.0; el[1].color = hex2lin(top)
+    if horizon:
+        e = el.new(0.53); e.color = hex2lin(horizon)
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color']); nt.links.new(em.outputs[0], out.inputs['Surface'])
+    return m

@@ -7,7 +7,7 @@ FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..
 ANTON = os.path.abspath(os.path.join(FONTS, 'Anton-Regular.ttf'))
 
 def camera(name='CAM', lens=35):
-    c = bpy.data.cameras.new(name); c.lens = lens; c.clip_start = 0.02; c.clip_end = 200
+    c = bpy.data.cameras.new(name); c.lens = lens; c.clip_start = 0.02; c.clip_end = 700
     o = bpy.data.objects.new(name, c); bpy.context.scene.collection.objects.link(o)
     bpy.context.scene.camera = o
     return o

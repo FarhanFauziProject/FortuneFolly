@@ -153,3 +153,253 @@ if __name__ == '__main__':
     planks((108, 132, 96), 12).save(os.path.join(OUT, 'wainscot.png'))
     planks((150, 104, 66), 8, vertical=False).save(os.path.join(OUT, 'floorboards.png'))
     print('tekstur selesai:', sorted(os.listdir(OUT)))
+
+
+# ====================== tekstur tambahan: dunia & dokumen ======================
+def bricks(W=1024, base=(150, 72, 52), mortar=(196, 184, 160), rows=16):
+    im = Image.new('RGB', (W, W), mortar); d = ImageDraw.Draw(im); h = W // rows; bw = h * 2.2
+    for r in range(rows):
+        off = 0 if r % 2 == 0 else bw / 2
+        x = -off
+        while x < W:
+            sh = R.randint(-18, 18); c = tuple(max(0, min(255, v + sh)) for v in base)
+            d.rectangle((x + 3, r * h + 3, x + bw - 3, (r + 1) * h - 3), fill=c); x += bw
+    return im
+
+def stone(W=1024):
+    im = Image.new('RGB', (W, W), (128, 124, 116)); d = ImageDraw.Draw(im)
+    for _ in range(140):
+        x, y = R.randint(0, W), R.randint(0, W); s = R.randint(60, 140)
+        g = R.randint(110, 150); d.rounded_rectangle((x, y, x + s, y + s * 0.8), radius=12, fill=(g, g - 4, g - 10), outline=(90, 86, 80), width=4)
+    return im
+
+def panel(W=1024, c=(122, 78, 44)):
+    im = Image.new('RGB', (W, W), c); d = ImageDraw.Draw(im)
+    for i in range(4):
+        x0 = i * W // 4 + 18
+        d.rectangle((x0, 30, x0 + W // 4 - 36, W - 30), outline=tuple(int(v * 0.6) for v in c), width=8)
+        d.rectangle((x0 + 14, 44, x0 + W // 4 - 50, W - 44), outline=tuple(min(255, int(v * 1.2)) for v in c), width=3)
+    return im
+
+def paper(W, H, col=(244, 238, 222)):
+    return Image.new('RGB', (W, H), col)
+
+def law_page():
+    W, H = 1100, 1400; im = paper(W, H, (240, 232, 212)); d = ImageDraw.Draw(im)
+    ctext(d, (W // 2, 90), 'NATIONAL PROHIBITION ACT', F(ANTON, 64), (40, 32, 26))
+    ctext(d, (W // 2, 160), 'TITLE II  ·  SECTION 29', F(POP, 34), (70, 56, 44))
+    body = ['...The penalties provided in this Act against the',
+            'manufacture of liquor without a permit shall not',
+            'apply to a person for manufacturing', '', '', '',
+            'exclusively for use in his home, but such cider',
+            'and fruit juices shall not be sold or delivered',
+            'except to persons having permits to manufacture',
+            'vinegar.']
+    for i, s in enumerate(body): d.text((90, 260 + i * 62), s, font=F(POP, 34), fill=(60, 48, 38))
+    d.rectangle((70, 440, W - 70, 600), fill=(255, 226, 110))
+    ctext(d, (W // 2, 520), '"NON-INTOXICATING CIDER AND FRUIT JUICES"', F(ANTON, 50), (30, 24, 20))
+    return aged(im, 10, 20)
+
+def check(amount='$1,300,000', words='ONE MILLION THREE HUNDRED THOUSAND', payee='FRUIT INDUSTRIES, LTD.'):
+    W, H = 1800, 760; im = paper(W, H, (214, 230, 214)); d = ImageDraw.Draw(im)
+    for y in range(0, H, 14): d.line((0, y, W, y), fill=(200, 220, 204), width=2)
+    d.rectangle((14, 14, W - 14, H - 14), outline=(40, 90, 60), width=8)
+    d.text((60, 50), 'FEDERAL FARM BOARD', font=F(ANTON, 78), fill=(30, 70, 46))
+    d.text((60, 145), 'WASHINGTON, D.C.', font=F(POP, 32), fill=(40, 80, 56))
+    d.text((W - 520, 70), 'No. 1929-07', font=F(POP, 36), fill=(40, 80, 56))
+    d.text((60, 270), 'PAY TO THE ORDER OF', font=F(POP, 34), fill=(40, 60, 46))
+    d.text((520, 252), payee, font=F(ANTON, 66), fill=(26, 26, 40))
+    d.line((520, 340, W - 520, 340), fill=(40, 60, 46), width=3)
+    d.rounded_rectangle((W - 480, 250, W - 60, 350), radius=12, outline=(40, 60, 46), width=5, fill=(236, 244, 236))
+    ctext(d, (W - 270, 300), amount, F(ANTON, 72), (26, 26, 40))
+    d.text((60, 400), words + ' DOLLARS', font=F(POP, 40), fill=(26, 26, 40))
+    d.line((60, 455, W - 60, 455), fill=(40, 60, 46), width=3)
+    d.text((60, 560), 'LOAN — CALIFORNIA GRAPE RELIEF', font=F(POP, 34), fill=(40, 60, 46))
+    d.line((W - 700, 640, W - 80, 640), fill=(40, 60, 46), width=3)
+    d.text((W - 690, 650), 'AUTHORIZED SIGNATURE', font=F(POP, 26), fill=(40, 60, 46))
+    pts = [(W - 680 + i * 18, 610 + int(18 * math.sin(i * 0.9))) for i in range(30)]
+    d.line(pts, fill=(30, 40, 110), width=6)
+    return im
+
+def newspaper(headline='REPORTED CAPONE THREAT', sub='GANG CHIEF WARNS DRUGGISTS ON GRAPE CONCENTRATE', name='THE DAILY HERALD', date='NOVEMBER 14, 1930'):
+    W, H = 1400, 1800; im = paper(W, H, (236, 230, 214)); d = ImageDraw.Draw(im)
+    ctext(d, (W // 2, 110), name, F(ANTON, 120), (24, 22, 20))
+    d.line((40, 190, W - 40, 190), fill=(24, 22, 20), width=6); d.line((40, 240, W - 40, 240), fill=(24, 22, 20), width=2)
+    ctext(d, (W // 2, 215), date + '  ·  PRICE TWO CENTS', F(POP, 28), (40, 36, 30))
+    words = headline.split(); lines = []; cur = ''
+    for w in words:
+        if F(ANTON, 170).getlength((cur + ' ' + w).strip()) > W - 120: lines.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    lines.append(cur)
+    for i, s in enumerate(lines): ctext(d, (W // 2, 370 + i * 180), s, F(ANTON, 170), (20, 18, 16))
+    y = 370 + len(lines) * 180
+    ctext(d, (W // 2, y), sub, F(POP, 38), (40, 36, 30))
+    for c in range(3):
+        x0 = 60 + c * (W - 120) // 3
+        for k in range(26):
+            ln = R.randint(260, (W - 120) // 3 - 30)
+            d.line((x0, y + 90 + k * 34, x0 + ln, y + 90 + k * 34), fill=(120, 112, 100), width=10)
+    return aged(im, 10, 25)
+
+def telegram(lines):
+    W, H = 1400, 900; im = paper(W, H, (236, 222, 176)); d = ImageDraw.Draw(im)
+    d.rectangle((20, 20, W - 20, H - 20), outline=(140, 100, 40), width=6)
+    ctext(d, (W // 2, 100), 'TELEGRAM', F(ANTON, 110), (120, 80, 30))
+    d.text((80, 210), 'TO: HON. WILLIAM D. MITCHELL  ATTORNEY GENERAL  WASHINGTON D.C.', font=F(POP, 30), fill=(60, 44, 24))
+    for i, s in enumerate(lines):
+        y = 320 + i * 90; d.rectangle((70, y - 8, W - 70, y + 56), fill=(250, 246, 230))
+        d.text((90, y), s, font=F(POP, 44), fill=(30, 26, 20))
+    return im
+
+def calendar(month, day, year):
+    W, H = 900, 1100; im = paper(W, H, (246, 244, 236)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 260), fill=(176, 50, 40))
+    ctext(d, (W // 2, 90), month.upper(), F(ANTON, 110), (250, 240, 220))
+    ctext(d, (W // 2, 205), str(year), F(ANTON, 70), (250, 220, 200))
+    ctext(d, (W // 2, 640), str(day), F(ANTON, 520), (30, 26, 24))
+    for x in (200, 700): d.ellipse((x - 22, -22, x + 22, 22), fill=(60, 60, 60))
+    return im
+
+def year_card(y):
+    W, H = 900, 1100; im = paper(W, H, (246, 244, 236)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 200), fill=(40, 60, 100))
+    ctext(d, (W // 2, 100), 'YEAR', F(ANTON, 90), (240, 236, 220))
+    ctext(d, (W // 2, 640), str(y), F(ANTON, 330), (30, 26, 24))
+    return im
+
+def graph():
+    W, H = 1600, 1000; im = paper(W, H, (240, 236, 222)); d = ImageDraw.Draw(im)
+    for x in range(100, W - 60, 70): d.line((x, 80, x, H - 120), fill=(200, 214, 220), width=2)
+    for y in range(80, H - 100, 70): d.line((100, y, W - 60, y), fill=(200, 214, 220), width=2)
+    d.line((100, H - 120, W - 60, H - 120), fill=(40, 40, 40), width=6); d.line((100, 80, 100, H - 120), fill=(40, 40, 40), width=6)
+    d.text((120, 20), 'CALIFORNIA WINE GRAPES  ·  PRICE PER TON', font=F(ANTON, 54), fill=(40, 40, 40))
+    for i, y in enumerate(['1919', '1921', '1923', '1925', '1927', '1929']):
+        d.text((130 + i * 270, H - 100), y, font=F(POP, 34), fill=(60, 60, 60))
+    return im
+
+def graph_line(t=1.0):
+    """garis harga: naik tajam ke 1921 lalu jatuh; t = porsi yang sudah tergambar (animasi)"""
+    W, H = 1600, 1000; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = [(160, 760), (430, 230), (700, 330), (970, 520), (1240, 700), (1510, 820)]
+    n = max(2, int(len(pts) * t + 0.999)); d.line(pts[:n], fill=(180, 40, 36), width=18, joint='curve')
+    for p in pts[:n]: d.ellipse((p[0] - 16, p[1] - 16, p[0] + 16, p[1] + 16), fill=(180, 40, 36))
+    return im
+
+def vineglo_ad():
+    """iklan Vine-Glo 1930 dibangun ulang (bukan salinan foto): billboard & halaman koran"""
+    W, H = 2400, 1100; im = Image.new('RGB', (W, H), (238, 232, 212)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, H), outline=(20, 20, 20), width=24)
+    # gelas bercahaya
+    cx, cy = 560, 470
+    for r in range(420, 60, -30):
+        d.polygon([(cx, cy)] + [(cx + r * 1.6 * math.cos(a), cy + r * math.sin(a)) for a in [k * math.pi / 18 for k in range(37)]], fill=None)
+    for k in range(24):
+        a = k * math.pi * 2 / 24; d.line((cx, cy, cx + 900 * math.cos(a), cy + 900 * math.sin(a)), fill=(30, 28, 26), width=10)
+    d.ellipse((cx - 330, cy - 330, cx + 330, cy + 330), fill=(250, 244, 220))
+    for gx, col in ((cx - 110, (150, 30, 40)), (cx + 110, (230, 190, 80))):
+        d.polygon([(gx - 95, cy - 230), (gx + 95, cy - 230), (gx + 75, cy + 40), (gx - 75, cy + 40)], fill=col, outline=(20, 20, 20))
+        d.line((gx, cy + 40, gx, cy + 220), fill=(20, 20, 20), width=14)
+        d.ellipse((gx - 90, cy + 205, gx + 90, cy + 245), fill=(250, 244, 220), outline=(20, 20, 20), width=8)
+    grapes(d, cx - 330, cy + 170, 150); grapes(d, cx + 330, cy + 170, 150, -1)
+    d.rectangle((1080, 120, W - 90, 380), fill=(20, 20, 20))
+    ctext(d, ((1080 + W - 90) // 2, 250), 'legal in your home', F(ANTON, 150), (250, 244, 220))
+    ctext(d, ((1080 + W - 90) // 2, 470), 'Order here', F(POP, 70), (30, 28, 26))
+    ctext(d, ((1080 + W - 90) // 2, 640), 'VINE·GLO', F(ANTON, 260), (150, 30, 40))
+    ctext(d, ((1080 + W - 90) // 2, 820), 'THE PURE JUICE OF CALIFORNIA WINE-GRAPES', F(POP, 54), (30, 28, 26))
+    ctext(d, ((1080 + W - 90) // 2, 950), '5 GALLON KEG $14.75   ·   10 GALLON KEG $24.50', F(ANTON, 70), (30, 28, 26))
+    return im
+
+def keg_label():
+    W, H = 1024, 400; im = Image.new('RGB', (W, H), (238, 230, 206)); d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, W - 10, H - 10), outline=(150, 30, 40), width=14)
+    ctext(d, (W // 2, 150), 'VINE·GLO', F(ANTON, 170), (150, 30, 40))
+    ctext(d, (W // 2, 300), 'GRAPE CONCENTRATE · 5 GAL.', F(POP, 44), (40, 34, 30))
+    return im
+
+def sign(text, W=1600, H=300, bg=(30, 60, 40), fg=(246, 226, 160), font=None, size=170):
+    im = Image.new('RGB', (W, H), bg); d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, W - 10, H - 10), outline=fg, width=10)
+    ctext(d, (W // 2, H // 2), text, F(font or ANTON, size), fg)
+    return im
+
+def glass_text(lines, W=1024, H=700, fg=(212, 170, 60)):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, (s, sz) in enumerate(lines):
+        ctext(d, (W // 2, 160 + i * 170), s, F(ANTON, sz), fg + (255,))
+    return im
+
+def stencil(text, W=1024, H=512, col=(30, 30, 30)):
+    im = Image.new('RGB', (W, H), (190, 150, 100)); d = ImageDraw.Draw(im)
+    for x in range(0, W, 128): d.line((x, 0, x, H), fill=(150, 110, 70), width=6)
+    ctext(d, (W // 2, H // 2), text, F(ANTON, 140), col)
+    return im
+
+def map_chicago():
+    W = 1400; im = Image.new('RGB', (W, W), (226, 220, 196)); d = ImageDraw.Draw(im)
+    d.polygon([(W, 0), (W, W), (1040, W), (980, 700), (1020, 300), (1080, 0)], fill=(140, 180, 210))
+    ctext(d, (1220, 520), 'LAKE', F(ANTON, 90), (90, 130, 170)); ctext(d, (1220, 620), 'MICHIGAN', F(ANTON, 70), (90, 130, 170))
+    for i in range(0, 1000, 70): d.line((i, 0, i, W), fill=(200, 192, 166), width=4); d.line((0, i, 1000, i), fill=(200, 192, 166), width=4)
+    d.line((0, 640, 990, 600), fill=(120, 160, 200), width=26)
+    ctext(d, (480, 120), 'CHICAGO', F(ANTON, 140), (60, 50, 40))
+    return im
+
+def map_us():
+    W, H = 2000, 1200; im = Image.new('RGB', (W, H), (150, 190, 214)); d = ImageDraw.Draw(im)
+    us = [(120, 300), (420, 180), (900, 200), (1400, 230), (1700, 160), (1880, 260), (1820, 520), (1700, 700), (1560, 980), (1300, 900),
+          (1000, 1000), (760, 900), (420, 820), (180, 640)]
+    d.polygon(us, fill=(226, 218, 188), outline=(90, 80, 60))
+    return im
+
+def nameplate(lines, W=1024, H=360):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, s in enumerate(lines):
+        ctext(d, (W // 2, 110 + i * 130), s, F(ANTON, 110 if i == 0 else 70), (30, 30, 30, 255))
+    return im
+
+def tag(text, W=900, H=420, bg=(240, 224, 160)):
+    im = Image.new('RGB', (W, H), bg); d = ImageDraw.Draw(im)
+    d.rectangle((14, 14, W - 14, H - 14), outline=(40, 30, 20), width=8)
+    ctext(d, (W // 2, H // 2), text, F(ANTON, 140), (30, 26, 20))
+    return im
+
+def stamp(text, col=(176, 40, 36), W=1400, H=420):
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((20, 20, W - 20, H - 20), radius=30, outline=col + (235,), width=26)
+    ctext(d, (W // 2, H // 2), text, F(ANTON, 230), col + (235,))
+    return im.rotate(-8, expand=True, resample=Image.BICUBIC)
+
+def all_extra():
+    jobs = {
+        'bricks_red.png': bricks(), 'bricks_cellar.png': bricks(base=(128, 66, 48), mortar=(150, 142, 126)), 'stone.png': stone(),
+        'panel_oak.png': panel(), 'panel_dark.png': panel(c=(92, 58, 36)),
+        'law_page.png': law_page(), 'check_farmboard.png': check(), 'news_capone.png': newspaper(),
+        'news_vineglo.png': newspaper('WINE KITS: "LEGAL IN YOUR HOME"', 'DRYS DEMAND ACTION ON GRAPE CONCENTRATE', 'THE EVENING STAR', 'NOVEMBER 24, 1930'),
+        'news_ruling.png': newspaper('JUDGE RULES GRAPE "JUICE" IS WINE', 'KANSAS CITY COURT FINDS INTENT IN RESULT', 'THE DAILY HERALD', 'OCTOBER 17, 1931'),
+        'news_repeal.png': newspaper('PROHIBITION ENDS', 'NATION TOASTS REPEAL', 'THE EVENING STAR', 'DECEMBER 5, 1933'),
+        'telegram.png': telegram(['I ALONE AM RESPONSIBLE STOP', 'IF ANYONE IS INDICTED STOP', 'INDICT ME STOP', 'NATIONAL MANAGER VINO SANO']),
+        'graph.png': graph(), 'vineglo_ad.png': vineglo_ad(), 'keg_label.png': keg_label(),
+        'sign_drugs.png': sign('DRUGS · SODA · SUNDRIES', bg=(30, 60, 40)), 'sign_vinosano.png': sign('VINO SANO SALES CO.', bg=(120, 30, 24), size=150),
+        'sign_fifth.png': sign('FIFTH AVE', 700, 180, (30, 80, 50), (240, 240, 230), size=110),
+        'sign_soldhere.png': sign('VINE·GLO SOLD HERE', 1200, 420, (150, 30, 40), (250, 240, 220), size=150),
+        'stencil_vinosano.png': stencil('VINO SANO'), 'map_chicago.png': map_chicago(), 'map_us.png': map_us(),
+        'tag_cases.png': tag('1,122 CASES'), 'tag_3000.png': tag('3,000 BRICKS'),
+        'price_1475.png': tag('$14.75', 700, 360, (246, 211, 60)), 'price_2450.png': tag('$24.50', 700, 360, (246, 211, 60)), 'price_2.png': tag('$2', 500, 360, (246, 211, 60)),
+    }
+    for nm, im in jobs.items(): im.save(os.path.join(OUT, nm))
+    for nm, im in {'stamp_discontinued.png': stamp('DISCONTINUED'), 'stamp_intent.png': stamp('INTENT', (30, 30, 30)),
+                   'stamp_seized.png': stamp('SEIZED'), 'stamp_recipe.png': stamp('RECIPE', (40, 110, 50)), 'stamp_warning.png': stamp('WARNING'),
+                   'stamp_no.png': stamp('NO', (176, 40, 36), 900, 420),
+                   'door_aag.png': nameplate(['M. W. WILLEBRANDT', 'ASST. ATTORNEY GENERAL']),
+                   'door_counsel.png': nameplate(['M. W. WILLEBRANDT', 'COUNSEL — FRUIT INDUSTRIES']),
+                   'window_vinosano.png': glass_text([('VINO SANO', 200), ('GRAPE BRICKS', 120)]),
+                   'graph_line.png': graph_line()}.items():
+        im.save(os.path.join(OUT, nm))
+    for m, dd, y in (('November', 14, 1930), ('August', 12, 1931), ('October', 16, 1931), ('December', 5, 1933), ('January', 17, 1920), ('November', 10, 1927)):
+        calendar(m, dd, y).save(os.path.join(OUT, f'cal_{y}_{m[:3].lower()}.png'))
+    for y in range(1921, 1930): year_card(y).save(os.path.join(OUT, f'year_{y}.png'))
+    for k in range(1, 4):
+        calendar('Day', [1, 30, 60][k - 1], 1930).save(os.path.join(OUT, f'cal_day{k}.png'))
+    print('tekstur tambahan selesai')
+
+if __name__ == '__main__':
+    all_extra()
