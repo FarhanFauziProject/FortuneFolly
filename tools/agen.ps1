@@ -1,4 +1,4 @@
-﻿# AGEN FortuneFolly - pekerja otomatis di laptop Farhan.
+# AGEN FortuneFolly - pekerja otomatis di laptop Farhan.
 # Tiap 45 detik cek GitHub. Kalau Claude menaruh tugas baru di jobs/antrian.json, agen menjalankannya
 # (hanya tugas yang ada di daftar di bawah, bukan perintah bebas), lalu mengirim hasilnya balik ke GitHub.
 $ErrorActionPreference = 'Continue'
@@ -53,6 +53,7 @@ while ($true) {
         'shorts'  { python tools\shorts.py; $ok = $?; if ($ok) { $files = @('qa/shorts') } }
         'suara'   { $ok = Video; if ($ok) { $files = @('qa/video_kecil.mp4') } }
         'ff3_sheet'   { python videos\03_grape_bricks\blender\render_ff3.py sheet; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_sheet_*.jpg | ForEach-Object { 'qa/' + $_.Name }) }
+        'ff3_clip'    { python videos\03_grape_bricks\blender\render_ff3.py clip $j.a $j.b; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/ff3_clip.mp4') }
         'ff3_preview' { python videos\03_grape_bricks\blender\render_ff3.py preview; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/ff3_preview.mp4') }
         'ff3_full'    { python videos\03_grape_bricks\blender\render_ff3.py full; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/video_kecil.mp4') }
         'aset'    { python tools\ambil_aset.py *> qa\ambil_aset_out.txt; $ok = $?; $files = @('videos/03_grape_bricks/assets3d', 'qa/ambil_aset_log.txt', 'qa/ambil_aset_out.txt') }

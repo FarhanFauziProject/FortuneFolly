@@ -6,7 +6,7 @@
         blend  -> hanya simpan .blend (cek)
 Overlay 2D (label, angka, stempel) ditempel sesudahnya oleh post.py memakai shots.json.
 """
-import bpy, sys, os, math, json, time
+import bpy, sys, os, math, json, time, random
 from mathutils import Vector, Euler
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from ff import toon as T, cam as K, chars as C
@@ -104,19 +104,80 @@ for nm, r in CS.CAST.items():          # semua pemeran terlihat sejak frame 1 (k
             if not o.name.endswith('_nose'): o.hide_render = True; key(o, 'hide_render', 1, 'CONSTANT')
 for n in ('KIT_jug', 'STR_soldhere'):
     if obj(n): vis(obj(n), 1, True)
+PARTS = ('root', 'body', 'neck', 'head', 'arm_L', 'arm_R', 'el_L', 'el_R', 'leg_L', 'leg_R', 'torso', 'mouth_o', 'mouth')
 NEUTRAL = {}
 for nm, r in CS.CAST.items():
-    NEUTRAL[nm] = {k: (r[k].location.copy(), r[k].rotation_euler.copy(), r[k].scale.copy()) for k in ('root', 'body', 'head', 'arm_L', 'arm_R', 'mouth_o', 'mouth')}
+    NEUTRAL[nm] = {k: (r[k].location.copy(), r[k].rotation_euler.copy(), r[k].scale.copy()) for k in PARTS if r.get(k)}
     NEUTRAL[nm]['pupils'] = [p.location.copy() for p in r['pupils']]
+    NEUTRAL[nm]['brows'] = [b.location.copy() for b in r['brows']]
+    NEUTRAL[nm]['whites'] = [w.scale.copy() for w in r['whites']]
 
 def reset_rig(nm, f):
     r = CS.CAST[nm]
-    for k in ('root', 'body', 'head', 'arm_L', 'arm_R', 'mouth_o', 'mouth'):
+    for k in PARTS:
+        if not r.get(k): continue
         loc, rot, sc = NEUTRAL[nm][k]
         r[k].location = loc; r[k].rotation_euler = rot; r[k].scale = sc
         key(r[k], 'location', f); key(r[k], 'rotation_euler', f); key(r[k], 'scale', f)
     for p, l in zip(r['pupils'], NEUTRAL[nm]['pupils']):
         p.location = l; key(p, 'location', f)
+    for b, l in zip(r['brows'], NEUTRAL[nm]['brows']):
+        b.location = l; key(b, 'location', f)
+    for w, sc in zip(r['whites'], NEUTRAL[nm]['whites']):
+        w.scale = sc; key(w, 'scale', f)
+
+def pose_keys(o, path, f, target, n=12):
+    """gerak berpose dengan ancang-ancang kecil lalu sedikit lewat (overshoot) sebelum berhenti"""
+    base = getattr(o, path).copy()
+    tgtv = target.copy() if hasattr(target, 'copy') else target
+    def setv(v): setattr(o, path, v); key(o, path, f_)
+    for f_, k in ((f, 0.0), (f + n // 4, -0.12), (f + (n * 3) // 4, 1.08), (f + n, 1.0)):
+        setv(base.lerp(tgtv, k) if hasattr(base, 'lerp') else Euler([b + (t - b) * k for b, t in zip(base, tgtv)]))
+
+def life(nm, f0, f1, talk_frames):
+    """lapisan hidup: napas, goyang badan, gerak kepala halus, kedip; saat bicara: angguk, alis, gestur tangan"""
+    r = CS.CAST[nm]; rnd = random.Random(hash((nm, f0)) & 0xffff); ph = rnd.uniform(0, 6.28)
+    tor, body, neck = r['torso'], r['body'], r['neck']
+    n_sc, n_rot, b_rot = NEUTRAL[nm]['torso'][2], NEUTRAL[nm]['neck'][1], NEUTRAL[nm]['body'][1]
+    for f in range(f0, f1 + 1, 4):
+        t = f / FPS
+        tor.scale = (n_sc[0] * (1 + 0.012 * math.sin(t * 1.8 + ph)), n_sc[1] * (1 + 0.012 * math.sin(t * 1.8 + ph)), n_sc[2] * (1 + 0.02 * math.sin(t * 1.8 + ph)))
+        key(tor, 'scale', f)
+        nod = 0.0
+        if f in talk_frames:
+            v = ENV[min(len(ENV) - 1, f - 1)]; nod = 0.09 * v * math.sin(t * 7 + ph)
+        neck.rotation_euler = (n_rot[0] + 0.03 * math.sin(t * 0.9 + ph) + nod, n_rot[1] + 0.02 * math.sin(t * 0.7 + ph * 1.3),
+                               n_rot[2] + 0.05 * math.sin(t * 0.5 + ph * 0.7))
+        key(neck, 'rotation_euler', f)
+        body.rotation_euler = (b_rot[0], b_rot[1] + 0.018 * math.sin(t * 0.6 + ph), b_rot[2] + 0.025 * math.sin(t * 0.4 + ph))
+        key(body, 'rotation_euler', f)
+    # kedip acak tiap 2–4 dtk
+    f = f0 + rnd.randint(6, 40)
+    while f + 4 < f1:
+        for w, sc in zip(r['whites'], NEUTRAL[nm]['whites']):
+            for df, z in ((0, sc.z), (2, sc.z * 0.08), (4, sc.z)):
+                w.scale = (sc.x, sc.y, z); key(w, 'scale', f + df)
+        f += rnd.randint(48, 96)
+    if talk_frames:   # alis naik & gestur tangan di puncak suara
+        fr = sorted(talk_frames); last = -99
+        for f in fr[::3]:
+            v = ENV[min(len(ENV) - 1, f - 1)]
+            if v > 0.75 and f - last > 14:
+                for b, l in zip(r['brows'], NEUTRAL[nm]['brows']):
+                    for df, dz in ((0, 0), (3, 0.02), (9, 0)):
+                        b.location = (l.x, l.y, l.z + dz); key(b, 'location', f + df)
+                last = f
+
+def gesture(nm, talk_frames):
+    """tangan kanan bergerak mengikuti tekanan suara (hanya bila shot tidak memberi aksi lengan)"""
+    r = CS.CAST[nm]; el = r['el_R']; arm = r['arm_R']; ne = NEUTRAL[nm]['el_R'][1]; na = NEUTRAL[nm]['arm_R'][1]
+    fr = sorted(talk_frames)
+    for f in fr[::4]:
+        v = ENV[min(len(ENV) - 1, f - 1)]
+        el.rotation_euler = (ne[0] - 0.9 * v, ne[1], ne[2] + 0.3 * v); key(el, 'rotation_euler', f)
+        arm.rotation_euler = (na[0] - 0.35 * v, na[1], na[2]); key(arm, 'rotation_euler', f)
+    if fr:
+        el.rotation_euler = ne; key(el, 'rotation_euler', fr[-1] + 6); arm.rotation_euler = na; key(arm, 'rotation_euler', fr[-1] + 6)
 
 def set_code(nm):
     loc = CS.CAST[nm]['root'].location
@@ -147,8 +208,18 @@ for s in SHOTS:
         cam.data.dof.keyframe_insert('focus_distance', frame=f); cam.data.dof.keyframe_insert('aperture_fstop', frame=f)
     ease(f0, f1)
     # pose netral untuk semua pemeran di set ini
+    talk_map = {}
+    for ln in LINES:
+        la, lb = int(ln['a'] * FPS) + 1, int(ln['b'] * FPS) + 1
+        for w in SPEAKER.get(ln['who'], []):
+            if ('talk', w) in [tuple(a[:2]) for a in s['act']]:
+                talk_map.setdefault(w, set()).update(f for f in range(max(f0, la), min(f1, lb) + 1) if (f - f0) % 4 == 0)
+    arm_acts = {a[1] for a in s['act'] if a[0] in ('arm', 'hands_up', 'shrug', 'carry', 'bend', 'phone', 'toast', 'walk')}
     for nm in CS.CAST:
-        if RIG_SET[nm] == code: reset_rig(nm, f0)
+        if RIG_SET[nm] == code:
+            reset_rig(nm, f0)
+            if nm != 'capone' or True: life(nm, f0, f1, talk_map.get(nm, set()))
+            if nm in talk_map and nm not in arm_acts: gesture(nm, talk_map[nm])
     # dialog: mulut bergerak mengikuti amplop suara
     talkers = [a[1] for a in s['act'] if a[0] == 'talk']
     for ln in LINES:
@@ -179,7 +250,7 @@ for s in SHOTS:
             for p, sx in zip(r['pupils'], (-1, 1)):
                 p.location.x = 0.085 * sx + args[1]; p.location.z = 0.03 + args[2]; key(p, 'location', f0)
         elif kind == 'turn' and r:
-            r['head'].rotation_euler.z = args[1]; key(r['head'], 'rotation_euler', f0 + 3)
+            hr = r['head'].rotation_euler.copy(); hr.z = args[1]; pose_keys(r['head'], 'rotation_euler', f0, hr, 10)
         elif kind == 'smile' and r:
             r['mouth'].scale = (1.25, 1, 1.4); key(r['mouth'], 'scale', f0)
         elif kind == 'wink' and r:
@@ -191,25 +262,43 @@ for s in SHOTS:
             for k, f in enumerate(range(f0, f1, 5)):
                 r['head'].rotation_euler.z = 0.25 * (1 if k % 2 else -1); key(r['head'], 'rotation_euler', f)
         elif kind == 'arm' and r:
-            C.pose_arm(r, args[1], math.radians(args[2]), 0.1); key(r['arm_' + args[1]], 'rotation_euler', f0 + 4)
+            sd = args[1]; a0 = r['arm_' + sd].rotation_euler.copy(); e0_ = r['el_' + sd].rotation_euler.copy()
+            C.pose_arm(r, sd, math.radians(args[2]), 0.1); at, et = r['arm_' + sd].rotation_euler.copy(), r['el_' + sd].rotation_euler.copy()
+            r['arm_' + sd].rotation_euler = a0; r['el_' + sd].rotation_euler = e0_
+            pose_keys(r['arm_' + sd], 'rotation_euler', f0 + 2, at); pose_keys(r['el_' + sd], 'rotation_euler', f0 + 2, et)
         elif kind == 'hands_up' and r:
             for sd in ('L', 'R'):
-                C.pose_arm(r, sd, math.radians(170), 0.25); key(r['arm_' + sd], 'rotation_euler', min(f1, f0 + 5))
+                a0 = r['arm_' + sd].rotation_euler.copy(); e0_ = r['el_' + sd].rotation_euler.copy()
+                C.pose_arm(r, sd, math.radians(165), 0.3, elbow=0.35); at, et = r['arm_' + sd].rotation_euler.copy(), r['el_' + sd].rotation_euler.copy()
+                r['arm_' + sd].rotation_euler = a0; r['el_' + sd].rotation_euler = e0_
+                pose_keys(r['arm_' + sd], 'rotation_euler', f0, at, 8); pose_keys(r['el_' + sd], 'rotation_euler', f0, et, 8)
         elif kind == 'shrug' and r:
             for sd in ('L', 'R'):
-                C.pose_arm(r, sd, math.radians(35), 0.6); key(r['arm_' + sd], 'rotation_euler', min(f1, f0 + 5))
+                a0 = r['arm_' + sd].rotation_euler.copy(); e0_ = r['el_' + sd].rotation_euler.copy()
+                C.pose_arm(r, sd, math.radians(20), 0.5, elbow=1.4); at, et = r['arm_' + sd].rotation_euler.copy(), r['el_' + sd].rotation_euler.copy()
+                r['arm_' + sd].rotation_euler = a0; r['el_' + sd].rotation_euler = e0_
+                pose_keys(r['arm_' + sd], 'rotation_euler', f0 + 3, at); pose_keys(r['el_' + sd], 'rotation_euler', f0 + 3, et)
+            nb = r['neck'].rotation_euler.copy(); nb.y += 0.15; pose_keys(r['neck'], 'rotation_euler', f0 + 3, nb)
         elif kind in ('carry',) and r:
             for sd in ('L', 'R'):
-                C.pose_arm(r, sd, math.radians(80), -0.05); key(r['arm_' + sd], 'rotation_euler', f0)
+                C.pose_arm(r, sd, math.radians(70), -0.05, elbow=1.5); key(r['arm_' + sd], 'rotation_euler', f0); key(r['el_' + sd], 'rotation_euler', f0)
             vis(obj('serviceman_carrykeg'), f0, True); vis(obj('serviceman_carrykeg'), f1 + 1, False)
         elif kind == 'bend' and r:
-            r['body'].rotation_euler.x = 0.35; key(r['body'], 'rotation_euler', f0)
+            for k, f in enumerate(range(f0, f1 + 1, 4)):      # membungkuk (menimpa goyang badan di frame yang sama)
+                r['body'].rotation_euler.x = 0.35 * min(1.0, k / 2.0); key(r['body'], 'rotation_euler', f)
             for sd in ('L', 'R'):
-                C.pose_arm(r, sd, math.radians(60), 0.0); key(r['arm_' + sd], 'rotation_euler', f0)
+                a0 = r['arm_' + sd].rotation_euler.copy(); e0_ = r['el_' + sd].rotation_euler.copy()
+                C.pose_arm(r, sd, math.radians(55), 0.05, elbow=0.7); at, et = r['arm_' + sd].rotation_euler.copy(), r['el_' + sd].rotation_euler.copy()
+                r['arm_' + sd].rotation_euler = a0; r['el_' + sd].rotation_euler = e0_
+                pose_keys(r['arm_' + sd], 'rotation_euler', f0 + 2, at); pose_keys(r['el_' + sd], 'rotation_euler', f0 + 2, et)
         elif kind == 'phone' and r:
-            r['arm_R'].rotation_euler = (math.radians(-150), math.radians(-30), 0); key(r['arm_R'], 'rotation_euler', f0)
+            r['arm_R'].rotation_euler = (math.radians(-35), math.radians(-25), 0); key(r['arm_R'], 'rotation_euler', f0)
+            r['el_R'].rotation_euler = (math.radians(-140), 0, 0); key(r['el_R'], 'rotation_euler', f0)
         elif kind == 'toast' and r:
-            C.pose_arm(r, 'R', math.radians(110), 0.1); key(r['arm_R'], 'rotation_euler', min(f1, f0 + 6))
+            a0 = r['arm_R'].rotation_euler.copy(); e0_ = r['el_R'].rotation_euler.copy()
+            C.pose_arm(r, 'R', math.radians(75), 0.1, elbow=1.2); at, et = r['arm_R'].rotation_euler.copy(), r['el_R'].rotation_euler.copy()
+            r['arm_R'].rotation_euler = a0; r['el_R'].rotation_euler = e0_
+            pose_keys(r['arm_R'], 'rotation_euler', f0 + 3, at); pose_keys(r['el_R'], 'rotation_euler', f0 + 3, et)
         elif kind == 'walk' and r:
             (x0, y0), (x1, y1) = args[1], args[2]
             p0 = Vector(WD.W(RIG_SET[args[0]], x0, y0, 0)); p1 = Vector(WD.W(RIG_SET[args[0]], x1, y1, 0))
@@ -217,8 +306,13 @@ for s in SHOTS:
             r['root'].rotation_euler.z = ang
             r['root'].location = p0; key(r['root'], 'location', f0); key(r['root'], 'rotation_euler', f0)
             r['root'].location = p1; key(r['root'], 'location', f1)
-            for k, f in enumerate(range(f0, f1, 4)):
-                r['body'].location.z = 0.025 * (k % 2); key(r['body'], 'location', f)
+            for k, f in enumerate(range(f0, f1 + 1, 3)):   # langkah: kaki & lengan berayun berlawanan, badan naik-turun
+                ph = (f - f0) / 9.0 * math.pi; sw = 0.38 * math.sin(ph)
+                r['body'].location.z = 0.03 * abs(math.sin(ph)); key(r['body'], 'location', f)
+                for sd, sg in (('L', 1), ('R', -1)):
+                    if r.get('leg_' + sd): r['leg_' + sd].rotation_euler.x = sw * sg; key(r['leg_' + sd], 'rotation_euler', f)
+                    if not any(a[0] == 'carry' for a in s['act']):
+                        r['arm_' + sd].rotation_euler.x = -sw * sg * 0.8; key(r['arm_' + sd], 'rotation_euler', f)
         elif kind == 'grow' and obj(args[0]):
             st = obj(args[0]); st.scale.z = 0.15; key(st, 'scale', f0); st.scale.z = 1.0; key(st, 'scale', f1); st.scale.z = 1.0; key(st, 'scale', f1 + 1)
         elif kind == 'swap':

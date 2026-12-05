@@ -23,6 +23,17 @@ def main(mode):
         for old in glob.glob(os.path.join(QA, 'ff3_sheet_*.jpg')): os.remove(old)
         post.sheet(d, os.path.join(QA, 'ff3_sheet.jpg'))
         return ok
+    if mode == 'clip':   # klip pendek shot a..b untuk menilai gerak: python render_ff3.py clip 7 10
+        import json
+        a, b = int(sys.argv[2]), int(sys.argv[3])
+        sys.path.insert(0, HERE); import timing
+        shots, _ = timing.resolve(); fa, fb = shots[a]['f0'], shots[b]['f1']
+        raw = os.path.join(OUT, 'clip_raw'); fin = os.path.join(OUT, 'clip_ov')
+        for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
+        ok = blender('anim', raw, '960', '1', str(fa), str(fb), log=os.path.join(QA, 'ff3_log.txt'))
+        post.frames(raw, fin); shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
+        post.video(fin, os.path.join(QA, 'ff3_clip.mp4'), 24)
+        return ok
     if mode in ('preview', 'full'):
         w, step, fps = ('960', '2', 12) if mode == 'preview' else ('1920', '1', 24)
         raw = os.path.join(OUT, mode + '_raw'); fin = os.path.join(OUT, mode + '_ov')

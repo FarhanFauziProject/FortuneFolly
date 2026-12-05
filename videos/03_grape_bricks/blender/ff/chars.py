@@ -25,11 +25,14 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         for sx in (-1, 1):
             B.cyl(name + f'_leg{sx}', 0.045, 0.14, (0.08 * sx, 0, 0.07), sk, ink=ink, coll=coll, parent=body)
             B.box(name + f'_shoe{sx}', (0.09, 0.16, 0.06), (0.08 * sx, -0.03, 0.03), '#241c18', bevel=0.02, ink=ink, coll=coll, parent=body)
-    else:
-        for sx in (-1, 1):
-            B.cyl(name + f'_leg{sx}', 0.075, 0.72, (0.1 * sx, 0, 0.38), pantsm, ink=ink, coll=coll, parent=body)
-            B.box(name + f'_shoe{sx}', (0.13, 0.24, 0.08), (0.1 * sx, -0.04, 0.04), '#241c18', bevel=0.03, ink=ink, coll=coll, parent=body)
-    B.cyl(name + '_torso', 0.215, 0.56, (0, 0, 1.0), suitm, r2=0.19, ink=ink, coll=coll, parent=body)
+    legs = {}
+    if not woman:
+        for side, sx in (('L', 1), ('R', -1)):   # kaki berengsel di pinggul (bisa mengayun saat jalan)
+            hip = B.empty(f'{name}_leg_{side}', (0.1 * sx, 0, 0.76), coll, body)
+            B.cyl(name + f'_leg{sx}', 0.075, 0.72, (0, 0, -0.38), pantsm, ink=ink, coll=coll, parent=hip)
+            B.box(name + f'_shoe{sx}', (0.13, 0.24, 0.08), (0, -0.04, -0.72), '#241c18', bevel=0.03, ink=ink, coll=coll, parent=hip)
+            legs[side] = hip
+    torso = B.cyl(name + '_torso', 0.215, 0.56, (0, 0, 1.0), suitm, r2=0.19, ink=ink, coll=coll, parent=body)
     B.ball(name + '_shoulders', 0.2, (0, 0, 1.26), suitm, scale=(1.08, 0.95, 0.45), ink=ink, coll=coll, parent=body)
     # kemeja/blus di dada
     B.poly(name + '_shirt', [(-0.1, -0.215, 1.3), (0.1, -0.215, 1.3), (0, -0.212, 1.02)], shirtm, coll=coll, parent=body)
@@ -43,26 +46,33 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         B.box(name + '_apron', (0.34, 0.02, 0.6), (0, -0.215, 0.82), apron, ink=ink, coll=coll, parent=body)
     B.cyl(name + '_neck', 0.07, 0.12, (0, 0, 1.33), sk, ink=0.0, coll=coll, parent=body)
     # ---- lengan (pivot di bahu)
-    arms = {}
-    for side, sx in (('L', 1), ('R', -1)):
+    arms, elbows = {}, {}
+    for side, sx in (('L', 1), ('R', -1)):   # bahu -> lengan atas -> siku -> lengan bawah -> tangan
         piv = B.empty(f'{name}_arm_{side}', (0.24 * sx, 0, 1.24), coll, body)
-        B.cyl(f'{name}_sleeve_{side}', 0.06, 0.48, (0, 0, -0.24), suitm, r2=0.055, ink=ink, coll=coll, parent=piv)
-        B.ball(f'{name}_hand_{side}', 0.065, (0, 0, -0.52), sk, ink=ink, coll=coll, parent=piv)
-        piv.rotation_euler = (0, 0.12 * sx, 0)
-        arms[side] = piv
+        B.ball(f'{name}_shoulderball_{side}', 0.062, (0, 0, 0), suitm, ink=0.0, coll=coll, parent=piv)
+        B.cyl(f'{name}_sleeve_{side}', 0.06, 0.27, (0, 0, -0.135), suitm, r2=0.056, ink=ink, coll=coll, parent=piv)
+        el = B.empty(f'{name}_el_{side}', (0, 0, -0.27), coll, piv)
+        B.ball(f'{name}_elbowball_{side}', 0.056, (0, 0, 0), suitm, ink=0.0, coll=coll, parent=el)
+        B.cyl(f'{name}_fore_{side}', 0.055, 0.24, (0, 0, -0.12), suitm, r2=0.05, ink=ink, coll=coll, parent=el)
+        B.ball(f'{name}_hand_{side}', 0.065, (0, 0, -0.26), sk, ink=ink, coll=coll, parent=el)
+        piv.rotation_euler = (-0.06, 0.1 * sx, 0); el.rotation_euler = (-0.28, 0, 0)   # pose santai: siku sedikit menekuk
+        arms[side] = piv; elbows[side] = el
     # ---- kepala (pivot leher)
-    head = B.empty(name + '_head', (0, 0, 1.38), coll, body)
+    neck = B.empty(name + '_neck', (0, 0, 1.38), coll, body)      # lapisan gerak hidup (napas, angguk)
+    head = B.empty(name + '_head', (0, 0, 0), coll, neck)          # lapisan aksi (menoleh, geleng)
     hz = 0.24
     B.ball(name + '_skull', 0.25, (0, 0, hz), sk, scale=(1.0, 0.92, 1.08), ink=ink * 1.2, coll=coll, parent=head)
     for sx in (-1, 1):
         B.ball(f'{name}_ear{sx}', 0.055, (0.245 * sx, 0.0, hz - 0.01), sk, scale=(0.5, 0.8, 1.0), ink=ink, coll=coll, parent=head)
     face = B.empty(name + '_face', (0, -0.21, hz), coll, head)
-    eyes = []
+    eyes, whites, brows = [], [], []
     for sx in (-1, 1):
         w = B.ball(f'{name}_eye{sx}', 0.062, (0.085 * sx, -0.02, 0.04), wht, scale=(1.0, 0.55, 1.25), ink=0.008, coll=coll, parent=face)
         p = B.ball(f'{name}_pupil{sx}', 0.03, (0.085 * sx, -0.055, 0.03), blk, scale=(1, 0.5, 1.15), ink=0.0, coll=coll, parent=face)
         B.ball(f'{name}_glint{sx}', 0.009, (0.085 * sx + 0.01, -0.07, 0.045), wht, ink=0.0, coll=coll, parent=face)
-        brow = B.tube(f'{name}_brow{sx}', [(0.04 * sx, -0.05, 0.13), (0.09 * sx, -0.055, 0.145), (0.13 * sx, -0.045, 0.125)], 0.011, blk, coll=coll, parent=face)
+        bp = B.empty(f'{name}_browpiv{sx}', (0.085 * sx, -0.05, 0.135), coll, face)
+        B.tube(f'{name}_brow{sx}', [(-0.045 * sx, 0, -0.005), (0.005 * sx, -0.005, 0.01), (0.045 * sx, 0.005, -0.01)], 0.011, blk, coll=coll, parent=bp)
+        brows.append(bp); whites.append(w)
         B.ball(f'{name}_cheek{sx}', 0.04, (0.135 * sx, -0.012, -0.075), T.flat('cheek', '#e9908a'), scale=(1, 0.3, 0.7), ink=0.0, coll=coll, parent=face)
         eyes.append(p)
     B.ball(name + '_nose', 0.05, (0, -0.06, -0.035), T.toon('nose_' + skin, SKIN.get(skin, skin)), scale=(1, 0.9, 0.9), ink=ink, coll=coll, parent=face)
@@ -109,8 +119,9 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         B.cyl(name + '_brim', 0.4, 0.02, (0, 0, hz + 0.17), hc, ink=ink, coll=coll, parent=head)
         B.cyl(name + '_crown', 0.2, 0.16, (0, 0, hz + 0.25), hc, r2=0.18, ink=ink, coll=coll, parent=head)
         B.cyl(name + '_band', 0.202, 0.035, (0, 0, hz + 0.2), T.toon('band_red', '#8c2f2f'), ink=0.0, coll=coll, parent=head)
-    rig = {'root': root, 'body': body, 'head': head, 'face': face, 'arm_L': arms['L'], 'arm_R': arms['R'],
-           'pupils': eyes, 'mouth': mouth, 'mouth_o': mouth_o}
+    rig = {'root': root, 'body': body, 'neck': neck, 'head': head, 'face': face, 'arm_L': arms['L'], 'arm_R': arms['R'],
+           'el_L': elbows['L'], 'el_R': elbows['R'], 'leg_L': legs.get('L'), 'leg_R': legs.get('R'), 'torso': torso,
+           'pupils': eyes, 'whites': whites, 'brows': brows, 'mouth': mouth, 'mouth_o': mouth_o, 'woman': woman}
     root['ff_rig'] = True
     return rig
 
@@ -119,7 +130,9 @@ def look(rig, dx=0.0, dz=0.0):
     for p, sx in zip(rig['pupils'], (-1, 1)):
         p.location.x = 0.085 * sx + dx; p.location.z = 0.03 + dz
 
-def pose_arm(rig, side, raise_fwd=0.0, out=0.0):
-    """raise_fwd: radian ke depan (angkat tangan), out: radian ke samping"""
+def pose_arm(rig, side, raise_fwd=0.0, out=0.0, elbow=None):
+    """raise_fwd: radian bahu ke depan, out: radian ke samping, elbow: tekuk siku (radian, default menyesuaikan)"""
     a = rig['arm_' + side]; sx = 1 if side == 'L' else -1
-    a.rotation_euler = (-raise_fwd, (0.12 + out) * sx, 0)   # x negatif = tangan ke depan (ke -Y)
+    a.rotation_euler = (-raise_fwd, (0.1 + out) * sx, 0)   # x negatif = tangan ke depan (ke -Y)
+    if elbow is None: elbow = 0.28 + 0.35 * min(1.0, raise_fwd / 1.6)
+    rig['el_' + side].rotation_euler = (-elbow, 0, 0)
