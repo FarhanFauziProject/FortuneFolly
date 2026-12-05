@@ -1,0 +1,14 @@
+panjang token: 75 (isi tidak dicatat)
+GAGAL izin unduh: phone_candlestick HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: desk_old_wooden HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: stove_1920 HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: car_chevy_1928 HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: car_ford_model_a HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: truck_ford_model_b HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: bld_chrysler HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: bld_40_wall_street HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: hand_truck HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: typewriter_1930s HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: bookcases HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: wooden_boxes HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+GAGAL izin unduh: antique_books HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
