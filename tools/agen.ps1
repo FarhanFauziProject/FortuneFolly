@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Continue'
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $Host.UI.RawUI.WindowTitle = 'AGEN FortuneFolly - jangan ditutup'
 # satu agen saja: kalau sudah ada jendela AGEN lain yang jalan, jendela ini berhenti (dua render bersamaan saling merusak)
-$script:mutex = New-Object System.Threading.Mutex($false, 'Global\FortuneFollyAgen')
+$script:mutex = New-Object System.Threading.Mutex($false, 'Global\FortuneFollyAgen_FF3')
 if (-not $script:mutex.WaitOne(0)) { Write-Host 'AGEN sudah jalan di jendela lain. Jendela ini ditutup saja.' -ForegroundColor Yellow; Start-Sleep 8; exit }
 New-Item -ItemType Directory -Force out, qa | Out-Null
 $doneFile = 'out\.agen_done'
