@@ -14,10 +14,19 @@ except Exception:
 import post
 
 def blender(*args, log):
-    t = time.time()
+    """3 langkah: (1) Blender tulis jobs.json, (2) Chrome gambar kartu karakter 2D, (3) Blender render dengan kartu itu"""
+    t = time.time(); mode, out = args[0], args[1]
+    spr = os.path.join(OUT, 'sprites_' + mode); shutil.rmtree(spr, ignore_errors=True)
     with open(log, 'w', encoding='utf-8', errors='replace') as fh:
-        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', *args], stdout=fh, stderr=subprocess.STDOUT)
-    print(f'blender {args[0]} selesai {time.time() - t:.0f} dtk, kode {r.returncode}')
+        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', 'prep_' + mode, *args[1:]], stdout=fh, stderr=subprocess.STDOUT)
+        if r.returncode: return False
+        fh.flush()
+        r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'sprites', 'make_sprites.py'), os.path.join(out, 'jobs.json'), spr], stdout=fh, stderr=subprocess.STDOUT)
+        if r.returncode: return False
+        fh.flush()
+        env = dict(os.environ, FF3_SPRITES=spr)
+        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', *args], stdout=fh, stderr=subprocess.STDOUT, env=env)
+    print(f'blender {mode} selesai {time.time() - t:.0f} dtk, kode {r.returncode}')
     return r.returncode == 0
 
 def main(mode):

@@ -1,0 +1,97 @@
+// Draws the rig-v2 cut-out characters for video 3 into transparent PNG cards, one per actor per frame.
+// Blender owns the world, the camera and where everybody stands; this file owns how they act:
+// turn toward/away from the camera, lip-sync from the VO envelope, blinks and darting eyes, heads that turn
+// to the speaker, beat gestures, idle weight shifts, walk cycles, and the pose each shot asks for.
+// Coordinates arrive already converted to the three.js convention used by acting.js: x right, z = -blender y.
+import * as C from './cast3.js';
+import * as M from './motion.js';
+import { act } from './acting.js';
+import { CAST } from './castlist3.js';
+
+const PADX = 150, PADY = 300, DW = 900, DH = 1300;    // design space of a card (person at +150, +300)
+const R = M.ARM;
+const cv = document.createElement('canvas'); const g = cv.getContext('2d');
+
+// props drawn at the hand
+const keg = (g, x, y) => { g.save(); g.translate(x, y + 40);
+  const st = (f, b) => { g.beginPath(); b(); g.fillStyle = f; g.fill(); g.lineWidth = 8; g.strokeStyle = C.INK; g.stroke(); };
+  st('#8a5a2e', () => { g.ellipse(0, 0, 70, 92, 0, 0, Math.PI * 2); });
+  g.lineWidth = 9; g.strokeStyle = '#3a3a3a'; for (const yy of [-50, 50]) { g.beginPath(); g.ellipse(0, yy, 66, 14, 0, 0, Math.PI); g.stroke(); }
+  g.restore(); };
+const glass = (g, x, y) => { g.save(); g.translate(x, y - 40);
+  g.beginPath(); g.moveTo(-24, -40); g.lineTo(24, -40); g.lineTo(14, 20); g.lineTo(-14, 20); g.closePath(); g.fillStyle = '#7a1f2e'; g.fill(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke();
+  g.beginPath(); g.moveTo(0, 20); g.lineTo(0, 54); g.moveTo(-16, 54); g.lineTo(16, 54); g.stroke(); g.restore(); };
+const phone = (g, x, y) => { g.save(); g.translate(x, y);
+  g.beginPath(); g.ellipse(0, -10, 14, 30, 0, 0, Math.PI * 2); g.fillStyle = '#1e1e1e'; g.fill(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke(); g.restore(); };
+const paper = (g, x, y) => { g.save(); g.translate(x, y - 50); g.fillStyle = '#f4efdf'; g.fillRect(-55, -70, 110, 140); g.lineWidth = 6; g.strokeStyle = C.INK; g.strokeRect(-55, -70, 110, 140);
+  g.fillStyle = '#9a9384'; for (let i = 0; i < 5; i++) g.fillRect(-40, -50 + i * 22, 80 - (i % 2) * 20, 7); g.restore(); };
+
+// how each character stands when nothing else is asked (variety instead of identical arms everywhere)
+const IDLE = {
+  salesman: { L: 'hips' }, woodcock: { L: 'cross', R: 'cross' }, judge: {}, manager: { R: 'pocket' }, agent: { L: 'hips' },
+  partner: { R: 'pocket' }, inspector: { L: 'hips' }, druggist: { L: 'cross', R: 'cross' }, willebrandt: { L: 'cross', R: 'cross' },
+  wb_cap: { L: 'cross', R: 'cross' }, reporter1: { R: 'pocket' }, reporter3: { L: 'pocket' }, grower2: { L: 'hips', R: 'hips' },
+  sales2: { R: 'pocket' }, board1: { L: 'cross', R: 'cross' }, cust_str: { L: 'pocket' },
+};
+const armOf = (name, s) => (name === 'cross' ? R.cross(s) : name === 'hips' ? R.hips(s) : name === 'pocket' ? R.pocket(s) : R.rest(s));
+
+// shot actions (from blender/shots.py) -> pose and face for one actor at shot time t (seconds) of T
+function pose(nm, acts, t, T) {
+  const o = {}; const id = IDLE[nm] || {}; let arms = { L: armOf(id.L, -1), R: armOf(id.R, 1) };
+  const ramp = (a = 0.08, b = 0.45) => M.ease.outBack(M.clamp((t - a) / (b - a)));
+  const set = (side, target) => { const s = side === 'R' ? 1 : -1; arms[side] = M.armMix(C.armFK, s, arms[side], target, ramp()); };
+  for (const a of acts) {
+    const k = a[0];
+    if (k === 'smile') o.expr = 'smile';
+    else if (k === 'wink') o.expr = 'smug';
+    else if (k === 'look') o.gaze = [M.clamp(a[2] / 0.03, -1, 1), M.clamp(-a[3] / 0.03, -1, 1)];
+    else if (k === 'turn') o.headTurn = a[2] * 57.3 * M.ease.sm(t / 0.5);
+    else if (k === 'shake') { set('R', { fwd: 62, out: 16, bend: 18, tw: 0, hand: 'open' }); o.expr = o.expr || 'smile'; o.busy = true; }
+    else if (k === 'arm') { const side = a[2] || 'R'; set(side, { fwd: Math.min(150, a[3] || 60) * 0.9, out: 30, bend: 10, tw: 0, hand: 'point' }); o.busy = true; }
+    else if (k === 'hands_up') { set('L', R.cheer(-1)); set('R', R.cheer(1)); o.expr = 'shock'; o.busy = true; }
+    else if (k === 'shrug') { set('L', R.shrug(-1)); set('R', R.shrug(1)); o.expr = 'doubt'; o.busy = true; }
+    else if (k === 'carry') { arms.L = R.hold(-1); arms.R = R.hold(1, keg); o.busy = true; }
+    else if (k === 'bend') { o.lean = 18 * M.ease.sm(t / 0.6); o.crouch = 40 * M.ease.sm(t / 0.6); set('R', R.hold(1)); o.busy = true; }
+    else if (k === 'phone') { set('R', R.phone(1)); arms.R = { ...arms.R, prop: phone }; o.busy = true; }
+    else if (k === 'toast') { set('R', R.holdUp(1)); arms.R = { ...arms.R, prop: glass }; o.expr = 'grin'; o.busy = true; }
+    else if (k === 'read') { set('R', R.read(1)); arms.R = { ...arms.R, prop: paper }; o.busy = true; }
+    else if (k === 'expr') o.expr = a[2];
+  }
+  o.arms = arms;
+  return o;
+}
+
+const keyOf = (o, k) => k + JSON.stringify(o, (kk, v) => (typeof v === 'function' ? (v.name || 'f') : typeof v === 'number' ? Math.round(v * 20) / 20 : v));
+
+// one batch = list of {f, cam:[x,z], actors:[{n, x, z, yaw, t, T, talk, emph, speaking, line, acts, walk, k}]}
+// returns per actor: {n, f, key, png|null (null = same as an earlier key)}
+const seen = new Set();
+window.drawBatch = (groups) => {
+  const out = [];
+  for (const G of groups) {
+    const all = G.actors.map((A) => {
+      const base = CAST[A.n] || CAST.customer;
+      const o = { ...base, ...pose(A.n, A.acts || [], A.t, A.T) };
+      if (A.speaking) { o.talk = A.talk; o.emph = A.emph; o.speaking = true; o.line = A.line; }
+      const a = { o, x: A.x, z: A.z, yaw: A.yaw, s: 1 };
+      if (A.walk) { const w = M.walk(A.t, A.walk.t0, A.walk.t1, A.walk.P0, A.walk.P1, {}); a.gait = w; a.x = w.x; a.z = w.z; }
+      return a;
+    });
+    all.forEach((a, i) => {
+      const A = G.actors[i];
+      const r = act(a, i, G.f, all, {}, { x: G.cam[0], z: G.cam[1] });
+      const o = r.o; const k = A.k || 1.5;
+      const key = keyOf(o, k);
+      if (seen.has(key)) { out.push({ n: A.n, f: G.f, key, png: null }); return; }
+      seen.add(key);
+      cv.width = Math.round(DW * k); cv.height = Math.round(DH * k);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+      g.setTransform(k, 0, 0, k, PADX * k, PADY * k);
+      C.person(g, o);
+      if (o.silhouette) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,10,16,0.93)'; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over'; }
+      out.push({ n: A.n, f: G.f, key, png: cv.toDataURL('image/png') });
+    });
+  }
+  return out;
+};
+window.ready = true;

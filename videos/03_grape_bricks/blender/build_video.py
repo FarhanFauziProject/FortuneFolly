@@ -39,11 +39,23 @@ SPEAKER = {'CUSTOMER': ['customer', 'cust_str'], 'SALESMAN': ['salesman'], 'INSP
            'WOODCOCK': ['woodcock'], 'AGENT': ['agent'], 'PARTNER': ['partner']}
 
 # ------------------------------------------------------------------ alat bantu keyframe
+def FC(o):
+    """fcurves sebuah objek (Blender 5: action berslot -> channelbag)"""
+    ad = getattr(o, 'animation_data', None)
+    if not ad or not ad.action: return []
+    try:
+        from bpy_extras import anim_utils
+        cb = anim_utils.action_get_channelbag_for_slot(ad.action, ad.action_slot)
+        return list(cb.fcurves) if cb else []
+    except Exception:
+        return list(getattr(ad.action, 'fcurves', []) or [])
+
 def key(obj, path, frame, interp='LINEAR'):
     obj.keyframe_insert(path, frame=frame)
+    if interp == 'LINEAR': return        # kunci baru Blender sudah halus (bezier); yang perlu diubah hanya CONSTANT
     ad = obj.animation_data
     if ad and ad.action:
-        for fc in getattr(ad.action, 'fcurves', []) or []:
+        for fc in FC(obj):
             if fc.data_path == path:
                 for kp in fc.keyframe_points:
                     if int(kp.co[0]) == frame: kp.interpolation = interp
@@ -82,7 +94,7 @@ def ease(f0, f1):
     for o in (cam, tgt):
         ad = o.animation_data
         if not ad or not ad.action: continue
-        for fc in getattr(ad.action, 'fcurves', []) or []:
+        for fc in FC(o):
             if fc.data_path == 'location':
                 for kp in fc.keyframe_points:
                     if f0 <= kp.co[0] <= f1: kp.interpolation = 'BEZIER'
@@ -111,6 +123,12 @@ for nm, r in CS.CAST.items():
     NEUTRAL[nm]['pupils'] = [p.location.copy() for p in r['pupils']]
     NEUTRAL[nm]['brows'] = [b.location.copy() for b in r['brows']]
     NEUTRAL[nm]['whites'] = [w.scale.copy() for w in r['whites']]
+
+def cruise(k, acc):
+    k = min(1.0, max(0.0, k)); a = min(0.49, max(0.01, acc)); vmax = 1 / (1 - a)
+    if k < a: return 0.5 * vmax / a * k * k
+    if k > 1 - a: r_ = 1 - k; return 1 - 0.5 * vmax / a * r_ * r_
+    return 0.5 * vmax * a + vmax * (k - a)
 
 def reset_rig(nm, f):
     r = CS.CAST[nm]
@@ -221,7 +239,7 @@ for s in SHOTS:
     if s.get('face'):
         nm, d, side, dz = s['face']; r = CS.CAST[nm]['root']
         a = r.rotation_euler.z; fwd = Vector((math.sin(a), -math.cos(a), 0)); rgt = Vector((math.cos(a), math.sin(a), 0))
-        head = r.location + Vector((0, 0, 1.62 * r.scale.z))
+        head = r.location + Vector((0, 0, 1.42 * r.scale.z))
         d = 1.9 * d; t0 = head - Vector((0, 0, 0.1)); e0 = head + fwd * d + rgt * side * 1.6 + Vector((0, 0, dz + 0.02))
     e1, t1 = move_end(e0, t0, s['mv'])
     for f, e, t in ((f0, e0, t0), (f1, e1, t1)):
@@ -339,8 +357,9 @@ for s in SHOTS:
             p0 = Vector(WD.W(RIG_SET[args[0]], x0, y0, 0)); p1 = Vector(WD.W(RIG_SET[args[0]], x1, y1, 0))
             ang = math.atan2(p1.x - p0.x, -(p1.y - p0.y))
             r['root'].rotation_euler.z = ang
-            r['root'].location = p0; key(r['root'], 'location', f0); key(r['root'], 'rotation_euler', f0)
-            r['root'].location = p1; key(r['root'], 'location', f1)
+            key(r['root'], 'rotation_euler', f0)
+            for f in range(f0, f1 + 1):   # sama dengan motion.walk() di sprites/: percepat-jelajah-perlambat (kaki tidak meluncur)
+                r['root'].location = p0.lerp(p1, cruise((f - f0) / max(1, f1 - f0), 0.22)); key(r['root'], 'location', f)
             for k, f in enumerate(range(f0, f1 + 1, 3)):   # langkah: kaki & lengan berayun berlawanan, badan naik-turun
                 ph = (f - f0) / 9.0 * math.pi; sw = 0.38 * math.sin(ph)
                 r['body'].location.z = 0.03 * abs(math.sin(ph)); key(r['body'], 'location', f)
@@ -373,16 +392,31 @@ for s in SHOTS:
             for img, ob in alt.items():
                 if ob: vis(ob, f0, want == img)
 
-    # 2.5D: putar tiap karakter pipih menghadap kamera (atau membelakangi kamera bila memang dilihat dari belakang)
-    for nm in CS.CAST:
-        if RIG_SET[nm] != code: continue
-        rt = CS.CAST[nm]['root']; d = e0 - rt.location
-        if d.length < 0.05: continue
-        want = math.atan2(d.x, -d.y); cur = rt.rotation_euler.z
-        diff = (cur - want + math.pi) % (2 * math.pi) - math.pi
-        yaw = want if abs(diff) <= 1.75 else want + math.pi
-        rt.rotation_euler.z = yaw
-        key(rt, 'rotation_euler', f0, 'CONSTANT'); key(rt, 'rotation_euler', f1, 'CONSTANT')
+# ------------------------------------------------------------------ kartu karakter 2D (gaya Pepsi/Heatball)
+import cards as CD
+CD.build(CS.CAST, RIG_SET, cam)
+_EMA = {}
+def talk_info(nm, s, f):
+    """mulut ikut amplop VO bila karakter ini sedang bicara di shot ini"""
+    if ('talk', nm) not in [tuple(a[:2]) for a in s['act']]: return None
+    for n_, ln in enumerate(LINES):
+        if nm in SPEAKER.get(ln['who'], []) and int(ln['a'] * FPS) + 1 <= f <= int(ln['b'] * FPS) + 1:
+            v = ENV[min(len(ENV) - 1, f - 1)]; prev = sum(ENV[max(0, f - 7):max(1, f - 1)]) / max(1, len(ENV[max(0, f - 7):max(1, f - 1)]))
+            return {'speaking': True, 'talk': round(min(1.0, v * 1.15), 3), 'emph': round(max(0.0, min(1.0, (v - prev) * 3)), 3), 'line': n_}
+    return {'speaking': False, 'talk': 0}
+
+def frames_for(s):
+    if MODE.endswith('sheet'):
+        lo, hi = RANGE or (0, len(SHOTS) - 1)
+        return [(s['f0'] + s['f1']) // 2] if lo <= s['i'] <= hi else []
+    f_lo, f_hi = RANGE if RANGE else (1, SHOTS[-1]['f1'])
+    return [f for f in range(max(s['f0'], f_lo), min(s['f1'], f_hi) + 1) if (f - f_lo) % STEP == 0]
+
+if MODE.startswith('prep'):
+    n = CD.export_jobs(os.path.join(OUTDIR, 'jobs.json'), SHOTS, CS.CAST, RIG_SET, frames_for, talk_info, WIDTH * 9 // 16, lambda c: WD.ORIGIN[c])
+    print(f'JOBS {n} grup frame')
+elif os.environ.get('FF3_SPRITES'):
+    CD.load_index(os.environ['FF3_SPRITES'])
 
 # overlay & batas shot untuk post.py
 meta = [{k: s[k] for k in ('i', 'at', 'set', 'f0', 'f1', 't0', 't1', 'ov')} for s in SHOTS]

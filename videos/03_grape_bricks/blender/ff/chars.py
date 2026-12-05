@@ -7,7 +7,7 @@ import bpy, math
 from . import build as B, toon as T
 
 UPPER, FORE, WAIST = 0.27, 0.27, 0.78
-FLAT = 0.14   # tebal karakter 2.5D (1.0 = 3D penuh)
+FLAT = 1.0    # rig 3D hanya kerangka posisi; yang dirender kartu 2D (sprites/)
 SKIN = {'light': '#f2c7a5', 'tan': '#d9a47c', 'warm': '#e8b48f'}
 
 def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b', shirt='#f4f1e8',
