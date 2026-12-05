@@ -1,4 +1,4 @@
-# AGEN FortuneFolly - pekerja otomatis di laptop Farhan.
+﻿# AGEN FortuneFolly - pekerja otomatis di laptop Farhan.
 # Tiap 45 detik cek GitHub. Kalau Claude menaruh tugas baru di jobs/antrian.json, agen menjalankannya
 # (hanya tugas yang ada di daftar di bawah, bukan perintah bebas), lalu mengirim hasilnya balik ke GitHub.
 $ErrorActionPreference = 'Continue'
@@ -52,6 +52,12 @@ while ($true) {
         'full'    { python render_local.py full; if ($?) { $ok = Video }; if ($ok) { $files = @('qa/video_kecil.mp4') } }
         'shorts'  { python tools\shorts.py; $ok = $?; if ($ok) { $files = @('qa/shorts') } }
         'suara'   { $ok = Video; if ($ok) { $files = @('qa/video_kecil.mp4') } }
+        'aset'    { python tools\ambil_aset.py *> qa\ambil_aset_out.txt; $ok = $?; $files = @('videos/03_grape_bricks/assets3d', 'qa/ambil_aset_log.txt', 'qa/ambil_aset_out.txt') }
+        'uji_blender' {
+          $bl = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
+          & $bl -b --factory-startup -P videos\03_grape_bricks\blender\test_look.py -- 1920 *> qa\uji_blender_log.txt; $ok = $?
+          foreach ($n in 'wide', 'brick', 'guy') { Copy-Item "videos\03_grape_bricks\blender\out\look_$n.png" "qa\uji_blender_$n.png" -Force -ErrorAction SilentlyContinue }
+          $files = @('qa/uji_blender_log.txt', 'qa/uji_blender_wide.png', 'qa/uji_blender_brick.png', 'qa/uji_blender_guy.png') }
         default   { Log "Tugas tidak dikenal, dilewati: $($j.job)" }
       }
       $state = if ($ok) { 'selesai' } else { 'gagal' }
