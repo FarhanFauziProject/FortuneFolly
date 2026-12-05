@@ -104,7 +104,7 @@ for nm, r in CS.CAST.items():          # semua pemeran terlihat sejak frame 1 (k
             if not o.name.endswith('_nose'): o.hide_render = True; key(o, 'hide_render', 1, 'CONSTANT')
 for n in ('KIT_jug', 'STR_soldhere'):
     if obj(n): vis(obj(n), 1, True)
-PARTS = ('root', 'body', 'neck', 'head', 'arm_L', 'arm_R', 'el_L', 'el_R', 'leg_L', 'leg_R', 'torso', 'mouth_o', 'mouth')
+PARTS = ('root', 'body', 'spine', 'neck', 'head', 'arm_L', 'arm_R', 'el_L', 'el_R', 'leg_L', 'leg_R', 'torso', 'mouth_o', 'mouth')
 NEUTRAL = {}
 for nm, r in CS.CAST.items():
     NEUTRAL[nm] = {k: (r[k].location.copy(), r[k].rotation_euler.copy(), r[k].scale.copy()) for k in PARTS if r.get(k)}
@@ -134,23 +134,32 @@ def pose_keys(o, path, f, target, n=12):
     for f_, k in ((f, 0.0), (f + n // 4, -0.12), (f + (n * 3) // 4, 1.08), (f + n, 1.0)):
         setv(base.lerp(tgtv, k) if hasattr(base, 'lerp') else Euler([b + (t - b) * k for b, t in zip(base, tgtv)]))
 
-def life(nm, f0, f1, talk_frames):
-    """lapisan hidup: napas, goyang badan, gerak kepala halus, kedip; saat bicara: angguk, alis, gestur tangan"""
+def life(nm, f0, f1, talk_frames, yaw=0.0):
+    """lapisan hidup: napas, pindah berat badan, gerak kepala; saat bicara: condong ke depan, angguk, aksen di tekanan suara.
+    yaw: putaran badan atas ke arah lawan bicara (radian)."""
     r = CS.CAST[nm]; rnd = random.Random(hash((nm, f0)) & 0xffff); ph = rnd.uniform(0, 6.28)
-    tor, body, neck = r['torso'], r['body'], r['neck']
-    n_sc, n_rot, b_rot = NEUTRAL[nm]['torso'][2], NEUTRAL[nm]['neck'][1], NEUTRAL[nm]['body'][1]
+    tor, body, neck, spine = r['torso'], r['body'], r['neck'], r['spine']
+    n_sc, n_rot, b_rot, s_rot = NEUTRAL[nm]['torso'][2], NEUTRAL[nm]['neck'][1], NEUTRAL[nm]['body'][1], NEUTRAL[nm]['spine'][1]
+    lean = 0.0
     for f in range(f0, f1 + 1, 4):
-        t = f / FPS
+        t = f / FPS; k_in = min(1.0, (f - f0) / 8.0)
         tor.scale = (n_sc[0] * (1 + 0.012 * math.sin(t * 1.8 + ph)), n_sc[1] * (1 + 0.012 * math.sin(t * 1.8 + ph)), n_sc[2] * (1 + 0.02 * math.sin(t * 1.8 + ph)))
         key(tor, 'scale', f)
-        nod = 0.0
-        if f in talk_frames:
-            v = ENV[min(len(ENV) - 1, f - 1)]; nod = 0.16 * v * math.sin(t * 6 + ph)
-        neck.rotation_euler = (n_rot[0] + 0.05 * math.sin(t * 0.9 + ph) + nod, n_rot[1] + 0.06 * math.sin(t * 0.7 + ph * 1.3),
-                               n_rot[2] + 0.09 * math.sin(t * 0.5 + ph * 0.7))
+        nod, acc = 0.0, 0.0
+        talking = f in talk_frames
+        if talking:
+            v = ENV[min(len(ENV) - 1, f - 1)]; nod = 0.16 * v * math.sin(t * 6 + ph); acc = 0.06 * v
+        lean += ((0.07 if talking else 0.0) - lean) * 0.35          # condong pelan ke depan saat bicara
+        neck.rotation_euler = (n_rot[0] + 0.05 * math.sin(t * 0.9 + ph) + nod, n_rot[1] + 0.07 * math.sin(t * 0.7 + ph * 1.3),
+                               n_rot[2] + 0.09 * math.sin(t * 0.5 + ph * 0.7) + 0.45 * yaw * k_in)
         key(neck, 'rotation_euler', f)
-        body.rotation_euler = (b_rot[0] + 0.02 * math.sin(t * 0.8 + ph * 0.5), b_rot[1] + 0.04 * math.sin(t * 0.6 + ph), b_rot[2] + 0.06 * math.sin(t * 0.4 + ph))
-        key(body, 'rotation_euler', f)
+        sw = math.sin(t * 0.45 + ph)                                  # pindah berat badan kiri-kanan
+        spine.rotation_euler = (s_rot[0] + lean + acc + 0.015 * math.sin(t * 1.8 + ph), s_rot[1] + 0.035 * sw,
+                                s_rot[2] + 0.04 * math.sin(t * 0.33 + ph * 1.7) + 0.5 * yaw * k_in + 0.03 * acc * 10 * math.sin(t * 3 + ph))
+        key(spine, 'rotation_euler', f)
+        body.rotation_euler = (b_rot[0], b_rot[1] + 0.012 * sw, b_rot[2] + 0.03 * math.sin(t * 0.4 + ph))
+        body.location.x = NEUTRAL[nm]['body'][0].x + 0.015 * sw
+        key(body, 'rotation_euler', f); key(body, 'location', f)
     # kedip acak tiap 2–4 dtk
     f = f0 + rnd.randint(6, 40)
     while f + 4 < f1:
@@ -168,21 +177,33 @@ def life(nm, f0, f1, talk_frames):
                         b.location = (l.x, l.y, l.z + dz); key(b, 'location', f + df)
                 last = f
 
+GEST_R = ['explain', 'open', 'fist', 'explain', 'up', 'point', 'open', 'chin']
+GEST_L = ['open', 'explain', 'fist']
+
 def gesture(nm, talk_frames):
-    """tangan menjelaskan: naik ke depan dada saat bicara, ketukan mengikuti tekanan suara, tangan kiri ikut sesekali"""
+    """tangan berakting: pindah antar-pose (jelaskan, buka tangan, kepal, tunjuk) di tekanan suara, ditahan, lalu kembali ke sikap dasar."""
     r = CS.CAST[nm]; fr = sorted(talk_frames)
     if not fr: return
     rnd = random.Random(hash((nm, fr[0])) & 0xffff)
-    sides = ['R'] + (['L'] if len(fr) > 20 and rnd.random() < 0.6 else [])
-    for sd in sides:
-        el, arm = r['el_' + sd], r['arm_' + sd]; ne, na = NEUTRAL[nm]['el_' + sd][1], NEUTRAL[nm]['arm_' + sd][1]
-        sg = 1 if sd == 'R' else -1; amt = 1.0 if sd == 'R' else 0.6
-        el.rotation_euler = ne; key(el, 'rotation_euler', max(1, fr[0] - 6)); arm.rotation_euler = na; key(arm, 'rotation_euler', max(1, fr[0] - 6))
-        for k, f in enumerate(fr[::6]):
-            v = ENV[min(len(ENV) - 1, f - 1)]; beat = 0.35 * v * (1 if k % 2 else 0.4)
-            el.rotation_euler = (ne[0] - amt * (1.05 + beat), ne[1], ne[2] + sg * 0.35 * amt); key(el, 'rotation_euler', f + 3)
-            arm.rotation_euler = (na[0] - amt * (0.45 + 0.4 * beat), na[1], na[2] + sg * (0.12 + 0.1 * v) * amt); key(arm, 'rotation_euler', f + 3)
-        el.rotation_euler = ne; key(el, 'rotation_euler', fr[-1] + 10); arm.rotation_euler = na; key(arm, 'rotation_euler', fr[-1] + 10)
+    both = len(fr) > 16 and rnd.random() < 0.55
+    peaks, last = [], -99
+    for f in fr:
+        v = ENV[min(len(ENV) - 1, f - 1)]
+        if (v > 0.55 and f - last >= 16) or f - last >= 34: peaks.append(f); last = f
+    order = GEST_R[:]; rnd.shuffle(order)
+    for k, f in enumerate(peaks):
+        g = order[k % len(order)]
+        for sd in (['R', 'L'] if both and g in ('open', 'explain') else ['R']):
+            a, e = C.hand_pose(sd, g)
+            n = 8 if k else 10
+            pose_keys(r['arm_' + sd], 'rotation_euler', max(1, f - n // 2), a, n)
+            pose_keys(r['el_' + sd], 'rotation_euler', max(1, f - n // 2), e, n)
+        if not both and rnd.random() < 0.35:   # tangan kiri sesekali ikut kecil
+            a, e = C.hand_pose('L', rnd.choice(GEST_L)); pose_keys(r['arm_L'], 'rotation_euler', f, a, 10); pose_keys(r['el_L'], 'rotation_euler', f, e, 10)
+    end = fr[-1] + 6
+    for sd in ('L', 'R'):   # kembali ke sikap dasar
+        pose_keys(r['arm_' + sd], 'rotation_euler', end, NEUTRAL[nm]['arm_' + sd][1], 12)
+        pose_keys(r['el_' + sd], 'rotation_euler', end, NEUTRAL[nm]['el_' + sd][1], 12)
 
 def set_code(nm):
     loc = CS.CAST[nm]['root'].location
@@ -224,17 +245,16 @@ for s in SHOTS:
     for nm in CS.CAST:
         if RIG_SET[nm] == code:
             reset_rig(nm, f0)
-            if nm != 'capone' or True: life(nm, f0, f1, talk_map.get(nm, set()))
-            if nm in talk_map and nm not in arm_acts: gesture(nm, talk_map[nm])
-            if listen_to and nm != listen_to and nm != 'capone':   # pendengar menoleh & melirik ke yang bicara
+            yaw = 0.0
+            if listen_to and nm != listen_to and nm != 'capone':   # pendengar memutar badan atas & kepala ke yang bicara
                 me, him = CS.CAST[nm]['root'], CS.CAST[listen_to]['root']
                 if (him.location - me.location).length < 4.0:
                     d = him.location - me.location; yaw = math.atan2(d.x, -d.y) - me.rotation_euler.z
-                    yaw = (yaw + math.pi) % (2 * math.pi) - math.pi; yaw = max(-0.8, min(0.8, yaw))
-                    hr = CS.CAST[nm]['head'].rotation_euler.copy(); hr.z = yaw * 0.4
-                    pose_keys(CS.CAST[nm]['head'], 'rotation_euler', f0 + 2, hr, 10)
+                    yaw = (yaw + math.pi) % (2 * math.pi) - math.pi; yaw = max(-0.9, min(0.9, yaw))
                     for p_, sx in zip(CS.CAST[nm]['pupils'], (-1, 1)):
-                        p_.location.x = 0.085 * sx + 0.035 * max(-1, min(1, yaw)); key(p_, 'location', f0 + 2)
+                        p_.location.x = 0.085 * sx + 0.03 * max(-1, min(1, yaw)); key(p_, 'location', f0 + 2)
+            life(nm, f0, f1, talk_map.get(nm, set()), yaw)
+            if nm in talk_map and nm not in arm_acts: gesture(nm, talk_map[nm])
     # dialog: mulut bergerak mengikuti amplop suara
     talkers = [a[1] for a in s['act'] if a[0] == 'talk']
     for ln in LINES:
@@ -300,7 +320,7 @@ for s in SHOTS:
             vis(obj('serviceman_carrykeg'), f0, True); vis(obj('serviceman_carrykeg'), f1 + 1, False)
         elif kind == 'bend' and r:
             for k, f in enumerate(range(f0, f1 + 1, 4)):      # membungkuk (menimpa goyang badan di frame yang sama)
-                r['body'].rotation_euler.x = 0.35 * min(1.0, k / 2.0); key(r['body'], 'rotation_euler', f)
+                r['spine'].rotation_euler.x = 0.45 * min(1.0, k / 2.0); key(r['spine'], 'rotation_euler', f)
             for sd in ('L', 'R'):
                 a0 = r['arm_' + sd].rotation_euler.copy(); e0_ = r['el_' + sd].rotation_euler.copy()
                 C.pose_arm(r, sd, math.radians(55), 0.05, elbow=0.7); at, et = r['arm_' + sd].rotation_euler.copy(), r['el_' + sd].rotation_euler.copy()

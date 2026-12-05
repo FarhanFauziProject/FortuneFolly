@@ -6,11 +6,12 @@ Karakter menghadap -Y. Pose: rotasi pivot. Ekspresi: set_face().
 import bpy, math
 from . import build as B, toon as T
 
+UPPER, FORE, WAIST = 0.27, 0.27, 0.78
 SKIN = {'light': '#f2c7a5', 'tan': '#d9a47c', 'warm': '#e8b48f'}
 
 def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b', shirt='#f4f1e8',
          tie='#8c2f2f', pants=None, hat=None, hat_col='#4a4038', woman=False, glasses=False,
-         mustache=False, apron=None, coll=None, scale=1.0, loc=(0, 0, 0)):
+         mustache=False, apron=None, coll=None, scale=1.0, loc=(0, 0, 0), stance=None):
     ink = 0.012
     root = B.empty(name, loc, coll)
     root.scale = (scale, scale, scale)
@@ -45,18 +46,22 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
     if apron:
         B.box(name + '_apron', (0.34, 0.02, 0.6), (0, -0.215, 0.82), apron, ink=ink, coll=coll, parent=body)
     B.cyl(name + '_neck', 0.07, 0.12, (0, 0, 1.33), sk, ink=0.0, coll=coll, parent=body)
-    # ---- lengan (pivot di bahu)
-    arms, elbows = {}, {}
-    for side, sx in (('L', 1), ('R', -1)):   # bahu -> lengan atas -> siku -> lengan bawah -> tangan
+    # ---- lengan lentur gaya rubber-hose: satu tabung NURBS yang ditarik hook di bahu, siku, pergelangan
+    arms, elbows, wrists, sleeves = {}, {}, {}, []
+    for side, sx in (('L', 1), ('R', -1)):
         piv = B.empty(f'{name}_arm_{side}', (0.24 * sx, 0, 1.24), coll, body)
-        B.ball(f'{name}_shoulderball_{side}', 0.062, (0, 0, 0), suitm, ink=0.0, coll=coll, parent=piv)
-        B.cyl(f'{name}_sleeve_{side}', 0.06, 0.27, (0, 0, -0.135), suitm, r2=0.056, ink=ink, coll=coll, parent=piv)
-        el = B.empty(f'{name}_el_{side}', (0, 0, -0.27), coll, piv)
-        B.ball(f'{name}_elbowball_{side}', 0.056, (0, 0, 0), suitm, ink=0.0, coll=coll, parent=el)
-        B.cyl(f'{name}_fore_{side}', 0.055, 0.24, (0, 0, -0.12), suitm, r2=0.05, ink=ink, coll=coll, parent=el)
-        B.ball(f'{name}_hand_{side}', 0.065, (0, 0, -0.26), sk, ink=ink, coll=coll, parent=el)
-        piv.rotation_euler = (-0.06, 0.1 * sx, 0); el.rotation_euler = (-0.28, 0, 0)   # pose santai: siku sedikit menekuk
-        arms[side] = piv; elbows[side] = el
+        B.ball(f'{name}_shoulderball_{side}', 0.058, (0, 0, 0), suitm, ink=0.0, coll=coll, parent=piv)
+        el = B.empty(f'{name}_el_{side}', (0, 0, -UPPER), coll, piv)
+        wr = B.empty(f'{name}_wr_{side}', (0, 0, -FORE), coll, el)
+        B.ball(f'{name}_hand_{side}', 0.066, (0, 0, -0.02), sk, scale=(0.9, 1.0, 1.1), ink=ink, coll=coll, parent=wr)
+        arms[side] = piv; elbows[side] = el; wrists[side] = wr
+        sl = B.tube(f'{name}_sleeve_{side}', [(0.24 * sx, 0, 1.24), (0.24 * sx, 0, 1.24 - UPPER), (0.24 * sx, 0, 1.24 - UPPER - FORE + 0.035)],
+                    0.058, suitm, coll=coll, parent=body, res=16)
+        sp = sl.data.splines[0]; sp.order_u = 3
+        for pt, rad in zip(sp.points, (1.05, 0.95, 0.85)): pt.radius = rad
+        sl.data.bevel_resolution = 6
+        sleeves.append((sl, (piv, el, wr)))
+    # ---- kepala (pivot leher)
     # ---- kepala (pivot leher)
     neck = B.empty(name + '_neck', (0, 0, 1.38), coll, body)      # lapisan gerak hidup (napas, angguk)
     head = B.empty(name + '_head', (0, 0, 0), coll, neck)          # lapisan aksi (menoleh, geleng)
@@ -121,16 +126,110 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         B.cyl(name + '_brim', 0.4, 0.02, (0, 0, hz + 0.17), hc, ink=ink, coll=coll, parent=head)
         B.cyl(name + '_crown', 0.2, 0.16, (0, 0, hz + 0.25), hc, r2=0.18, ink=ink, coll=coll, parent=head)
         B.cyl(name + '_band', 0.202, 0.035, (0, 0, hz + 0.2), T.toon('band_red', '#8c2f2f'), ink=0.0, coll=coll, parent=head)
+    # ---- tulang punggung: semua bagian atas ikut pinggang (bisa membungkuk, memutar, condong)
+    spine = B.empty(name + '_spine', (0, 0, WAIST), coll, body)
+    lower = {name + '_skirt'} | {name + f'_leg{sx}' for sx in (-1, 1)} | {name + f'_shoe{sx}' for sx in (-1, 1)} | {f'{name}_leg_{s_}' for s_ in 'LR'}
+    for ch in list(body.children):
+        if ch is spine or ch.name in lower: continue
+        ch.parent = spine; ch.location.z -= WAIST
+    bpy.context.view_layer.update()
+    for sl, hooks in sleeves:   # hook: titik kurva ke bahu/siku/pergelangan (pose diam = lengan lurus)
+        for i, h in enumerate(hooks):
+            m = sl.modifiers.new(f'hook{i}', 'HOOK'); m.object = h; m.vertex_indices_set([i])
+            m.matrix_inverse = h.matrix_world.inverted() @ sl.matrix_world
+            m.center = (sl.matrix_world.inverted() @ h.matrix_world).translation
+        T.outline(sl, ink)
     rig = {'root': root, 'body': body, 'neck': neck, 'head': head, 'face': face, 'arm_L': arms['L'], 'arm_R': arms['R'],
-           'el_L': elbows['L'], 'el_R': elbows['R'], 'leg_L': legs.get('L'), 'leg_R': legs.get('R'), 'torso': torso,
+           'el_L': elbows['L'], 'el_R': elbows['R'], 'wr_L': wrists['L'], 'wr_R': wrists['R'], 'spine': spine, 'leg_L': legs.get('L'), 'leg_R': legs.get('R'), 'torso': torso,
            'pupils': eyes, 'whites': whites, 'brows': brows, 'mouth': mouth, 'mouth_o': mouth_o, 'woman': woman}
     root['ff_rig'] = True
+    apply_stance(rig, stance or default_stance(name, woman))
     return rig
 
 def look(rig, dx=0.0, dz=0.0):
     """geser pupil (dx, dz dalam meter, ±0.02)"""
     for p, sx in zip(rig['pupils'], (-1, 1)):
         p.location.x = 0.085 * sx + dx; p.location.z = 0.03 + dz
+
+# ------------------------------------------------------------------ pose akting (IK tangan sederhana)
+from mathutils import Euler, Vector
+import zlib
+
+SHOULDER_Z = 1.24 - WAIST
+# target tangan di ruang tulang punggung untuk lengan KIRI (x positif); lengan kanan dicerminkan
+HAND = {
+    'down':    ((0.30, -0.06, -0.06), 0.35),   # santai, siku lunak, sedikit ke depan
+    'hip':     ((0.235, -0.02, 0.07), 1.0),      # tangan di pinggang, siku keluar
+    'pocket':  ((0.19, 0.03, -0.05), 0.6),
+    'behind':  ((0.08, 0.20, 0.02), 0.8),
+    'clasp':   ((0.03, -0.21, 0.05), 0.4),
+    'lapel':   ((0.08, -0.22, 0.36), 0.5),
+    'chin':    ((0.02, -0.23, 0.70), 0.6),
+    'explain': ((0.27, -0.33, 0.30), 0.5),
+    'open':    ((0.40, -0.26, 0.24), 0.8),
+    'point':   ((0.16, -0.58, 0.42), 0.2),
+    'up':      ((0.30, -0.30, 0.62), 0.6),
+    'fist':    ((0.18, -0.30, 0.22), 0.5),
+}
+STANCE = {   # (tangan kiri, tangan kanan, condong pinggul -1..1)
+    'relaxed': ('down', 'down', 0.6), 'hip_one': ('hip', 'down', 1.0), 'hips': ('hip', 'hip', 0.4),
+    'behind': ('behind', 'behind', 0.2), 'clasp': ('clasp', 'clasp', 0.3), 'lapel': ('down', 'lapel', 0.7),
+    'pocket': ('pocket', 'down', 0.9), 'pockets': ('pocket', 'pocket', 0.8),
+}
+
+def _fk(rot, ex, sx):
+    sh = Vector((0.24 * sx, 0, SHOULDER_Z)); R = Euler(rot).to_matrix()
+    elbow = sh + R @ Vector((0, 0, -UPPER))
+    hand = elbow + R @ (Euler((ex, 0, 0)).to_matrix() @ Vector((0, 0, -FORE - 0.02)))
+    return elbow, hand
+
+def solve_hand(side, tgt, elbow_out=0.6):
+    """cari rotasi bahu (x,y,z) + tekuk siku supaya tangan sampai di tgt (ruang tulang punggung)."""
+    sx = 1 if side == 'L' else -1; tgt = Vector(tgt)
+    def cost(v):
+        ax, ay, az, ex = v
+        if not -2.7 <= ex <= 0.0: return 9.0
+        e, h = _fk((ax, ay, az), ex, sx)
+        out = (e.x * sx - 0.25) - 0.17 * elbow_out           # siku menjauh dari badan
+        return (h - tgt).length_squared + 0.6 * max(0.0, -out) ** 2 + 0.002 * az * az + 0.01 * max(0.0, e.y - 0.12) ** 2
+    best = None
+    for start in ((-0.3, 0.2 * sx, 0.0, -0.8), (-0.8, 0.5 * sx, 0.4 * sx, -1.6), (0.2, 0.3 * sx, -0.3 * sx, -1.2), (-1.2, 0.1 * sx, 0.0, -0.3), (-0.3, -0.3 * sx, 0.0, -0.8), (-0.8, -0.5 * sx, -0.4 * sx, -1.6)):
+        v = list(start); step = 0.4; c = cost(v)
+        while step > 0.002:   # descent per koordinat
+            moved = False
+            for k in range(4):
+                for d in (step, -step):
+                    w = v[:]; w[k] += d; cw = cost(w)
+                    if cw < c: v, c, moved = w, cw, True
+            if not moved: step *= 0.5
+        if best is None or c < best[0]: best = (c, v)
+    ax, ay, az, ex = best[1]
+    return Euler((ax, ay, az)), Euler((ex, 0, 0))
+
+_CACHE = {}
+def hand_pose(side, key):
+    k = (side, key)
+    if k not in _CACHE:
+        (x, y, z), eo = HAND[key]; sx = 1 if side == 'L' else -1
+        _CACHE[k] = solve_hand(side, (x * sx, y, z), eo)
+    return _CACHE[k]
+
+def set_hand(rig, side, key):
+    a, e = hand_pose(side, key); rig['arm_' + side].rotation_euler = a; rig['el_' + side].rotation_euler = e
+
+def default_stance(name, woman):
+    pool = ['relaxed', 'hip_one', 'lapel', 'pocket', 'relaxed', 'behind'] if not woman else ['clasp', 'relaxed', 'lapel', 'hip_one']
+    return pool[zlib.crc32(name.encode()) % len(pool)]
+
+def apply_stance(rig, stance):
+    l, r, lean = STANCE[stance]; rig['stance'] = stance
+    flip = -1 if zlib.crc32(rig['root'].name.encode()) % 2 else 1     # pinggul condong ke kiri/kanan
+    set_hand(rig, 'L', l); set_hand(rig, 'R', r)
+    sp = rig['spine']; sp.rotation_euler = (0.03, 0.05 * lean * flip, 0.06 * lean * flip)   # kontrapposto: pinggul miring, bahu berlawanan
+    rig['neck'].rotation_euler = (-0.03, -0.06 * lean * flip, 0.0)
+    if rig.get('leg_L'):
+        rig['leg_L' if flip > 0 else 'leg_R'].rotation_euler = (0.0, 0.08 * flip, 0.12 * flip)   # kaki santai sedikit keluar
+        rig['body'].location.x = -0.02 * flip
 
 def pose_arm(rig, side, raise_fwd=0.0, out=0.0, elbow=None):
     """raise_fwd: radian bahu ke depan, out: radian ke samping, elbow: tekuk siku (radian, default menyesuaikan)"""
