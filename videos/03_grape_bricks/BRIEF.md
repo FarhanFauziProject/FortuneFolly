@@ -1,7 +1,7 @@
 # Video 3: Bata anggur zaman Prohibition (Vine-Glo)
 
-Status: topik dipilih Farhan (5 Des 2026). Belum ada naskah atau aset.
-Langkah pertama: Farhan kumpulkan referensi (daftar di bawah). Setelah itu riset fakta lengkap, lalu naskah.
+Status: topik dipilih Farhan (5 Des 2026). Cek fakta selesai, lihat `riset.md` (ada 3 koreksi untuk bagian "Fakta awal" di bawah). Belum ada naskah atau aset.
+Langkah berikutnya: Farhan kumpulkan referensi (daftar di bawah) ke `videos/03_grape_bricks/refs/`, lalu naskah.
 
 ## Judul kerja
 They Banned Wine, So California Sold It as a Brick
@@ -35,7 +35,7 @@ Sumber awal:
 - Untuk video ini: cerita utama langsung jalan sejak detik pertama; latar sejarah diselipkan pendek-pendek.
 
 ## Referensi yang Farhan cari (sebelum mulai membangun apa pun)
-1. Foto bungkus bata anggur asli: Vino Sano dan Vine-Glo (bata, kaleng/tong, label "peringatan").
+1. Foto bata Vino Sano (bata + bungkus + label "peringatan") dan foto kaleng/tong Vine-Glo (Vine-Glo itu cairan dalam tong, bukan bata).
 2. Iklan Vine-Glo tahun 1930 (misalnya Chicago Tribune, 8 Des 1930).
 3. Foto Mabel Walker Willebrandt.
 4. Suasana 1920-1931: gudang bawah tanah atau dapur rumah Amerika, kebun anggur California, agen Prohibition.
