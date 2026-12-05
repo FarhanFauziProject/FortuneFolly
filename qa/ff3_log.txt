@@ -1,500 +1,687 @@
-01:07:07 | INFO: Data are loaded, start creating Blender stuff
-01:07:07 | INFO: Blender create Mesh node stove_Material.002_0
-01:07:07 | INFO: glTF import finished in 0.40s
-01:07:08 | INFO: Data are loaded, start creating Blender stuff
-01:07:08 | INFO: Blender create Mesh node Plane.021
-01:07:08 | INFO: Blender create Mesh node Plane.001
-01:07:09 | INFO: glTF import finished in 0.45s
-01:07:09 | INFO: Data are loaded, start creating Blender stuff
-01:07:09 | INFO: Blender create Mesh node Object_0
-01:07:09 | INFO: Blender create Mesh node Object_1
-01:07:09 | INFO: Blender create Mesh node Object_2
-01:07:10 | INFO: Blender create Mesh node Object_3
-01:07:10 | INFO: Blender create Mesh node Object_4
-01:07:10 | INFO: glTF import finished in 0.56s
-01:07:11 | INFO: Data are loaded, start creating Blender stuff
-01:07:11 | INFO: Blender create Mesh node Object_0
-01:07:11 | INFO: Blender create Mesh node Object_1
-01:07:11 | INFO: Blender create Mesh node Object_2
-01:07:11 | INFO: Blender create Mesh node Object_3
-01:07:11 | INFO: glTF import finished in 0.56s
-01:07:12 | INFO: Data are loaded, start creating Blender stuff
-01:07:12 | INFO: Blender create Mesh node Cylinder.001
-01:07:12 | INFO: Blender create Mesh node Cylinder.008
-01:07:12 | INFO: Blender create Mesh node Cylinder.007
-01:07:13 | INFO: glTF import finished in 0.48s
-01:07:13 | INFO: Data are loaded, start creating Blender stuff
-01:07:13 | INFO: Blender create Mesh node Object_0
-01:07:13 | INFO: Blender create Mesh node Object_1
-01:07:14 | INFO: Blender create Mesh node Object_2
-01:07:14 | INFO: Blender create Mesh node Object_3
-01:07:14 | INFO: Blender create Mesh node Object_4
-01:07:14 | INFO: Blender create Mesh node Object_5
-01:07:14 | INFO: Blender create Mesh node Object_6
-01:07:14 | INFO: Blender create Mesh node Object_7
-01:07:14 | INFO: Blender create Mesh node Object_8
-01:07:14 | INFO: Blender create Mesh node Object_9
-01:07:14 | INFO: Blender create Mesh node Object_10
-01:07:14 | INFO: Blender create Mesh node Object_11
-01:07:14 | INFO: Blender create Mesh node Object_12
-01:07:14 | INFO: Blender create Mesh node Object_13
-01:07:14 | INFO: Blender create Mesh node Object_14
-01:07:14 | INFO: Blender create Mesh node Object_15
-01:07:14 | INFO: Blender create Mesh node Object_16
-01:07:14 | INFO: Blender create Mesh node Object_17
-01:07:14 | INFO: Blender create Mesh node Object_18
-01:07:14 | INFO: Blender create Mesh node Object_19
-01:07:14 | INFO: Blender create Mesh node Object_20
-01:07:14 | INFO: Blender create Mesh node Object_21
-01:07:14 | INFO: Blender create Mesh node Object_22
-01:07:14 | INFO: Blender create Mesh node Object_23
-01:07:14 | INFO: Blender create Mesh node Object_24
-01:07:14 | INFO: Blender create Mesh node Object_25
-01:07:14 | INFO: Blender create Mesh node Object_26
-01:07:14 | INFO: Blender create Mesh node Object_27
-01:07:14 | INFO: Blender create Mesh node Object_28
-01:07:14 | INFO: Blender create Mesh node Object_29
-01:07:14 | INFO: Blender create Mesh node Object_30
-01:07:14 | INFO: Blender create Mesh node Object_31
-01:07:14 | INFO: Blender create Mesh node Object_32
-01:07:14 | INFO: Blender create Mesh node Object_33
-01:07:14 | INFO: Blender create Mesh node Object_34
-01:07:14 | INFO: Blender create Mesh node Object_35
-01:07:14 | INFO: Blender create Mesh node Object_36
-01:07:14 | INFO: Blender create Mesh node Object_37
-01:07:14 | INFO: Blender create Mesh node Object_38
-01:07:14 | INFO: Blender create Mesh node Object_39
-01:07:14 | INFO: Blender create Mesh node Object_40
-01:07:14 | INFO: Blender create Mesh node Object_41
-01:07:14 | INFO: Blender create Mesh node Object_42
-01:07:14 | INFO: Blender create Mesh node Object_43
-01:07:14 | INFO: Blender create Mesh node Object_44
-01:07:14 | INFO: Blender create Mesh node Object_45
-01:07:14 | INFO: Blender create Mesh node Object_46
-01:07:14 | INFO: Blender create Mesh node Object_47
-01:07:14 | INFO: Blender create Mesh node Object_48
-01:07:14 | INFO: Blender create Mesh node Object_49
-01:07:14 | INFO: Blender create Mesh node Object_50
-01:07:15 | INFO: glTF import finished in 1.06s
-01:07:15 | INFO: Data are loaded, start creating Blender stuff
-01:07:15 | INFO: Blender create Mesh node Plane.018
-01:07:15 | INFO: Blender create Mesh node Plane.025
-01:07:16 | INFO: Blender create Mesh node Plane.026
-01:07:16 | INFO: Blender create Mesh node Plane.020
-01:07:16 | INFO: Blender create Mesh node Plane.028
-01:07:16 | INFO: Blender create Mesh node Plane.024
-01:07:16 | INFO: Blender create Mesh node Plane.027
-01:07:16 | INFO: Blender create Mesh node Plane.029
-01:07:16 | INFO: Blender create Mesh node Plane.021
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.012
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.030
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.035
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.004
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.032
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.034
-01:07:16 | INFO: Blender create Mesh node DiameterSmall.033
-01:07:16 | INFO: Blender create Mesh node Ring.077
-01:07:16 | INFO: Blender create Mesh node Ring.080
-01:07:16 | INFO: Blender create Mesh node Ring.061
-01:07:16 | INFO: glTF import finished in 0.88s
-01:07:17 | INFO: Data are loaded, start creating Blender stuff
-01:07:17 | INFO: Blender create Mesh node Circle
-01:07:17 | INFO: Blender create Mesh node Circle.005
-01:07:17 | INFO: Blender create Mesh node Circle.008
-01:07:17 | INFO: Blender create Mesh node Circle.012
-01:07:18 | INFO: glTF import finished in 0.70s
-01:07:19 | INFO: Data are loaded, start creating Blender stuff
-01:07:19 | INFO: Blender create Mesh node hand_truck
-01:07:19 | INFO: glTF import finished in 0.56s
-01:07:20 | INFO: Data are loaded, start creating Blender stuff
-01:07:20 | INFO: Blender create Mesh node box1_box_0
-01:07:20 | INFO: Blender create Mesh node box2_box_0
-01:07:20 | INFO: Blender create Mesh node box_box_0
-01:07:21 | INFO: glTF import finished in 0.51s
-01:07:22 | INFO: Data are loaded, start creating Blender stuff
-01:07:22 | INFO: Blender create Mesh node Object_0
-01:07:22 | INFO: Blender create Mesh node Object_1
-01:07:22 | INFO: Blender create Mesh node Object_2
-01:07:22 | INFO: Blender create Mesh node Object_3
-01:07:22 | INFO: Blender create Mesh node Object_4
-01:07:22 | INFO: Blender create Mesh node Object_5
-01:07:22 | INFO: Blender create Mesh node Object_6
-01:07:22 | INFO: Blender create Mesh node Object_7
-01:07:22 | INFO: Blender create Mesh node Object_8
-01:07:22 | INFO: Blender create Mesh node Object_9
-01:07:22 | INFO: Blender create Mesh node Object_10
-01:07:22 | INFO: Blender create Mesh node Object_11
-01:07:22 | INFO: Blender create Mesh node Object_12
-01:07:22 | INFO: Blender create Mesh node Object_13
-01:07:22 | INFO: Blender create Mesh node Object_14
-01:07:22 | INFO: Blender create Mesh node Object_15
-01:07:22 | INFO: Blender create Mesh node Object_16
-01:07:22 | INFO: Blender create Mesh node Object_17
-01:07:22 | INFO: Blender create Mesh node Object_18
-01:07:22 | INFO: Blender create Mesh node Object_19
-01:07:22 | INFO: Blender create Mesh node Object_20
-01:07:22 | INFO: Blender create Mesh node Object_21
-01:07:22 | INFO: Blender create Mesh node Object_22
-01:07:22 | INFO: Blender create Mesh node Object_23
-01:07:22 | INFO: Blender create Mesh node Object_24
-01:07:22 | INFO: Blender create Mesh node Object_25
-01:07:22 | INFO: Blender create Mesh node Object_26
-01:07:22 | INFO: Blender create Mesh node Object_27
-01:07:22 | INFO: Blender create Mesh node Object_28
-01:07:22 | INFO: Blender create Mesh node Object_29
-01:07:22 | INFO: Blender create Mesh node Object_30
-01:07:22 | INFO: Blender create Mesh node Object_31
-01:07:22 | INFO: Blender create Mesh node Object_32
-01:07:22 | INFO: Blender create Mesh node Object_33
-01:07:22 | INFO: Blender create Mesh node Object_34
-01:07:22 | INFO: Blender create Mesh node Object_35
-01:07:22 | INFO: Blender create Mesh node Object_36
-01:07:22 | INFO: Blender create Mesh node Object_37
-01:07:22 | INFO: Blender create Mesh node Object_38
-01:07:22 | INFO: Blender create Mesh node Object_39
-01:07:22 | INFO: Blender create Mesh node Object_40
-01:07:23 | INFO: Blender create Mesh node Object_41
-01:07:23 | INFO: Blender create Mesh node Object_42
-01:07:23 | INFO: Blender create Mesh node Object_43
-01:07:23 | INFO: Blender create Mesh node Object_44
-01:07:23 | INFO: Blender create Mesh node Object_45
-01:07:23 | INFO: Blender create Mesh node Object_46
-01:07:23 | INFO: Blender create Mesh node Object_47
-01:07:23 | INFO: Blender create Mesh node Object_48
-01:07:23 | INFO: Blender create Mesh node Object_49
-01:07:23 | INFO: Blender create Mesh node Object_50
-01:07:23 | INFO: Blender create Mesh node Object_51
-01:07:23 | INFO: Blender create Mesh node Object_52
-01:07:23 | INFO: Blender create Mesh node Object_53
-01:07:23 | INFO: Blender create Mesh node Object_54
-01:07:23 | INFO: Blender create Mesh node Object_55
-01:07:23 | INFO: Blender create Mesh node Object_56
-01:07:23 | INFO: Blender create Mesh node Object_57
-01:07:23 | INFO: Blender create Mesh node Object_58
-01:07:23 | INFO: Blender create Mesh node Object_59
-01:07:23 | INFO: Blender create Mesh node Object_60
-01:07:23 | INFO: Blender create Mesh node Object_61
-01:07:23 | INFO: Blender create Mesh node Object_62
-01:07:23 | INFO: Blender create Mesh node Object_63
-01:07:23 | INFO: Blender create Mesh node Object_64
-01:07:23 | INFO: Blender create Mesh node Object_65
-01:07:23 | INFO: Blender create Mesh node Object_66
-01:07:23 | INFO: Blender create Mesh node Object_67
-01:07:23 | INFO: Blender create Mesh node Object_68
-01:07:23 | INFO: Blender create Mesh node Object_69
-01:07:23 | INFO: Blender create Mesh node Object_70
-01:07:23 | INFO: Blender create Mesh node Object_71
-01:07:23 | INFO: Blender create Mesh node Object_72
-01:07:23 | INFO: Blender create Mesh node Object_73
-01:07:23 | INFO: Blender create Mesh node Object_74
-01:07:23 | INFO: Blender create Mesh node Object_75
-01:07:23 | INFO: Blender create Mesh node Object_76
-01:07:23 | INFO: Blender create Mesh node Object_77
-01:07:23 | INFO: Blender create Mesh node Object_78
-01:07:23 | INFO: Blender create Mesh node Object_79
-01:07:23 | INFO: Blender create Mesh node Object_80
-01:07:23 | INFO: Blender create Mesh node Object_81
-01:07:23 | INFO: Blender create Mesh node Object_82
-01:07:23 | INFO: Blender create Mesh node Object_83
-01:07:23 | INFO: Blender create Mesh node Object_84
-01:07:23 | INFO: Blender create Mesh node Object_85
-01:07:23 | INFO: Blender create Mesh node Object_86
-01:07:23 | INFO: Blender create Mesh node Object_87
-01:07:23 | INFO: Blender create Mesh node Object_88
-01:07:23 | INFO: Blender create Mesh node Object_89
-01:07:23 | INFO: Blender create Mesh node Object_90
-01:07:23 | INFO: Blender create Mesh node Object_91
-01:07:23 | INFO: Blender create Mesh node Object_92
-01:07:23 | INFO: Blender create Mesh node Object_93
-01:07:23 | INFO: Blender create Mesh node Object_94
-01:07:23 | INFO: Blender create Mesh node Object_95
-01:07:23 | INFO: Blender create Mesh node Object_96
-01:07:23 | INFO: Blender create Mesh node Object_97
-01:07:23 | INFO: Blender create Mesh node Object_98
-01:07:23 | INFO: Blender create Mesh node Object_99
-01:07:23 | INFO: Blender create Mesh node Object_100
-01:07:23 | INFO: Blender create Mesh node Object_101
-01:07:23 | INFO: Blender create Mesh node Object_102
-01:07:23 | INFO: Blender create Mesh node Object_103
-01:07:23 | INFO: Blender create Mesh node Object_104
-01:07:23 | INFO: Blender create Mesh node Object_105
-01:07:23 | INFO: Blender create Mesh node Object_106
-01:07:23 | INFO: Blender create Mesh node Object_107
-01:07:23 | INFO: Blender create Mesh node Object_108
-01:07:23 | INFO: Blender create Mesh node Object_109
-01:07:23 | INFO: Blender create Mesh node Object_110
-01:07:23 | INFO: Blender create Mesh node Object_111
-01:07:23 | INFO: Blender create Mesh node Object_112
-01:07:23 | INFO: Blender create Mesh node Object_113
-01:07:23 | INFO: Blender create Mesh node Object_114
-01:07:23 | INFO: Blender create Mesh node Object_115
-01:07:23 | INFO: Blender create Mesh node Object_116
-01:07:24 | INFO: Blender create Mesh node Object_117
-01:07:24 | INFO: glTF import finished in 2.17s
-01:07:25 | INFO: Data are loaded, start creating Blender stuff
-01:07:25 | INFO: Blender create Mesh node fenders_body 1_0
-01:07:25 | INFO: Blender create Mesh node fenders_metal_0
-01:07:25 | INFO: Blender create Mesh node door left_body 2_0
-01:07:25 | INFO: Blender create Mesh node door left_body 1_0
-01:07:25 | INFO: Blender create Mesh node door left_interior_0
-01:07:25 | INFO: Blender create Mesh node door left_metal_0
-01:07:25 | INFO: Blender create Mesh node door left_Glass_0
-01:07:25 | INFO: Blender create Mesh node light left_body 1_0
-01:07:25 | INFO: Blender create Mesh node light left_light_0
-01:07:25 | INFO: Blender create Mesh node light left_Glass_0
-01:07:25 | INFO: Blender create Mesh node light right_Glass_0
-01:07:25 | INFO: Blender create Mesh node light right_body 1_0
-01:07:25 | INFO: Blender create Mesh node light right_light_0
-01:07:25 | INFO: Blender create Mesh node frame_body 1_0
-01:07:25 | INFO: Blender create Mesh node wheel front left_grille_0
-01:07:25 | INFO: Blender create Mesh node wheel front left_white wall_0
-01:07:25 | INFO: Blender create Mesh node wheel front left_rims_0
-01:07:25 | INFO: Blender create Mesh node wheel front left_metal_0
-01:07:25 | INFO: Blender create Mesh node wheel back left_grille_0
-01:07:25 | INFO: Blender create Mesh node wheel back left_white wall_0
-01:07:25 | INFO: Blender create Mesh node wheel back left_rims_0
-01:07:25 | INFO: Blender create Mesh node wheel back left_metal_0
-01:07:25 | INFO: Blender create Mesh node bumper front_metal_0
-01:07:25 | INFO: Blender create Mesh node wheel front right_grille_0
-01:07:25 | INFO: Blender create Mesh node wheel front right_white wall_0
-01:07:25 | INFO: Blender create Mesh node wheel front right_rims_0
-01:07:25 | INFO: Blender create Mesh node wheel front right_metal_0
-01:07:25 | INFO: Blender create Mesh node wheel back  right_grille_0
-01:07:26 | INFO: Blender create Mesh node wheel back  right_white wall_0
-01:07:26 | INFO: Blender create Mesh node wheel back  right_rims_0
-01:07:26 | INFO: Blender create Mesh node wheel back  right_metal_0
-01:07:26 | INFO: Blender create Mesh node bumper rear_metal_0
-01:07:26 | INFO: Blender create Mesh node spare_grille_0
-01:07:26 | INFO: Blender create Mesh node spare_white wall_0
-01:07:26 | INFO: Blender create Mesh node spare_rims_0
-01:07:26 | INFO: Blender create Mesh node spare_metal_0
-01:07:26 | INFO: Blender create Mesh node license plate and rear light_number plate_0
-01:07:26 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
-01:07:26 | INFO: Blender create Mesh node license plate and rear light_body 1_0
-01:07:26 | INFO: Blender create Mesh node license plate and rear light_tail light_0
-01:07:26 | INFO: Blender create Mesh node body_metal_0
-01:07:26 | INFO: Blender create Mesh node body_Material.002_0
-01:07:26 | INFO: Blender create Mesh node body_grille_0
-01:07:26 | INFO: Blender create Mesh node body_body 2_0
-01:07:26 | INFO: Blender create Mesh node body_body_0
-01:07:26 | INFO: Blender create Mesh node body_body 1_0
-01:07:26 | INFO: Blender create Mesh node body_interior_0
-01:07:26 | INFO: Blender create Mesh node body_mirror_0
-01:07:26 | INFO: Blender create Mesh node body_Glass_0
-01:07:26 | INFO: Blender create Mesh node seat front_interior_0
-01:07:26 | INFO: Blender create Mesh node seat rear_interior_0
-01:07:26 | INFO: Blender create Mesh node steering wheel_body 1_0
-01:07:26 | INFO: Blender create Mesh node door right_body 2_0
-01:07:26 | INFO: Blender create Mesh node door right_body 1_0
-01:07:26 | INFO: Blender create Mesh node door right_interior_0
-01:07:26 | INFO: Blender create Mesh node door right_metal_0
-01:07:26 | INFO: Blender create Mesh node door right_Glass_0
-01:07:26 | INFO: Blender create Mesh node Plane_Glass_0
-01:07:26 | INFO: Blender create Mesh node Plane.001_Glass_0
-01:07:26 | INFO: glTF import finished in 1.33s
-01:07:27 | INFO: Data are loaded, start creating Blender stuff
-01:07:27 | INFO: Blender create Mesh node Plane.079_Body_0
-01:07:27 | INFO: Blender create Mesh node Plane.081_Details_0
-01:07:28 | INFO: Blender create Mesh node WFL_Wheels_0
-01:07:28 | INFO: Blender create Mesh node WFR_Wheels_0
-01:07:28 | INFO: Blender create Mesh node WRR_Wheels_0
-01:07:28 | INFO: Blender create Mesh node WRL_Wheels_0
-01:07:28 | INFO: glTF import finished in 0.69s
-01:07:29 | INFO: Data are loaded, start creating Blender stuff
-01:07:29 | INFO: Blender create Mesh node street_lamp_01_post_mesh
-01:07:30 | INFO: glTF import finished in 0.62s
-01:07:31 | INFO: Data are loaded, start creating Blender stuff
-01:07:31 | INFO: Blender create Mesh node Cylinder.001
-01:07:31 | INFO: Blender create Mesh node Cylinder.024
-01:07:31 | INFO: Blender create Mesh node Cylinder.026
-01:07:31 | INFO: Blender create Mesh node Cylinder.025
-01:07:31 | INFO: Blender create Mesh node BezierCurve.040
-01:07:31 | INFO: Blender create Mesh node Cylinder.006
-01:07:31 | INFO: Blender create Mesh node Cylinder.007
-01:07:31 | INFO: Blender create Mesh node Cylinder.009
-01:07:31 | INFO: Blender create Mesh node Cylinder.008
-01:07:31 | INFO: Blender create Mesh node BezierCurve.002
-01:07:32 | INFO: glTF import finished in 0.95s
-01:07:33 | INFO: Data are loaded, start creating Blender stuff
-01:07:33 | INFO: Blender create Mesh node Cylinder.003
-01:07:33 | INFO: Blender create Mesh node Cylinder.002
-01:07:33 | INFO: Blender create Mesh node Cylinder
-01:07:33 | INFO: Blender create Mesh node Cylinder.001
-01:07:33 | INFO: Blender create Mesh node Cylinder.005
-01:07:33 | INFO: Blender create Mesh node Cylinder.007
-01:07:33 | INFO: Blender create Mesh node Cylinder.008
-01:07:33 | INFO: Blender create Mesh node Cylinder.006
-01:07:33 | INFO: glTF import finished in 0.60s
-01:07:34 | INFO: Data are loaded, start creating Blender stuff
-01:07:34 | INFO: Blender create Mesh node Object_0
-01:07:34 | INFO: Blender create Mesh node Object_1
-01:07:34 | INFO: Blender create Mesh node Object_2
-01:07:34 | INFO: Blender create Mesh node Object_3
-01:07:34 | INFO: Blender create Mesh node Object_4
-01:07:35 | INFO: glTF import finished in 0.71s
-01:22.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00348.png'
-01:25.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00349.png'
-01:28.641  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00350.png'
-01:31.859  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00351.png'
-01:34.906  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00352.png'
-01:37.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00353.png'
-01:41.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00354.png'
-01:44.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00355.png'
-01:47.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00356.png'
-01:50.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00357.png'
-01:54.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00358.png'
-01:57.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00359.png'
-02:00.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00360.png'
-02:03.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00361.png'
-02:06.969  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00362.png'
-02:10.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00363.png'
-02:13.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00364.png'
-02:16.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00365.png'
-02:19.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00366.png'
-02:22.781  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00367.png'
-02:25.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00368.png'
-02:29.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00369.png'
-02:32.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00370.png'
-02:35.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00371.png'
-02:38.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00372.png'
-02:41.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00373.png'
-02:45.062  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00374.png'
-02:48.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00375.png'
-02:51.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00376.png'
-02:55.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00377.png'
-02:58.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00378.png'
-03:02.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00379.png'
-03:05.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00380.png'
-03:08.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00381.png'
-03:11.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00382.png'
-03:14.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00383.png'
-03:18.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00384.png'
-03:21.656  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00385.png'
-03:24.937  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00386.png'
-03:28.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00387.png'
-03:31.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00388.png'
-03:34.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00389.png'
-03:38.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00390.png'
-03:41.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00391.png'
-03:44.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00392.png'
-03:47.672  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00393.png'
-03:51.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00394.png'
-03:54.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00395.png'
-03:57.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00396.png'
-04:00.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00397.png'
-04:03.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00398.png'
-04:06.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00399.png'
-04:10.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00400.png'
-04:13.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00401.png'
-04:16.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00402.png'
-04:19.234  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00403.png'
-04:22.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00404.png'
-04:25.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00405.png'
-04:28.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00406.png'
-04:31.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00407.png'
-04:34.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00408.png'
-04:37.672  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00409.png'
-04:40.937  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00410.png'
-04:44.016  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00411.png'
-04:47.078  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00412.png'
-04:50.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00413.png'
-04:53.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00414.png'
-04:56.234  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00415.png'
-04:59.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00416.png'
-05:02.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00417.png'
-05:05.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00418.png'
-05:08.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00419.png'
-05:11.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00420.png'
-05:15.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00421.png'
-05:18.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00422.png'
-05:21.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00423.png'
-05:24.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00424.png'
-05:27.641  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00425.png'
-05:30.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00426.png'
-05:33.984  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00427.png'
-05:37.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00428.png'
-05:40.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00429.png'
-05:43.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00430.png'
-05:46.609  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00431.png'
-05:49.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00432.png'
-05:52.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00433.png'
-05:56.141  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00434.png'
-05:59.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00435.png'
-06:02.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00436.png'
-06:05.562  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00437.png'
-06:08.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00438.png'
-06:11.984  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00439.png'
-06:15.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00440.png'
-06:18.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00441.png'
-06:21.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00442.png'
-06:24.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00443.png'
-06:28.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00444.png'
-06:31.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00445.png'
-06:34.062  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00446.png'
-06:37.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00447.png'
-06:40.312  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00448.png'
-06:43.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00449.png'
-06:46.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00450.png'
-06:49.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00451.png'
-06:52.656  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00452.png'
-06:55.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00453.png'
-06:58.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00454.png'
-07:02.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00455.png'
-07:05.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00456.png'
-07:08.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00457.png'
-07:11.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00458.png'
-07:14.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00459.png'
-07:17.937  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00460.png'
-07:21.062  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00461.png'
-07:24.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00462.png'
-07:27.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00463.png'
-07:30.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00464.png'
-07:33.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00465.png'
-07:36.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00466.png'
-07:39.984  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00467.png'
-07:43.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00468.png'
-07:46.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00469.png'
-07:49.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00470.png'
-07:52.437  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00471.png'
-07:55.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00472.png'
-07:58.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00473.png'
-08:01.812  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00474.png'
-08:04.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00475.png'
-08:08.141  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00476.png'
-08:11.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00477.png'
-08:14.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00478.png'
-08:17.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00479.png'
-08:20.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00480.png'
-08:23.859  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00481.png'
-08:27.078  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00482.png'
-08:30.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00483.png'
-08:33.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00484.png'
-08:36.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00485.png'
-08:39.641  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00486.png'
-08:42.672  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00487.png'
-08:45.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00488.png'
-08:48.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00489.png'
-08:51.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00490.png'
-08:54.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00491.png'
-08:58.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00492.png'
-09:01.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00493.png'
-09:04.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00494.png'
-09:07.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00495.png'
-09:11.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00496.png'
-09:14.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00497.png'
-09:17.562  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00498.png'
-09:20.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00499.png'
-09:23.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00500.png'
-09:27.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00501.png'
-09:30.391  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00502.png'
-09:33.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00503.png'
-09:36.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00504.png'
-09:39.859  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00505.png'
-09:43.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00506.png'
-09:46.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00507.png'
-09:49.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\clip_raw\f00508.png'
-RAKIT selesai 68.8 dtk, 174 shot, 9494 frame, 6820 objek
-SELESAI total 588.4 dtk
+01:19:03 | INFO: Data are loaded, start creating Blender stuff
+01:19:03 | INFO: Blender create Mesh node stove_Material.002_0
+01:19:03 | INFO: glTF import finished in 0.39s
+01:19:04 | INFO: Data are loaded, start creating Blender stuff
+01:19:04 | INFO: Blender create Mesh node Plane.021
+01:19:04 | INFO: Blender create Mesh node Plane.001
+01:19:04 | INFO: glTF import finished in 0.41s
+01:19:05 | INFO: Data are loaded, start creating Blender stuff
+01:19:05 | INFO: Blender create Mesh node Object_0
+01:19:05 | INFO: Blender create Mesh node Object_1
+01:19:05 | INFO: Blender create Mesh node Object_2
+01:19:05 | INFO: Blender create Mesh node Object_3
+01:19:05 | INFO: Blender create Mesh node Object_4
+01:19:05 | INFO: glTF import finished in 0.51s
+01:19:06 | INFO: Data are loaded, start creating Blender stuff
+01:19:06 | INFO: Blender create Mesh node Object_0
+01:19:06 | INFO: Blender create Mesh node Object_1
+01:19:06 | INFO: Blender create Mesh node Object_2
+01:19:06 | INFO: Blender create Mesh node Object_3
+01:19:07 | INFO: glTF import finished in 0.43s
+01:19:07 | INFO: Data are loaded, start creating Blender stuff
+01:19:07 | INFO: Blender create Mesh node Cylinder.001
+01:19:07 | INFO: Blender create Mesh node Cylinder.008
+01:19:07 | INFO: Blender create Mesh node Cylinder.007
+01:19:08 | INFO: glTF import finished in 0.39s
+01:19:08 | INFO: Data are loaded, start creating Blender stuff
+01:19:08 | INFO: Blender create Mesh node Object_0
+01:19:08 | INFO: Blender create Mesh node Object_1
+01:19:08 | INFO: Blender create Mesh node Object_2
+01:19:08 | INFO: Blender create Mesh node Object_3
+01:19:08 | INFO: Blender create Mesh node Object_4
+01:19:08 | INFO: Blender create Mesh node Object_5
+01:19:08 | INFO: Blender create Mesh node Object_6
+01:19:08 | INFO: Blender create Mesh node Object_7
+01:19:08 | INFO: Blender create Mesh node Object_8
+01:19:08 | INFO: Blender create Mesh node Object_9
+01:19:08 | INFO: Blender create Mesh node Object_10
+01:19:08 | INFO: Blender create Mesh node Object_11
+01:19:08 | INFO: Blender create Mesh node Object_12
+01:19:09 | INFO: Blender create Mesh node Object_13
+01:19:09 | INFO: Blender create Mesh node Object_14
+01:19:09 | INFO: Blender create Mesh node Object_15
+01:19:09 | INFO: Blender create Mesh node Object_16
+01:19:09 | INFO: Blender create Mesh node Object_17
+01:19:09 | INFO: Blender create Mesh node Object_18
+01:19:09 | INFO: Blender create Mesh node Object_19
+01:19:09 | INFO: Blender create Mesh node Object_20
+01:19:09 | INFO: Blender create Mesh node Object_21
+01:19:09 | INFO: Blender create Mesh node Object_22
+01:19:09 | INFO: Blender create Mesh node Object_23
+01:19:09 | INFO: Blender create Mesh node Object_24
+01:19:09 | INFO: Blender create Mesh node Object_25
+01:19:09 | INFO: Blender create Mesh node Object_26
+01:19:09 | INFO: Blender create Mesh node Object_27
+01:19:09 | INFO: Blender create Mesh node Object_28
+01:19:09 | INFO: Blender create Mesh node Object_29
+01:19:09 | INFO: Blender create Mesh node Object_30
+01:19:09 | INFO: Blender create Mesh node Object_31
+01:19:09 | INFO: Blender create Mesh node Object_32
+01:19:09 | INFO: Blender create Mesh node Object_33
+01:19:09 | INFO: Blender create Mesh node Object_34
+01:19:09 | INFO: Blender create Mesh node Object_35
+01:19:09 | INFO: Blender create Mesh node Object_36
+01:19:09 | INFO: Blender create Mesh node Object_37
+01:19:09 | INFO: Blender create Mesh node Object_38
+01:19:09 | INFO: Blender create Mesh node Object_39
+01:19:09 | INFO: Blender create Mesh node Object_40
+01:19:09 | INFO: Blender create Mesh node Object_41
+01:19:09 | INFO: Blender create Mesh node Object_42
+01:19:09 | INFO: Blender create Mesh node Object_43
+01:19:09 | INFO: Blender create Mesh node Object_44
+01:19:09 | INFO: Blender create Mesh node Object_45
+01:19:09 | INFO: Blender create Mesh node Object_46
+01:19:09 | INFO: Blender create Mesh node Object_47
+01:19:09 | INFO: Blender create Mesh node Object_48
+01:19:09 | INFO: Blender create Mesh node Object_49
+01:19:09 | INFO: Blender create Mesh node Object_50
+01:19:09 | INFO: glTF import finished in 0.91s
+01:19:10 | INFO: Data are loaded, start creating Blender stuff
+01:19:10 | INFO: Blender create Mesh node Plane.018
+01:19:10 | INFO: Blender create Mesh node Plane.025
+01:19:10 | INFO: Blender create Mesh node Plane.026
+01:19:10 | INFO: Blender create Mesh node Plane.020
+01:19:10 | INFO: Blender create Mesh node Plane.028
+01:19:10 | INFO: Blender create Mesh node Plane.024
+01:19:10 | INFO: Blender create Mesh node Plane.027
+01:19:10 | INFO: Blender create Mesh node Plane.029
+01:19:10 | INFO: Blender create Mesh node Plane.021
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.012
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.030
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.035
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.004
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.032
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.034
+01:19:10 | INFO: Blender create Mesh node DiameterSmall.033
+01:19:10 | INFO: Blender create Mesh node Ring.077
+01:19:10 | INFO: Blender create Mesh node Ring.080
+01:19:10 | INFO: Blender create Mesh node Ring.061
+01:19:11 | INFO: glTF import finished in 0.63s
+01:19:11 | INFO: Data are loaded, start creating Blender stuff
+01:19:11 | INFO: Blender create Mesh node Circle
+01:19:11 | INFO: Blender create Mesh node Circle.005
+01:19:11 | INFO: Blender create Mesh node Circle.008
+01:19:11 | INFO: Blender create Mesh node Circle.012
+01:19:12 | INFO: glTF import finished in 0.51s
+01:19:13 | INFO: Data are loaded, start creating Blender stuff
+01:19:13 | INFO: Blender create Mesh node hand_truck
+01:19:13 | INFO: glTF import finished in 0.45s
+01:19:14 | INFO: Data are loaded, start creating Blender stuff
+01:19:14 | INFO: Blender create Mesh node box1_box_0
+01:19:14 | INFO: Blender create Mesh node box2_box_0
+01:19:14 | INFO: Blender create Mesh node box_box_0
+01:19:14 | INFO: glTF import finished in 0.41s
+01:19:15 | INFO: Data are loaded, start creating Blender stuff
+01:19:15 | INFO: Blender create Mesh node Object_0
+01:19:15 | INFO: Blender create Mesh node Object_1
+01:19:15 | INFO: Blender create Mesh node Object_2
+01:19:15 | INFO: Blender create Mesh node Object_3
+01:19:15 | INFO: Blender create Mesh node Object_4
+01:19:15 | INFO: Blender create Mesh node Object_5
+01:19:15 | INFO: Blender create Mesh node Object_6
+01:19:15 | INFO: Blender create Mesh node Object_7
+01:19:15 | INFO: Blender create Mesh node Object_8
+01:19:15 | INFO: Blender create Mesh node Object_9
+01:19:15 | INFO: Blender create Mesh node Object_10
+01:19:15 | INFO: Blender create Mesh node Object_11
+01:19:15 | INFO: Blender create Mesh node Object_12
+01:19:15 | INFO: Blender create Mesh node Object_13
+01:19:15 | INFO: Blender create Mesh node Object_14
+01:19:15 | INFO: Blender create Mesh node Object_15
+01:19:15 | INFO: Blender create Mesh node Object_16
+01:19:15 | INFO: Blender create Mesh node Object_17
+01:19:15 | INFO: Blender create Mesh node Object_18
+01:19:15 | INFO: Blender create Mesh node Object_19
+01:19:15 | INFO: Blender create Mesh node Object_20
+01:19:15 | INFO: Blender create Mesh node Object_21
+01:19:15 | INFO: Blender create Mesh node Object_22
+01:19:15 | INFO: Blender create Mesh node Object_23
+01:19:15 | INFO: Blender create Mesh node Object_24
+01:19:15 | INFO: Blender create Mesh node Object_25
+01:19:15 | INFO: Blender create Mesh node Object_26
+01:19:15 | INFO: Blender create Mesh node Object_27
+01:19:15 | INFO: Blender create Mesh node Object_28
+01:19:15 | INFO: Blender create Mesh node Object_29
+01:19:15 | INFO: Blender create Mesh node Object_30
+01:19:15 | INFO: Blender create Mesh node Object_31
+01:19:15 | INFO: Blender create Mesh node Object_32
+01:19:15 | INFO: Blender create Mesh node Object_33
+01:19:15 | INFO: Blender create Mesh node Object_34
+01:19:15 | INFO: Blender create Mesh node Object_35
+01:19:15 | INFO: Blender create Mesh node Object_36
+01:19:15 | INFO: Blender create Mesh node Object_37
+01:19:15 | INFO: Blender create Mesh node Object_38
+01:19:15 | INFO: Blender create Mesh node Object_39
+01:19:15 | INFO: Blender create Mesh node Object_40
+01:19:15 | INFO: Blender create Mesh node Object_41
+01:19:15 | INFO: Blender create Mesh node Object_42
+01:19:15 | INFO: Blender create Mesh node Object_43
+01:19:15 | INFO: Blender create Mesh node Object_44
+01:19:15 | INFO: Blender create Mesh node Object_45
+01:19:15 | INFO: Blender create Mesh node Object_46
+01:19:15 | INFO: Blender create Mesh node Object_47
+01:19:15 | INFO: Blender create Mesh node Object_48
+01:19:15 | INFO: Blender create Mesh node Object_49
+01:19:15 | INFO: Blender create Mesh node Object_50
+01:19:15 | INFO: Blender create Mesh node Object_51
+01:19:15 | INFO: Blender create Mesh node Object_52
+01:19:15 | INFO: Blender create Mesh node Object_53
+01:19:15 | INFO: Blender create Mesh node Object_54
+01:19:16 | INFO: Blender create Mesh node Object_55
+01:19:16 | INFO: Blender create Mesh node Object_56
+01:19:16 | INFO: Blender create Mesh node Object_57
+01:19:16 | INFO: Blender create Mesh node Object_58
+01:19:16 | INFO: Blender create Mesh node Object_59
+01:19:16 | INFO: Blender create Mesh node Object_60
+01:19:16 | INFO: Blender create Mesh node Object_61
+01:19:16 | INFO: Blender create Mesh node Object_62
+01:19:16 | INFO: Blender create Mesh node Object_63
+01:19:16 | INFO: Blender create Mesh node Object_64
+01:19:16 | INFO: Blender create Mesh node Object_65
+01:19:16 | INFO: Blender create Mesh node Object_66
+01:19:16 | INFO: Blender create Mesh node Object_67
+01:19:16 | INFO: Blender create Mesh node Object_68
+01:19:16 | INFO: Blender create Mesh node Object_69
+01:19:16 | INFO: Blender create Mesh node Object_70
+01:19:16 | INFO: Blender create Mesh node Object_71
+01:19:16 | INFO: Blender create Mesh node Object_72
+01:19:16 | INFO: Blender create Mesh node Object_73
+01:19:16 | INFO: Blender create Mesh node Object_74
+01:19:16 | INFO: Blender create Mesh node Object_75
+01:19:16 | INFO: Blender create Mesh node Object_76
+01:19:16 | INFO: Blender create Mesh node Object_77
+01:19:16 | INFO: Blender create Mesh node Object_78
+01:19:16 | INFO: Blender create Mesh node Object_79
+01:19:16 | INFO: Blender create Mesh node Object_80
+01:19:16 | INFO: Blender create Mesh node Object_81
+01:19:16 | INFO: Blender create Mesh node Object_82
+01:19:16 | INFO: Blender create Mesh node Object_83
+01:19:16 | INFO: Blender create Mesh node Object_84
+01:19:16 | INFO: Blender create Mesh node Object_85
+01:19:16 | INFO: Blender create Mesh node Object_86
+01:19:16 | INFO: Blender create Mesh node Object_87
+01:19:16 | INFO: Blender create Mesh node Object_88
+01:19:16 | INFO: Blender create Mesh node Object_89
+01:19:16 | INFO: Blender create Mesh node Object_90
+01:19:16 | INFO: Blender create Mesh node Object_91
+01:19:16 | INFO: Blender create Mesh node Object_92
+01:19:16 | INFO: Blender create Mesh node Object_93
+01:19:16 | INFO: Blender create Mesh node Object_94
+01:19:16 | INFO: Blender create Mesh node Object_95
+01:19:16 | INFO: Blender create Mesh node Object_96
+01:19:16 | INFO: Blender create Mesh node Object_97
+01:19:16 | INFO: Blender create Mesh node Object_98
+01:19:16 | INFO: Blender create Mesh node Object_99
+01:19:16 | INFO: Blender create Mesh node Object_100
+01:19:16 | INFO: Blender create Mesh node Object_101
+01:19:16 | INFO: Blender create Mesh node Object_102
+01:19:16 | INFO: Blender create Mesh node Object_103
+01:19:16 | INFO: Blender create Mesh node Object_104
+01:19:16 | INFO: Blender create Mesh node Object_105
+01:19:16 | INFO: Blender create Mesh node Object_106
+01:19:16 | INFO: Blender create Mesh node Object_107
+01:19:16 | INFO: Blender create Mesh node Object_108
+01:19:16 | INFO: Blender create Mesh node Object_109
+01:19:16 | INFO: Blender create Mesh node Object_110
+01:19:16 | INFO: Blender create Mesh node Object_111
+01:19:16 | INFO: Blender create Mesh node Object_112
+01:19:16 | INFO: Blender create Mesh node Object_113
+01:19:16 | INFO: Blender create Mesh node Object_114
+01:19:16 | INFO: Blender create Mesh node Object_115
+01:19:16 | INFO: Blender create Mesh node Object_116
+01:19:16 | INFO: Blender create Mesh node Object_117
+01:19:17 | INFO: glTF import finished in 1.76s
+01:19:17 | INFO: Data are loaded, start creating Blender stuff
+01:19:17 | INFO: Blender create Mesh node fenders_body 1_0
+01:19:17 | INFO: Blender create Mesh node fenders_metal_0
+01:19:17 | INFO: Blender create Mesh node door left_body 2_0
+01:19:18 | INFO: Blender create Mesh node door left_body 1_0
+01:19:18 | INFO: Blender create Mesh node door left_interior_0
+01:19:18 | INFO: Blender create Mesh node door left_metal_0
+01:19:18 | INFO: Blender create Mesh node door left_Glass_0
+01:19:18 | INFO: Blender create Mesh node light left_body 1_0
+01:19:18 | INFO: Blender create Mesh node light left_light_0
+01:19:18 | INFO: Blender create Mesh node light left_Glass_0
+01:19:18 | INFO: Blender create Mesh node light right_Glass_0
+01:19:18 | INFO: Blender create Mesh node light right_body 1_0
+01:19:18 | INFO: Blender create Mesh node light right_light_0
+01:19:18 | INFO: Blender create Mesh node frame_body 1_0
+01:19:18 | INFO: Blender create Mesh node wheel front left_grille_0
+01:19:18 | INFO: Blender create Mesh node wheel front left_white wall_0
+01:19:18 | INFO: Blender create Mesh node wheel front left_rims_0
+01:19:18 | INFO: Blender create Mesh node wheel front left_metal_0
+01:19:18 | INFO: Blender create Mesh node wheel back left_grille_0
+01:19:18 | INFO: Blender create Mesh node wheel back left_white wall_0
+01:19:18 | INFO: Blender create Mesh node wheel back left_rims_0
+01:19:18 | INFO: Blender create Mesh node wheel back left_metal_0
+01:19:18 | INFO: Blender create Mesh node bumper front_metal_0
+01:19:18 | INFO: Blender create Mesh node wheel front right_grille_0
+01:19:18 | INFO: Blender create Mesh node wheel front right_white wall_0
+01:19:18 | INFO: Blender create Mesh node wheel front right_rims_0
+01:19:18 | INFO: Blender create Mesh node wheel front right_metal_0
+01:19:18 | INFO: Blender create Mesh node wheel back  right_grille_0
+01:19:18 | INFO: Blender create Mesh node wheel back  right_white wall_0
+01:19:18 | INFO: Blender create Mesh node wheel back  right_rims_0
+01:19:18 | INFO: Blender create Mesh node wheel back  right_metal_0
+01:19:18 | INFO: Blender create Mesh node bumper rear_metal_0
+01:19:18 | INFO: Blender create Mesh node spare_grille_0
+01:19:18 | INFO: Blender create Mesh node spare_white wall_0
+01:19:18 | INFO: Blender create Mesh node spare_rims_0
+01:19:18 | INFO: Blender create Mesh node spare_metal_0
+01:19:18 | INFO: Blender create Mesh node license plate and rear light_number plate_0
+01:19:18 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
+01:19:18 | INFO: Blender create Mesh node license plate and rear light_body 1_0
+01:19:18 | INFO: Blender create Mesh node license plate and rear light_tail light_0
+01:19:18 | INFO: Blender create Mesh node body_metal_0
+01:19:18 | INFO: Blender create Mesh node body_Material.002_0
+01:19:18 | INFO: Blender create Mesh node body_grille_0
+01:19:18 | INFO: Blender create Mesh node body_body 2_0
+01:19:18 | INFO: Blender create Mesh node body_body_0
+01:19:18 | INFO: Blender create Mesh node body_body 1_0
+01:19:18 | INFO: Blender create Mesh node body_interior_0
+01:19:18 | INFO: Blender create Mesh node body_mirror_0
+01:19:18 | INFO: Blender create Mesh node body_Glass_0
+01:19:18 | INFO: Blender create Mesh node seat front_interior_0
+01:19:18 | INFO: Blender create Mesh node seat rear_interior_0
+01:19:18 | INFO: Blender create Mesh node steering wheel_body 1_0
+01:19:18 | INFO: Blender create Mesh node door right_body 2_0
+01:19:18 | INFO: Blender create Mesh node door right_body 1_0
+01:19:18 | INFO: Blender create Mesh node door right_interior_0
+01:19:18 | INFO: Blender create Mesh node door right_metal_0
+01:19:18 | INFO: Blender create Mesh node door right_Glass_0
+01:19:18 | INFO: Blender create Mesh node Plane_Glass_0
+01:19:18 | INFO: Blender create Mesh node Plane.001_Glass_0
+01:19:18 | INFO: glTF import finished in 1.04s
+01:19:19 | INFO: Data are loaded, start creating Blender stuff
+01:19:19 | INFO: Blender create Mesh node Plane.079_Body_0
+01:19:19 | INFO: Blender create Mesh node Plane.081_Details_0
+01:19:19 | INFO: Blender create Mesh node WFL_Wheels_0
+01:19:19 | INFO: Blender create Mesh node WFR_Wheels_0
+01:19:19 | INFO: Blender create Mesh node WRR_Wheels_0
+01:19:19 | INFO: Blender create Mesh node WRL_Wheels_0
+01:19:20 | INFO: glTF import finished in 0.51s
+01:19:21 | INFO: Data are loaded, start creating Blender stuff
+01:19:21 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+01:19:21 | INFO: glTF import finished in 0.48s
+01:19:22 | INFO: Data are loaded, start creating Blender stuff
+01:19:22 | INFO: Blender create Mesh node Cylinder.001
+01:19:22 | INFO: Blender create Mesh node Cylinder.024
+01:19:22 | INFO: Blender create Mesh node Cylinder.026
+01:19:22 | INFO: Blender create Mesh node Cylinder.025
+01:19:22 | INFO: Blender create Mesh node BezierCurve.040
+01:19:22 | INFO: Blender create Mesh node Cylinder.006
+01:19:22 | INFO: Blender create Mesh node Cylinder.007
+01:19:22 | INFO: Blender create Mesh node Cylinder.009
+01:19:22 | INFO: Blender create Mesh node Cylinder.008
+01:19:22 | INFO: Blender create Mesh node BezierCurve.002
+01:19:22 | INFO: glTF import finished in 0.70s
+01:19:23 | INFO: Data are loaded, start creating Blender stuff
+01:19:23 | INFO: Blender create Mesh node Cylinder.003
+01:19:23 | INFO: Blender create Mesh node Cylinder.002
+01:19:23 | INFO: Blender create Mesh node Cylinder
+01:19:23 | INFO: Blender create Mesh node Cylinder.001
+01:19:23 | INFO: Blender create Mesh node Cylinder.005
+01:19:23 | INFO: Blender create Mesh node Cylinder.007
+01:19:23 | INFO: Blender create Mesh node Cylinder.008
+01:19:23 | INFO: Blender create Mesh node Cylinder.006
+01:19:24 | INFO: glTF import finished in 0.50s
+01:19:24 | INFO: Data are loaded, start creating Blender stuff
+01:19:24 | INFO: Blender create Mesh node Object_0
+01:19:25 | INFO: Blender create Mesh node Object_1
+01:19:25 | INFO: Blender create Mesh node Object_2
+01:19:25 | INFO: Blender create Mesh node Object_3
+01:19:25 | INFO: Blender create Mesh node Object_4
+01:19:25 | INFO: glTF import finished in 0.52s
+01:12.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s000.png'
+RAKIT selesai 56.8 dtk, 174 shot, 9494 frame, 6820 objek
+STILL 0 f26 13.6 dtk
+01:18.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s001.png'
+STILL 1 f79 6.4 dtk
+01:25.312  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s002.png'
+STILL 2 f125 6.4 dtk
+01:31.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s003.png'
+STILL 3 f165 6.1 dtk
+01:37.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s004.png'
+STILL 4 f203 5.9 dtk
+01:43.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s005.png'
+STILL 5 f247 6.2 dtk
+01:49.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s006.png'
+STILL 6 f312 5.9 dtk
+01:55.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s007.png'
+STILL 7 f361 5.9 dtk
+02:01.515  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s008.png'
+STILL 8 f417 6.0 dtk
+02:07.437  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s009.png'
+STILL 9 f484 5.9 dtk
+02:13.140  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s010.png'
+STILL 10 f537 5.8 dtk
+02:19.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s011.png'
+STILL 11 f589 5.7 dtk
+02:24.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s012.png'
+STILL 12 f634 5.7 dtk
+02:30.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s013.png'
+STILL 13 f695 5.8 dtk
+02:36.562  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s014.png'
+STILL 14 f765 5.9 dtk
+02:42.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s015.png'
+STILL 15 f835 5.9 dtk
+02:48.265  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s016.png'
+STILL 16 f926 5.8 dtk
+02:54.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s017.png'
+STILL 17 f1001 5.9 dtk
+03:00.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s018.png'
+STILL 18 f1041 5.8 dtk
+03:06.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s019.png'
+STILL 19 f1075 5.8 dtk
+03:11.906  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s020.png'
+STILL 20 f1123 6.0 dtk
+03:18.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s021.png'
+STILL 21 f1169 6.1 dtk
+03:24.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s022.png'
+STILL 22 f1217 5.9 dtk
+03:30.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s023.png'
+STILL 23 f1274 5.9 dtk
+03:35.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s024.png'
+STILL 24 f1331 5.7 dtk
+03:41.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s025.png'
+STILL 25 f1390 5.8 dtk
+03:47.562  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s026.png'
+STILL 26 f1440 5.8 dtk
+03:53.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s027.png'
+STILL 27 f1490 6.0 dtk
+03:59.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s028.png'
+STILL 28 f1534 5.8 dtk
+04:05.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s029.png'
+STILL 29 f1580 6.3 dtk
+04:11.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s030.png'
+STILL 30 f1617 5.9 dtk
+04:17.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s031.png'
+STILL 31 f1632 6.0 dtk
+04:23.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s032.png'
+STILL 32 f1649 5.8 dtk
+04:29.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s033.png'
+STILL 33 f1668 6.0 dtk
+04:35.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s034.png'
+STILL 34 f1712 6.0 dtk
+04:41.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s035.png'
+STILL 35 f1775 5.9 dtk
+04:47.515  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s036.png'
+STILL 36 f1821 5.9 dtk
+04:53.609  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s037.png'
+STILL 37 f1852 6.1 dtk
+04:59.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s038.png'
+STILL 38 f1884 6.0 dtk
+05:05.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s039.png'
+STILL 39 f1935 6.2 dtk
+05:12.078  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s040.png'
+STILL 40 f2006 6.1 dtk
+05:17.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s041.png'
+STILL 41 f2066 5.9 dtk
+05:23.781  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s042.png'
+STILL 42 f2109 5.8 dtk
+05:29.687  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s043.png'
+STILL 43 f2158 5.8 dtk
+05:35.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s044.png'
+STILL 44 f2204 6.0 dtk
+05:41.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s045.png'
+STILL 45 f2253 5.8 dtk
+05:47.234  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s046.png'
+STILL 46 f2309 5.7 dtk
+05:53.265  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s047.png'
+STILL 47 f2360 6.0 dtk
+05:59.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s048.png'
+STILL 48 f2414 6.0 dtk
+06:05.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s049.png'
+STILL 49 f2473 5.9 dtk
+06:11.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s050.png'
+STILL 50 f2524 5.8 dtk
+06:17.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s051.png'
+STILL 51 f2587 6.3 dtk
+06:23.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s052.png'
+STILL 52 f2652 5.8 dtk
+06:29.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s053.png'
+STILL 53 f2710 6.0 dtk
+06:35.234  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s054.png'
+STILL 54 f2779 6.0 dtk
+06:41.515  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s055.png'
+STILL 55 f2845 6.2 dtk
+06:47.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s056.png'
+STILL 56 f2905 6.0 dtk
+06:53.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s057.png'
+STILL 57 f2950 5.8 dtk
+06:59.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s058.png'
+STILL 58 f2987 6.0 dtk
+07:05.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s059.png'
+STILL 59 f3056 5.9 dtk
+07:11.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s060.png'
+STILL 60 f3135 5.8 dtk
+07:17.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s061.png'
+STILL 61 f3199 5.8 dtk
+07:23.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s062.png'
+STILL 62 f3259 6.1 dtk
+07:29.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s063.png'
+STILL 63 f3314 6.3 dtk
+07:35.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s064.png'
+STILL 64 f3373 5.9 dtk
+07:41.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s065.png'
+STILL 65 f3429 5.9 dtk
+07:47.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s066.png'
+STILL 66 f3471 5.8 dtk
+07:53.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s067.png'
+STILL 67 f3524 6.0 dtk
+07:59.015  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s068.png'
+STILL 68 f3592 5.6 dtk
+08:05.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s069.png'
+STILL 69 f3657 6.1 dtk
+08:11.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s070.png'
+STILL 70 f3704 6.1 dtk
+08:17.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s071.png'
+STILL 71 f3745 6.1 dtk
+08:23.187  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s072.png'
+STILL 72 f3798 5.7 dtk
+08:29.140  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s073.png'
+STILL 73 f3835 5.9 dtk
+08:35.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s074.png'
+STILL 74 f3860 5.9 dtk
+08:40.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s075.png'
+STILL 75 f3884 5.7 dtk
+08:47.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s076.png'
+STILL 76 f3925 6.2 dtk
+08:53.062  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s077.png'
+STILL 77 f3986 6.0 dtk
+08:59.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s078.png'
+STILL 78 f4049 6.2 dtk
+09:05.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s079.png'
+STILL 79 f4099 6.0 dtk
+09:11.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s080.png'
+STILL 80 f4140 5.9 dtk
+09:17.515  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s081.png'
+STILL 81 f4186 6.1 dtk
+09:23.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s082.png'
+STILL 82 f4231 6.2 dtk
+09:29.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s083.png'
+STILL 83 f4277 5.8 dtk
+09:35.515  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s084.png'
+STILL 84 f4309 5.9 dtk
+09:41.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s085.png'
+STILL 85 f4341 6.0 dtk
+09:47.734  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s086.png'
+STILL 86 f4392 6.2 dtk
+09:54.078  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s087.png'
+STILL 87 f4464 6.3 dtk
+10:00.859  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s088.png'
+STILL 88 f4543 6.7 dtk
+10:07.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s089.png'
+STILL 89 f4603 6.5 dtk
+10:14.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s090.png'
+STILL 90 f4645 6.8 dtk
+10:20.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s091.png'
+STILL 91 f4699 6.2 dtk
+10:26.937  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s092.png'
+STILL 92 f4765 6.3 dtk
+10:32.906  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s093.png'
+STILL 93 f4830 5.9 dtk
+10:38.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s094.png'
+STILL 94 f4889 5.9 dtk
+10:44.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s095.png'
+STILL 95 f4932 5.8 dtk
+10:50.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s096.png'
+STILL 96 f4966 5.8 dtk
+10:56.390  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s097.png'
+STILL 97 f5000 5.9 dtk
+11:02.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s098.png'
+STILL 98 f5059 6.0 dtk
+11:08.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s099.png'
+STILL 99 f5112 5.8 dtk
+11:14.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s100.png'
+STILL 100 f5161 5.8 dtk
+11:20.265  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s101.png'
+STILL 101 f5243 6.0 dtk
+11:26.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s102.png'
+STILL 102 f5322 6.2 dtk
+11:32.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s103.png'
+STILL 103 f5378 5.9 dtk
+11:38.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s104.png'
+STILL 104 f5441 5.8 dtk
+11:44.140  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s105.png'
+STILL 105 f5510 5.8 dtk
+11:50.140  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s106.png'
+STILL 106 f5555 6.0 dtk
+11:56.015  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s107.png'
+STILL 107 f5608 5.8 dtk
+12:02.265  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s108.png'
+STILL 108 f5665 6.3 dtk
+12:08.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s109.png'
+STILL 109 f5712 6.1 dtk
+12:14.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s110.png'
+STILL 110 f5772 5.9 dtk
+12:20.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s111.png'
+STILL 111 f5824 5.9 dtk
+12:26.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s112.png'
+STILL 112 f5866 5.8 dtk
+12:32.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s113.png'
+STILL 113 f5914 6.0 dtk
+12:38.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s114.png'
+STILL 114 f5954 5.9 dtk
+12:44.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s115.png'
+STILL 115 f5989 5.8 dtk
+12:49.984  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s116.png'
+STILL 116 f6056 5.8 dtk
+12:55.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s117.png'
+STILL 117 f6150 5.8 dtk
+13:01.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s118.png'
+STILL 118 f6230 5.8 dtk
+13:07.312  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s119.png'
+STILL 119 f6289 5.7 dtk
+13:13.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s120.png'
+STILL 120 f6353 5.8 dtk
+13:19.281  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s121.png'
+STILL 121 f6435 6.1 dtk
+13:25.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s122.png'
+STILL 122 f6506 5.9 dtk
+13:31.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s123.png'
+STILL 123 f6573 5.9 dtk
+13:37.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s124.png'
+STILL 124 f6634 6.0 dtk
+13:43.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s125.png'
+STILL 125 f6676 5.9 dtk
+13:49.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s126.png'
+STILL 126 f6718 5.8 dtk
+13:55.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s127.png'
+STILL 127 f6776 6.0 dtk
+14:01.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s128.png'
+STILL 128 f6830 6.0 dtk
+14:07.015  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s129.png'
+STILL 129 f6866 5.9 dtk
+14:12.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s130.png'
+STILL 130 f6907 5.8 dtk
+14:18.812  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s131.png'
+STILL 131 f6962 5.9 dtk
+14:24.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s132.png'
+STILL 132 f7011 6.1 dtk
+14:31.015  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s133.png'
+STILL 133 f7069 6.1 dtk
+14:37.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s134.png'
+STILL 134 f7137 6.1 dtk
+14:43.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s135.png'
+STILL 135 f7195 6.1 dtk
+14:49.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s136.png'
+STILL 136 f7251 5.8 dtk
+14:55.109  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s137.png'
+STILL 137 f7327 5.9 dtk
+15:01.062  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s138.png'
+STILL 138 f7407 5.9 dtk
+15:07.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s139.png'
+STILL 139 f7466 6.3 dtk
+15:13.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s140.png'
+STILL 140 f7519 5.6 dtk
+15:18.609  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s141.png'
+STILL 141 f7565 5.4 dtk
+15:24.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s142.png'
+STILL 142 f7607 5.5 dtk
+15:29.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s143.png'
+STILL 143 f7666 5.5 dtk
+15:35.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s144.png'
+STILL 144 f7735 5.4 dtk
+15:40.859  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s145.png'
+STILL 145 f7791 5.6 dtk
+15:46.312  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s146.png'
+STILL 146 f7840 5.4 dtk
+15:51.765  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s147.png'
+STILL 147 f7899 5.4 dtk
+15:57.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s148.png'
+STILL 148 f7973 5.6 dtk
+16:02.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s149.png'
+STILL 149 f8022 5.3 dtk
+16:08.390  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s150.png'
+STILL 150 f8055 5.6 dtk
+16:13.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s151.png'
+STILL 151 f8094 5.4 dtk
+16:19.359  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s152.png'
+STILL 152 f8153 5.4 dtk
+16:24.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s153.png'
+STILL 153 f8220 5.4 dtk
+16:30.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s154.png'
+STILL 154 f8260 5.6 dtk
+16:36.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s155.png'
+STILL 155 f8299 5.5 dtk
+16:41.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s156.png'
+STILL 156 f8361 5.5 dtk
+16:47.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s157.png'
+STILL 157 f8417 5.5 dtk
+16:52.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s158.png'
+STILL 158 f8471 5.4 dtk
+16:57.984  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s159.png'
+STILL 159 f8553 5.4 dtk
+17:03.484  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s160.png'
+STILL 160 f8627 5.4 dtk
+17:09.015  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s161.png'
+STILL 161 f8688 5.5 dtk
+17:14.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s162.png'
+STILL 162 f8750 5.3 dtk
+17:19.890  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s163.png'
+STILL 163 f8807 5.5 dtk
+17:25.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s164.png'
+STILL 164 f8854 5.7 dtk
+17:31.265  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s165.png'
+STILL 165 f8889 5.7 dtk
+17:36.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s166.png'
+STILL 166 f8954 5.4 dtk
+17:42.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s167.png'
+STILL 167 f9040 5.5 dtk
+17:47.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s168.png'
+STILL 168 f9095 5.5 dtk
+17:53.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s169.png'
+STILL 169 f9127 5.5 dtk
+17:58.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s170.png'
+STILL 170 f9170 5.4 dtk
+18:04.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s171.png'
+STILL 171 f9235 5.4 dtk
+18:09.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s172.png'
+STILL 172 f9294 5.4 dtk
+18:15.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s173.png'
+STILL 173 f9404 5.5 dtk
+SELESAI total 1094.0 dtk
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
 
 Blender quit
