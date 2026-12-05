@@ -197,7 +197,7 @@ SHOTS = [
     S("didn't care what the label", 'CRT', (0.6, -0.3, 1.35), (0.85, 0.6, 1.05), 45, 'push', dof=0.95),
     S('He looked at the result', 'CRT', (0.7, -1.2, 1.6), (1.52, 0.65, 1.0), 40, 'push', dof=1.1),
     P('If your whole business', 'CRT', face('judge', side=-0.25, d=1.8)),
-    S('then you meant to make wine', 'CRT', (0.75, 1.55, 2.05), (0.4, 2.45, 1.9), 45, 'still', act=[('gavel', 'CRT_gavel')], dof=0.95),
+    S('then you meant to make wine', 'CRT', (0.9, 1.0, 2.25), (0.25, 2.95, 2.2), 40, 'still', act=[('gavel', 'CRT_gavel')], dof=0.95),
     P('Intent.', 'DESK', desk('law', 50, 'push', 0.5), ov=[('stamp', 'stamp_intent.png')]),
     S('Proven by what was in the bottle', 'CRT', (1.1, -0.6, 1.35), (1.52, 0.65, 1.0), 50, 'push', dof=0.85),
     P('Fruit Industries read the ruling', 'DESK', desk('news_ruling', 40, 'push', 0.6)),
