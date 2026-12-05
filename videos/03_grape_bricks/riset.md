@@ -25,6 +25,10 @@ Status tiap fakta: TERKONFIRMASI (2+ sumber atau sumber primer), SATU SUMBER, at
 - **Capone**: Nov 1930 koran (terutama di California) memberitakan Capone mengancam membunuh apotek/toko kelontong Chicago yang jadi agen Fruit Industries. Fruit Industries menanggapi secara resmi dan bilang akan jalan terus (Chicago Tribune 14 Nov 1930; TIME 24 Nov 1930). Pinney menduga ini taktik promosi. **Pakai sebagai "reported threat", jangan sebagai fakta.** Ini malah twist bagus: tidak ada yang tahu apakah ancaman itu asli atau iklan.
 - **Akhir cerita**: 16 Okt 1931 putusan Brunett (Ukiah Grape Products) menyatakan niat bisa dibuktikan dari hasilnya: agen menjanjikan rasa seperti wine sebelum perang dan datang ke rumah untuk "servicing". Sebulan kemudian Fruit Industries berhenti menjual dan melayani Vine-Glo; konsentrat lain (Virginia Dare, Wine-Haven, Guasti) tetap dijual tanpa layanan "untuk minuman ringan seperti biasa" (TIME 16 Nov 1931; Wikipedia via Pinney). Prohibition sendiri berakhir Des 1933.
 
+- **Ledakan lalu kelebihan anggur**: awal Prohibition harga anggur naik ~3x untuk memasok pembuat wine rumahan (PBS, wawancara sejarawan Jim Lapsley/UC Davis); luas kebun anggur wine California memuncak 1927, lalu kelebihan produksi membuat harga jatuh (CDFA, Grapevine Production in California; UC Extension 1929). TERKONFIRMASI.
+- Willebrandt = perempuan berpangkat tertinggi di pemerintahan Harding & Coolidge (National Archives, Prologue blog). TERKONFIRMASI.
+- Prohibition berakhir 5 Des 1933 (Amandemen ke-21).
+
 ## Jangan dipakai (belum terbukti)
 - Joseph Gallo penemu Vine-Glo (Wikipedia hanya mengutip satu artikel Guardian; tidak ada sumber lain).
 - "Penjualan sekitar 1 juta galon tahun pertama" (satu sumber sekunder, Grape Collective).

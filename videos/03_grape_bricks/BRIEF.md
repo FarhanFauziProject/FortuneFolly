@@ -1,6 +1,6 @@
 # Video 3: Bata anggur zaman Prohibition (Vine-Glo)
 
-Status: topik dipilih Farhan (5 Des 2026). Cek fakta selesai, lihat `riset.md` (ada 3 koreksi untuk bagian "Fakta awal" di bawah). Belum ada naskah atau aset.
+Status: topik dipilih Farhan (5 Des 2026). Cek fakta selesai (`riset.md`), referensi terkumpul (`refs/ACUAN.md`), naskah v1 (`naskah.md`) menunggu persetujuan Farhan.
 Langkah berikutnya: Farhan kumpulkan referensi (daftar di bawah) ke `videos/03_grape_bricks/refs/`, lalu naskah.
 
 ## Judul kerja
@@ -51,5 +51,6 @@ Yang tidak bisa dibuat akurat tanpa referensi itu: wajah Willebrandt, bentuk dan
 - Kualitas premium lebih penting daripada cepat.
 - Logo atau merek hanya dari file yang dikirim Farhan.
 
-## Belum diputuskan
-- Channel tujuan. Rekomendasi: FortuneFolly (lagi didorong beranda ke penonton AS), bukan This Is Money Stories. Tunggu jawaban Farhan.
+## Keputusan
+- Channel tujuan: Fortune Folly (Farhan, 5 Des 2026).
+- Wajah Willebrandt dibuat mirip (acuan refs/41_...).
