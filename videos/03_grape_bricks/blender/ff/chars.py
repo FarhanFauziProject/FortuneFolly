@@ -7,6 +7,7 @@ import bpy, math
 from . import build as B, toon as T
 
 UPPER, FORE, WAIST = 0.27, 0.27, 0.78
+FLAT = 0.14   # tebal karakter 2.5D (1.0 = 3D penuh)
 SKIN = {'light': '#f2c7a5', 'tan': '#d9a47c', 'warm': '#e8b48f'}
 
 def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b', shirt='#f4f1e8',
@@ -144,6 +145,7 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
            'pupils': eyes, 'whites': whites, 'brows': brows, 'mouth': mouth, 'mouth_o': mouth_o, 'woman': woman}
     root['ff_rig'] = True
     apply_stance(rig, stance or default_stance(name, woman))
+    root.scale = (scale, scale * FLAT, scale)   # 2.5D: karakter dipipihkan jadi potongan kertas, selalu dihadapkan ke kamera
     return rig
 
 def look(rig, dx=0.0, dz=0.0):

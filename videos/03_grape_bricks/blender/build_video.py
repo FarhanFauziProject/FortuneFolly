@@ -373,6 +373,17 @@ for s in SHOTS:
             for img, ob in alt.items():
                 if ob: vis(ob, f0, want == img)
 
+    # 2.5D: putar tiap karakter pipih menghadap kamera (atau membelakangi kamera bila memang dilihat dari belakang)
+    for nm in CS.CAST:
+        if RIG_SET[nm] != code: continue
+        rt = CS.CAST[nm]['root']; d = e0 - rt.location
+        if d.length < 0.05: continue
+        want = math.atan2(d.x, -d.y); cur = rt.rotation_euler.z
+        diff = (cur - want + math.pi) % (2 * math.pi) - math.pi
+        yaw = want if abs(diff) <= 1.75 else want + math.pi
+        rt.rotation_euler.z = yaw
+        key(rt, 'rotation_euler', f0, 'CONSTANT'); key(rt, 'rotation_euler', f1, 'CONSTANT')
+
 # overlay & batas shot untuk post.py
 meta = [{k: s[k] for k in ('i', 'at', 'set', 'f0', 'f1', 't0', 't1', 'ov')} for s in SHOTS]
 json.dump({'fps': FPS, 'frames': scn.frame_end, 'shots': meta}, open(os.path.join(OUTDIR, 'shots.json'), 'w'), indent=1, ensure_ascii=False)
