@@ -57,12 +57,12 @@ def build():
     asset('OFF', 'antique_books', 0.95, 0.4, 0.81, length=0.4, ink=0.004)
     asset('CEL', 'polyhaven/wooden_barrels_01', -1.6, 1.6, size=0.9, rot=0.3)
     asset('CEL', 'polyhaven/wine_bottles_01', 1.0, 1.9, 0.0, size=0.33)
-    hide_obj('RAID_phone'); asset('RAID', 'phone_candlestick', -1.1, 0.2, 0.785, size=0.33, ink=0.004)
+    hide_obj('RAID_phone'); asset('RAID', 'phone_candlestick', -1.3, 0.45, 0.785, size=0.33, ink=0.004)
     asset('RAID', 'typewriter_1930s', -0.75, 0.15, 0.785, length=0.42, ink=0.004)
-    PROPS['raid_dolly'] = asset('RAID', 'hand_truck', 1.4, -0.6, size=1.2, rot=0.4)
+    PROPS['raid_dolly'] = asset('RAID', 'polyhaven/hand_truck', 1.5, -0.9, size=1.2, rot=0.4)
     asset('RAID', 'wooden_boxes', 2.0, 1.6, length=1.4)
     asset('CRT', 'typewriter_1930s', -1.5, 0.3, 0.805, length=0.42, ink=0.004)
-    asset('CRT', 'antique_books', 0.6, 2.4, 1.85, length=0.4, ink=0.004)
+    asset('CRT', 'antique_books', -0.9, 2.45, 1.85, length=0.4, ink=0.004)
     for nm in ('STR_car', 'STR_car2', 'STR_truck', 'STR_lamp-10', 'STR_lamp10'): hide_obj(nm)
     asset('STR', 'car_chevy_1928', -6, -2.5, rot=math.pi / 2, length=4.1, ink=0.02)
     asset('STR', 'car_ford_model_a', 12, -6, rot=-math.pi / 2, length=3.9, ink=0.02)
@@ -79,6 +79,9 @@ def build():
     asset('VIN', 'wooden_boxes', 3.5, -2.4, length=1.6)
     # ---------------- properti tambahan khusus shot
     TOP = 0.772
+    PROPS['hero'] = P.brick('hero_brick', 'port', WD.W('KIT', 0.05, 0.2, TOP), (0, 0, math.radians(-12)))
+    P.brick('KIT_brick2', 'sherry', WD.W('KIT', -0.32, 0.42, TOP), (0, 0, math.radians(20)))
+    P.sugar_bowl('KIT_sugar', WD.W('KIT', -0.2, 0.15, TOP))
     PROPS['butter'] = B.box('KIT_butter', (0.12, 0.06, 0.06), WD.W('KIT', 0.25, 0.2, TOP + 0.03), T.toon('butter', '#f2d77a', image=P.tex('butter.png')), ink=0.0022)
     B.uv_box_project(PROPS['butter']); PROPS['butter'].hide_render = True
     PROPS['price2'] = Q.paper_prop('KIT_price2', 'price_2.png', 0.09, WD.W('KIT', 0.06, 0.1, TOP + 0.002), (0, 0, 0.2))
@@ -137,9 +140,11 @@ def build():
     put('neighbor', 'STR', -4.6, 3.4, rot=0.5, woman=True, hair='bun', hair_col='#6a3a2a', suit='#8a5a6a', hat='cloche', hat_col='#5a3a4a')
     put('friend', 'STR', -4.0, 3.2, rot=-0.4, woman=True, hair='bun', hair_col='#2a1a1a', suit='#4a6a7a', hat='cloche', hat_col='#2a4a5a')
     put('cust_str', 'STR', 0.9, 4.2, rot=0.2, hair='short', hair_col='#5a3b26', suit='#6d5a45', tie='#2f4f7c', pants='#4a4038', hat='fedora', hat_col='#4a4038')
-    put('grower', 'VIN', 5.0, -1.0, rot=0.4, hair='short', hair_col='#6a4a2a', suit='#3d5a80', shirt='#d8cfb8', tie=None, hat='straw', skin='tan')
-    put('grower2', 'VIN', 7.2, -0.6, rot=-0.5, hair='short', hair_col='#2a1a1a', suit='#5a4a3a', shirt='#e8e0c8', tie=None, hat='straw', skin='tan', mustache=True)
+    put('grower', 'VIN', 4.4, -3.3, rot=0.4, hair='short', hair_col='#6a4a2a', suit='#3d5a80', shirt='#d8cfb8', tie=None, hat='straw', skin='tan')
+    put('grower2', 'VIN', 7.4, -3.1, rot=-0.5, hair='short', hair_col='#2a1a1a', suit='#5a4a3a', shirt='#e8e0c8', tie=None, hat='straw', skin='tan', mustache=True)
     put('capone', 'CHI', 3.0, 5.2, rot=0.4, hair='short', hair_col='#0a0a0c', suit='#121216', shirt='#2a2a30', tie='#1a1a1a', hat='fedora', hat_col='#0e0e12', skin='#3a3440')
+    for o in CAST['capone']['face'].children_recursive:
+        if not o.name.endswith('_nose'): o.hide_render = True; o.hide_viewport = True
     put('agent_nyc', 'NYC', 1.2, 1.5, rot=-0.3, hair='short', hair_col='#2a2018', suit='#a89a7a', tie='#2a2a2a', hat='fedora', hat_col='#3a3a3a')
     put('partner_nyc', 'NYC', 2.0, 1.2, rot=0.3, hair='short', hair_col='#5a3a2a', suit='#8a7a5a', tie='#5a2a2a', hat='fedora', hat_col='#5a4a3a', mustache=True)
     # tong yang dipanggul petugas Vine-Glo (muncul hanya saat 'carry')

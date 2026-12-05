@@ -88,7 +88,7 @@ def ease(f0, f1):
                     if f0 <= kp.co[0] <= f1: kp.interpolation = 'BEZIER'
 
 # ------------------------------------------------------------------ status default
-DEFAULT_HIDDEN = ['KIT_butter', 'KIT_price2', 'KIT_glass', 'KIT_glass2', 'serviceman_carrykeg', 'OFF_door_counsel',
+DEFAULT_HIDDEN = ['KIT_flav_port', 'KIT_flav_sherry', 'KIT_flav_burgundy', 'KIT_flav_muscatel', 'KIT_butter', 'KIT_price2', 'KIT_glass', 'KIT_glass2', 'serviceman_carrykeg', 'OFF_door_counsel',
                   'CEL_calendar_cal_day2.png', 'CEL_calendar_cal_day3.png']
 for n in DEFAULT_HIDDEN:
     o = obj(n)
@@ -97,6 +97,13 @@ for n in ('OFF_door_text', 'RAID_stacks', 'STR_soldhere', 'CEL_calendar'):
     o = obj(n)
     if o: vis(o, 1, True)
 
+for nm, r in CS.CAST.items():          # semua pemeran terlihat sejak frame 1 (kunci awal)
+    vis(r['root'], 1, True)
+    if nm == 'capone':
+        for o in r['face'].children_recursive:
+            if not o.name.endswith('_nose'): o.hide_render = True; key(o, 'hide_render', 1, 'CONSTANT')
+for n in ('KIT_jug', 'STR_soldhere'):
+    if obj(n): vis(obj(n), 1, True)
 NEUTRAL = {}
 for nm, r in CS.CAST.items():
     NEUTRAL[nm] = {k: (r[k].location.copy(), r[k].rotation_euler.copy(), r[k].scale.copy()) for k in ('root', 'body', 'head', 'arm_L', 'arm_R', 'mouth_o', 'mouth')}
@@ -124,12 +131,17 @@ for s in SHOTS:
     f0, f1 = s['f0'], max(s['f0'], s['f1']); fm = (f0 + f1) // 2; code = s['set']
     o = Vector(WD.ORIGIN[code])
     e0, t0 = Vector(s['eye']) + o, Vector(s['tgt']) + o
+    if s.get('face'):
+        nm, d, side, dz = s['face']; r = CS.CAST[nm]['root']
+        a = r.rotation_euler.z; fwd = Vector((math.sin(a), -math.cos(a), 0)); rgt = Vector((math.cos(a), math.sin(a), 0))
+        head = r.location + Vector((0, 0, 1.62 * r.scale.z))
+        t0 = head.copy(); e0 = head + fwd * d + rgt * side + Vector((0, 0, dz))
     e1, t1 = move_end(e0, t0, s['mv'])
     for f, e, t in ((f0, e0, t0), (f1, e1, t1)):
         cam.location = e; tgt.location = t; key(cam, 'location', f); key(tgt, 'location', f)
         cam.data.lens = s['lens']; cam.data.keyframe_insert('lens', frame=f)
         if s['dof']:
-            cam.data.dof.focus_distance = s['dof']; cam.data.dof.aperture_fstop = 2.8
+            cam.data.dof.focus_distance = (t - e).length; cam.data.dof.aperture_fstop = 8.0 if s['dof'] < 0.5 else 4.0
         else:
             cam.data.dof.focus_distance = max(1.0, (t - e).length); cam.data.dof.aperture_fstop = 64
         cam.data.dof.keyframe_insert('focus_distance', frame=f); cam.data.dof.keyframe_insert('aperture_fstop', frame=f)
@@ -154,6 +166,11 @@ for s in SHOTS:
         r = CS.CAST.get(args[0]) if args else None
         if kind == 'show' and obj(args[0]):
             vis(obj(args[0]), f0, True); vis(obj(args[0]), f1 + 1, False)
+        elif kind == 'flav':
+            for fl in ('port', 'sherry', 'burgundy', 'muscatel'):
+                vis(obj('KIT_flav_' + fl), f0, True); vis(obj('KIT_flav_' + fl), f1 + 1, False)
+        elif kind == 'hide_obj_mid' and obj(args[0]):
+            vis(obj(args[0]), fm, False)
         elif kind == 'hide_obj' and obj(args[0]):
             vis(obj(args[0]), f0, False); PERSIST[args[0]] = False
         elif kind == 'hide' and r:

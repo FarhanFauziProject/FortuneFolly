@@ -68,6 +68,12 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
     B.ball(name + '_nose', 0.05, (0, -0.06, -0.035), T.toon('nose_' + skin, SKIN.get(skin, skin)), scale=(1, 0.9, 0.9), ink=ink, coll=coll, parent=face)
     mouth = B.tube(name + '_mouth', [(-0.06, -0.025, -0.11), (0, -0.04, -0.135), (0.06, -0.025, -0.11)], 0.009, blk, coll=coll, parent=face)
     mouth_o = B.ball(name + '_mouth_o', 0.045, (0, -0.04, -0.125), T.flat('mouthin', '#5a1a1a'), scale=(1.0, 0.35, 0.02), ink=0.006, coll=coll, parent=face)
+    if woman:   # bibir merah + bulu mata
+        mouth.data.materials.clear(); mouth.data.materials.append(T.flat('lips', '#a8323a')); mouth.data.bevel_depth = 0.012
+        for sx in (-1, 1):
+            for k in range(3):
+                x = 0.085 * sx + (k - 1) * 0.03 * sx
+                B.tube(f'{name}_lash{sx}{k}', [(x, -0.05, 0.105), (x + 0.012 * sx, -0.06, 0.13)], 0.005, blk, coll=coll, parent=face)
     if mustache:
         B.ball(name + '_stache', 0.06, (0, -0.05, -0.085), T.toon('hair_' + hair_col, hair_col), scale=(1.4, 0.5, 0.45), ink=ink, coll=coll, parent=face)
     if glasses:
@@ -96,8 +102,8 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
         B.ball(name + '_badge', 0.035, (0, -0.27, hz + 0.21), T.toon('gold', '#d9b44a'), scale=(1, 0.3, 1), ink=0.005, coll=coll, parent=head)
     elif hat == 'cloche':
         hc = T.toon('hat_' + hat_col, hat_col)
-        B.ball(name + '_cloche', 0.275, (0, 0.02, hz + 0.08), hc, scale=(1.02, 1.0, 0.8), ink=ink, coll=coll, parent=head)
-        B.cyl(name + '_clobrim', 0.3, 0.02, (0, 0, hz + 0.02), hc, ink=ink, coll=coll, parent=head)
+        B.ball(name + '_cloche', 0.27, (0, 0.03, hz + 0.13), hc, scale=(1.02, 1.0, 0.72), ink=ink, coll=coll, parent=head)
+        B.cyl(name + '_clobrim', 0.29, 0.02, (0, 0.02, hz + 0.12), hc, ink=ink, coll=coll, parent=head, rot=(math.radians(-6), 0, 0))
     if hat == 'straw':
         hc = T.toon('hat_straw', '#d9b86a')
         B.cyl(name + '_brim', 0.4, 0.02, (0, 0, hz + 0.17), hc, ink=ink, coll=coll, parent=head)
