@@ -49,7 +49,7 @@ def main(mode):
         post.video(fin, os.path.join(QA, 'ff3_clip.mp4'), 24)
         return ok
     if mode in ('preview', 'full'):
-        w, step, fps = ('960', '2', 12) if mode == 'preview' else ('1920', '1', 24)
+        w, step, fps = ('960', '1', 24) if mode == 'preview' else ('1920', '1', 24)   # preview = versi kerja 960, gerak mulut tetap mulus
         raw = os.path.join(OUT, mode + '_raw'); fin = os.path.join(OUT, mode + '_ov')
         for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
         ok = blender('anim', raw, w, step, log=os.path.join(QA, 'ff3_log.txt'))
@@ -57,7 +57,8 @@ def main(mode):
         shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
         mp4 = os.path.join(OUT, f'video3_{mode}.mp4'); post.video(fin, mp4, fps)
         if mode == 'preview':
-            shutil.copy(mp4, os.path.join(QA, 'ff3_preview.mp4'))
+            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
+                            '-c:a', 'aac', '-b:a', '128k', os.path.join(QA, 'ff3_preview.mp4')], check=True)
         else:
             subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
                             '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
