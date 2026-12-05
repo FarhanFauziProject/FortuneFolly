@@ -28,8 +28,12 @@ def get(url, token=None):
 
 def main():
     if not os.path.exists(TOKEN_FILE): sys.exit('sketchfab_token.txt tidak ada di folder FortuneFolly')
-    token = open(TOKEN_FILE, encoding='utf-8-sig').read().strip().strip('"')
-    log('panjang token:', len(token), '(isi tidak dicatat)')
+    import re
+    raw = open(TOKEN_FILE, encoding='utf-8-sig', errors='ignore').read()
+    found = re.findall(r'[0-9a-fA-F]{32}', raw)
+    if not found: sys.exit('tidak ada token 32 karakter di sketchfab_token.txt')
+    token = found[-1]   # yang terakhir = yang paling baru ditulis
+    log('token ditemukan:', len(found), 'buah, dipakai yang terakhir (isi tidak dicatat)')
     daftar = json.load(open(os.path.join(DIR, 'daftar_sketchfab.json'), encoding='utf-8'))
     kredit = []
     for a in daftar:
