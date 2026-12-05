@@ -32,6 +32,14 @@ Busana: jas tiga potong, topi fedora/boater, kemeja putih kerah kaku, polisi ber
 - Gudang bawah tanah: dinding bata/batu, balok kayu di langit-langit, lampu bohlam gantung (`04_`, `28_`).
 - Kebun anggur California: `12_` (pokok anggur tua bengkok tanpa tiang, bentuk "goblet"); ilustrasi kebun di atas iklan `25_`.
 
+## 6. Mabel Walker Willebrandt (dibuat MIRIP, keputusan Farhan 5 Des)
+Acuan: `41_willebrandt_meja_dari_Farhan.jpg` (dikirim Farhan; LOC, Underwood & Underwood, sekitar 1920-an).
+- Wajah: bulat-oval penuh, pipi berisi, dagu lembut membulat, hidung lurus agak panjang, mata tenang sedikit menunduk, alis tipis datar, bibir tipis tertutup. Ekspresi serius dan fokus, bukan galak.
+- Rambut: cokelat tua, gelombang lembut di dahi menyamping, disanggul kecil tinggi di belakang kepala (bukan sanggul rendah).
+- Busana: kardigan/jaket rajut gelap (abu kecokelatan) di atas blus putih dengan dasi/jabot kain longgar yang menjuntai di leher.
+- Kantor: meja kayu besar penuh berkas dan buku hukum terbuka, telepon candlestick, kursi kulit berpaku, lemari buku hukum berpintu kaca di belakang, bingkai ijazah di dinding. Cocok untuk adegan "8 tahun memimpin penuntutan Prohibition".
+- Untuk era 1930 (pengacara Fruit Industries): sama, tapi ganti ke setelan gelap rapi + topi cloche saat di luar ruangan.
+- Masih kurang: foto wajah dari depan. Satu sudut (3/4 profil kiri) cukup untuk mulai; versi depan diturunkan dari proporsi ini.
+
 ## Yang belum ada
-- **Wajah Mabel Walker Willebrandt.** Saya tidak mengunduh foto orang sungguhan ke file. Kalau mau mirip, Farhan taruh sendiri satu fotonya di folder ini (contoh: Library of Congress "Mabel Willebrandt, half length portrait, seated, facing left", LCCN 2010651718). Tanpa foto, Claude buat karakter dari deskripsi umum: perempuan usia 40-an, rambut gelap disanggul rendah, setelan gelap rapi, gaya pengacara 1930.
 - Wajah Al Capone dan pejabat lain tidak perlu mirip; tampil sebagai siluet/karakter generik.

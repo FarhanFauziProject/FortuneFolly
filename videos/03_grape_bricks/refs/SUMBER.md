@@ -14,3 +14,4 @@
 - 36_Interior_of_the_Kenner_Grocery_Store_in.jpg: File:Interior of the Kenner Grocery Store in Duluth (4419504256).jpg | No restrictions | https://commons.wikimedia.org/wiki/File:Interior_of_the_Kenner_Grocery_Store_in_Duluth_(4419504256).jpg
 - 25_Vine_Glo_ad_Chicago_Tribune.jpg: File:Vine-Glo ad (Chicago Tribune).jpg | (lihat halaman Commons) | https://commons.wikimedia.org/wiki/File:Vine-Glo_ad_(Chicago_Tribune).jpg
 - 40_FDA_1928_Vino_Sano_label.pdf: FDA Notice of Judgment 15830 (1928), kutipan label Vino Sano | Public domain | https://fdanj.nlm.nih.gov/catalog/fdnj15830
+- 41_willebrandt_meja_dari_Farhan.jpg: dikirim Farhan (screenshot LOC, Underwood & Underwood) | acuan saja | https://www.loc.gov/
