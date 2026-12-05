@@ -1,14 +1,14 @@
-panjang token: 75 (isi tidak dicatat)
-GAGAL izin unduh: phone_candlestick HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: desk_old_wooden HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: stove_1920 HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: car_chevy_1928 HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: car_ford_model_a HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: truck_ford_model_b HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: bld_chrysler HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: bld_40_wall_street HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: hand_truck HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: typewriter_1930s HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: bookcases HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: wooden_boxes HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
-GAGAL izin unduh: antique_books HTTP 401: {"detail":"Invalid token header. Token string should not contain spaces."}
+token ditemukan: 1 buah, dipakai yang terakhir (isi tidak dicatat)
+OK phone_candlestick (CC Attribution, Mad_Lobster_Workshop)
+OK desk_old_wooden (CC Attribution, Dmitriy Korotkov)
+OK stove_1920 (Free Standard, Lorenzo Drago)
+OK car_chevy_1928 (CC Attribution, Libau Media)
+OK car_ford_model_a (CC Attribution, Libau Media)
+OK truck_ford_model_b (CC Attribution, Batuhan13)
+OK bld_chrysler (CC Attribution, NanoRay)
+OK bld_40_wall_street (CC Attribution, Polskaball)
+OK hand_truck (CC Attribution, louis-muir)
+OK typewriter_1930s (CC Attribution, Kuba "Volant" Wójcik)
+OK bookcases (CC Attribution, Matthew Collings)
+OK wooden_boxes (CC Attribution, MaX3Dd)
+OK antique_books (CC Attribution, FrodoUndead)
