@@ -215,11 +215,21 @@ for s in SHOTS:
             if ('talk', w) in [tuple(a[:2]) for a in s['act']]:
                 talk_map.setdefault(w, set()).update(f for f in range(max(f0, la), min(f1, lb) + 1) if (f - f0) % 4 == 0)
     arm_acts = {a[1] for a in s['act'] if a[0] in ('arm', 'hands_up', 'shrug', 'carry', 'bend', 'phone', 'toast', 'walk')}
+    listen_to = next((w for w in talk_map), None)
     for nm in CS.CAST:
         if RIG_SET[nm] == code:
             reset_rig(nm, f0)
             if nm != 'capone' or True: life(nm, f0, f1, talk_map.get(nm, set()))
             if nm in talk_map and nm not in arm_acts: gesture(nm, talk_map[nm])
+            if listen_to and nm != listen_to and nm != 'capone':   # pendengar menoleh & melirik ke yang bicara
+                me, him = CS.CAST[nm]['root'], CS.CAST[listen_to]['root']
+                if (him.location - me.location).length < 4.0:
+                    d = him.location - me.location; yaw = math.atan2(d.x, -d.y) - me.rotation_euler.z
+                    yaw = (yaw + math.pi) % (2 * math.pi) - math.pi; yaw = max(-0.8, min(0.8, yaw))
+                    hr = CS.CAST[nm]['head'].rotation_euler.copy(); hr.z = yaw * 0.7
+                    pose_keys(CS.CAST[nm]['head'], 'rotation_euler', f0 + 2, hr, 10)
+                    for p_, sx in zip(CS.CAST[nm]['pupils'], (-1, 1)):
+                        p_.location.x = 0.085 * sx + 0.02 * max(-1, min(1, yaw)); key(p_, 'location', f0 + 2)
     # dialog: mulut bergerak mengikuti amplop suara
     talkers = [a[1] for a in s['act'] if a[0] == 'talk']
     for ln in LINES:
