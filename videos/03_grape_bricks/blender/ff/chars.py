@@ -62,7 +62,7 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
     head = B.empty(name + '_head', (0, 0, 0), coll, neck)          # lapisan aksi (menoleh, geleng)
     hz = 0.24
     B.ball(name + '_skull', 0.25, (0, 0, hz), sk, scale=(1.0, 0.92, 1.08), ink=ink * 1.2, coll=coll, parent=head)
-    for sx in (-1, 1):
+    for sx in (-1, 1) if not woman else ():
         B.ball(f'{name}_ear{sx}', 0.055, (0.245 * sx, 0.0, hz - 0.01), sk, scale=(0.5, 0.8, 1.0), ink=ink, coll=coll, parent=head)
     face = B.empty(name + '_face', (0, -0.21, hz), coll, head)
     eyes, whites, brows = [], [], []
@@ -98,7 +98,9 @@ def make(name, *, skin='light', hair='short', hair_col='#3b2a20', suit='#3d4f6b'
             B.ball(f'{name}_hairside{sx}', 0.09, (0.21 * sx, 0.05, hz + 0.02), hm, scale=(0.6, 1.2, 0.9), ink=ink, coll=coll, parent=head)
     elif hair == 'bun':  # Willebrandt: gelombang ke samping + sanggul kecil tinggi di belakang
         B.ball(name + '_hair', 0.263, (0, 0.035, hz + 0.055), hm, scale=(1.03, 0.97, 0.86), ink=ink, coll=coll, parent=head)
-        B.ball(name + '_wave', 0.12, (-0.1, -0.12, hz + 0.16), hm, scale=(1.5, 0.7, 0.55), rot=(0, 0.35, 0), ink=ink, coll=coll, parent=head)
+        for sx in (-1, 1):   # belahan tengah, gelombang turun menutup telinga sampai rahang (gaya foto 1920-an)
+            B.ball(f'{name}_wave{sx}', 0.12, (0.1 * sx, -0.115, hz + 0.15), hm, scale=(1.35, 0.7, 0.6), rot=(0, -0.45 * sx, 0), ink=ink, coll=coll, parent=head)
+            B.ball(f'{name}_side{sx}', 0.13, (0.215 * sx, -0.01, hz - 0.03), hm, scale=(0.62, 1.05, 1.3), ink=ink, coll=coll, parent=head)
         B.ball(name + '_bun', 0.1, (0.0, 0.18, hz + 0.2), hm, ink=ink, coll=coll, parent=head)
     if hat == 'fedora':
         hc = T.toon('hat_' + hat_col, hat_col)

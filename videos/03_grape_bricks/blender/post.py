@@ -12,6 +12,11 @@ sys.path.insert(0, os.path.join(HERE, 'tools'))
 from label import caption
 FONT = os.path.join(HERE, '..', '..', '..', 'assets', 'fonts', 'Anton-Regular.ttf')
 TEX = os.path.join(HERE, 'tex')
+
+try:
+    import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    FF = 'ffmpeg'
 VO = os.path.join(HERE, '..', 'audio', 'vo.mp3')
 
 def pop(k):
@@ -103,7 +108,7 @@ def video(src, out, fps=24):
     lst = os.path.join(src, 'list.txt')
     with open(lst, 'w') as fh:
         for fp in files: fh.write(f"file '{os.path.abspath(fp)}'\nduration {1 / fps:.6f}\n")
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{(first - 1) / 24:.3f}', '-i', VO,
+    subprocess.run([FF, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{(first - 1) / 24:.3f}', '-i', VO,
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(fps),
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('video:', out)

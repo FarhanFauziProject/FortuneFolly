@@ -6,6 +6,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 BL = os.environ.get('BLENDER', r'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe')
 OUT = os.path.join(ROOT, 'out', 'ff3'); QA = os.path.join(ROOT, 'qa')
 sys.path.insert(0, HERE)
+try:
+    import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
+except Exception:
+    FF = 'ffmpeg'
+
 import post
 
 def blender(*args, log):
@@ -45,7 +50,7 @@ def main(mode):
         if mode == 'preview':
             shutil.copy(mp4, os.path.join(QA, 'ff3_preview.mp4'))
         else:
-            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
+            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
                             '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
         return ok
 
