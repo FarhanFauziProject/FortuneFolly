@@ -1,6 +1,6 @@
 # Upload: video 3 (wine bricks)
 
-**Status:** belum diunggah. File: `out\ff3\video3_final.mp4` (1920x1080, VO + musik + SFX, -14 LUFS, subtitle dibakar).
+**Status:** sudah tayang 7 Des 2026 01.31 WIB — https://www.youtube.com/watch?v=5-hGEQrNyh8 (thumbnail E). File: `out\ff3\video3_final.mp4` (1920x1080, VO + musik + SFX, -14 LUFS, subtitle dibakar).
 Kategori Education, bukan untuk anak. Subtitle sudah dibakar di gambar, jadi file SRT (`subtitles/video3_en.srt`)
 cukup diunggah sebagai subtitle EN kalau mau teks bisa dicari Google; jangan dinyalakan otomatis (dobel di layar).
 
