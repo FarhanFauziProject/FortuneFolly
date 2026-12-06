@@ -39,12 +39,12 @@ def main(v3, v4, outdir, gates=False):
     card('BEFORE  ·  v3', os.path.join(tmp, 'c_before.mp4')); card('AFTER  ·  V4', os.path.join(tmp, 'c_after.mp4'))
     for k, (name, a, b) in enumerate(PARTS, 1):
         a3, b3 = span(t3, a, b); a4, b4 = span(t4, a, b)
-        cut(v3, a3, b3, f'BEFORE v3  {int(a3 // 60)}:{a3 % 60:04.1f}', os.path.join(tmp, f'{k}_v3.mp4'))
+        cut(v3, a3, b3, f'BEFORE v3 at {int(a3 // 60)}m{a3 % 60:04.1f}s', os.path.join(tmp, f'{k}_v3.mp4'))   # tanpa titik dua (pemisah opsi drawtext)
         if gates:   # klip uji kualitas k sudah dimulai tepat di awal rentang
             src4 = os.path.join(v4, f'ff3_gate_{k}.mp4'); s4 = 0.0
         else:
             src4 = v4; s4 = a4
-        cut(src4, s4, s4 + (b4 - a4), f'AFTER V4  {int(a4 // 60)}:{a4 % 60:04.1f}', os.path.join(tmp, f'{k}_v4.mp4'))
+        cut(src4, s4, s4 + (b4 - a4), f'AFTER V4 at {int(a4 // 60)}m{a4 % 60:04.1f}s', os.path.join(tmp, f'{k}_v4.mp4'))
         lst = os.path.join(tmp, f'{k}.txt')
         with open(lst, 'w') as fh:
             for p in ('c_before.mp4', f'{k}_v3.mp4', 'c_after.mp4', f'{k}_v4.mp4'): fh.write(f"file '{os.path.join(tmp, p)}'\n")
