@@ -43,7 +43,7 @@ SHOTS = [
     P('D:d01_salesman', 'KIT', brick(0.0, 0.0, 60, 'push'), ov=[('stamp', 'stamp_warning.png')]),
     S('D:d01_salesman@1.45', 'KIT', (-0.35, -0.95, 1.5), (-0.85, 0.75, 1.3), 38, 'push', act=[('present', 'salesman'), ('talk', 'salesman')]),
     P('D:d02_customer', 'KIT', face('customer', d=1.2, side=-0.2, mv='still'), act=[('talk', 'customer'), ('expr', 'customer', 'deadpan'), ('glance', 'customer')]),
-    S('D:d02_customer@1.2', 'KIT', (-0.47, -0.5, 1.5), (-0.85, 0.75, 1.4), 45, 'push', act=[('wink', 'salesman', 0.12), ('present', 'salesman')], dof=1.3),
+    S('D:d02_customer@1.2', 'KIT', (-0.41, -0.72, 1.52), (-0.85, 0.75, 1.42), 45, 'push', act=[('wink', 'salesman', 0.12), ('present', 'salesman'), ('glance', 'salesman')], dof=1.5),
     S('D:d02_customer@1.8', 'KIT', (-0.08, -0.3, 0.88), (-0.1, 0.0, 0.88), 60, 'push', act=[('show', 'KIT_glass')], dof=0.3),
     S('This was a real product', 'KIT', (-0.2, -1.2, 1.55), (-0.35, 0.9, 1.4), 32, 'pull', act=[('present', 'salesman'), ('smile', 'customer')]),
     S('sold in America while', 'CAP', (0, -45, 4), (0, 60, 16), 30, 'push', ov=[('cap', 'WINE: ILLEGAL · 1920–1933')]),

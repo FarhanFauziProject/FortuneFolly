@@ -70,7 +70,13 @@ def main(mode):
         ok = blender('anim', raw, w, step, log=os.path.join(QA, 'ff3_log.txt'))
         post.frames(raw, fin)
         shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
-        mp4 = os.path.join(OUT, f'video3_{mode}.mp4'); post.video(fin, mp4, fps)
+        mp4 = os.path.join(OUT, f'video3_{mode}.mp4')
+        post.video(fin, mp4, fps, *((16, 'medium') if mode == 'full' else (18, 'veryfast')))   # master upload: kualitas lebih tinggi
+        if mode == 'full':
+            th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
+            sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
+            if blender('sheet', th, '1920', log=os.path.join(QA, 'ff3_log.txt'), env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+                thumbs3.make(th, QA)
         if mode == 'preview':
             subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
                             '-c:a', 'aac', '-b:a', '128k', os.path.join(QA, 'ff3_preview.mp4')], check=True)

@@ -69,10 +69,10 @@ def thumb_a(d):
 
 
 def thumb_b(d):
-    c = cover(load(d, WINK), W, H, cx=0.42, cy=0.42, zoom=1.25).convert('RGBA'); c = vignette(c, 0.4)
-    ins = framed(load(d, BRICK), 430, 290, rot=7); c.alpha_composite(ins, (W - ins.width - 30, H - ins.height - 30))
-    text(c, "DON'T", (40, H * 0.30), 170, anchor='lm', rot=-4)
-    text(c, 'DO IT.', (60, H * 0.58), 170, anchor='lm', rot=-4, fill=(255, 255, 255))
+    c = cover(load(d, WINK), W, H, cx=0.38, cy=0.45, zoom=1.2).convert('RGBA'); c = vignette(c, 0.4)   # wajah di kanan, teks di kiri
+    ins = framed(load(d, BRICK), 360, 240, rot=-5); c.alpha_composite(ins, (34, H - ins.height - 26))
+    text(c, "DON'T", (40, H * 0.20), 170, anchor='lm', rot=-4)
+    text(c, 'DO IT.', (60, H * 0.45), 170, anchor='lm', rot=-4, fill=(255, 255, 255))
     return c
 
 

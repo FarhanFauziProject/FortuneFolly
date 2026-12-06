@@ -55,7 +55,7 @@ while ($true) {
         'ff3_sheet'   { python videos\03_grape_bricks\blender\render_ff3.py sheet; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_sheet_*.jpg, qa\ff3_thumb*.jpg | ForEach-Object { 'qa/' + $_.Name }) }
         'ff3_clip'    { python videos\03_grape_bricks\blender\render_ff3.py clip $j.a $j.b; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/ff3_clip.mp4') }
         'ff3_preview' { python videos\03_grape_bricks\blender\render_ff3.py preview; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/ff3_preview.mp4') }
-        'ff3_full'    { python videos\03_grape_bricks\blender\render_ff3.py full; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/video_kecil.mp4') }
+        'ff3_full'    { python videos\03_grape_bricks\blender\render_ff3.py full; $ok = $?; $files = @('qa/ff3_log.txt', 'qa/video_kecil.mp4') + (Get-ChildItem qa\ff3_thumb*.jpg | ForEach-Object { 'qa/' + $_.Name }) }
         'aset'    { python tools\ambil_aset.py *> qa\ambil_aset_out.txt; $ok = $?; $files = @('videos/03_grape_bricks/assets3d', 'qa/ambil_aset_log.txt', 'qa/ambil_aset_out.txt') }
         'uji_blender' {
           $bl = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'

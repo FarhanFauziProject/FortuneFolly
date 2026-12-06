@@ -127,14 +127,14 @@ def frames(src, dst):
         if sl: im = subtitle(im, sl)
         im.save(os.path.join(dst, os.path.basename(fp)))
 
-def video(src, out, fps=24):
+def video(src, out, fps=24, crf=18, preset='veryfast'):
     files = sorted(glob.glob(os.path.join(src, 'f*.png')))
     first = int(os.path.basename(files[0])[1:6])
     lst = os.path.join(src, 'list.txt')
     with open(lst, 'w') as fh:
         for fp in files: fh.write(f"file '{os.path.abspath(fp)}'\nduration {1 / fps:.6f}\n")
     subprocess.run([FF, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{(first - 1) / 24:.3f}', '-i', VO,
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(fps),
+                    '-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-tune', 'animation', '-pix_fmt', 'yuv420p', '-r', str(fps),
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('video:', out)
 
