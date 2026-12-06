@@ -45,10 +45,10 @@ def pop(k):
     x = k / 8.0
     return max(0.05, 1.0 + 0.12 * math.sin(x * math.pi) - (1 - x) ** 3)
 
-def big(img, text, k):
+def big(img, text, k, cy=0.42):
     W, H = img.size; px = int(H * 0.16 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
     out = img.convert('RGBA'); d = ImageDraw.Draw(out)
-    x, y = W / 2, H * 0.42
+    x, y = W / 2, H * cy
     for dx, dy in [(i, j) for i in range(-6, 7, 3) for j in range(-6, 7, 3)]:
         d.text((x + dx * H / 1080, y + dy * H / 1080), text, font=f, fill=(20, 20, 20, 255), anchor='mm')
     d.text((x, y), text, font=f, fill=(246, 211, 60, 255), anchor='mm')
@@ -85,7 +85,7 @@ def apply(img, shot, k, n):
     for ov in shot['ov']:
         kind = ov[0]
         if kind == 'cap' and k >= 3: img = caption(img, ov[1], cx=0.5, cy=0.115, size=0.05 * pop(k - 3))
-        elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2)
+        elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2, *ov[2:3])
         elif kind == 'stamp' and k >= 4: img = stamp(img, ov[1], k - 4)
         elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
         elif kind == 'end': img = endcard(img, ov[1])

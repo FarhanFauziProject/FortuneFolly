@@ -548,6 +548,12 @@ function drawFace(g, o, E, thH, skin) {
   for (const e of eyes) {
     if (e.d < 0.1) continue;
     const k = clamp(Math.pow(e.d / 0.9135, 0.7)), rx = ew * k, x = e.x, y = 4;
+    const wk = (o.wink && e.s === Math.sign(o.wink)) ? Math.min(1, Math.abs(o.winkK === undefined ? 1 : o.winkK)) : 0; // one-eye wink
+    if (wk > 0.55) {   // closed winking eye: a thick arch (an empty lid-covered eye reads as a blank circle)
+      g.lineWidth = 11; g.strokeStyle = INK; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x - rx * 1.05, y + 12); g.quadraticCurveTo(x, y - 22, x + rx * 1.05, y + 12); g.stroke();
+      g.beginPath(); g.moveTo(x + e.s * rx * 1.0, y + 6); g.lineTo(x + e.s * (rx * 1.0 + 12), y - 4); g.stroke();   // crease
+    } else {
     shape(g, '#fffdf6', (g) => g.ellipse(x, y, rx, eh, 0, 0, Math.PI * 2), 8);
     // pupil: gaze in head space (x -1..1 = look left..right of the face direction, y -1..1 up..down)
     const px = x + clamp(gaze[0], -1, 1) * rx * 0.45 + sF * rx * 0.18, py = y + 6 + clamp(gaze[1], -1, 1) * eh * 0.32;
@@ -555,7 +561,6 @@ function drawFace(g, o, E, thH, skin) {
     g.fillStyle = INK; g.beginPath(); g.ellipse(px, py, (E.small ? 9 : 14) * Math.max(0.55, k), E.small ? 9 : 14, 0, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(px - 4 * k, py - 5, 4, 0, Math.PI * 2); g.fill();
     // lids
-    const wk = (o.wink && e.s === Math.sign(o.wink)) ? Math.min(1, Math.abs(o.winkK === undefined ? 1 : o.winkK)) : 0; // one-eye wink
     const lid = Math.max(E.lid, blink, wk), low = (blink > 0.5 || wk > 0.5) ? 0 : E.low;
     g.fillStyle = shade(skin, 0.92);
     if (lid > 0) g.fillRect(x - rx - 2, y - eh - 2, rx * 2 + 4, (eh * 2 + 4) * lid);
@@ -566,6 +571,7 @@ function drawFace(g, o, E, thH, skin) {
     if (low > 0) { g.beginPath(); g.moveTo(x - rx + 4, y + eh - eh * 2 * low); g.quadraticCurveTo(x, y + eh - eh * 2 * low - 6, x + rx - 4, y + eh - eh * 2 * low); g.stroke(); }
     g.beginPath(); g.ellipse(x, y, rx, eh, 0, 0, Math.PI * 2); g.stroke();
     if (o.lashes) { g.lineWidth = 6; for (const k of [0, 1]) { const ax = x + e.s * rx * (0.55 + 0.3 * k), ay = y - eh * (0.82 - 0.3 * k); g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + e.s * 13 * k + e.s * 5, ay - 12 + 4 * k); g.stroke(); } }
+    }
     // brow: inner end toward the nose
     const b = (o.expr && EXPR[o.expr] && EXPR[o.expr].asym && e.s > 0) ? EXPR[o.expr].asym : E.brow;
     const inner = x - e.s * 34 * k, outer = x + e.s * 34 * k, by = y - 52 - browUp;

@@ -25,7 +25,7 @@ def lathe(name, profile, mat, seg=32, loc=(0, 0, 0), ink=0.01, coll=None, parent
     o = bpy.data.objects.new(name, me); o.location = loc; o.rotation_euler = rot
     return B._finish(o, mat, ink, True, coll, parent)
 
-def barrel(name, loc=(0, 0, 0), h=0.55, r=0.2, label=True, coll=None, parent=None, rot=(0, 0, 0)):
+def barrel(name, loc=(0, 0, 0), h=0.55, r=0.2, label=True, coll=None, parent=None, rot=(0, 0, 0), label_img='keg_label.png'):
     """tong kayu Vine-Glo (5 galon) dengan simpai besi + label"""
     g = B.empty(name, loc, coll, parent); g.rotation_euler = rot
     prof = [(r * (0.86 + 0.14 * math.sin(math.pi * i / 10)), h * i / 10) for i in range(11)]
@@ -34,7 +34,7 @@ def barrel(name, loc=(0, 0, 0), h=0.55, r=0.2, label=True, coll=None, parent=Non
         rr = r * (0.86 + 0.14 * math.sin(math.pi * z)) + 0.004
         B.cyl(f'{name}_hoop{z}', rr, 0.03, (0, 0, h * z), T.toon('hoop', '#3a3a3e'), ink=0.0, coll=coll, parent=g)
     if label:
-        lb = B.plane(name + '_label', r * 1.0, r * 0.4, (0, -r * 0.995, h * 0.5), T.toon('keglabel', '#eee6ce', image=tex('keg_label.png')), coll=coll, parent=g)
+        lb = B.plane(name + '_label', r * 1.0, r * 0.4, (0, -r * 0.995, h * 0.5), T.toon('keglabel', '#eee6ce', image=tex(label_img)), coll=coll, parent=g)
     B.cyl(name + '_bung', 0.025, 0.03, (0, -r * 0.6, h * 0.98), T.toon('cork', '#b0844f'), ink=0.004, coll=coll, parent=g)
     return g
 

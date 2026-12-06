@@ -13,10 +13,12 @@ const R = M.ARM;
 const cv = document.createElement('canvas'); const g = cv.getContext('2d');
 
 // props drawn at the hand
-const keg = (g, x, y) => { g.save(); g.translate(x, y + 40);
-  const st = (f, b) => { g.beginPath(); b(); g.fillStyle = f; g.fill(); g.lineWidth = 8; g.strokeStyle = C.INK; g.stroke(); };
+const keg = (g, x, y) => { g.save(); g.translate(x - 6, y + 78); g.scale(1.5, 1.5);   // 5-gallon Vine-Glo keg (~0.4 m)
+  const st = (f, b) => { g.beginPath(); b(); g.fillStyle = f; g.fill(); g.lineWidth = 5.5; g.strokeStyle = C.INK; g.stroke(); };
   st('#8a5a2e', () => { g.ellipse(0, 0, 70, 92, 0, 0, Math.PI * 2); });
-  g.lineWidth = 9; g.strokeStyle = '#3a3a3a'; for (const yy of [-50, 50]) { g.beginPath(); g.ellipse(0, yy, 66, 14, 0, 0, Math.PI); g.stroke(); }
+  g.lineWidth = 6.5; g.strokeStyle = '#3a3a3a'; for (const yy of [-50, 50]) { g.beginPath(); g.ellipse(0, yy, 66, 14, 0, 0, Math.PI); g.stroke(); }
+  g.fillStyle = '#efe6cc'; g.fillRect(-36, -20, 72, 34); g.lineWidth = 4; g.strokeStyle = C.INK; g.strokeRect(-36, -20, 72, 34);
+  g.fillStyle = '#9a2a2c'; g.font = 'bold 15px sans-serif'; g.textAlign = 'center'; g.fillText('VINE-GLO', 0, 3);
   g.restore(); };
 const glass = (g, x, y) => { g.save(); g.translate(x, y - 40);
   g.beginPath(); g.moveTo(-24, -40); g.lineTo(24, -40); g.lineTo(14, 20); g.lineTo(-14, 20); g.closePath(); g.fillStyle = '#7a1f2e'; g.fill(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke();

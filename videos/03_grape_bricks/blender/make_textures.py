@@ -254,9 +254,13 @@ def telegram(lines):
 def calendar(month, day, year):
     W, H = 900, 1100; im = paper(W, H, (246, 244, 236)); d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 260), fill=(176, 50, 40))
-    ctext(d, (W // 2, 90), month.upper(), F(ANTON, 110), (250, 240, 220))
-    ctext(d, (W // 2, 205), str(year), F(ANTON, 70), (250, 220, 200))
-    ctext(d, (W // 2, 640), str(day), F(ANTON, 520), (30, 26, 24))
+    if day is None:   # tanggal pasti tidak tercatat di sumber: tampilkan bulan saja
+        ctext(d, (W // 2, 130), str(year), F(ANTON, 150), (250, 240, 220))
+        ctext(d, (W // 2, 620), month[:3].upper(), F(ANTON, 430), (30, 26, 24))
+    else:
+        ctext(d, (W // 2, 90), month.upper(), F(ANTON, 110), (250, 240, 220))
+        ctext(d, (W // 2, 205), str(year), F(ANTON, 70), (250, 220, 200))
+        ctext(d, (W // 2, 640), str(day), F(ANTON, 520), (30, 26, 24))
     for x in (200, 700): d.ellipse((x - 22, -22, x + 22, 22), fill=(60, 60, 60))
     return im
 
@@ -307,6 +311,13 @@ def vineglo_ad():
     ctext(d, ((1080 + W - 90) // 2, 640), 'VINE·GLO', F(ANTON, 260), (150, 30, 40))
     ctext(d, ((1080 + W - 90) // 2, 820), 'THE PURE JUICE OF CALIFORNIA WINE-GRAPES', F(POP, 54), (30, 28, 26))
     ctext(d, ((1080 + W - 90) // 2, 950), '5 GALLON KEG $14.75   ·   10 GALLON KEG $24.50', F(ANTON, 70), (30, 28, 26))
+    return im
+
+def keg_label_ukiah():
+    W, H = 1024, 400; im = Image.new('RGB', (W, H), (232, 226, 210)); d = ImageDraw.Draw(im)
+    d.rectangle((10, 10, W - 10, H - 10), outline=(40, 70, 110), width=14)
+    ctext(d, (W // 2, 150), 'UKIAH', F(ANTON, 170), (40, 70, 110))
+    ctext(d, (W // 2, 300), 'GRAPE JUICE · UNFERMENTED', F(POP, 44), (40, 34, 30))
     return im
 
 def keg_label():
@@ -394,7 +405,7 @@ def all_extra():
                    'window_vinosano.png': glass_text([('VINO SANO', 200), ('GRAPE BRICKS', 120)]),
                    'graph_line.png': graph_line()}.items():
         im.save(os.path.join(OUT, nm))
-    for m, dd, y in (('November', 14, 1930), ('August', 12, 1931), ('October', 16, 1931), ('December', 5, 1933), ('January', 17, 1920), ('November', 10, 1927)):
+    for m, dd, y in (('November', 14, 1930), ('August', None, 1931), ('October', 16, 1931), ('December', 5, 1933), ('January', 17, 1920), ('November', 10, 1927)):
         calendar(m, dd, y).save(os.path.join(OUT, f'cal_{y}_{m[:3].lower()}.png'))
     for y in range(1921, 1930): year_card(y).save(os.path.join(OUT, f'year_{y}.png'))
     for k in range(1, 4):

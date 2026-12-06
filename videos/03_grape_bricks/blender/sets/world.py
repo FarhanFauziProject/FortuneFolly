@@ -166,10 +166,10 @@ def courtroom():
     ev = B.empty('CRT_evidence', (1.2, 0.6, 0), c, r); OBJ['CRT.evidence'] = ev
     B.box('CRT_evtable', (1.6, 0.8, 0.05), (0, 0, 0.78), T.toon('deskwood', '#4d2e1a'), ink=0.01, coll=c, parent=ev)
     B.box('CRT_evbody', (1.5, 0.7, 0.74), (0, 0, 0.38), T.toon('deskwood', '#4d2e1a'), ink=0.01, coll=c, parent=ev)
-    OBJ['CRT.keg'] = Q.barrel('CRT_keg', (-0.35, 0, 0.805), 0.45, 0.16, coll=c, parent=ev)
+    OBJ['CRT.keg'] = Q.barrel('CRT_keg', (-0.35, 0, 0.805), 0.45, 0.16, coll=c, parent=ev, label_img='keg_label_ukiah.png')   # perkara Ukiah, bukan Vine-Glo
     for i in range(3):
         B.cyl(f'CRT_bottle{i}', 0.04, 0.3, (0.2 + i * 0.12, 0.05, 0.955), T.toon('bottle', '#2f4a2e'), ink=0.004, coll=c, parent=ev)
-    Q.paper_prop('CRT_book', 'tag_cases.png', 0.25, (0.45, -0.2, 0.81), (0, 0, 0.3), c, ev)
+    Q.paper_prop('CRT_book', 'tag_service.png', 0.25, (0.45, -0.2, 0.81), (0, 0, 0.3), c, ev)   # buku servis rumah (bukti)
     dt = B.empty('CRT_deftable', (-1.6, 0.4, 0), c, r)
     B.box('CRT_dtop', (2.0, 0.8, 0.05), (0, 0, 0.78), T.toon('deskwood', '#4d2e1a'), ink=0.01, coll=c, parent=dt)
     B.box('CRT_dbody', (1.9, 0.7, 0.74), (0, 0, 0.38), T.toon('deskwood', '#4d2e1a'), ink=0.01, coll=c, parent=dt)
