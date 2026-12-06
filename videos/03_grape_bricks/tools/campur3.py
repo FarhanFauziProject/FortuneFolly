@@ -14,6 +14,8 @@ except Exception:
     FF = 'ffmpeg'
 
 cfg = json.load(open(os.path.join(PROJ, 'audio', 'cues.json'), encoding='utf8')); TOTAL = cfg['total']
+# pengali keseluruhan (Farhan: musik & SFX jangan menutupi suara)
+K_MUSIK, K_SUASANA, K_SFX = 0.45, 0.5, 0.6
 ins, flt, sfx = [], [], []
 ins += ['-i', os.path.join(PROJ, 'audio', 'vo.mp3')]                       # 0 = VO + dialog
 flt.append('[0:a]aformat=channel_layouts=stereo,asplit=2[vo][key]')
@@ -24,17 +26,17 @@ for j, m in enumerate(mus):
     a = m['t']; b = mus[j + 1]['t'] + 1.2 if j + 1 < len(mus) else TOTAL; d = b - a
     ins += ['-stream_loop', '-1', '-i', os.path.join(ROOT, 'assets', 'music', m['file'] + '.mp3')]; k = ins.count('-i') - 1
     flt.append(f"[{k}:a]aformat=channel_layouts=stereo,atrim=0:{d:.3f},afade=t=in:d=1.2,afade=t=out:st={max(0, d - 1.8):.3f}:d=1.8,"
-               f"volume={m['gain']},adelay={int(a * 1000)}:all=1[m{j}]"); mlabs.append(f'[m{j}]')
+               f"volume={m['gain'] * K_MUSIK:.3f},adelay={int(a * 1000)}:all=1[m{j}]"); mlabs.append(f'[m{j}]')
 if mlabs:
     flt.append(f"{''.join(mlabs)}amix=inputs={len(mlabs)}:normalize=0:dropout_transition=0[mus]")
-    flt.append("[mus][key]sidechaincompress=threshold=0.025:ratio=5:attack=40:release=500[musd]")
+    flt.append("[mus][key]sidechaincompress=threshold=0.02:ratio=8:attack=30:release=600[musd]")
 
 for c in cfg.get('cues', []):
     p = os.path.join(ROOT, 'assets', 'sfx', *c['sfx'].split('/')) + '.mp3'
     if not os.path.exists(p): print('  (SFX tidak ada:', c['sfx'] + ')'); continue
     ins += (['-stream_loop', '-1'] if c.get('dur') else []) + ['-i', p]; k = ins.count('-i') - 1
     cut = f"atrim=0:{c['dur']},afade=t=in:d=0.25,afade=t=out:st={max(0, c['dur'] - 0.5):.2f}:d=0.5," if c.get('dur') else ''
-    flt.append(f"[{k}:a]aformat=channel_layouts=stereo,{cut}volume={c['gain']},adelay={int(c['t'] * 1000)}:all=1[s{k}]"); sfx.append(f'[s{k}]')
+    flt.append(f"[{k}:a]aformat=channel_layouts=stereo,{cut}volume={c['gain'] * (K_SUASANA if c.get('dur', 0) > 3 else K_SFX):.3f},adelay={int(c['t'] * 1000)}:all=1[s{k}]"); sfx.append(f'[s{k}]')
 
 labs = ['[vo]'] + (['[musd]'] if mlabs else []) + sfx
 flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transition=0,apad=whole_dur={TOTAL:.3f},atrim=0:{TOTAL:.3f},"
