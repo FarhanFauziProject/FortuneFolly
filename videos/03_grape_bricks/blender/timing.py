@@ -23,8 +23,9 @@ def _resolve():
     lines = {l['id']: l for l in T['lines']}
     pos = 0; out = []
     for i, s in enumerate(SHOTS):
-        if s['at'].startswith('D:'):
-            t0 = lines[s['at'][2:]]['a'] - 0.15
+        if s['at'].startswith('D:'):              # 'D:<id dialog>' atau 'D:<id>@<detik sesudah baris mulai>'
+            lid, _, off = s['at'][2:].partition('@')
+            t0 = lines[lid]['a'] - 0.15 + (float(off) if off else 0.0)
         else:
             want = [t for w in s['at'].split() for t in tokens(w)][:3]
             hit = None

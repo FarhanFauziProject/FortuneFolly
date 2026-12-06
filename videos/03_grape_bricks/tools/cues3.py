@@ -17,10 +17,19 @@ AMB = {'KIT': [('real/amb-rumah', 0.10)], 'CEL': [('real/jam-tik', 0.10)], 'WARE
        'CHI': [('real/amb-malam', 0.16)], 'CRT': [('real/amb-pengadilan', 0.12)], 'RAID': [('real/gumam-ruang', 0.10)],
        'OFF': [('real/jam-tik', 0.07)], 'FRM': [('real/gumam-ruang', 0.08)], 'VIN': [('real/angin', 0.09)]}
 
-# musik per bagian cerita (detik mulai, file di assets/music, gain dasar; diredam otomatis di bawah VO)
-MUSIC = [(0.0, 'maple-leaf-rag', 0.30), (70.0, 'sneaky-snitch', 0.26), (92.6, 'gaslamp-funworks', 0.24),
-         (122.2, 'investigations', 0.24), (167.4, 'gaslamp-funworks', 0.26), (220.3, 'sneaky-snitch', 0.26),
-         (263.0, 'investigations', 0.24), (316.2, 'investigations', 0.20), (363.4, 'olde-timey', 0.28)]
+# musik per bagian cerita, dijangkar ke shot (ikut timing VO): (awal kalimat shot, file di assets/music | None = hening, gain)
+MUSIC_AT = [('D:d01_salesman', 'maple-leaf-rag', 0.30),            # komedi: bata + "peringatan"
+            ('In 1927, federal inspectors', 'sneaky-snitch', 0.26),  # inspektur menyita
+            ('And a different, much bigger', 'gaslamp-funworks', 0.24),  # peluang bisnis besar
+            ('It was the lawyer', 'investigations', 0.24),         # twist Willebrandt
+            ('Their product was Vine-Glo', 'gaslamp-funworks', 0.26, 40.0),  # Vine-Glo laris
+            ('Then the newspapers reported', 'sneaky-snitch', 0.28, 45.0),   # ancaman Chicago (malam)
+            ('In August 1931', 'investigations', 0.26, 30.0),            # razia
+            ('He looked at the result', None, 0.0),                # hening sebelum putusan
+            ('then you meant to make wine', 'investigations', 0.20, 62.0),  # sesudah palu
+            ('Two years later, Prohibition ended', 'olde-timey', 0.28)]  # penutup
+_T = {x['at']: x['f0'] / FPS for x in S}
+MUSIC = [(round(_T[m[0]] if m[0] in _T else 0.0, 3), m[1], m[2], (m[3] if len(m) > 3 else 0.0)) for m in MUSIC_AT]
 
 NEWS = ('newspaper', 'Full-page', 'reported', 'Nobody ever proved', 'Prohibition ended', 'read the ruli', 'dry movement')
 cues = []
@@ -59,14 +68,16 @@ for s, src in zip(S, SH.SHOTS):
     if 'wobble' in acts: cue(t0 + 0.1, 'openverse/gelembung-fermentasi', 0.25, 1.6)
     if 'swap' in acts: cue(t0 + 0.4, 'real/kertas', 0.30)
     if 'empty' in acts: cue(t0 + 0.1, 'real/kursi', 0.30)
-    if at.startswith('do not pour') or at.startswith('you got wine'): cue(t0 + 0.2, 'openverse/tuang-anggur', 0.40, 1.8)
-    if at.startswith('you got wine'): cue(t0, 'openverse/gabus', 0.45)
+    if at == 'D:d02_customer@1.8' or at.startswith("because then you'd have wine"): cue(t0, 'openverse/gabus', 0.45); cue(t0 + 0.15, 'openverse/tuang-anggur', 0.40, 1.8)
+    if 'wink' in acts: cue(t0 + 0.12, 'real/ding', 0.25)
+    if 'present' in acts and at.startswith('D:d01'): cue(t0 + 0.4, 'real/kertas', 0.25)
     if 'telegram' in at.lower() or 'wired' in at or 'He alone was' in at: cue(t0, 'openverse/morse', 0.20, 2.0)
     if s['set'] == 'OFF' and ('Mabel' in at or 'For eight years' in at): cue(t0 + 0.2, 'real/mesin-ketik', 0.22, 2.0)
-    if s['set'] in ('STR', 'NYC') and ('launched' in at or 'Fifth Avenue' in at): cue(t0 + 0.3, 'openverse/klakson-tua', 0.22)
+    if s['set'] in ('STR', 'NYC') and ('launched' in at or 'sales office' in at): cue(t0 + 0.3, 'openverse/klakson-tua', 0.22)
     if s['set'] == 'CHI' and 'killed' in at: cue(t0, 'real/benda-jatuh', 0.25)
-    if 'reporters' in at: cue(t0 + 0.3, 'real/kamera-lama', 0.35)
+    if at.startswith('Someone asked Willebrandt'): cue(t0 + 0.3, 'real/kamera-lama', 0.35)
+    if 'nervous' in acts and s['set'] == 'STR': cue(t0, 'real/jam-tik', 0.25, 2.0)
 
-json.dump({'music': [{'t': t, 'file': f, 'gain': g} for t, f, g in MUSIC], 'cues': sorted(cues, key=lambda c: c['t']), 'total': round(T_END, 3)},
+json.dump({'music': [{'t': t, 'file': f, 'gain': g, 'ss': ss} for t, f, g, ss in MUSIC], 'cues': sorted(cues, key=lambda c: c['t']), 'total': round(T_END, 3)},
           open(os.path.join(PROJ, 'audio', 'cues.json'), 'w'), indent=0)
 print(f'{len(cues)} cue SFX, {len(MUSIC)} bagian musik, {T_END:.1f} dtk')

@@ -61,7 +61,7 @@ def parse_script():
     items, part = [], 1
     for line in txt.splitlines():
         s = line.strip()
-        if s.startswith('## CH4'): part = 2
+        if s.startswith('## LEGAL IN YOUR HOME'): part = 2
         if not s or s.startswith('#') or s.startswith('LAYAR:'): continue
         if s.startswith('>>'):
             who, text = s[2:].split(':', 1)
@@ -123,14 +123,18 @@ def main():
     # build the new audio: cut the narration pause after each block's paragraph, insert the lines
     out, pos, shift_pts = [], 0.0, []    # shift_pts: (old_time, extra seconds added from here on)
     for bl in blocks:
-        a = bl['after']['b'] + 0.08
-        b = bl['next']['a'] - 0.06 if bl['next'] else len(narr) / SR
+        if bl['after'] is None:                      # naskah dibuka dengan dialog: sisipkan sebelum kata narasi pertama
+            a = 0.0; b = max(0.0, bl['next']['a'] - 0.06)
+        else:
+            a = bl['after']['b'] + 0.08
+            b = bl['next']['a'] - 0.06 if bl['next'] else len(narr) / SR
         old_pause = max(0.0, b - a)
-        tail = max(TAIL, old_pause - 0.55)
-        seg_len = LEAD + sum(len(l['y']) / SR for l in bl['lines']) + GAPC * (len(bl['lines']) - 1) + tail
+        tail = max(TAIL, old_pause - 0.55) if bl['after'] is not None else 1.35   # jeda lelucon: kedip + wine dituang
+        lead = LEAD if bl['after'] is not None else 0.12
+        seg_len = lead + sum(len(l['y']) / SR for l in bl['lines']) + GAPC * (len(bl['lines']) - 1) + tail
         seg = np.zeros(int(round(seg_len * SR)), np.float32)
         out.append(narr[int(pos * SR):int(a * SR)])
-        t = LEAD
+        t = lead
         new_a = a + sum(e for _, e in shift_pts)
         for l in bl['lines']:
             k = int(t * SR); seg[k:k + len(l['y'])] += l['y'][:len(seg) - k]

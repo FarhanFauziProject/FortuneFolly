@@ -1,12 +1,44 @@
-{"flow": "J4seRDxyAR4KDwWvGQt5", "model": "eleven_v4",
- "voices": {"narrator": "Jason FmtiHEcHpocK7YiZwa46", "customer": "Will bIHbv24MWmeRgasZH58o", "salesman": "Callum N2lVS1w4EtoT3dr4eOWO",
-   "inspector": "Roger CwhRBWXzGAHq8TQ4Fs17", "clerk": "Jessica cgSgspJ2msm6clMCkdW9", "neighbor": "Laura FGY2WhTYpPnrIDTdsKH5",
-   "friend": "Bella hpp4J3VqNfWAUOO0d1Us", "druggist": "Easton CJwaa6QLx3f9LXu0uBeq", "willebrandt": "Porter fh4Z6fexOfOKioQPKJ06",
-   "woodcock": "Eric cjVigY5qzO86Huf0OWal", "agent": "Mike Deez Rg4XV3qXKlY47ziGnBjL", "partner": "Liam TX3LPaxmHKxFdv7VOQHJ"},
- "gen": {"vo1": "OobZIJxszPp5GqqihI2A", "vo2": "mRatLJ9IkFlZIixQTehG",
-  "d01_customer": "IqKEZ0bJ1iz2Ud7ll0eG", "d02_salesman": "oEN5jEcBlhBa4txpswpu", "d03_inspector": "xE3FQusMss8PyUYp71WJ",
-  "d04_clerk": "JF2LvAEVRX5gmHdS4gei", "d05_neighbor": "HVxXKf7yjeOzj37NQQOq", "d06_friend": "24hnnP9pwmxhcvsSXT01",
-  "d07_druggist": "ODQOhU61qTkDvMA3r3YG", "d08_willebrandt": "XM6NtUpYm5QYxfwRdqsn", "d09_woodcock": "poBwVS1RR9ZtzRFczbSH",
-  "d10_woodcock": "Whb7AcPk39RmflC9oKPE", "d11_customer": "7WGIKjESKVUsl9g4xc5g", "d12_agent": "ivDaZDbo7S9lSg7OFzgB",
-  "d13_partner": "mgcBeWoUdY5kd4rR99pV", "d14_willebrandt": "7LJLBGvGy0p7FjvRGTyr"},
- "words": "vo_narasi_words.json dibuat lokal dengan faster-whisper small.en (tanpa kredit)"}
+{
+ "flow": "J4seRDxyAR4KDwWvGQt5",
+ "model": "eleven_v4",
+ "voices": {
+  "narrator": "Jason FmtiHEcHpocK7YiZwa46",
+  "customer": "Will bIHbv24MWmeRgasZH58o",
+  "salesman": "Callum N2lVS1w4EtoT3dr4eOWO",
+  "inspector": "Roger CwhRBWXzGAHq8TQ4Fs17",
+  "clerk": "Jessica cgSgspJ2msm6clMCkdW9",
+  "neighbor": "Laura FGY2WhTYpPnrIDTdsKH5",
+  "friend": "Bella hpp4J3VqNfWAUOO0d1Us",
+  "druggist": "Easton CJwaa6QLx3f9LXu0uBeq",
+  "willebrandt": "Porter fh4Z6fexOfOKioQPKJ06",
+  "woodcock": "Eric cjVigY5qzO86Huf0OWal",
+  "agent": "Mike Deez Rg4XV3qXKlY47ziGnBjL",
+  "partner": "Liam TX3LPaxmHKxFdv7VOQHJ"
+ },
+ "words": "vo_narasi_words.json dibuat lokal dengan faster-whisper small.en (tanpa kredit)",
+ "gen_v2": {
+  "vo1": "OobZIJxszPp5GqqihI2A",
+  "vo2": "mRatLJ9IkFlZIixQTehG",
+  "d01_customer": "IqKEZ0bJ1iz2Ud7ll0eG",
+  "d02_salesman": "oEN5jEcBlhBa4txpswpu",
+  "d03_inspector": "xE3FQusMss8PyUYp71WJ",
+  "d04_clerk": "JF2LvAEVRX5gmHdS4gei",
+  "d05_neighbor": "HVxXKf7yjeOzj37NQQOq",
+  "d06_friend": "24hnnP9pwmxhcvsSXT01",
+  "d07_druggist": "ODQOhU61qTkDvMA3r3YG",
+  "d08_willebrandt": "XM6NtUpYm5QYxfwRdqsn",
+  "d09_woodcock": "poBwVS1RR9ZtzRFczbSH",
+  "d10_woodcock": "Whb7AcPk39RmflC9oKPE",
+  "d11_customer": "7WGIKjESKVUsl9g4xc5g",
+  "d12_agent": "ivDaZDbo7S9lSg7OFzgB",
+  "d13_partner": "mgcBeWoUdY5kd4rR99pV",
+  "d14_willebrandt": "7LJLBGvGy0p7FjvRGTyr"
+ },
+ "gen": {
+  "vo1": "czIoof24TZfna5kI6UPx (take b dari 2)",
+  "vo2": "vaVEQgCYwLBNZzDmm1Z5 (take b dari 2)",
+  "d01_salesman": "XT8B4B57KKJqZozOOvpi (take b)",
+  "d02_customer": "uh6MtcZDfXRvSYSMpxwX (take a)",
+  "catatan": "naskah v3 (6 Des 2026). Dialog d03-d08, d10-d14 dipakai ulang dari v2; d09 tidak dipakai lagi. Take dipilih dengan transkrip faster-whisper: take lain salah baca (\"straight\" -> \"great\", \"dollars\" hilang)."
+ }
+}

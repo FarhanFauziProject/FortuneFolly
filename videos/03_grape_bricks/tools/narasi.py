@@ -1,12 +1,12 @@
 """Ambil teks narasi saja dari naskah.md untuk ElevenLabs (tanpa judul bab dan baris dialog >>).
 
 Pakai: python videos/03_grape_bricks/tools/narasi.py
-Hasil: videos/03_grape_bricks/audio/vo_part1.txt (COLD OPEN s/d CH3) dan vo_part2.txt (CH4 s/d END).
+Hasil: videos/03_grape_bricks/audio/vo_part1.txt (HOOK s/d THE BIG MONEY) dan vo_part2.txt (LEGAL IN YOUR HOME s/d ENDING).
 """
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SPLIT_AT = '## CH4'
+SPLIT_AT = '## LEGAL IN YOUR HOME'
 
 def bagian(teks):
     isi = teks.split('---', 1)[1]          # lewati catatan di atas garis pertama

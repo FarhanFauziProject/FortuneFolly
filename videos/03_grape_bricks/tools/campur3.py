@@ -23,8 +23,9 @@ flt.append('[0:a]aformat=channel_layouts=stereo,asplit=2[vo][key]')
 # musik: tiap bagian dipotong sampai bagian berikut, masuk-keluar pelan, lalu semua diredam di bawah VO
 mus = cfg.get('music', []); mlabs = []
 for j, m in enumerate(mus):
-    a = m['t']; b = mus[j + 1]['t'] + 1.2 if j + 1 < len(mus) else TOTAL; d = b - a
-    ins += ['-stream_loop', '-1', '-i', os.path.join(ROOT, 'assets', 'music', m['file'] + '.mp3')]; k = ins.count('-i') - 1
+    if not m.get('file'): continue                                   # None = hening yang disengaja
+    a = m['t']; b = mus[j + 1]['t'] + (1.2 if mus[j + 1].get('file') else 0.3) if j + 1 < len(mus) else TOTAL; d = b - a
+    ins += ['-stream_loop', '-1', '-ss', str(m.get('ss', 0.0)), '-i', os.path.join(ROOT, 'assets', 'music', m['file'] + '.mp3')]; k = ins.count('-i') - 1
     flt.append(f"[{k}:a]aformat=channel_layouts=stereo,atrim=0:{d:.3f},afade=t=in:d=1.2,afade=t=out:st={max(0, d - 1.8):.3f}:d=1.8,"
                f"volume={m['gain'] * K_MUSIK:.3f},adelay={int(a * 1000)}:all=1[m{j}]"); mlabs.append(f'[m{j}]')
 if mlabs:

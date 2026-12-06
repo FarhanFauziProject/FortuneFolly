@@ -555,7 +555,8 @@ function drawFace(g, o, E, thH, skin) {
     g.fillStyle = INK; g.beginPath(); g.ellipse(px, py, (E.small ? 9 : 14) * Math.max(0.55, k), E.small ? 9 : 14, 0, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(px - 4 * k, py - 5, 4, 0, Math.PI * 2); g.fill();
     // lids
-    const lid = Math.max(E.lid, blink), low = blink > 0.5 ? 0 : E.low;
+    const wk = (o.wink && e.s === Math.sign(o.wink)) ? Math.min(1, Math.abs(o.winkK === undefined ? 1 : o.winkK)) : 0; // one-eye wink
+    const lid = Math.max(E.lid, blink, wk), low = (blink > 0.5 || wk > 0.5) ? 0 : E.low;
     g.fillStyle = shade(skin, 0.92);
     if (lid > 0) g.fillRect(x - rx - 2, y - eh - 2, rx * 2 + 4, (eh * 2 + 4) * lid);
     if (low > 0) g.fillRect(x - rx - 2, y + eh + 2 - (eh * 2 + 4) * low, rx * 2 + 4, (eh * 2 + 4) * low);

@@ -23,6 +23,11 @@ const glass = (g, x, y) => { g.save(); g.translate(x, y - 40);
   g.beginPath(); g.moveTo(0, 20); g.lineTo(0, 54); g.moveTo(-16, 54); g.lineTo(16, 54); g.stroke(); g.restore(); };
 const phone = (g, x, y) => { g.save(); g.translate(x, y);
   g.beginPath(); g.ellipse(0, -10, 14, 30, 0, 0, Math.PI * 2); g.fillStyle = '#1e1e1e'; g.fill(); g.lineWidth = 6; g.strokeStyle = C.INK; g.stroke(); g.restore(); };
+const brickProp = (g, x, y) => { g.save(); g.translate(x - 20, y - 40); g.scale(1.35, 1.35);   // Vino Sano brick held up to the viewer
+  g.beginPath(); g.rect(-78, -46, 156, 92); g.fillStyle = '#efe2bf'; g.fill(); g.lineWidth = 8; g.strokeStyle = C.INK; g.stroke();
+  g.fillStyle = '#b5372c'; g.fillRect(-74, -42, 148, 30); g.fillStyle = '#f4ead0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('VINO SANO', 0, -19);
+  g.fillStyle = '#b5372c'; g.font = 'bold 15px sans-serif'; g.fillText('WARNING', 0, 12); g.fillStyle = '#6b6257'; for (let i = 0; i < 3; i++) g.fillRect(-52, 20 + i * 8, 104 - i * 18, 4);
+  g.restore(); };
 const paper = (g, x, y) => { g.save(); g.translate(x, y - 50); g.fillStyle = '#f4efdf'; g.fillRect(-55, -70, 110, 140); g.lineWidth = 6; g.strokeStyle = C.INK; g.strokeRect(-55, -70, 110, 140);
   g.fillStyle = '#9a9384'; for (let i = 0; i < 5; i++) g.fillRect(-40, -50 + i * 22, 80 - (i % 2) * 20, 7); g.restore(); };
 
@@ -43,7 +48,6 @@ function pose(nm, acts, t, T) {
   for (const a of acts) {
     const k = a[0];
     if (k === 'smile') o.expr = 'smile';
-    else if (k === 'wink') o.expr = 'smug';
     else if (k === 'look') o.gaze = [M.clamp(a[2] / 0.03, -1, 1), M.clamp(-a[3] / 0.03, -1, 1)];
     else if (k === 'turn') o.headTurn = a[2] * 57.3 * M.ease.sm(t / 0.5);
     else if (k === 'shake') { set('R', { fwd: 62, out: 16, bend: 18, tw: 0, hand: 'open' }); o.expr = o.expr || 'smile'; o.busy = true; }
@@ -56,6 +60,24 @@ function pose(nm, acts, t, T) {
     else if (k === 'toast') { set('R', R.holdUp(1)); arms.R = { ...arms.R, prop: glass }; o.expr = 'grin'; o.busy = true; }
     else if (k === 'read') { set('R', R.read(1)); arms.R = { ...arms.R, prop: paper }; o.busy = true; }
     else if (k === 'expr') o.expr = a[2];
+    // ---- hero acting (each has a start, a peak and a settle) ----
+    else if (k === 'present') {                      // salesman shows the brick and taps the warning
+      const tap = t > 0.3 ? Math.max(0, Math.sin((t - 0.3) * 10)) : 0;
+      arms.R = { ik: [44, 468, 190], pole: [1, 0.7, -0.1], hand: 'grip', prop: brickProp };
+      arms.L = { ik: [6, 470 - 14 * tap, 236 + 10 * tap], pole: [-1, 0.5, -0.3], hand: 'point' }; o.expr = o.expr || 'scheme'; o.busy = true; }
+    else if (k === 'wink') { const t0 = a[2] === undefined ? 0.25 : a[2]; const w = M.clamp((t - t0) / 0.08) * (1 - M.clamp((t - t0 - 0.45) / 0.1));
+      o.wink = 1; o.winkK = w; if (w > 0.2) { o.expr = 'smug'; o.headTilt = (o.headTilt || 0) + 5 * w; } }
+    else if (k === 'glance') { o.lookCam = 1; o.gaze = [0, 0]; }
+    else if (k === 'react') {                         // anticipation -> hit -> settle
+      const tp = a[3] === undefined ? 0.3 : a[3];
+      if (t < tp) { o.crouch = (o.crouch || 0) + 10 * M.clamp(t / tp); }
+      else { const d = t - tp; o.expr = a[2]; o.browUp = (o.browUp || 0) + 16 * Math.exp(-d * 3.5); o.lean = (o.lean || 0) - 6 * Math.exp(-d * 3); o.headTilt = (o.headTilt || 0) + 4 * Math.exp(-d * 2); } }
+    else if (k === 'facepalm') { set('R', R.facepalm(1)); o.expr = o.expr || 'sad'; o.busy = true; }
+    else if (k === 'clap') { const c = 0.5 + 0.5 * Math.sin(t * 13); arms.L = R.clap(-1, c); arms.R = R.clap(1, c); o.expr = o.expr || 'grin'; o.busy = true; }
+    else if (k === 'nervous') { o.sweat = (t * 0.7) % 1; o.expr = o.expr || 'worried'; o.gaze = [0.8 * Math.sin(t * 2.6), 0.1]; o.headTurn = (o.headTurn || 0) + 10 * Math.sin(t * 1.3); }
+    else if (k === 'slump') { const s_ = M.ease.sm(M.clamp(t / 0.7)); o.lean = (o.lean || 0) + 8 * s_; o.crouch = (o.crouch || 0) + 26 * s_; o.expr = o.expr || 'sad'; o.headTilt = (o.headTilt || 0) - 4 * s_; }
+    else if (k === 'nod') { o.nod = (o.nod || 0) + 9 * Math.sin(t * 9) * Math.exp(-t * 1.2); }
+    else if (k === 'headshake') { o.headTurn = (o.headTurn || 0) + 20 * Math.sin(t * 10) * Math.exp(-t * 1.1); o.expr = o.expr || 'stern'; }
   }
   o.arms = arms;
   return o;
@@ -74,6 +96,7 @@ window.drawBatch = (groups) => {
       const o = { ...base, ...pose(A.n, A.acts || [], A.t, A.T) };
       if (A.speaking) { o.talk = A.talk; o.emph = A.emph; o.speaking = true; o.line = A.line; }
       const a = { o, x: A.x, z: A.z, yaw: A.yaw, s: 1 };
+      if (o.lookCam) a.lookCam = o.lookCam;
       if (A.walk) { const w = M.walk(A.t, A.walk.t0, A.walk.t1, A.walk.P0, A.walk.P1, {}); a.gait = w; a.x = w.x; a.z = w.z; }
       return a;
     });

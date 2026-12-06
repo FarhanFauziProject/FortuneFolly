@@ -13,7 +13,11 @@ from ff import toon as T
 
 CM = 1.85                       # sama dengan main.js Pepsi: kartu 0.9*CM x 1.3*CM meter, kaki di z = 0
 UNIT = 0.00185                  # meter per unit desain
-TINT = {'CHI': 0.62, 'CEL': 0.92, 'RAID': 0.97}   # kartu emisi: diredupkan di set gelap
+# warna cahaya tiap set untuk kartu (kartu emisi, jadi suhu warna & terang ruangan diberikan di sini supaya karakter
+# terasa berada di ruangan itu, bukan stiker): dapur hangat, gudang bawah tanah kuning redup, Chicago malam biru, dst.
+TINT = {'KIT': (1.0, 0.95, 0.88), 'CEL': (0.93, 0.82, 0.66), 'WARE': (0.94, 0.94, 0.92), 'CAP': (1.0, 0.97, 0.93),
+        'STR': (1.0, 0.98, 0.95), 'NYC': (0.95, 0.96, 1.0), 'CHI': (0.50, 0.55, 0.74), 'CRT': (1.0, 0.9, 0.78),
+        'RAID': (0.96, 0.93, 0.86), 'OFF': (1.0, 0.93, 0.84), 'FRM': (0.95, 0.95, 0.93), 'VIN': (1.0, 0.96, 0.86)}
 CARDS = {}
 
 
@@ -44,9 +48,11 @@ def _material(nm, img, tint):
     m = bpy.data.materials.new('card_' + nm); m.use_nodes = True
     nt = m.node_tree; nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial'); tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = img; tex.interpolation = 'Linear'
-    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = tint
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+    mul.inputs[7].default_value = (*tint, 1.0)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
-    nt.links.new(tex.outputs['Color'], em.inputs['Color']); nt.links.new(tex.outputs['Alpha'], mx.inputs['Fac'])
+    nt.links.new(tex.outputs['Color'], mul.inputs[6]); nt.links.new(mul.outputs[2], em.inputs['Color']); nt.links.new(tex.outputs['Alpha'], mx.inputs['Fac'])
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
     for attr, v in (('surface_render_method', 'DITHERED'), ('blend_method', 'CLIP'), ('use_backface_culling', False)):
         if hasattr(m, attr):
@@ -89,7 +95,7 @@ def build(cast, rig_set, cam):
                 o.hide_render = True; o.hide_viewport = True
         img = bpy.data.images.new('cardimg_' + nm, 4, 4, alpha=True); img.pixels[:] = [0.0] * 64
         card = bpy.data.objects.new('card_' + nm, me.copy()); coll.objects.link(card)
-        card.data.materials.append(_material(nm, img, TINT.get(rig_set[nm], 1.0)))
+        card.data.materials.append(_material(nm, img, TINT.get(rig_set[nm], (1.0, 1.0, 1.0))))
         c = card.constraints.new('COPY_LOCATION'); c.target = root
         c = card.constraints.new('COPY_SCALE'); c.target = root
         c = card.constraints.new('LOCKED_TRACK'); c.target = cam; c.track_axis = 'TRACK_NEGATIVE_Y'; c.lock_axis = 'LOCK_Z'
