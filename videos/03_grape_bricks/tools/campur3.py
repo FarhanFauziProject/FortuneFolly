@@ -13,6 +13,16 @@ try:
 except Exception:
     FF = 'ffmpeg'
 
+def run_graph(ff, ins, graph, tail, script_path):
+    """filter graph ditulis ke file: di Windows baris perintah dibatasi ~32 ribu huruf (159 SFX v4 melewatinya).
+    ffmpeg >= 7.1 memakai '-/filter_complex file', versi lama '-filter_complex_script file'."""
+    with open(script_path, 'w', encoding='utf8') as fh: fh.write(graph)
+    for opt in ('-/filter_complex', '-filter_complex_script'):
+        r = subprocess.run([ff, '-y', '-loglevel', 'error', *ins, opt, script_path, *tail], capture_output=True, text=True)
+        if r.returncode == 0: return
+        last = r.stderr.strip()[-400:]
+    raise RuntimeError('ffmpeg campur suara gagal: ' + last)
+
 cfg = json.load(open(os.path.join(PROJ, 'audio', 'cues.json'), encoding='utf8')); TOTAL = cfg['total']
 # pengali keseluruhan (Farhan: musik & SFX jangan menutupi suara)
 K_MUSIK, K_SUASANA, K_SFX = 0.45, 0.5, 0.6
@@ -43,7 +53,7 @@ labs = ['[vo]'] + (['[musd]'] if mlabs else []) + sfx
 flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transition=0,apad=whole_dur={TOTAL:.3f},atrim=0:{TOTAL:.3f},"
            "alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
 mix = os.path.join(OUT, 'suara3.m4a')
-subprocess.run([FF, '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(flt), '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', mix], check=True)
+run_graph(FF, ins, ';'.join(flt), ['-map', '[out]', '-c:a', 'aac', '-b:a', '192k', mix], os.path.join(OUT, 'suara3_graph.txt'))
 print(f'Suara: VO + {len(mlabs)} musik + {len(sfx)} SFX, {TOTAL:.1f} dtk ->', mix)
 if len(sys.argv) > 1 and sys.argv[1] == '--suara': sys.exit(0)          # hanya bikin suara3.m4a (dipakai klip uji)
 

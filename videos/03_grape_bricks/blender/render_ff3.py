@@ -83,10 +83,12 @@ def main(mode):
         rr = [tuple(int(v) for v in r.split('-')) for r in sys.argv[2].split(',') if r.strip()]
         frames = ','.join(f"{shots[a]['f0']}-{shots[b]['f1']}" for a, b in rr)
         raw = os.path.join(OUT, 'gate_raw'); fin = os.path.join(OUT, 'gate_ov')
-        for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
-        ok = blender('anim', raw, '960', '1', log=log, env_extra={'FF3_FRAMES': frames}, append=True)
-        if not ok: return False
-        post.frames(raw, fin); shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
+        reuse = len(sys.argv) > 3 and sys.argv[3] == 'post'      # frame sudah ada: hanya encode + campur suara ulang
+        if not reuse:
+            for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
+            ok = blender('anim', raw, '960', '1', log=log, env_extra={'FF3_FRAMES': frames}, append=True)
+            if not ok: return False
+            post.frames(raw, fin); shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
         for old in glob.glob(os.path.join(QA, 'ff3_gate_*.mp4')): os.remove(old)
         for k, (a, b) in enumerate(rr, 1):
             fa, fb = shots[a]['f0'], shots[b]['f1']
@@ -182,4 +184,10 @@ def main(mode):
         return ok
 
 if __name__ == '__main__':
-    sys.exit(0 if main(sys.argv[1]) else 1)
+    try:
+        ok = main(sys.argv[1])
+    except Exception:   # galat Python ikut tercatat di qa/ff3_log.txt (jendela agen tidak dilihat Claude)
+        import traceback
+        with open(os.path.join(QA, 'ff3_log.txt'), 'a', encoding='utf-8') as fh: fh.write('\nGALAT render_ff3:\n' + traceback.format_exc())
+        raise
+    sys.exit(0 if ok else 1)

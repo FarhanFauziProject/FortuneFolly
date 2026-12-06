@@ -8,6 +8,17 @@ PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(PROJ))
 sys.path.insert(0, os.path.join(PROJ, 'blender')); sys.path.insert(0, os.path.join(PROJ, 'tools'))
 import timing, shorts3                             # noqa: E402
+
+def campur3_graph(ff, ins, graph, tail, script_path):
+    """sama dengan run_graph di campur3.py: graph ditulis ke file (batas panjang baris perintah Windows)"""
+    with open(script_path, 'w', encoding='utf8') as fh: fh.write(graph)
+    for opt in ('-/filter_complex', '-filter_complex_script'):
+        r = subprocess.run([ff, '-y', '-loglevel', 'error', *ins, opt, script_path, *tail], capture_output=True, text=True)
+        if r.returncode == 0:
+            os.remove(script_path); return
+        last = r.stderr.strip()[-400:]
+    raise RuntimeError('ffmpeg campur suara Short gagal: ' + last)
+
 try:
     import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe()
 except Exception:
@@ -63,7 +74,7 @@ def mix(name, out):
         off += b - a
     flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transition=0,apad=whole_dur={total:.3f},atrim=0:{total:.3f},"
                "alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
-    subprocess.run([FF, '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(flt), '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', out], check=True)
+    campur3_graph(FF, ins, ';'.join(flt), ['-map', '[out]', '-c:a', 'aac', '-b:a', '192k', out], out + '.graph.txt')
     print(f'suara short {name}: {total:.1f} dtk, {len(labs) - 2} SFX ->', out)
     return total
 

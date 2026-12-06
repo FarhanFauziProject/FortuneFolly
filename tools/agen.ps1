@@ -58,6 +58,7 @@ while ($true) {
         'ff3_shorts_sheet' { python videos\03_grape_bricks\blender\render_ff3.py shorts_sheet; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_shorts_sheet_*.jpg | ForEach-Object { 'qa/' + $_.Name }) }
         'ff3_shorts'  { python videos\03_grape_bricks\blender\render_ff3.py shorts; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_short_*.mp4 | ForEach-Object { 'qa/' + $_.Name }) }
         'ff3_gates'   { python videos\03_grape_bricks\blender\render_ff3.py gates $j.r; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_gate_*.mp4 | ForEach-Object { 'qa/' + $_.Name }) }
+        'ff3_gates_post' { python videos\03_grape_bricks\blender\render_ff3.py gates $j.r post; $ok = $?; $files = @('qa/ff3_log.txt') + (Get-ChildItem qa\ff3_gate_*.mp4 | ForEach-Object { 'qa/' + $_.Name }) }
         'ff3_check'   {   # lembar storyboard + thumbnail, lalu klip uji kualitas (Claude membaca lembar dari folder qa selagi klip dirender)
           python videos\03_grape_bricks\blender\render_ff3.py sheet; $ok = $?
           if ($ok) { python videos\03_grape_bricks\blender\render_ff3.py gates $j.r; $ok = $? }
