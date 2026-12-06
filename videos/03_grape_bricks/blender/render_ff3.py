@@ -63,6 +63,52 @@ def main(mode):
         tmp = os.path.join(OUT, 'clip_vo.mp4'); post.video(fin, tmp, 24)
         suara_campur(tmp, os.path.join(QA, 'ff3_clip.mp4'), (fa - 1) / 24)
         return ok
+    if mode in ('shorts_sheet', 'shorts'):
+        sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import shorts3, timing
+        log = os.path.join(QA, 'ff3_log.txt'); portrait = {'FF3_PORTRAIT': '1'}
+        if mode == 'shorts_sheet':   # satu still tegak per shot yang dipakai Shorts
+            d = os.path.join(OUT, 'shorts_sheet'); shutil.rmtree(d, ignore_errors=True)
+            ok = blender('sheet', d, '1080', log=log, env_extra=dict(portrait, FF3_SHOTS=','.join(map(str, shorts3.shot_ids()))))
+            for old in glob.glob(os.path.join(QA, 'ff3_shorts_sheet_*.jpg')): os.remove(old)
+            post.sheet(d, os.path.join(QA, 'ff3_shorts_sheet.jpg'))
+            return ok
+        shots, _ = timing.resolve()
+        rng = lambda sh: [(shots[a]['f0'], shots[b]['f1']) for a, b in sh['segs']]
+        allr = sorted({r for sh in shorts3.SHORTS.values() for r in rng(sh)})
+        raw = os.path.join(OUT, 'shorts_raw'); fin = os.path.join(OUT, 'shorts_ov')
+        for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
+        # semua frame yang dibutuhkan ketiga Short dirender sekali (rentang yang tumpang-tindih tidak dirender dua kali)
+        ok = blender('anim', raw, '1080', '1', log=log, env_extra=dict(portrait, FF3_FRAMES=','.join(f'{a}-{b}' for a, b in allr)))
+        post.frames(raw, fin)
+        subprocess.run([sys.executable, CAMPUR, '--suara'], check=True); mix = os.path.join(OUT, 'suara3.m4a')
+        for name, sh in shorts3.SHORTS.items():
+            d = os.path.join(OUT, 'short_' + name); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+            n = 0
+            for a, b in rng(sh):
+                for f in range(a, b + 1):
+                    src = os.path.join(fin, f'f{f:05d}.png')
+                    if not os.path.exists(src): continue
+                    n += 1; im = post.Image.open(src).convert('RGB')
+                    if n <= 62: im = post.hook(im, sh['hook'], n - 1)          # 2,5 dtk pertama
+                    im.save(os.path.join(d, f'g{n:05d}.png'))
+            # suara: potongan campuran lengkap per segmen, sambungan diberi fade sangat pendek supaya tidak "klik"
+            parts, flt = [], []
+            for j, (a, b) in enumerate(rng(sh)):
+                t0, t1 = (a - 1) / 24, b / 24
+                parts += ['-ss', f'{t0:.3f}', '-t', f'{t1 - t0:.3f}', '-i', mix]
+                flt.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={max(0, t1 - t0 - 0.05):.3f}:d=0.05[a{j}]')
+            k = len(parts) // 6
+            flt.append(''.join(f'[a{j}]' for j in range(k)) + f'concat=n={k}:v=0:a=1[aout]')
+            aud = os.path.join(d, 'suara.m4a')
+            subprocess.run([FF, '-y', '-v', 'error', *parts, '-filter_complex', ';'.join(flt), '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k', aud], check=True)
+            mp4 = os.path.join(OUT, f'short_{name}.mp4')
+            subprocess.run([FF, '-y', '-v', 'error', '-framerate', '24', '-i', os.path.join(d, 'g%05d.png'), '-i', aud,
+                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-tune', 'animation', '-pix_fmt', 'yuv420p',
+                            '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4], check=True)
+            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
+                            '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, f'ff3_short_{name}.mp4')], check=True)
+            print('short:', mp4, n, 'frame')
+        return ok
     if mode in ('preview', 'full'):
         w, step, fps = ('960', '1', 24) if mode == 'preview' else ('1920', '1', 24)   # preview = versi kerja 960, gerak mulut tetap mulus
         raw = os.path.join(OUT, mode + '_raw'); fin = os.path.join(OUT, mode + '_ov')

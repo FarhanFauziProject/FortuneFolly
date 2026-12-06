@@ -18,13 +18,17 @@ MODE, OUTDIR, WIDTH = argv[0], argv[1], int(argv[2])
 STEP = int(argv[3]) if len(argv) > 3 else 1
 RANGE = (int(argv[4]), int(argv[5])) if len(argv) > 5 else None
 SEL = [int(x) for x in os.environ.get('FF3_SHOTS', '').split(',') if x.strip()]   # mode sheet: hanya shot ini (thumbnail)
+PORTRAIT = os.environ.get('FF3_PORTRAIT') == '1'                                    # Shorts 9:16 (lebar = 1080)
+FRAMES = [tuple(int(v) for v in r.split('-')) for r in os.environ.get('FF3_FRAMES', '').split(',') if r.strip()]   # anim: beberapa rentang
 FPS = timing.FPS
 os.makedirs(OUTDIR, exist_ok=True)
 t_start = time.time()
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scn = bpy.context.scene
-T.setup_render(scn, WIDTH, WIDTH * 9 // 16, FPS)
+T.setup_render(scn, WIDTH, WIDTH * 16 // 9 if PORTRAIT else WIDTH * 9 // 16, FPS)
+if PORTRAIT:
+    sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import shorts3
 scn.eevee.taa_render_samples = 32 if WIDTH >= 1600 else 16
 T.world_color(scn, '#b9cfe0', 0.55)
 WD.build_all()
@@ -242,10 +246,16 @@ for s in SHOTS:
         a = r.rotation_euler.z; fwd = Vector((math.sin(a), -math.cos(a), 0)); rgt = Vector((math.cos(a), math.sin(a), 0))
         head = r.location + Vector((0, 0, 1.42 * r.scale.z))
         d = 2.5 * d; t0 = head - Vector((0, 0, 0.12)); e0 = head + fwd * d + rgt * side * 1.6 + Vector((0, 0, dz + 0.02))
+    lens = s['lens']
+    if PORTRAIT and s['i'] in shorts3.PV:      # kamera khusus versi tegak
+        pv = shorts3.PV[s['i']]
+        if 'eye' in pv: e0 = Vector(pv['eye']) + o
+        if 'tgt' in pv: t0 = Vector(pv['tgt']) + o
+        lens = pv.get('lens', lens) * pv.get('lens_k', 1.0)
     e1, t1 = move_end(e0, t0, s['mv'])
     for f, e, t in ((f0, e0, t0), (f1, e1, t1)):
         cam.location = e; tgt.location = t; key(cam, 'location', f); key(tgt, 'location', f)
-        cam.data.lens = s['lens']; cam.data.keyframe_insert('lens', frame=f)
+        cam.data.lens = lens; cam.data.keyframe_insert('lens', frame=f)
         if s['dof']:
             cam.data.dof.focus_distance = (t - e).length; cam.data.dof.aperture_fstop = 8.0 if s['dof'] < 0.5 else 4.0
         else:
@@ -411,11 +421,13 @@ def frames_for(s):
         lo, hi = RANGE or (0, len(SHOTS) - 1)
         if SEL: return [(s['f0'] + s['f1']) // 2] if s['i'] in SEL else []
         return [(s['f0'] + s['f1']) // 2] if lo <= s['i'] <= hi else []
+    if FRAMES: return [f for f in range(s['f0'], s['f1'] + 1) if any(a <= f <= b for a, b in FRAMES)]
     f_lo, f_hi = RANGE if RANGE else (1, SHOTS[-1]['f1'])
     return [f for f in range(max(s['f0'], f_lo), min(s['f1'], f_hi) + 1) if (f - f_lo) % STEP == 0]
 
 if MODE.startswith('prep'):
-    n = CD.export_jobs(os.path.join(OUTDIR, 'jobs.json'), SHOTS, CS.CAST, RIG_SET, frames_for, talk_info, WIDTH * 9 // 16, lambda c: WD.ORIGIN[c])
+    # kepadatan piksel kartu: tegak = sisi panjang 1920 memakai sensor 36 mm, sama dengan 1080 x (36/20.25) di mode lebar
+    n = CD.export_jobs(os.path.join(OUTDIR, 'jobs.json'), SHOTS, CS.CAST, RIG_SET, frames_for, talk_info, WIDTH if PORTRAIT else WIDTH * 9 // 16, lambda c: WD.ORIGIN[c])
     print(f'JOBS {n} grup frame')
 elif os.environ.get('FF3_SPRITES'):
     CD.load_index(os.environ['FF3_SPRITES'])
@@ -451,8 +463,8 @@ elif MODE == 'sheet':
         scn.frame_set(f); scn.render.filepath = os.path.join(OUTDIR, f"s{s['i']:03d}.png")
         t = time.time(); bpy.ops.render.render(write_still=True); print(f"STILL {s['i']} f{f} {time.time() - t:.1f} dtk", flush=True)
 elif MODE == 'anim':
-    f_lo, f_hi = (RANGE if RANGE else (scn.frame_start, scn.frame_end))
-    scn.frame_start, scn.frame_end, scn.frame_step = f_lo, f_hi, STEP
     scn.render.filepath = os.path.join(OUTDIR, 'f#####')
-    bpy.ops.render.render(animation=True)
+    for f_lo, f_hi in (FRAMES or [RANGE if RANGE else (scn.frame_start, scn.frame_end)]):
+        scn.frame_start, scn.frame_end, scn.frame_step = f_lo, f_hi, STEP
+        bpy.ops.render.render(animation=True)
 print('SELESAI total', round(time.time() - t_start, 1), 'dtk')

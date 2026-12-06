@@ -30,11 +30,35 @@ def subs_at(t):
         if c['a'] <= t < c['b']: return c['lines']
     return None
 
+def rewrap(lines, n=20):
+    """bungkus ulang ke baris pendek (Shorts); lebar diperkecil selama jumlah baris tetap -> baris seimbang, tanpa yatim"""
+    words = ' '.join(lines).split()
+    def greedy(width):
+        out, cur = [], ''
+        for w in words:
+            if cur and len(cur) + 1 + len(w) > width: out.append(cur); cur = w
+            else: cur = (cur + ' ' + w).strip()
+        if cur: out.append(cur)
+        return out
+    best = greedy(n)
+    for width in range(n - 1, 7, -1):
+        c = greedy(width)
+        if len(c) > len(best): break
+        best = c
+    return best
+
 def subtitle(img, lines):
-    """subtitle dibakar: putih bergaris hitam tebal, maks 2 baris, di zona aman bawah (label kuning pindah ke atas)"""
-    W, H = img.size; f = ImageFont.truetype(SUBFONT, max(10, int(H * 0.047)))
-    out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(2, int(H * 0.0058)); lh = H * 0.06
-    y0 = H * 0.905 - (len(lines) - 1) * lh
+    """subtitle dibakar: putih bergaris hitam tebal, maks 2 baris, di zona aman bawah (label kuning pindah ke atas).
+    Versi tegak (Shorts): baris pendek, lebih tinggi, karena seperempat bawah layar tertutup judul/tombol Shorts."""
+    W, H = img.size
+    if H > W:
+        lines = rewrap(lines, 20); f = ImageFont.truetype(SUBFONT, int(W * 0.062))
+        out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(2, int(W * 0.0085)); lh = W * 0.08
+        y0 = H * 0.655
+    else:
+        f = ImageFont.truetype(SUBFONT, max(10, int(H * 0.047)))
+        out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(2, int(H * 0.0058)); lh = H * 0.06
+        y0 = H * 0.905 - (len(lines) - 1) * lh
     for i, l in enumerate(lines):
         d.text((W / 2, y0 + i * lh), l, font=f, fill=(255, 255, 255, 255), anchor='mm', stroke_width=sw, stroke_fill=(12, 12, 14, 255))
     return out.convert('RGB')
@@ -46,7 +70,7 @@ def pop(k):
     return max(0.05, 1.0 + 0.12 * math.sin(x * math.pi) - (1 - x) ** 3)
 
 def big(img, text, k, cy=0.42):
-    W, H = img.size; px = int(H * 0.16 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
+    W, H = img.size; px = int(min(W, H) * 0.16 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
     out = img.convert('RGBA'); d = ImageDraw.Draw(out)
     x, y = W / 2, H * cy
     for dx, dy in [(i, j) for i in range(-6, 7, 3) for j in range(-6, 7, 3)]:
@@ -56,7 +80,7 @@ def big(img, text, k, cy=0.42):
 
 def stamp(img, name, k):
     W, H = img.size; st = Image.open(os.path.join(TEX, name)).convert('RGBA')
-    sc = H * 0.32 / st.height * (1.6 - 0.6 * min(1, k / 5))
+    sc = min(W, H) * 0.32 / st.height * (1.6 - 0.6 * min(1, k / 5))
     st = st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))))
     if k < 5: st.putalpha(st.getchannel('A').point(lambda a: int(a * (0.4 + 0.12 * k))))
     out = img.convert('RGBA'); out.alpha_composite(st, (int(W / 2 - st.width / 2), int(H * 0.45 - st.height / 2)))
@@ -64,8 +88,8 @@ def stamp(img, name, k):
 
 def count(img, target, label, k, n):
     v = int(int(target) * min(1.0, (k + 1) / max(1, n * 0.7)))
-    img = big(img, f'{v:,}', 99)
-    return caption(img, label, cx=0.5, cy=0.62)
+    img = big(img, f'{v:,}', 99); W, H = img.size
+    return caption(img, label, cx=0.5, cy=0.52 if H > W else 0.62, size=0.055 * min(W, H) / H)
 
 def endcard(img, text):
     W, H = img.size; out = img.convert('RGBA')
@@ -84,7 +108,9 @@ def apply(img, shot, k, n):
     """k = nomor frame di dalam shot (0..n-1). Label muncul sesudah 4 frame."""
     for ov in shot['ov']:
         kind = ov[0]
-        if kind == 'cap' and k >= 3: img = caption(img, ov[1], cx=0.5, cy=0.115, size=0.05 * pop(k - 3))
+        if kind == 'cap' and k >= 3:
+            W, H = img.size   # tegak: di bawah bilah atas Shorts
+            img = caption(img, ov[1], cx=0.5, cy=0.19 if H > W else 0.115, size=0.05 * min(W, H) / H * (1.12 if H > W else 1.0) * pop(k - 3))
         elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2, *ov[2:3])
         elif kind == 'stamp' and k >= 4: img = stamp(img, ov[1], k - 4)
         elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
@@ -94,9 +120,24 @@ def apply(img, shot, k, n):
 def load_meta(folder):
     return json.load(open(os.path.join(folder, 'shots.json'), encoding='utf8'))
 
+def hook(img, lines, k):
+    """teks hook Shorts: besar, kuning-putih bergaris hitam, di zona aman atas-tengah, muncul dengan pop"""
+    W, H = img.size; px = int(W * 0.095 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
+    out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(3, int(W * 0.012))
+    for i, l in enumerate(lines):
+        d.text((W / 2, H * 0.245 + i * W * 0.115), l, font=f, fill=(246, 211, 60, 255) if i == 0 else (255, 255, 255, 255),
+               anchor='mm', stroke_width=sw, stroke_fill=(14, 14, 16, 255))
+    return out.convert('RGB')
+
 def sheet(folder, out, cols=6, w=480):
-    meta = load_meta(folder); shots = meta['shots']; h = w * 9 // 16
+    meta = load_meta(folder); shots = meta['shots']
     files = sorted(glob.glob(os.path.join(folder, 's*.png')))
+    if files:
+        iw, ih = Image.open(files[0]).size
+        if ih > iw: cols, w = 10, 288      # lembar tegak (Shorts)
+        h = w * ih // iw
+    else:
+        h = w * 9 // 16
     per = 60; pages = []
     for p in range(0, len(files), per):
         chunk = files[p:p + per]; rows = (len(chunk) + cols - 1) // cols
