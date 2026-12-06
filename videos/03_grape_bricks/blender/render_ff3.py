@@ -80,7 +80,7 @@ def main(mode):
         # semua frame yang dibutuhkan ketiga Short dirender sekali (rentang yang tumpang-tindih tidak dirender dua kali)
         ok = blender('anim', raw, '1080', '1', log=log, env_extra=dict(portrait, FF3_FRAMES=','.join(f'{a}-{b}' for a, b in allr)))
         post.frames(raw, fin)
-        subprocess.run([sys.executable, CAMPUR, '--suara'], check=True); mix = os.path.join(OUT, 'suara3.m4a')
+        import campur_shorts3
         for name, sh in shorts3.SHORTS.items():
             d = os.path.join(OUT, 'short_' + name); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
             n = 0
@@ -91,16 +91,8 @@ def main(mode):
                     n += 1; im = post.Image.open(src).convert('RGB')
                     if n <= 62: im = post.hook(im, sh['hook'], n - 1)          # 2,5 dtk pertama
                     im.save(os.path.join(d, f'g{n:05d}.png'))
-            # suara: potongan campuran lengkap per segmen, sambungan diberi fade sangat pendek supaya tidak "klik"
-            parts, flt = [], []
-            for j, (a, b) in enumerate(rng(sh)):
-                t0, t1 = (a - 1) / 24, b / 24
-                parts += ['-ss', f'{t0:.3f}', '-t', f'{t1 - t0:.3f}', '-i', mix]
-                flt.append(f'[{j}:a]afade=t=in:d=0.03,afade=t=out:st={max(0, t1 - t0 - 0.05):.3f}:d=0.05[a{j}]')
-            k = len(parts) // 6
-            flt.append(''.join(f'[a{j}]' for j in range(k)) + f'concat=n={k}:v=0:a=1[aout]')
-            aud = os.path.join(d, 'suara.m4a')
-            subprocess.run([FF, '-y', '-v', 'error', *parts, '-filter_complex', ';'.join(flt), '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k', aud], check=True)
+            # suara khusus Short: potongan VO + SFX yang digeser + musik latar utuh (tidak lompat di sambungan)
+            aud = os.path.join(d, 'suara.m4a'); campur_shorts3.mix(name, aud)
             mp4 = os.path.join(OUT, f'short_{name}.mp4')
             subprocess.run([FF, '-y', '-v', 'error', '-framerate', '24', '-i', os.path.join(d, 'g%05d.png'), '-i', aud,
                             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-tune', 'animation', '-pix_fmt', 'yuv420p',
