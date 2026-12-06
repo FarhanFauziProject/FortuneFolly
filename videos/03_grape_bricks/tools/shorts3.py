@@ -17,7 +17,14 @@ SHORTS = {
                    title="The Judge Who Ended the Wine Brick Loophole #shorts"),
 }
 
-PV = {}
+PV = {
+    0: dict(tgt=(0.05, 0.2, 0.77), lens_k=0.72),     # bata: naik ke pita tengah (atas = teks hook, bawah = subtitle), label utuh
+    8: dict(tgt=(0.05, 0.2, 0.77), lens_k=0.72),
+    1: dict(tgt=(-0.96, 0.75, 1.3)),                 # bata di tangan penjual masuk frame
+    5: dict(lens_k=0.72),                            # dua orang muat di frame tegak
+    13: dict(tgt=(-0.02, 0.0, 0.82)),                # dua gelas naik, tidak ketutup subtitle
+    85: dict(eye=(-2.45, -12.75, 1.75)),             # over-the-shoulder: topi wartawan tidak menutup Willebrandt
+}
 
 
 def shot_ids():
