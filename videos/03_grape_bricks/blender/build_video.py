@@ -420,6 +420,22 @@ if MODE.startswith('prep'):
 elif os.environ.get('FF3_SPRITES'):
     CD.load_index(os.environ['FF3_SPRITES'])
 
+# render lebih ringan: hanya set yang sedang dipakai shot ini yang ikut dirender (set lain tidak dievaluasi sama sekali)
+if not MODE.startswith('prep') and os.environ.get('FF3_SETVIS', '1') != '0':
+    SETC = {}
+    for code in {x['set'] for x in SHOTS}:
+        SETC[code] = bpy.data.collections.get('SET_kitchen' if code == 'KIT' else 'SET_' + code)
+    FRAME_SET = {}
+    for x in SHOTS:
+        for f in range(x['f0'], x['f1'] + 1): FRAME_SET[f] = x['set']
+    def _vis_sets(scene, *args):
+        cur = FRAME_SET.get(scene.frame_current)
+        if not cur: return
+        for code, c in SETC.items():
+            if c is not None and c.hide_render != (code != cur): c.hide_render = (code != cur)
+    bpy.context.scene.render.use_lock_interface = True
+    bpy.app.handlers.frame_change_pre.append(_vis_sets)
+
 # overlay & batas shot untuk post.py
 meta = [{k: s[k] for k in ('i', 'at', 'set', 'f0', 'f1', 't0', 't1', 'ov')} for s in SHOTS]
 json.dump({'fps': FPS, 'frames': scn.frame_end, 'shots': meta}, open(os.path.join(OUTDIR, 'shots.json'), 'w'), indent=1, ensure_ascii=False)
