@@ -38,6 +38,20 @@ def blender(*args, log, env_extra=None, append=False):
     print(f'blender {mode} selesai {time.time() - t:.0f} dtk, kode {r.returncode}')
     return r.returncode == 0
 
+def finish_full(raw, log, note, thumbs=True):
+    """frame 1920 -> master (overlay + subtitle dialirkan ke encoder) -> thumbnail -> campur suara -> salinan kecil"""
+    mp4 = os.path.join(OUT, 'video3_full.mp4'); post.encode(raw, mp4, 24, 16, 'medium')   # master upload
+    if thumbs:
+        th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
+        sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
+        if blender('sheet', th, '1920', log=log, env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+            thumbs3.make(th, QA)
+    # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
+    final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True)
+    subprocess.run([FF, '-y', '-v', 'error', '-i', final, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
+                    '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
+    note('FULL selesai: ' + final)
+
 def main(mode):
     os.makedirs(QA, exist_ok=True)
     if mode == 'sheet':
@@ -117,16 +131,23 @@ def main(mode):
         shots, _ = timing.resolve(); need = shots[-1]['f1']; have = len(glob.glob(os.path.join(raw, 'f*.png')))
         note(f'frame {have}/{need}')
         if not ok or have < need: return False
-        mp4 = os.path.join(OUT, 'video3_full.mp4'); post.encode(raw, mp4, 24, 16, 'medium')   # master upload
-        th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
-        sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
-        if blender('sheet', th, '1920', log=log, env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
-            thumbs3.make(th, QA)
-        # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
-        final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True)
-        subprocess.run([FF, '-y', '-v', 'error', '-i', final, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
-                        '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
-        note('FULL selesai: ' + final)
+        finish_full(raw, log, note)
+        return True
+    if mode == 'patch':   # perbaikan sesudah render full: render ulang shot tertentu di 1920, timpa frame lama, encode ulang
+        log = os.path.join(QA, 'ff3_log.txt')
+        def note(m):
+            print(m, flush=True)
+            with open(log, 'a', encoding='utf-8') as fh: fh.write(m + '\n')
+        sys.path.insert(0, HERE); import timing
+        shots, _ = timing.resolve(); raw = os.path.join(OUT, 'full_raw')
+        rr = [tuple(int(v) for v in r.split('-')) for r in sys.argv[2].split(',') if r.strip()]
+        frames = ','.join(f"{shots[a]['f0']}-{shots[b]['f1']}" for a, b in rr)
+        tmp = os.path.join(OUT, 'patch_raw'); shutil.rmtree(tmp, ignore_errors=True)
+        if not blender('anim', tmp, '1920', '1', log=log, env_extra={'FF3_FRAMES': frames}): return False
+        n = 0
+        for f in glob.glob(os.path.join(tmp, 'f*.png')): shutil.move(f, os.path.join(raw, os.path.basename(f))); n += 1
+        note(f'patch {sys.argv[2]}: {n} frame diganti')
+        finish_full(raw, log, note, thumbs=False)
         return True
     if mode == 'preview':
         w, step, fps = '960', '1', 24   # versi kerja 960, gerak mulut tetap mulus
