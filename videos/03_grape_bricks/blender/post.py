@@ -78,16 +78,39 @@ def big(img, text, k, cy=0.42):
     d.text((x, y), text, font=f, fill=(246, 211, 60, 255), anchor='mm')
     return out.convert('RGB')
 
-def stamp(img, name, k):
+def stamp(img, name, k, cx=0.5, cy=0.45, size=0.32):
     W, H = img.size; st = Image.open(os.path.join(TEX, name)).convert('RGBA')
-    sc = min(W, H) * 0.32 / st.height * (1.6 - 0.6 * min(1, k / 5))
+    sc = min(W, H) * size / st.height * (1.6 - 0.6 * min(1, k / 5))
     st = st.resize((max(1, int(st.width * sc)), max(1, int(st.height * sc))))
     if k < 5: st.putalpha(st.getchannel('A').point(lambda a: int(a * (0.4 + 0.12 * k))))
-    out = img.convert('RGBA'); out.alpha_composite(st, (int(W / 2 - st.width / 2), int(H * 0.45 - st.height / 2)))
+    out = img.convert('RGBA'); out.alpha_composite(st, (int(W * cx - st.width / 2), int(H * cy - st.height / 2)))
     return out.convert('RGB')
 
+def tag(img, text):
+    """label kecil di pojok kiri atas: grafik ini rekonstruksi / ilustrasi, bukan dokumen asli"""
+    W, H = img.size; s_ = min(W, H); f = ImageFont.truetype(SUBFONT, max(10, int(s_ * 0.024)))
+    out = img.convert('RGBA'); d = ImageDraw.Draw(out); pad = s_ * 0.011
+    x0, y0 = W * 0.03, H * (0.125 if H > W else 0.04); tw = f.getlength(text)
+    d.rounded_rectangle((x0, y0, x0 + tw + 2 * pad, y0 + s_ * 0.024 + 1.8 * pad), radius=pad, fill=(18, 18, 22, 165))
+    d.text((x0 + pad, y0 + pad * 0.75), text, font=f, fill=(255, 255, 255, 235))
+    return out.convert('RGB')
+
+def links(img, label, pts, k, n):
+    """barang bukti dihubungkan satu per satu (benang merah) ke satu titik, lalu kata label dicap di sana"""
+    W, H = img.size; out = img.convert('RGBA'); d = ImageDraw.Draw(out)
+    cx, cy = 0.5, (0.36 if H > W else 0.27); m = max(1, len(pts)); slot = n * 0.58 / m
+    for i, (x, y) in enumerate(pts):
+        u = (k - 3 - i * slot) / max(1.0, slot * 0.85)
+        if u <= 0: continue
+        u = min(1.0, u); px, py = x * W, y * H; ex, ey = px + (cx * W - px) * u, py + (cy * H - py) * u
+        d.line((px, py, ex, ey), fill=(204, 30, 36, 240), width=max(3, int(min(W, H) * 0.009)))
+        r_ = min(W, H) * 0.016; d.ellipse((px - r_, py - r_, px + r_, py + r_), fill=(204, 30, 36, 245), outline=(30, 10, 10, 255), width=2)
+    img = out.convert('RGB'); kk = k - 3 - n * 0.58
+    if kk >= 0: img = stamp(img, label, kk, cx, cy, 0.26)
+    return img
+
 def count(img, target, label, k, n):
-    v = int(int(target) * min(1.0, (k + 1) / max(1, n * 0.7)))
+    v = int(int(target) * min(1.0, (k + 1) / max(1, n * 0.45)))     # angka akhir tercapai di 45% shot lalu ditahan
     img = big(img, f'{v:,}', 99); W, H = img.size
     return caption(img, label, cx=0.5, cy=0.52 if H > W else 0.62, size=0.055 * min(W, H) / H)
 
@@ -112,9 +135,11 @@ def apply(img, shot, k, n):
             W, H = img.size   # tegak: di bawah bilah atas Shorts
             img = caption(img, ov[1], cx=0.5, cy=0.19 if H > W else 0.115, size=0.05 * min(W, H) / H * (1.12 if H > W else 1.0) * pop(k - 3))
         elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2, *ov[2:3])
-        elif kind == 'stamp' and k >= 4: img = stamp(img, ov[1], k - 4)
+        elif kind == 'stamp' and k >= 4 + (ov[2] if len(ov) > 2 else 0): img = stamp(img, ov[1], k - 4 - (ov[2] if len(ov) > 2 else 0))
         elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
         elif kind == 'end': img = endcard(img, ov[1])
+        elif kind == 'tag': img = tag(img, ov[1])
+        elif kind == 'links' and len(ov) > 2 and isinstance(ov[2], list) and ov[2] and isinstance(ov[2][0], list): img = links(img, 'stamp_intent.png', ov[2], k, n)
     return img
 
 def load_meta(folder):

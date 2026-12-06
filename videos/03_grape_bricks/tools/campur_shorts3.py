@@ -18,7 +18,7 @@ VO = os.path.join(PROJ, 'audio', 'vo.mp3')
 
 def mix(name, out):
     sh = shorts3.SHORTS[name]; shots, _ = timing.resolve(); cfg = json.load(open(os.path.join(PROJ, 'audio', 'cues.json'), encoding='utf8'))
-    segs = [((shots[a]['f0'] - 1) / 24, shots[b]['f1'] / 24, a, b) for a, b in sh['segs']]
+    segs = [((shots[a]['f0'] - 1) / 24, shots[b]['f1'] / 24, a, b) for a, b in shorts3.segs(name)]
     pos, off = {}, 0.0                               # waktu mulai tiap shot di garis waktu Short
     for a, b, i0, i1 in segs:
         for i in range(i0, i1 + 1): pos[i] = off + (shots[i]['f0'] - 1) / 24 - a
@@ -30,7 +30,7 @@ def mix(name, out):
         flt.append(f'[{j}:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:d=0.02,afade=t=out:st={max(0, b - a - 0.04):.3f}:d=0.04[v{j}]')
     flt.append(''.join(f'[v{j}]' for j in range(len(segs))) + f'concat=n={len(segs)}:v=0:a=1,asplit=2[vo][key]')
     labs = ['[vo]']
-    mus = [(pos[i], f, g, ss) for i, f, g, ss in sh.get('music', [])]
+    ix = shorts3.index(); mus = [(pos[ix[at]], f, g, ss) for at, f, g, ss in sh.get('music', [])]
     ml = []
     for j, (t, f, g, ss) in enumerate(mus):
         if not f: continue

@@ -30,6 +30,25 @@ const brickProp = (g, x, y) => { g.save(); g.translate(x - 20, y - 40); g.scale(
   g.fillStyle = '#b5372c'; g.fillRect(-74, -42, 148, 30); g.fillStyle = '#f4ead0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('VINO SANO', 0, -19);
   g.fillStyle = '#b5372c'; g.font = 'bold 15px sans-serif'; g.fillText('WARNING', 0, 12); g.fillStyle = '#6b6257'; for (let i = 0; i < 3; i++) g.fillRect(-52, 20 + i * 8, 104 - i * 18, 4);
   g.restore(); };
+const jug2d = (g, x, y) => { g.save(); g.translate(x - 4, y + 52);   // stoneware jug of "juice" (v4: shaken by the customer)
+  g.lineWidth = 6; g.strokeStyle = C.INK;
+  g.beginPath(); g.ellipse(0, 20, 52, 62, 0, 0, Math.PI * 2); g.fillStyle = '#d6c7a0'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(0, 34, 46, 44, 0, 0, Math.PI * 2); g.fillStyle = '#5b1f4a'; g.fill();
+  g.beginPath(); g.rect(-14, -62, 28, 26); g.fillStyle = '#d6c7a0'; g.fill(); g.stroke();
+  g.beginPath(); g.rect(-12, -76, 24, 14); g.fillStyle = '#b0844f'; g.fill(); g.stroke();
+  g.beginPath(); g.arc(44, -6, 22, -1.2, 1.4); g.stroke(); g.restore(); };
+const bottle2d = (g, x, y) => { g.save(); g.translate(x, y - 30);   // dark wine bottle with a cream label
+  g.lineWidth = 6; g.strokeStyle = C.INK;
+  g.beginPath(); g.roundRect(-20, -30, 40, 96, 8); g.fillStyle = '#23402a'; g.fill(); g.stroke();
+  g.beginPath(); g.rect(-8, -66, 16, 38); g.fillStyle = '#23402a'; g.fill(); g.stroke();
+  g.fillStyle = '#b0844f'; g.fillRect(-7, -76, 14, 12);
+  g.fillStyle = '#efe6cc'; g.fillRect(-16, 4, 32, 30); g.lineWidth = 3; g.strokeRect(-16, 4, 32, 30);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-14, -22, 6, 60); g.restore(); };
+const funnel2d = (g, x, y) => { g.save(); g.translate(x, y - 24);   // tin funnel used when filtering
+  g.lineWidth = 6; g.strokeStyle = C.INK;
+  g.beginPath(); g.moveTo(-44, -40); g.lineTo(44, -40); g.lineTo(8, 10); g.lineTo(8, 40); g.lineTo(-8, 40); g.lineTo(-8, 10); g.closePath();
+  g.fillStyle = '#b9bcc0'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(0, -40, 44, 9, 0, 0, Math.PI * 2); g.fillStyle = '#5b1f4a'; g.fill(); g.stroke(); g.restore(); };
 const paper = (g, x, y) => { g.save(); g.translate(x, y - 50); g.fillStyle = '#f4efdf'; g.fillRect(-55, -70, 110, 140); g.lineWidth = 6; g.strokeStyle = C.INK; g.strokeRect(-55, -70, 110, 140);
   g.fillStyle = '#9a9384'; for (let i = 0; i < 5; i++) g.fillRect(-40, -50 + i * 22, 80 - (i % 2) * 20, 7); g.restore(); };
 
@@ -45,7 +64,8 @@ const armOf = (name, s) => (name === 'cross' ? R.cross(s) : name === 'hips' ? R.
 // shot actions (from blender/shots.py) -> pose and face for one actor at shot time t (seconds) of T
 function pose(nm, acts, t, T) {
   const o = {}; const id = IDLE[nm] || {}; let arms = { L: armOf(id.L, -1), R: armOf(id.R, 1) };
-  const ramp = (a = 0.08, b = 0.45) => M.ease.outBack(M.clamp((t - a) / (b - a)));
+  // every authored move: a small counter-move first (anticipation), then past the target and back (follow-through)
+  const ramp = (a = 0.04, b = 0.5) => M.ease.back(M.clamp((t - a) / (b - a)), 1.1);
   const set = (side, target) => { const s = side === 'R' ? 1 : -1; arms[side] = M.armMix(C.armFK, s, arms[side], target, ramp()); };
   for (const a of acts) {
     const k = a[0];
@@ -80,6 +100,28 @@ function pose(nm, acts, t, T) {
     else if (k === 'slump') { const s_ = M.ease.sm(M.clamp(t / 0.7)); o.lean = (o.lean || 0) + 8 * s_; o.crouch = (o.crouch || 0) + 26 * s_; o.expr = o.expr || 'sad'; o.headTilt = (o.headTilt || 0) - 4 * s_; }
     else if (k === 'nod') { o.nod = (o.nod || 0) + 9 * Math.sin(t * 9) * Math.exp(-t * 1.2); }
     else if (k === 'headshake') { o.headTurn = (o.headTurn || 0) + 20 * Math.sin(t * 10) * Math.exp(-t * 1.1); o.expr = o.expr || 'stern'; }
+    // ---- v4 acting ----
+    else if (k === 'leanin') {                        // conspiratorial lean: a small rock back, then in, held
+      const u = M.clamp(t / 0.45); o.lean = (o.lean || 0) + (t < 0.12 ? -3 * Math.sin(t / 0.12 * Math.PI) : 10 * M.ease.outBack(u, 1.2)); o.browUp = (o.browUp || 0) + 6 * u; }
+    else if (k === 'shifty') {                        // eyes dart left, right, then back to the listener
+      if (t < 0.32) o.gaze = [-0.95, 0.05]; else if (t < 0.64) o.gaze = [0.95, 0.05];
+      o.headTurn = (o.headTurn || 0) + (t < 0.32 ? -9 : t < 0.64 ? 9 : 0) * (1 - M.clamp((t - 0.64) / 0.2)); }
+    else if (k === 'slowblink') { const u = (t - (a[2] || 0.05)) / 0.42; if (u > 0 && u < 1) o.blink = Math.sin(u * Math.PI); }
+    else if (k === 'innocent') { o.gaze = [-0.55, -0.95]; o.expr = o.expr || 'smile'; o.headTilt = (o.headTilt || 0) + 7 * M.ease.sm(t / 0.4); }
+    else if (k === 'shakejug') {                      // both hands on the jug, shaken hard, with a grin
+      const sh = 16 * Math.sin(t * 27) * M.clamp(t / 0.2);
+      arms.L = { ik: [-58, 560 + sh, 150], pole: [-1, 0.6, -0.2], hand: 'grip' };
+      arms.R = { ik: [58, 560 + sh, 150], pole: [1, 0.6, -0.2], hand: 'grip', prop: jug2d };
+      o.shift = (o.shift || 0) + 4 * Math.sin(t * 27); o.expr = o.expr || 'grin'; o.busy = true; }
+    else if (k === 'holdbottle') {                    // raise a bottle to the light and examine it
+      const u = M.ease.back(M.clamp((t - 0.05) / 0.6), 1.1);
+      arms.R = M.armMix(C.armFK, 1, arms.R, { ik: [96, 300, 150], pole: [1, 0.8, -0.1], hand: 'grip', prop: bottle2d }, u);
+      arms.R.prop = bottle2d; o.gaze = [0.7, -0.6]; o.expr = o.expr || 'doubt'; o.headTilt = (o.headTilt || 0) + 5 * u; o.busy = true; }
+    else if (k === 'bottle') { set('R', R.holdUp(1, bottle2d)); arms.R = { ...arms.R, prop: bottle2d }; o.busy = true; }
+    else if (k === 'filter') { set('R', R.hold(1, funnel2d)); arms.R = { ...arms.R, prop: funnel2d }; set('L', R.hold(-1)); o.lean = (o.lean || 0) + 8; o.busy = true; }
+    else if (k === 'crossarms') { set('L', R.cross(-1)); set('R', R.cross(1)); o.expr = o.expr || 'doubt'; o.busy = true; }
+    else if (k === 'sniff') { o.lean = (o.lean || 0) + 12 * M.ease.sm(t / 0.5); o.blink = t > 0.3 ? 0.85 : undefined; o.expr = o.expr || 'smile'; }
+    else if (k === 'hatinhand') { set('L', R.hold(-1)); set('R', R.hold(1)); o.hat = undefined; o.expr = o.expr || 'worried'; o.busy = true; }
   }
   o.arms = arms;
   return o;

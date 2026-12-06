@@ -38,4 +38,8 @@ export const CAST = {
   grower: { skin: '#c98d6b', hair: { style: 'short', col: '#6a4a2a' }, hat: { style: 'straw' }, outfit: 'shirt', top: '#d8cfb8', pants: '#3d5a80', shoes: '#4a3020', stubble: 0.1 },
   grower2: { skin: '#b07a55', hair: { style: 'short', col: '#2a1a1a' }, hat: { style: 'straw', band: '#2a4a6a' }, outfit: 'shirt', top: '#e8e0c8', pants: '#5a4a3a', shoes: '#3a2a1e', moustache: '#2a1a1a' },
   capone: suit('#121216', '#1a1a1a', { skin: '#3a3440', hair: { style: 'slick', col: '#0a0a0c' }, hat: fed('#0e0e12'), build: 1.25, silhouette: true }),
+  // v4: pemilik rumah di gudang bawah tanah (arc curiga -> penasaran -> senang), petani di Farm Board, apoteker Chicago malam
+  homeowner: { skin: '#e7b391', hair: { style: 'sides', col: '#3a2a1a' }, outfit: 'shirt', top: '#e8e0c8', tie: undefined, pants: '#5a4a38', shoes: '#2a1d17', cuffs: true, suspenders: '#7a3a2a', moustache: '#3a2a1a', build: 1.1 },
+  grower_frm: { skin: '#c98d6b', hair: { style: 'short', col: '#6a4a2a' }, outfit: 'shirt', top: '#d8cfb8', pants: '#3d5a80', shoes: '#4a3020', stubble: 0.1 },
+  druggist_chi: { skin: '#e2ad88', hair: { style: 'slick', col: '#2a2a2a' }, glasses: true, outfit: 'shirt', top: '#f2f0ea', tie: '#5a2a2a', pants: '#3a3a40', shoes: '#1a1412', cuffs: true },
 };

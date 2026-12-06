@@ -63,7 +63,7 @@ for s, src in zip(S, SH.SHOTS):
     if 'phone' in acts: cue(t0 + 0.05, 'real/telepon', 0.30, 1.4)
     if 'toast' in acts: cue(t0 + 0.20, 'openverse/gabus', 0.55); cue(t0 + 0.55, 'openverse/tuang-anggur', 0.40, 1.6)
     if 'walk' in acts or 'carry' in acts: cue(t0, 'real/langkah-beton' if s['set'] in ('CEL', 'STR') else 'real/langkah-kayu', 0.30, min(2.5, (s['f1'] - s['f0']) / FPS))
-    if 'flav' in acts or ('show' in acts and s['set'] == 'KIT'): cue(t0, 'real/whoosh', 0.16)
+    if 'flav' in acts or any(a[0] == 'show' and a[1] in ('KIT_butter', 'KIT_price2') for a in s['act']): cue(t0, 'real/whoosh', 0.16)
     if 'tex' in acts and s['set'] == 'CEL': cue(t0 + 0.1, 'openverse/gelembung-fermentasi', 0.22, 2.0)
     if 'wobble' in acts: cue(t0 + 0.1, 'openverse/gelembung-fermentasi', 0.25, 1.6)
     if 'swap' in acts: cue(t0 + 0.4, 'real/kertas', 0.30)
@@ -77,6 +77,32 @@ for s, src in zip(S, SH.SHOTS):
     if s['set'] == 'CHI' and 'killed' in at: cue(t0, 'real/benda-jatuh', 0.25)
     if at.startswith('Someone asked Willebrandt'): cue(t0 + 0.3, 'real/kamera-lama', 0.35)
     if 'nervous' in acts and s['set'] == 'STR': cue(t0, 'real/jam-tik', 0.25, 2.0)
+    # ---- v4: suara untuk aksi baru
+    T_ = (s['f1'] - s['f0']) / FPS; at_k = lambda k: t0 + T_ * k
+    for a in s['act']:
+        k_ = a[0]
+        if k_ == 'drop': cue(at_k(a[4]) - 0.02, 'real/benda-jatuh', 0.22); cue(at_k(a[4]), 'openverse/gelembung-fermentasi', 0.32, 1.2)
+        elif k_ == 'tilt': cue(at_k(a[4]), 'real/kaca-meja', 0.2)
+        elif k_ == 'shakejug': cue(t0 + 0.05, 'openverse/gelembung-fermentasi', 0.34, min(1.6, T_))
+        elif k_ == 'flip':
+            for j in range(len(a[1])): cue(t0 + T_ * j / len(a[1]) + 0.02, 'openverse/kertas-gemerisik', 0.3)
+        elif k_ == 'slidefrom' and a[1].startswith('VIN_coop') and a[1].endswith('0'): cue(t0 + 0.1, 'real/kursi', 0.32); cue(at_k(0.55), 'real/kursi', 0.26)
+        elif k_ == 'slidefrom' and a[1] == 'FRM_check': cue(t0 + 0.05, 'real/kertas', 0.32)
+        elif k_ == 'swapgroup': cue(t0 - 0.05, 'real/whoosh', 0.3)
+        elif k_ == 'sweep': cue(t0 + 0.05, 'real/mesin-truk', 0.24, min(2.4, T_ + 0.3))
+        elif k_ == 'flicker':
+            for k in (0.47, 0.6, 0.7): cue(at_k(k), 'real/saklar-lampu', 0.22)
+        elif k_ == 'holdbottle': cue(t0 + 0.2, 'real/kaca-meja', 0.18)
+        elif k_ == 'filter': cue(t0 + 0.15, 'openverse/tuang-anggur', 0.26, min(1.4, T_))
+        elif k_ == 'bottle': cue(at_k(0.5), 'openverse/gabus', 0.36)
+        elif k_ == 'hatinhand': cue(t0 + 0.1, 'real/langkah-kayu', 0.2, 0.8)
+    for o in src.get('ov') or []:
+        if o[0] == 'links':
+            m_ = len(o[2]); n_ = s['f1'] - s['f0'] + 1; slot = n_ * 0.58 / m_
+            for i in range(m_): cue(t0 + (3 + i * slot) / FPS, 'real/spidol', 0.24)
+            cue(t0 + (3 + n_ * 0.58 + 4) / FPS, 'real/stempel', 0.6)
+    if any(a[0] == 'show' and a[1] == 'KIT_heatball' for a in s['act']): cue(t0 - 0.05, 'real/whoosh', 0.26)
+    if at.startswith('with banned light bulbs'): cue(t0 + 0.1, 'real/saklar-lampu', 0.3); cue(t0 + 0.15, 'real/buzzer', 0.06, min(2.0, T_))
 
 json.dump({'music': [{'t': t, 'file': f, 'gain': g, 'ss': ss} for t, f, g, ss in MUSIC], 'cues': sorted(cues, key=lambda c: c['t']), 'total': round(T_END, 3)},
           open(os.path.join(PROJ, 'audio', 'cues.json'), 'w'), indent=0)

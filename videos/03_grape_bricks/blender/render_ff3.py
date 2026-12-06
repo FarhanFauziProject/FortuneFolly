@@ -44,7 +44,7 @@ def finish_full(raw, log, note, thumbs=True):
     if thumbs:
         th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
         sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
-        if blender('sheet', th, '1920', log=log, env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+        if blender('sheet', th, '1920', log=log, env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS)), 'FF3_THUMBD': '1'}, append=True):
             thumbs3.make(th, QA)
     # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
     final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True)
@@ -62,7 +62,7 @@ def main(mode):
         # thumbnail: beberapa shot dirender penuh 1920 lalu disusun (videos/03_grape_bricks/tools/thumbs3.py)
         th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
         sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
-        if blender('sheet', th, '1920', log=os.path.join(QA, 'ff3_log.txt'), env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+        if blender('sheet', th, '1920', log=os.path.join(QA, 'ff3_log.txt'), env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS)), 'FF3_THUMBD': '1'}, append=True):
             thumbs3.make(th, QA)
         return ok
     if mode == 'clip':   # klip pendek shot a..b untuk menilai gerak: python render_ff3.py clip 7 10
@@ -87,8 +87,8 @@ def main(mode):
             post.sheet(d, os.path.join(QA, 'ff3_shorts_sheet.jpg'))
             return ok
         shots, _ = timing.resolve()
-        rng = lambda sh: [(shots[a]['f0'], shots[b]['f1']) for a, b in sh['segs']]
-        allr = sorted({r for sh in shorts3.SHORTS.values() for r in rng(sh)})
+        rng = lambda nm: [(shots[a]['f0'], shots[b]['f1']) for a, b in shorts3.segs(nm)]
+        allr = sorted({r for nm in shorts3.SHORTS for r in rng(nm)})
         raw = os.path.join(OUT, 'shorts_raw'); fin = os.path.join(OUT, 'shorts_ov')
         for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
         # semua frame yang dibutuhkan ketiga Short dirender sekali (rentang yang tumpang-tindih tidak dirender dua kali)
@@ -98,7 +98,7 @@ def main(mode):
         for name, sh in shorts3.SHORTS.items():
             d = os.path.join(OUT, 'short_' + name); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
             n = 0
-            for a, b in rng(sh):
+            for a, b in rng(name):
                 for f in range(a, b + 1):
                     src = os.path.join(fin, f'f{f:05d}.png')
                     if not os.path.exists(src): continue
@@ -121,6 +121,9 @@ def main(mode):
             print(m, flush=True)
             with open(log, 'a', encoding='utf-8') as fh: fh.write(m + '\n')
         raw = os.path.join(OUT, 'full_raw'); shutil.rmtree(raw, ignore_errors=True); os.makedirs(OUT, exist_ok=True)
+        # versi final sebelumnya disimpan sekali (bahan klip sebelum/sesudah), tidak ditimpa render berikutnya
+        prev = os.path.join(OUT, 'video3_final.mp4'); keep = os.path.join(OUT, 'video3_v3_final.mp4')
+        if os.path.exists(prev) and not os.path.exists(keep): shutil.copy2(prev, keep)
         free = shutil.disk_usage(OUT).free / 1e9
         if free < 30:   # 1920 butuh ~17 GB frame mentah; frame sementara versi lama (bisa dibuat ulang) dihapus dulu
             for old in ('preview_raw', 'preview_ov', 'clip_raw', 'clip_ov', 'shorts_ov'):

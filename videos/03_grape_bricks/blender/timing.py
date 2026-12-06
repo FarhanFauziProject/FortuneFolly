@@ -38,7 +38,7 @@ def _resolve():
             pos = hit + 1; t0 = W[toks[hit][1]][0] - 0.12
         out.append(max(0.0, t0))
     out[0] = 0.0
-    dur = T['dur'] + 0.8
+    dur = T['dur'] + 5.8          # v4: kartu akhir ditahan ±8 dtk (elemen layar akhir YouTube butuh 5-20 dtk)
     res = []
     for i, s in enumerate(SHOTS):
         a = out[i]; b = out[i + 1] if i + 1 < len(out) else dur

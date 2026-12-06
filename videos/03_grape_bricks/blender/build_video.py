@@ -29,6 +29,7 @@ scn = bpy.context.scene
 T.setup_render(scn, WIDTH, WIDTH * 16 // 9 if PORTRAIT else WIDTH * 9 // 16, FPS)
 if PORTRAIT:
     sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import shorts3
+    PVI = shorts3.pv_by_index()
 scn.eevee.taa_render_samples = 32 if WIDTH >= 1600 else 16
 T.world_color(scn, '#b9cfe0', 0.55)
 WD.build_all()
@@ -36,6 +37,11 @@ CS.build()
 K.sun('sun', rot=(math.radians(55), math.radians(-15), math.radians(-160)), energy=3.2)
 SHOTS, DUR = timing.resolve()
 scn.frame_start = 1; scn.frame_end = SHOTS[-1]['f1']
+if os.environ.get('FF3_THUMBD') == '1':   # shot khusus thumbnail D (sesudah akhir video, tidak pernah ikut render animasi)
+    fz = SHOTS[-1]['f1'] + 24
+    SHOTS.append(dict(at='THUMB_D', set='KIT', eye=(0.04, -0.46, 0.9), tgt=(0.03, 0.1, 0.84), lens=36, mv='still', dof=0.55,
+                      act=[('show', 'THB_brick'), ('show', 'THB_glass'), ('hideo', 'hero_brick'), ('hideo', 'KIT_brick2'), ('hide', 'customer'), ('hide', 'salesman')],
+                      ov=[], i=999, t0=fz / FPS, t1=(fz + 6) / FPS, f0=fz, f1=fz + 6))
 ENV = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_env24.json')))['env']
 VOT = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_timeline.json'), encoding='utf8'))
 LINES = VOT['lines']
@@ -106,11 +112,15 @@ def ease(f0, f1):
 
 # ------------------------------------------------------------------ status default
 DEFAULT_HIDDEN = ['KIT_flav_port', 'KIT_flav_sherry', 'KIT_flav_burgundy', 'KIT_flav_muscatel', 'KIT_butter', 'KIT_price2', 'KIT_glass', 'KIT_glass2', 'serviceman_carrykeg', 'OFF_door_counsel',
-                  'CEL_calendar_cal_day2.png', 'CEL_calendar_cal_day3.png']
+                  'CEL_calendar_cal_day2.png', 'CEL_calendar_cal_day3.png',
+                  # v4
+                  'KIT_crock', 'KIT_crock_juice', 'KIT_dropbrick', 'KIT_spoon', 'KIT_pour', 'KIT_cal_w1', 'KIT_cal_w2', 'KIT_heatball',
+                  'OFF_plate_fi', 'OFF_poster_fi', 'OFF_keg_fi', 'CEL_shelfbottles_a', 'CEL_shelfbottles_b', 'VIN_spill',
+                  'VIN_coop0', 'VIN_coop1', 'VIN_coop2', 'VIN_coop3', 'VIN_coop4', 'VIN_coop5', 'VIN_coop6', 'THB_brick', 'THB_glass']
 for n in DEFAULT_HIDDEN:
     o = obj(n)
     if o: vis(o, 1, False)
-for n in ('OFF_door_text', 'RAID_stacks', 'STR_soldhere', 'CEL_calendar'):
+for n in ('OFF_door_text', 'RAID_stacks', 'STR_soldhere', 'CEL_calendar', 'OFF_plate_doj', 'OFF_plaque_doj', 'OFF_stack', 'OFF_flag', 'hero_brick', 'KIT_jug', 'KIT_cal'):
     o = obj(n)
     if o: vis(o, 1, True)
 
@@ -247,8 +257,8 @@ for s in SHOTS:
         head = r.location + Vector((0, 0, 1.42 * r.scale.z))
         d = 2.5 * d; t0 = head - Vector((0, 0, 0.12)); e0 = head + fwd * d + rgt * side * 1.6 + Vector((0, 0, dz + 0.02))
     lens = s['lens']
-    if PORTRAIT and s['i'] in shorts3.PV:      # kamera khusus versi tegak
-        pv = shorts3.PV[s['i']]
+    if PORTRAIT and s['i'] in PVI:             # kamera khusus versi tegak
+        pv = PVI[s['i']]
         if 'eye' in pv: e0 = Vector(pv['eye']) + o
         if 'tgt' in pv: t0 = Vector(pv['tgt']) + o
         lens = pv.get('lens', lens) * pv.get('lens_k', 1.0)
@@ -296,9 +306,12 @@ for s in SHOTS:
                 v = ENV[min(len(ENV) - 1, f - 1)]
                 m.scale = (1.0, 0.35, 0.05 + 0.95 * v); key(m, 'scale', f)
             m.scale = (1.0, 0.35, 0.02); key(m, 'scale', min(f1, lb) + 1 if min(f1, lb) + 1 <= f1 else f1)
+    fk = lambda k: int(round(f0 + (f1 - f0) * k))       # frame pada pecahan k shot ini
+    def key_c(o_, path, f):                              # kunci CONSTANT (berubah tepat di frame itu)
+        key(o_, path, f, 'CONSTANT')
     for a in s['act']:
         kind, *args = a
-        r = CS.CAST.get(args[0]) if args else None
+        r = CS.CAST.get(args[0]) if args and isinstance(args[0], str) else None
         if kind == 'show' and obj(args[0]):
             vis(obj(args[0]), f0, True); vis(obj(args[0]), f1 + 1, False)
         elif kind == 'flav':
@@ -396,6 +409,66 @@ for s in SHOTS:
             for k, f in enumerate(range(f0, f1, 4)):
                 g.rotation_euler.y = 0.12 * (1 if k % 2 else -1); key(g, 'rotation_euler', f)
             g.rotation_euler.y = 0; key(g, 'rotation_euler', f1)
+        # ---------------- v4: proses yang bercerita, match cut, progres, cahaya
+        elif kind == 'fill' and obj(args[0]):            # ('fill', gelas, k0, k1): wine naik dari dasar gelas
+            k0, k1 = (args[1], args[2]) if len(args) > 2 else (0.15, 0.85)
+            for w in [c for c in obj(args[0]).children if 'wine' in c.name]:
+                if 'z0' not in w: w['z0'] = w.location.z; w['h0'] = w.dimensions.z / max(1e-6, w.scale.z)
+                z0, h0 = w['z0'], w['h0']
+                def setw(sc_, f_, cst=False):
+                    w.scale.z = sc_; w.location.z = z0 - h0 / 2 + h0 * sc_ / 2
+                    (key_c if cst else key)(w, 'scale', f_); (key_c if cst else key)(w, 'location', f_)
+                setw(1.0, max(1, f0 - 1), True); setw(0.04, f0, True); setw(0.04, fk(k0)); setw(1.0, fk(k1))
+        elif kind == 'drop' and obj(args[0]):            # ('drop', objek, turun_m, k0, k1): jatuh lalu hilang (masuk tempayan)
+            o_ = obj(args[0]); z_hi = o_.location.z; depth, k0, k1 = args[1], args[2], args[3]
+            for f_, dz in ((f0, 0.0), (fk(k0), 0.0), (fk(k0 + (k1 - k0) * 0.65), depth * 0.45), (fk(k1), depth)):
+                o_.location.z = z_hi - dz; key(o_, 'location', f_)
+            o_.location.z = z_hi
+            vis(o_, f0, True); vis(o_, fk(k1) + 1, False)
+        elif kind == 'tilt' and obj(args[0]):            # ('tilt', objek, sumbu, derajat, k0, k1)
+            o_ = obj(args[0]); ax, deg, k0, k1 = args[1], args[2], args[3], args[4]
+            r0 = o_.rotation_euler.copy(); key(o_, 'rotation_euler', fk(k0))
+            r1 = r0.copy(); r1[ax] += math.radians(deg); o_.rotation_euler = r1; key(o_, 'rotation_euler', fk(k1))
+            o_.rotation_euler = r0
+        elif kind == 'hideo' and obj(args[0]):           # ('hideo', objek): disembunyikan selama shot ini saja
+            vis(obj(args[0]), f0, False); vis(obj(args[0]), f1 + 1, True)
+        elif kind == 'hidek' and obj(args[0]):           # ('hidek', objek, k): hilang di pecahan k
+            vis(obj(args[0]), fk(args[1]), False)
+        elif kind == 'showk' and obj(args[0]):           # ('showk', objek, k): muncul di pecahan k (menetap)
+            vis(obj(args[0]), fk(args[1]), True)
+        elif kind == 'flip':                             # ('flip', [lembar1, lembar2, ...]): halaman kalender berganti
+            names = args[0]; n_ = len(names)
+            for j, nm_ in enumerate(names):
+                o_ = obj(nm_)
+                if not o_: continue
+                vis(o_, f0 + (f1 - f0) * j // n_, True)
+                if j < n_ - 1: vis(o_, f0 + (f1 - f0) * (j + 1) // n_, False)
+        elif kind == 'slidefrom' and obj(args[0]):       # ('slidefrom', objek, (dx,dy,dz), k0, k1): meluncur ke tempatnya
+            o_ = obj(args[0]); off = Vector(args[1]); k0, k1 = args[2], args[3]; base = o_.location.copy()
+            key_c(o_, 'location', max(1, f0 - 1))
+            o_.location = base + off; key_c(o_, 'location', f0); key(o_, 'location', fk(k0))
+            o_.location = base; key(o_, 'location', fk(k1))
+        elif kind == 'swapgroup':                        # ('swapgroup', [sembunyikan], [tampilkan]): berganti tepat di potongan
+            for nm_ in args[0]:
+                if obj(nm_): vis(obj(nm_), f0, False)
+            for nm_ in args[1]:
+                if obj(nm_): vis(obj(nm_), f0, True)
+        elif kind == 'rack':                             # ('rack', fokus_awal_m, fokus_akhir_m): pindah fokus
+            for f_, d_ in ((f0, args[0]), (fk(0.35), args[0]), (fk(0.75), args[1]), (f1, args[1])):
+                cam.data.dof.focus_distance = d_; cam.data.dof.aperture_fstop = 2.8
+                cam.data.dof.keyframe_insert('focus_distance', frame=f_); cam.data.dof.keyframe_insert('aperture_fstop', frame=f_)
+        elif kind == 'sweep' and obj(args[0]):           # ('sweep', lampu, yaw0, yaw1, energi): sorot lampu mobil lewat
+            L_ = obj(args[0]); rr = L_.rotation_euler.copy()
+            for f_, yaw, e in ((max(1, f0 - 1), args[1], 0.0), (f0, args[1], 0.0), (fk(0.12), args[1], args[3]), (fk(0.78), args[2], args[3]), (fk(0.92), args[2], 0.0)):
+                L_.rotation_euler = (rr.x, rr.y, math.radians(yaw)); key(L_, 'rotation_euler', f_)
+                L_.data.energy = e; L_.data.keyframe_insert('energy', frame=f_)
+        elif kind == 'flicker' and obj(args[0]):         # ('flicker', lampu): lampu jalan tersendat lalu padam
+            L_ = obj(args[0]); e0_ = L_.data.get('e0', L_.data.energy); L_.data['e0'] = e0_
+            for f_, e in ((max(1, f0 - 1), e0_), (f0, e0_), (fk(0.42), e0_), (fk(0.47), e0_ * 0.12), (fk(0.52), e0_), (fk(0.6), e0_ * 0.08),
+                          (fk(0.64), e0_ * 0.7), (fk(0.7), 0.0), (f1, 0.0), (f1 + 1, e0_)):
+                L_.data.energy = e; L_.data.keyframe_insert('energy', frame=f_)
+            for fc in FC(L_.data):
+                for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
         elif kind == 'tex':
             base = obj(args[0]); alt = {img: obj(args[0] + '_' + img) for img in ('cal_day2.png', 'cal_day3.png')}
             want = args[1]
@@ -406,6 +479,32 @@ for s in SHOTS:
 # ------------------------------------------------------------------ kartu karakter 2D (gaya Pepsi/Heatball)
 import cards as CD
 CD.build(CS.CAST, RIG_SET, cam)
+for s in SHOTS:                                    # v4: cahaya kunci & bayangan kontak kartu per shot
+    o_ = Vector(WD.ORIGIN[s['set']]); e_, t_ = Vector(s['eye']) + o_, Vector(s['tgt']) + o_
+    if s.get('face'):
+        nm_ = s['face'][0]; t_ = CS.CAST[nm_]['root'].location + Vector((0, 0, 1.3)); a_ = CS.CAST[nm_]['root'].rotation_euler.z
+        e_ = t_ + Vector((math.sin(a_), -math.cos(a_), 0)) * 2.5
+    CD.light_shot(s['set'], s['f0'], e_, t_, RIG_SET, CS.CAST, WD.ORIGIN[s['set']])
+CD.light_constant()
+# v4: overlay 'links' (bukti -> INTENT): posisi layar tiap barang bukti dari kamera shot itu (shot harus 'still')
+from bpy_extras.object_utils import world_to_camera_view
+for s in SHOTS:
+    if not any(o_[0] == 'links' for o_ in s['ov']): continue
+    scn.frame_set(s['f0'] + 1)
+    new = []
+    for o_ in s['ov']:
+        if o_[0] == 'links':
+            pts = []
+            for nm_, dz in o_[2]:
+                ob = obj(nm_)
+                if ob:
+                    v_ = world_to_camera_view(scn, cam, ob.matrix_world.translation + Vector((0, 0, dz)))
+                    pts.append([round(v_.x, 4), round(1 - v_.y, 4)])
+            new.append(['links', o_[1], pts])
+        else:
+            new.append(list(o_))
+    s['ov'] = new
+scn.frame_set(1)
 _EMA = {}
 def talk_info(nm, s, f):
     """mulut ikut amplop VO bila karakter ini sedang bicara di shot ini"""

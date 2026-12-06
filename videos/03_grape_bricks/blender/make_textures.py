@@ -426,5 +426,85 @@ def extras2():
         calendar('Day', dd, 1930).save(os.path.join(OUT, f'cal_day{k + 1}.png'))
     calendar('Week', 3, 1928).save(os.path.join(OUT, 'cal_week3.png'))
 
+def brick_front_warn():
+    """thumbnail D: label bata dengan pita WARNING merah raksasa (terbaca di 160x90)"""
+    W, H = 1600, 860
+    im = Image.new('RGB', (W, H), (236, 218, 166)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 190), fill=(178, 52, 40)); ctext(d, (W // 2, 98), 'VINO  SANO', F(ANTON, 140), (246, 228, 180))
+    grapes(d, 150, 120, 75, 1); grapes(d, W - 150, 120, 75, -1)
+    d.rectangle((60, 300, W - 60, 640), fill=(196, 28, 30), outline=(110, 12, 14), width=14)
+    ctext(d, (W // 2, 470), 'WARNING', F(ANTON, 300), (255, 244, 220))
+    ctext(d, (W // 2, 740), 'DO NOT ADD WATER · SUGAR · TIME', F(POP, 54), (90, 30, 24))
+    return im
+
+def heatball_label():
+    W, H = 1600, 860
+    im = Image.new('RGB', (W, H), (236, 120, 34)); d = ImageDraw.Draw(im)
+    d.rectangle((30, 30, W - 30, H - 30), outline=(40, 24, 12), width=16)
+    cx, cy = 300, 430                                   # bola lampu bergaya, dengan garis panas
+    d.ellipse((cx - 150, cy - 230, cx + 150, cy + 70), fill=(255, 224, 120), outline=(40, 24, 12), width=12)
+    d.rectangle((cx - 70, cy + 60, cx + 70, cy + 170), fill=(150, 150, 150), outline=(40, 24, 12), width=10)
+    for k in (-1, 0, 1):
+        d.arc((cx - 60 + k * 80, cy - 330, cx + 20 + k * 80, cy - 250), 200, 340, fill=(120, 30, 10), width=10)
+    ctext(d, (1010, 360), 'HEATBALL', F(ANTON, 230), (30, 18, 10))
+    ctext(d, (1010, 560), 'HEATING ELEMENT', F(ANTON, 110), (255, 244, 220))
+    return im
+
+def pitch_card():
+    W, H = 1000, 700
+    im = Image.new('RGB', (W, H), (246, 240, 222)); d = ImageDraw.Draw(im)
+    d.rectangle((16, 16, W - 16, H - 16), outline=(60, 50, 40), width=8)
+    ctext(d, (W // 2, 110), "SALESMAN'S PITCH", F(ANTON, 90), (40, 34, 30))
+    d.line((80, 190, W - 80, 190), fill=(150, 40, 36), width=6)
+    ctext(d, (W // 2, 330), '"TASTES LIKE', F(ANTON, 110), (150, 36, 32))
+    ctext(d, (W // 2, 470), 'PRE-WAR WINE"', F(ANTON, 110), (150, 36, 32))
+    ctext(d, (W // 2, 610), 'EXHIBIT B', F(POP, 50), (60, 50, 40))
+    return aged(im, 14, 20)
+
+def desk_plate(lines):
+    W, H = 1400, 300
+    im = Image.new('RGB', (W, H), (52, 30, 18)); d = ImageDraw.Draw(im)
+    d.rectangle((40, 30, W - 40, H - 30), fill=(196, 160, 82), outline=(110, 80, 34), width=10)
+    ctext(d, (W // 2, 112), lines[0], F(ANTON, 96), (40, 26, 12))
+    ctext(d, (W // 2, 212), lines[1], F(ANTON, 64), (60, 40, 18))
+    return im
+
+def plaque(lines, bg=(32, 44, 74), fg=(222, 196, 120)):
+    W, H = 1000, 1200
+    im = Image.new('RGB', (W, H), bg); d = ImageDraw.Draw(im)
+    d.rectangle((30, 30, W - 30, H - 30), outline=fg, width=14)
+    d.ellipse((W // 2 - 260, 120, W // 2 + 260, 640), outline=fg, width=18)
+    ctext(d, (W // 2, 380), lines[0], F(ANTON, 130), fg)
+    for i, t in enumerate(lines[1:]): ctext(d, (W // 2, 790 + i * 150), t, F(ANTON, 110), fg)
+    return im
+
+def law_page25():
+    """Volstead Act Title II §25 (teks asli, dikutip di United States v. Berkeness, 275 U.S. 149)"""
+    W, H = 1100, 1400; im = paper(W, H, (240, 232, 212)); d = ImageDraw.Draw(im)
+    ctext(d, (W // 2, 90), 'NATIONAL PROHIBITION ACT', F(ANTON, 64), (40, 32, 26))
+    ctext(d, (W // 2, 160), 'TITLE II  ·  SECTION 25', F(POP, 34), (70, 56, 44))
+    d.rectangle((70, 236, W - 70, 400), fill=(255, 226, 110))
+    ctext(d, (W // 2, 285), '"NO SEARCH WARRANT SHALL ISSUE', F(ANTON, 52), (30, 24, 20))
+    ctext(d, (W // 2, 355), 'TO SEARCH ANY PRIVATE DWELLING', F(ANTON, 52), (30, 24, 20))
+    body = ['occupied as such unless it is being used for', 'the unlawful sale of intoxicating liquor, or',
+            'unless it is in part used for some business', 'purpose such as a store, shop, saloon,', 'restaurant, hotel, or boarding house..."']
+    for i, t in enumerate(body): d.text((90, 440 + i * 62), t, font=F(POP, 34), fill=(60, 48, 38))
+    return aged(im, 10, 20)
+
+def extras_v4():
+    law_page25().save(os.path.join(OUT, 'law_page25.png'))
+    calendar('Week', 1, 1928).save(os.path.join(OUT, 'cal_week1.png'))
+    calendar('Week', 2, 1928).save(os.path.join(OUT, 'cal_week2.png'))
+    stamp('UNPROVEN', (44, 44, 48)).save(os.path.join(OUT, 'stamp_unproven.png'))
+    brick_front_warn().save(os.path.join(OUT, 'brick_front_warn.png'))
+    heatball_label().save(os.path.join(OUT, 'heatball_label.png'))
+    pitch_card().save(os.path.join(OUT, 'pitch_card.png'))
+    desk_plate(['MRS. M. W. WILLEBRANDT', 'ASST. ATTORNEY GENERAL']).save(os.path.join(OUT, 'plate_doj.png'))
+    desk_plate(['MRS. M. W. WILLEBRANDT', 'COUNSEL · FRUIT INDUSTRIES']).save(os.path.join(OUT, 'plate_fi.png'))
+    plaque(['DOJ', 'DEPARTMENT', 'OF JUSTICE']).save(os.path.join(OUT, 'plaque_doj.png'))
+    print('tekstur v4 selesai')
+
 if __name__ == '__main__':
-    all_extra(); extras2()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == 'v4': extras_v4()
+    else: all_extra(); extras2(); extras_v4()

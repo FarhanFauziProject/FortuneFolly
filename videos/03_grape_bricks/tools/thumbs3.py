@@ -10,9 +10,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 FONT = os.path.join(ROOT, 'assets', 'fonts', 'Anton-Regular.ttf')
-# shot v3: 0 bata ECU, 3 penjual mengedip, 13 dua gelas wine, 17 cek Farm Board, 8 bata + label
-BRICK, WINK, GLASS, CHECK, LABEL = 0, 3, 13, 17, 8
-SHOTS = [BRICK, WINK, GLASS, CHECK, LABEL]
+# shot v4: 0 bata ECU, 3 penjual mengedip, 13 dua gelas wine, 16 cek Farm Board, 8 bata + label, 999 = shot khusus thumbnail D
+BRICK, WINK, GLASS, CHECK, LABEL, HERO = 0, 3, 13, 16, 8, 999
+SHOTS = [BRICK, WINK, GLASS, CHECK, LABEL, HERO]
 W, H = 1280, 720
 YEL, INK = (246, 211, 60), (16, 16, 18)
 
@@ -83,19 +83,31 @@ def thumb_c(d):
     return c
 
 
+def thumb_d(d):
+    """D (perintah revisi): bata besar berlabel WARNING merah + gelas wine besar, kontras kuat, teks LEGAL WINE?!"""
+    c = cover(load(d, HERO), W, H, cx=0.5, cy=0.56, zoom=1.12).convert('RGBA')
+    c = vignette(c, 0.62)
+    dk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(dk)
+    for y in range(int(H * 0.34)): dd.line((0, y, W, y), fill=(0, 0, 0, int(150 * (1 - y / (H * 0.34)))))   # langit gelap di belakang teks
+    c.alpha_composite(dk)
+    text(c, 'LEGAL WINE?!', (W / 2, H * 0.16), 168, rot=-3, stroke=14)
+    return c
+
+
 def make(raw_dir, qa_dir):
     outs = []
-    for name, fn in (('A', thumb_a), ('B', thumb_b), ('C', thumb_c)):
+    for name, fn in (('A', thumb_a), ('B', thumb_b), ('C', thumb_c), ('D', thumb_d)):
         try:
             im = fn(raw_dir).convert('RGB')
         except FileNotFoundError as e:
             print('thumbnail', name, 'gagal:', e); continue
         p = os.path.join(qa_dir, f'ff3_thumb_{name}.jpg'); im.save(p, quality=92); outs.append((name, im)); print('thumbnail', p)
-    # cek ukuran HP: tiga thumbnail sekecil di beranda YouTube (320 x 180) berdampingan
+    # cek ukuran HP: tiap thumbnail sebesar di beranda YouTube (320 x 180) dan sekecil daftar saran (160 x 90)
     if outs:
-        sheet = Image.new('RGB', (len(outs) * 340 + 20, 220), (240, 240, 240)); dr = ImageDraw.Draw(sheet)
+        sheet = Image.new('RGB', (len(outs) * 340 + 20, 330), (240, 240, 240)); dr = ImageDraw.Draw(sheet)
         for k, (name, im) in enumerate(outs):
-            sheet.paste(im.resize((320, 180), Image.LANCZOS), (20 + k * 340, 20)); dr.text((20 + k * 340, 202), name, fill=(0, 0, 0))
+            sheet.paste(im.resize((320, 180), Image.LANCZOS), (20 + k * 340, 20)); dr.text((20 + k * 340, 204), name + '  320x180 / 160x90', fill=(0, 0, 0))
+            sheet.paste(im.resize((160, 90), Image.LANCZOS), (20 + k * 340, 224))
         sheet.save(os.path.join(qa_dir, 'ff3_thumbs_hp.jpg'), quality=90)
     return outs
 

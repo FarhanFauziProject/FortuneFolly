@@ -2,7 +2,7 @@
 
 CAST[nama] = rig (lihat ff.chars). Posisi lokal per set; menghadap -Y kecuali diberi rot.
 """
-import bpy, math
+import bpy, math, random
 from mathutils import Vector
 from ff import build as B, toon as T, props as P, props2 as Q, chars as C, assets as A
 from sets import world as WD
@@ -156,4 +156,94 @@ def build():
     for img in ('cal_day2.png', 'cal_day3.png'):
         o = Q.paper_prop('CEL_calendar_' + img, img, 0.4, WD.W('CEL', 1.0, 2.225, 1.9), (math.pi / 2, 0, 0))
         o.hide_render = True
+    v4()
     return CAST
+
+
+def v4():
+    """tambahan revisi v4: proses dibuat bercerita (bukan slide), match cut kantor, progres gudang, malam Chicago, bukti sidang"""
+    TOP = 0.772; col = lambda code: bpy.data.collections.get('SET_kitchen' if code == 'KIT' else 'SET_' + code)
+    def hidden(o):
+        for c in [o] + list(o.children_recursive): c.hide_render = True
+        return o
+    # ---- KIT: tempayan air -> bata dicemplungkan -> gula -> wine dituang
+    kc = col('KIT')
+    crock = B.empty('KIT_crock', WD.W('KIT', 0.0, 0.55, TOP), kc)
+    B.cyl('KIT_crock_body', 0.11, 0.15, (0, 0, 0.075), T.toon('crock', '#cdb68a'), r2=0.1, ink=0.006, coll=kc, parent=crock)
+    B.cyl('KIT_crock_band', 0.108, 0.025, (0, 0, 0.11), T.toon('crockband', '#6a4a2e'), ink=0.0, coll=kc, parent=crock)
+    B.cyl('KIT_crock_water', 0.096, 0.01, (0, 0, 0.135), T.toon('water', '#7fa2b6'), ink=0.0, coll=kc, parent=crock)
+    hidden(B.cyl('KIT_crock_juice', 0.097, 0.012, (0, 0, 0.136), T.toon('juice', '#4b1838'), ink=0.0, coll=kc, parent=crock))
+    hidden(P.brick('KIT_dropbrick', 'port', WD.W('KIT', 0.0, 0.55, TOP + 0.55), (0, 0, 0.4), kc, scale=0.8))
+    sp = B.empty('KIT_spoon', WD.W('KIT', -0.03, 0.52, TOP + 0.24), kc); sp.rotation_euler = (0, 0, 0.2)
+    B.cyl('KIT_spoon_handle', 0.006, 0.18, (-0.09, 0, 0), T.toon('silver', '#c8c8cc'), rot=(0, math.pi / 2, 0), ink=0.002, coll=kc, parent=sp)
+    B.ball('KIT_spoon_bowl', 0.03, (0.02, 0, 0), T.toon('silver', '#c8c8cc'), scale=(1.2, 0.8, 0.35), ink=0.002, coll=kc, parent=sp)
+    B.ball('KIT_spoon_sugar', 0.024, (0.02, 0, 0.012), T.toon('sugar', '#ffffff'), scale=(1.1, 0.8, 0.45), ink=0.0, coll=kc, parent=sp)
+    hidden(sp)
+    pour = B.cyl('KIT_pour', 0.0045, 0.34, WD.W('KIT', -0.1, 0.0, TOP + 0.3), T.flat('pourwine', '#6e1428'), ink=0.0, coll=kc); hidden(pour)
+    for i, img in enumerate(('cal_week1.png', 'cal_week2.png')):
+        hidden(Q.paper_prop('KIT_cal_w' + str(i + 1), img, 0.35, WD.W('KIT', 1.95, 1.965 - 0.002 * i, 1.75), (math.pi / 2, 0, 0), kc))
+    hb = B.empty('KIT_heatball', WD.W('KIT', 0.05, 0.2, TOP), kc); hb.rotation_euler = (0, 0, math.radians(-12))
+    B.box('KIT_heatball_box', (0.13, 0.06, 0.07), (0, 0, 0.035), T.toon('hbbox', '#e07a22'), ink=0.0022, coll=kc, parent=hb)
+    B.plane('KIT_heatball_label', 0.128, 0.068, (0, -0.0305, 0.035), T.toon('hblabel', '#e07a22', image=P.tex('heatball_label.png')), coll=kc, parent=hb)
+    hidden(hb)
+    hide_obj('DESK_graphfull')
+    WD.OBJ['DESK.law25'] = Q.paper_prop('DESK_law25', 'law_page25.png', 0.36, WD.W('DESK', 0.98, 0.0, 0.795), (0, 0, 0.02), col('DESK'))
+    # ---- thumbnail D (tidak dipakai di video): bata besar berlabel WARNING merah + gelas wine besar
+    tb = P.brick('THB_brick', 'port', WD.W('KIT', -0.1, 0.02, TOP), (0, 0, math.radians(16)), kc, scale=1.35)
+    warn = T.toon('brick_front_warn', '#e9d6a0', image=P.tex('brick_front_warn.png'))
+    for i_, m_ in enumerate(tb.data.materials):
+        if m_ and m_.name.startswith('brick_front'): tb.data.materials[i_] = warn
+    hidden(tb)
+    tg = B.empty('THB_glass', WD.W('KIT', 0.14, 0.14, TOP), kc); tg.scale = (1.9, 1.9, 1.9)
+    for ch in bpy.data.objects['KIT_glass'].children:
+        cp = ch.copy(); cp.data = ch.data; kc.objects.link(cp); cp.parent = tg
+    hidden(tg)
+    # ---- OFF: match cut jaksa -> pengacara industri (kamera & pose sama, isi ruangan berganti)
+    oc = col('OFF'); desk = bpy.data.objects['OFF_desk']
+    Q.paper_prop('OFF_plate_doj', 'plate_doj.png', 0.42, (-0.3, -0.42, 0.875), (math.radians(75), 0, 0), oc, desk)
+    hidden(Q.paper_prop('OFF_plate_fi', 'plate_fi.png', 0.42, (-0.3, -0.42, 0.875), (math.radians(75), 0, 0), oc, desk))
+    Q.paper_prop('OFF_plaque_doj', 'plaque_doj.png', 0.5, WD.W('OFF', -0.9, 1.76, 1.75), (math.pi / 2, 0, 0), oc)
+    hidden(Q.paper_prop('OFF_poster_fi', 'vineglo_ad.png', 0.95, WD.W('OFF', -0.9, 1.76, 1.75), (math.pi / 2, 0, 0), oc))
+    hidden(Q.barrel('OFF_keg_fi', (0.6, 0.15, 0.81), 0.36, 0.13, coll=oc, parent=desk))
+    # ---- VIN: anggur dibuang (harga jatuh) + tujuh peti koperasi bergabung
+    vc = col('VIN'); rg = random.Random(4)
+    spill = B.empty('VIN_spill', WD.W('VIN', 4.95, -4.5, 0), vc)
+    for k in range(70):
+        a = rg.uniform(0, 6.28); rr = rg.uniform(0, 1) ** 0.6
+        B.ball(f'VIN_spg{k}', rg.uniform(0.035, 0.06), (0.75 * rr * math.cos(a), 0.45 * rr * math.sin(a), 0.03), T.toon('grapes', '#4b1d4c'), seg=8, ink=0.004, coll=vc, parent=spill)
+    for k, (x, y, rz) in enumerate(((-0.55, 0.35, 0.3), (0.5, 0.45, -0.5), (0.05, 0.75, 1.2))):
+        Q.crate(f'VIN_tip{k}', (0.6, 0.4, 0.3), (x, y, 0.0), False, vc, spill, rot=(math.radians(90), 0, rz))
+    COOP = ['#7a3a2a', '#3a5a7a', '#5a7a3a', '#8a6a2a', '#5a3a6a', '#2a6a6a', '#8a3a5a']
+    for k in range(7):
+        x, z = ((k % 4) - 1.5) * 0.66 + (0.33 if k >= 4 else 0), (0.31 if k >= 4 else 0.0)
+        cr = Q.crate(f'VIN_coop{k}', (0.6, 0.4, 0.3), WD.W('VIN', 5.9 + x, -4.4, z), False, vc)
+        B.box(f'VIN_coopband{k}', (0.61, 0.41, 0.07), (0, 0, 0.0), T.toon('coop' + str(k), COOP[k]), ink=0.0, coll=vc, parent=cr)
+    # ---- CEL: rak botol terisi bertahap (hari 1 kosong, hari 30 satu rak, hari 60 penuh)
+    cc = col('CEL')
+    for row, z in (('a', 0.8), ('b', 1.4)):
+        g = B.empty('CEL_shelfbottles_' + row, WD.W('CEL', 0, 0, 0), cc)
+        for i in range(7):
+            x = 0.78 + i * 0.2
+            B.cyl(f'CEL_sb{row}{i}', 0.035, 0.22, (x, 2.02, z + 0.13), T.toon('bottle', '#2f4a2e'), ink=0.004, coll=cc, parent=g)
+            B.cyl(f'CEL_sbn{row}{i}', 0.012, 0.08, (x, 2.02, z + 0.28), T.toon('bottle', '#2f4a2e'), ink=0.003, coll=cc, parent=g)
+            B.cyl(f'CEL_sbc{row}{i}', 0.013, 0.025, (x, 2.02, z + 0.33), T.toon('cork', '#b0844f'), ink=0.002, coll=cc, parent=g)
+        hidden(g)
+    # ---- CHI: apotek malam + lampu jalan menyala + sorot lampu mobil yang menyapu
+    hc = col('CHI'); chi = bpy.data.objects['SET_CHI']
+    shop = B.empty('CHI_drug', (-2.6, 9.0, 0), hc, chi)
+    Q.facade('CHI_drugbld', (0, 0.5, 0), 6, 8, '#5a4a44', 2, hc, shop, img='bricks_red.png')
+    B.box('CHI_drugfront', (5.0, 0.3, 3.0), (0, -0.05, 1.5), T.toon('shopfront_n', '#1e3a2c'), ink=0.012, coll=hc, parent=shop)
+    B.box('CHI_shopwin', (2.4, 0.05, 1.8), (1.2, -0.22, 1.4), T.flat('shopglow', '#f2c46a'), ink=0.008, coll=hc, parent=shop)
+    B.box('CHI_shopdoor', (1.0, 0.05, 2.3), (-1.1, -0.22, 1.15), T.toon('shopdoor', '#3a2616'), ink=0.008, coll=hc, parent=shop)
+    Q.paper_prop('CHI_drugsign', 'sign_drugs.png', 4.6, (0, -0.25, 3.35), (math.pi / 2, 0, 0), hc, shop)
+    L = bpy.data.lights.new('CHI_lampL', 'POINT'); L.energy = 260; L.color = (1.0, 0.82, 0.55); L.shadow_soft_size = 0.15
+    lo = bpy.data.objects.new('CHI_lampL', L); hc.objects.link(lo); lo.parent = chi; lo.location = (3, 6, 3.7)
+    L = bpy.data.lights.new('CHI_headlight', 'SPOT'); L.energy = 0.0; L.color = (1.0, 0.95, 0.8); L.spot_size = math.radians(28); L.spot_blend = 0.4
+    lo = bpy.data.objects.new('CHI_headlight', L); hc.objects.link(lo); lo.parent = chi; lo.location = (-7.0, 6.2, 0.9); lo.rotation_euler = (math.radians(90), 0, math.radians(-60))
+    # ---- CRT: kartu janji salesman di meja bukti (bukti niat)
+    ev = bpy.data.objects['CRT_evidence']
+    Q.paper_prop('CRT_pitch', 'pitch_card.png', 0.24, (0.05, -0.22, 0.812), (0, 0, -0.15), col('CRT'), ev)
+    # ---- pemeran tambahan
+    put('homeowner', 'CEL', -0.8, 0.7, rot=-0.5, hair='short', hair_col='#3a2a1a', suit='#7a5a3a', shirt='#e8e0c8', tie=None, pants='#4a4038')
+    put('grower_frm', 'FRM', 0.5, -0.55, rot=math.pi, hair='short', hair_col='#6a4a2a', suit='#3d5a80', shirt='#d8cfb8', tie=None, skin='tan')
+    put('druggist_chi', 'CHI', -3.6, 8.25, rot=0.15, hair='short', hair_col='#3a3a3a', suit='#f2f0ea', shirt='#f2f0ea', tie='#2a3a6a', glasses=True)

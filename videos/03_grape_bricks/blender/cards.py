@@ -52,7 +52,25 @@ def _material(nm, img, tint):
     mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
     mul.inputs[7].default_value = (*tint, 1.0)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader')
-    nt.links.new(tex.outputs['Color'], mul.inputs[6]); nt.links.new(mul.outputs[2], em.inputs['Color']); nt.links.new(tex.outputs['Alpha'], mx.inputs['Fac'])
+    # cahaya kunci set (v4): sisi kartu yang menghadap lampu utama lebih terang, sisi lain lebih gelap; diatur per shot
+    # (keyside -1..1 = arah lampu di layar, keyg = kekuatan, keyb = redup bila lampu di belakang karakter)
+    uv = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(uv.outputs['UV'], sep.inputs[0])
+    def val(name, v):
+        n = nt.nodes.new('ShaderNodeValue'); n.name = n.label = name; n.outputs[0].default_value = v; return n
+    ks, kg, kb = val('keyside', 0.0), val('keyg', 0.0), val('keyb', 1.0)
+    def math_(op, a_, b_, c_=None):
+        n = nt.nodes.new('ShaderNodeMath'); n.operation = op
+        for i, x in enumerate((a_, b_, c_)):
+            if x is None: continue
+            if isinstance(x, (int, float)): n.inputs[i].default_value = x
+            else: nt.links.new(x, n.inputs[i])
+        return n.outputs[0]
+    g1 = math_('MULTIPLY_ADD', sep.outputs['X'], 2.0, -1.0)                  # -1 kiri .. +1 kanan
+    g2 = math_('MULTIPLY', math_('MULTIPLY', g1, ks.outputs[0]), kg.outputs[0])
+    lf = math_('MAXIMUM', math_('MULTIPLY', math_('ADD', g2, 1.0), kb.outputs[0]), 0.45)
+    sc = nt.nodes.new('ShaderNodeVectorMath'); sc.operation = 'SCALE'
+    nt.links.new(mul.outputs[2], sc.inputs[0]); nt.links.new(lf, sc.inputs['Scale'])
+    nt.links.new(tex.outputs['Color'], mul.inputs[6]); nt.links.new(sc.outputs[0], em.inputs['Color']); nt.links.new(tex.outputs['Alpha'], mx.inputs['Fac'])
     nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
     for attr, v in (('surface_render_method', 'DITHERED'), ('blend_method', 'CLIP'), ('use_backface_culling', False)):
         if hasattr(m, attr):
@@ -67,7 +85,7 @@ def _blob_material():
     m = bpy.data.materials.new('card_blob'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial'); tc = nt.nodes.new('ShaderNodeTexCoord'); gr = nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type = 'SPHERICAL'
     mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (2.0, 2.0, 1.0)
-    rp = nt.nodes.new('ShaderNodeMapRange'); rp.inputs['From Min'].default_value = 0.0; rp.inputs['From Max'].default_value = 0.9; rp.inputs['To Max'].default_value = 0.42
+    rp = nt.nodes.new('ShaderNodeMapRange'); rp.name = 'blobdark'; rp.inputs['From Min'].default_value = 0.0; rp.inputs['From Max'].default_value = 0.9; rp.inputs['To Max'].default_value = 0.42
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.03, 0.02, 0.03, 1)
     mx = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(tc.outputs['Object'], mp.inputs['Vector']); nt.links.new(mp.outputs[0], gr.inputs['Vector']); nt.links.new(gr.outputs['Fac'], rp.inputs['Value'])
@@ -194,3 +212,41 @@ def on_frame(scene, *args):
         if _CUR.get(nm) == fn: continue
         _CUR[nm] = fn; img = c['img']
         img.filepath = os.path.join(_DIR, fn); img.source = 'FILE'; img.reload()
+
+
+# ------------------------------------------------------------------ v4: cahaya kunci & bayangan kontak per shot
+KEY = {'KIT': ((-1.6, 1.6, 2.2), 0.34), 'CEL': ((0.0, 0.5, 2.4), 0.42), 'OFF': ((2.4, 0.6, 2.0), 0.32), 'FRM': ((0.0, 2.4, 2.0), 0.22),
+       'RAID': ((2.6, 0.0, 2.5), 0.3), 'WARE': ((0.0, 0.0, 4.2), 0.2), 'CRT': ((-4.2, 1.0, 3.6), 0.36), 'CHI': ((3.0, 6.0, 3.7), 0.7)}
+SUN = (-0.14, 0.82, 0.55)                     # arah ke matahari global (build_video: K.sun)
+BLOB = {'VIN': 0.55, 'STR': 0.5, 'CAP': 0.5, 'NYC': 0.5, 'CHI': 0.3, 'CEL': 0.36}
+
+
+def light_shot(code, f0, eye, tgt, rig_set, cast, origin):
+    """kunci nilai cahaya kartu untuk satu shot (CONSTANT: berganti tepat di potongan)"""
+    v = Vector((tgt.x - eye.x, tgt.y - eye.y, 0))
+    if v.length < 1e-6: return
+    v.normalize(); right = Vector((v.y, -v.x, 0))
+    key_, g = KEY.get(code, (None, 0.22))
+    for nm, c in CARDS.items():
+        if rig_set.get(nm) != code: continue
+        p = cast[nm]['root'].location + Vector((0, 0, 1.3))
+        L = (Vector(origin) + Vector(key_) - p) if key_ else Vector(SUN)
+        L.normalize()
+        side = max(-1.0, min(1.0, L.dot(right) / max(0.35, Vector((L.x, L.y, 0)).length)))
+        back = max(0.0, L.dot(v))                    # lampu di belakang karakter (searah pandang kamera) -> depan lebih gelap
+        nt = c['card'].data.materials[0].node_tree
+        for nm_, val_ in (('keyside', side), ('keyg', g), ('keyb', 1.0 - 0.14 * back)):
+            n = nt.nodes.get(nm_); n.outputs[0].default_value = val_; n.outputs[0].keyframe_insert('default_value', frame=f0)
+    bm = bpy.data.materials.get('card_blob')
+    if bm:
+        rp = bm.node_tree.nodes.get('blobdark'); rp.inputs['To Max'].default_value = BLOB.get(code, 0.42)
+        rp.inputs['To Max'].keyframe_insert('default_value', frame=f0)
+
+
+def light_constant():
+    for m in [c['card'].data.materials[0] for c in CARDS.values()] + [bpy.data.materials.get('card_blob')]:
+        if not m: continue
+        ad = m.node_tree.animation_data
+        if not (ad and ad.action): continue
+        for fc in FC(m.node_tree):
+            for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
