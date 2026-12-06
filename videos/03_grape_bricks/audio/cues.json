@@ -1,0 +1,965 @@
+{
+"music": [
+{
+"t": 0.0,
+"file": "maple-leaf-rag",
+"gain": 0.3
+},
+{
+"t": 70.0,
+"file": "sneaky-snitch",
+"gain": 0.26
+},
+{
+"t": 92.6,
+"file": "gaslamp-funworks",
+"gain": 0.24
+},
+{
+"t": 122.2,
+"file": "investigations",
+"gain": 0.24
+},
+{
+"t": 167.4,
+"file": "gaslamp-funworks",
+"gain": 0.26
+},
+{
+"t": 220.3,
+"file": "sneaky-snitch",
+"gain": 0.26
+},
+{
+"t": 263.0,
+"file": "investigations",
+"gain": 0.24
+},
+{
+"t": 316.2,
+"file": "investigations",
+"gain": 0.2
+},
+{
+"t": 363.4,
+"file": "olde-timey",
+"gain": 0.28
+}
+],
+"cues": [
+{
+"t": 0.042,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 21.12
+},
+{
+"t": 0.208,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 2.333,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 4.667,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 6.058,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.25,
+"dur": 1.6
+},
+{
+"t": 6.125,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 9.083,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 9.283,
+"sfx": "openverse/tuang-anggur",
+"gain": 0.4,
+"dur": 1.8
+},
+{
+"t": 11.583,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 14.5,
+"sfx": "openverse/gabus",
+"gain": 0.45
+},
+{
+"t": 14.7,
+"sfx": "openverse/tuang-anggur",
+"gain": 0.4,
+"dur": 1.8
+},
+{
+"t": 21.208,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 2.38
+},
+{
+"t": 21.208,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 2.38
+},
+{
+"t": 23.625,
+"sfx": "real/amb-gudang",
+"gain": 0.12,
+"dur": 1.83
+},
+{
+"t": 25.5,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 1.88
+},
+{
+"t": 27.417,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 3.12
+},
+{
+"t": 30.583,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 2.58
+},
+{
+"t": 30.583,
+"sfx": "real/langkah-beton",
+"gain": 0.3,
+"dur": 2.5
+},
+{
+"t": 33.208,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 3.17
+},
+{
+"t": 33.208,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 3.17
+},
+{
+"t": 36.417,
+"sfx": "real/gumam-ruang",
+"gain": 0.08,
+"dur": 4.33
+},
+{
+"t": 36.5,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 40.792,
+"sfx": "real/amb-pengadilan",
+"gain": 0.12,
+"dur": 1.88
+},
+{
+"t": 40.875,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 42.708,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 1.38
+},
+{
+"t": 42.875,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 44.125,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 1.33
+},
+{
+"t": 44.292,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 45.55,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 49.383,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 52.125,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 1.96
+},
+{
+"t": 54.125,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 2.67
+},
+{
+"t": 56.833,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 2.21
+},
+{
+"t": 59.083,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 10.83
+},
+{
+"t": 61.0,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 63.25,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 64.667,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 67.083,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 67.708,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 68.375,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 69.083,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 69.958,
+"sfx": "real/amb-gudang",
+"gain": 0.12,
+"dur": 6.62
+},
+{
+"t": 76.625,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 8.54
+},
+{
+"t": 85.208,
+"sfx": "real/amb-gudang",
+"gain": 0.12,
+"dur": 3.54
+},
+{
+"t": 88.792,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 2.29
+},
+{
+"t": 88.958,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 91.125,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 1.42
+},
+{
+"t": 92.583,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 4.67
+},
+{
+"t": 97.342,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 99.458,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 4.88
+},
+{
+"t": 104.425,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 106.0,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 5.42
+},
+{
+"t": 106.083,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 111.458,
+"sfx": "real/gumam-ruang",
+"gain": 0.08,
+"dur": 8.42
+},
+{
+"t": 117.333,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 119.917,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 2.29
+},
+{
+"t": 122.25,
+"sfx": "real/jam-tik",
+"gain": 0.07,
+"dur": 12.42
+},
+{
+"t": 123.825,
+"sfx": "real/mesin-ketik",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 125.575,
+"sfx": "real/mesin-ketik",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 132.042,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 134.758,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 136.958,
+"sfx": "real/jam-tik",
+"gain": 0.07,
+"dur": 4.83
+},
+{
+"t": 139.692,
+"sfx": "real/kertas",
+"gain": 0.3
+},
+{
+"t": 141.833,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 3.46
+},
+{
+"t": 145.333,
+"sfx": "real/gumam-ruang",
+"gain": 0.08,
+"dur": 3.04
+},
+{
+"t": 148.417,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 5.42
+},
+{
+"t": 153.875,
+"sfx": "real/langkah-beton",
+"gain": 0.3,
+"dur": 0.96
+},
+{
+"t": 154.875,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 9.88
+},
+{
+"t": 154.875,
+"sfx": "real/langkah-beton",
+"gain": 0.3,
+"dur": 2.38
+},
+{
+"t": 157.392,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 159.392,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 160.433,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 161.475,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 162.475,
+"sfx": "openverse/gelembung-fermentasi",
+"gain": 0.22,
+"dur": 2.0
+},
+{
+"t": 164.792,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 2.58
+},
+{
+"t": 164.792,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 167.467,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 170.083,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 1.42
+},
+{
+"t": 170.083,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 1.42
+},
+{
+"t": 170.25,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 171.592,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 171.708,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 173.55,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 175.417,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 4.5
+},
+{
+"t": 175.717,
+"sfx": "openverse/klakson-tua",
+"gain": 0.22
+},
+{
+"t": 180.008,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 181.875,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 15.5
+},
+{
+"t": 197.467,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 199.75,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 4.92
+},
+{
+"t": 199.75,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 4.92
+},
+{
+"t": 204.708,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 1.62
+},
+{
+"t": 206.375,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 10.21
+},
+{
+"t": 206.375,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 10.21
+},
+{
+"t": 216.675,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 216.792,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 220.383,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 223.208,
+"sfx": "real/amb-malam",
+"gain": 0.16,
+"dur": 8.96
+},
+{
+"t": 232.208,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 4.71
+},
+{
+"t": 237.008,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 239.083,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 2.88
+},
+{
+"t": 242.0,
+"sfx": "real/amb-malam",
+"gain": 0.16,
+"dur": 1.38
+},
+{
+"t": 242.0,
+"sfx": "real/benda-jatuh",
+"gain": 0.25
+},
+{
+"t": 243.417,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 3.92
+},
+{
+"t": 247.375,
+"sfx": "real/amb-malam",
+"gain": 0.16,
+"dur": 1.46
+},
+{
+"t": 247.458,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 248.925,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 250.292,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 7.75
+},
+{
+"t": 258.083,
+"sfx": "real/amb-malam",
+"gain": 0.16,
+"dur": 3.0
+},
+{
+"t": 261.125,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 5.33
+},
+{
+"t": 261.125,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 5.33
+},
+{
+"t": 266.5,
+"sfx": "real/gumam-ruang",
+"gain": 0.08,
+"dur": 3.29
+},
+{
+"t": 269.833,
+"sfx": "real/jam-tik",
+"gain": 0.07,
+"dur": 2.5
+},
+{
+"t": 270.233,
+"sfx": "real/kertas",
+"gain": 0.3
+},
+{
+"t": 272.375,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 3.0
+},
+{
+"t": 272.375,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
+"dur": 3.0
+},
+{
+"t": 272.675,
+"sfx": "real/kamera-lama",
+"gain": 0.35
+},
+{
+"t": 275.467,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 277.5,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 1.38
+},
+{
+"t": 277.65,
+"sfx": "real/pukul-keras",
+"gain": 0.7
+},
+{
+"t": 277.8,
+"sfx": "real/pintu",
+"gain": 0.5
+},
+{
+"t": 278.917,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 4.75
+},
+{
+"t": 279.217,
+"sfx": "openverse/klakson-tua",
+"gain": 0.22
+},
+{
+"t": 283.708,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 12.42
+},
+{
+"t": 283.808,
+"sfx": "openverse/sidang-gumam-kaget",
+"gain": 0.3,
+"dur": 1.6
+},
+{
+"t": 285.6,
+"sfx": "openverse/sidang-gumam-kaget",
+"gain": 0.3,
+"dur": 1.6
+},
+{
+"t": 286.708,
+"sfx": "openverse/kasir-bing",
+"gain": 0.3
+},
+{
+"t": 293.0,
+"sfx": "openverse/morse",
+"gain": 0.2,
+"dur": 2.0
+},
+{
+"t": 296.167,
+"sfx": "openverse/morse",
+"gain": 0.2,
+"dur": 2.0
+},
+{
+"t": 296.217,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 298.625,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 2.38
+},
+{
+"t": 298.725,
+"sfx": "openverse/sidang-gumam-kaget",
+"gain": 0.3,
+"dur": 1.6
+},
+{
+"t": 301.042,
+"sfx": "real/jam-tik",
+"gain": 0.07,
+"dur": 11.21
+},
+{
+"t": 301.092,
+"sfx": "real/telepon",
+"gain": 0.3,
+"dur": 1.4
+},
+{
+"t": 303.342,
+"sfx": "real/telepon",
+"gain": 0.3,
+"dur": 1.4
+},
+{
+"t": 312.292,
+"sfx": "real/gumam-ruang",
+"gain": 0.1,
+"dur": 2.0
+},
+{
+"t": 312.392,
+"sfx": "real/kursi",
+"gain": 0.3
+},
+{
+"t": 314.333,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 1.79
+},
+{
+"t": 316.167,
+"sfx": "real/amb-pengadilan",
+"gain": 0.12,
+"dur": 14.46
+},
+{
+"t": 330.667,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 3.12
+},
+{
+"t": 333.833,
+"sfx": "real/amb-pengadilan",
+"gain": 0.12,
+"dur": 9.67
+},
+{
+"t": 341.85,
+"sfx": "real/palu-hakim",
+"gain": 0.8
+},
+{
+"t": 343.592,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 343.708,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 344.833,
+"sfx": "real/amb-pengadilan",
+"gain": 0.12,
+"dur": 1.92
+},
+{
+"t": 346.842,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 350.042,
+"sfx": "real/jam-tik",
+"gain": 0.1,
+"dur": 1.33
+},
+{
+"t": 350.208,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 351.417,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 9.21
+},
+{
+"t": 360.667,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 2.71
+},
+{
+"t": 363.417,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 2.33
+},
+{
+"t": 365.842,
+"sfx": "real/kertas",
+"gain": 0.32
+},
+{
+"t": 368.258,
+"sfx": "real/koran",
+"gain": 0.32
+},
+{
+"t": 369.667,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 9.96
+},
+{
+"t": 369.667,
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 369.867,
+"sfx": "openverse/gabus",
+"gain": 0.55
+},
+{
+"t": 370.217,
+"sfx": "openverse/tuang-anggur",
+"gain": 0.4,
+"dur": 1.6
+},
+{
+"t": 379.667,
+"sfx": "real/amb-toko",
+"gain": 0.12,
+"dur": 1.29
+},
+{
+"t": 381.0,
+"sfx": "real/gumam-ruang",
+"gain": 0.08,
+"dur": 2.21
+},
+{
+"t": 381.083,
+"sfx": "real/whoosh",
+"gain": 0.22
+},
+{
+"t": 383.25,
+"sfx": "real/amb-pengadilan",
+"gain": 0.12,
+"dur": 3.12
+},
+{
+"t": 386.417,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
+"dur": 1.67
+},
+{
+"t": 386.583,
+"sfx": "real/stempel",
+"gain": 0.55
+},
+{
+"t": 388.175,
+"sfx": "real/kertas",
+"gain": 0.32
+}
+],
+"total": 395.583
+}

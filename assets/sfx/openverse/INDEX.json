@@ -288,5 +288,60 @@
   "file": "https://cdn.freesound.org/previews/511/511258_181941-hq.mp3",
   "cut": "peak:3:3",
   "detik": 6.03
+ },
+ "gabus": {
+  "title": "Cork pop 2",
+  "creator": "Andre_Desartistes",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/Andre_Desartistes/sounds/335358",
+  "source": "freesound",
+  "openverse_id": "b3cd53c9-7a43-4ba3-9e05-f21c909effbe",
+  "cut": null
+ },
+ "tuang-anggur": {
+  "title": "pouring_wine.aif",
+  "creator": "Heigh-hoo",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/Heigh-hoo/sounds/44775",
+  "source": "freesound",
+  "openverse_id": "7b08ff11-ccf3-46d9-bf4a-d065f3497710",
+  "cut": "0:4"
+ },
+ "gelembung-fermentasi": {
+  "title": "airlock bubbles.wav",
+  "creator": "BeeProductive",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/BeeProductive/sounds/377785",
+  "source": "freesound",
+  "openverse_id": "c2deebb5-e696-4adb-b79b-aed4fbc5321e",
+  "cut": "10:20"
+ },
+ "morse": {
+  "title": "Morse_Code_SS_HQ.wav",
+  "creator": "SkibkaMusic",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/SkibkaMusic/sounds/478969",
+  "source": "freesound",
+  "openverse_id": "270eb2dc-c7c8-475b-9404-c2ababb7231a",
+  "cut": "0:5"
+ },
+ "klakson-tua": {
+  "title": "R12-50-Old Car Horn Beeps.wav",
+  "creator": "craigsmith",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "landing": "https://freesound.org/people/craigsmith/sounds/480000",
+  "source": "freesound",
+  "openverse_id": "a74c10a3-7e0d-4b38-87fc-7cab820594f1",
+  "cut": "0:3"
  }
 }
