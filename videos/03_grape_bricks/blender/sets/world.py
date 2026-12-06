@@ -103,7 +103,7 @@ def farmboard():
     B.box('FRM_cloth', (4.0, 1.4, 0.06), (0, 0, 0.78), T.toon('greencloth', '#2f3b33'), bevel=0.02, ink=0.012, coll=c, parent=tbl)
     B.box('FRM_skirt', (4.0, 1.4, 0.6), (0, 0, 0.45), T.toon('greencloth', '#2f3b33'), ink=0.012, coll=c, parent=tbl)
     for i in range(5):
-        Q.paper_prop(f'FRM_paper{i}', 'graph.png', 0.3, (-1.6 + i * 0.8, -0.3, 0.815), (0, 0, R.uniform(-0.2, 0.2)), c, tbl)
+        Q.paper_prop(f'FRM_paper{i}', 'memo.png', 0.24, (-1.6 + i * 0.8, -0.3, 0.815), (0, 0, R.uniform(-0.2, 0.2)), c, tbl)   # v4: memo polos (bukan grafik harga)
         Q.chair(f'FRM_chair{i}', (-1.6 + i * 0.8, 1.0, 0), math.pi, '#4a2a1a', c, r)
     OBJ['FRM.check'] = Q.paper_prop('FRM_check', 'check_farmboard.png', 0.5, (0.1, -0.35, 0.82), (0, 0, 0.05), c, tbl)
     Q.flag('FRM_flag', (3.0, 2.0, 0), c, r)

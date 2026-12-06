@@ -40,6 +40,13 @@ const jug2d = (g, x, y) => { g.save(); g.translate(x - 4, y + 64); g.scale(1.6, 
   g.fillStyle = '#f4ead0'; g.fillRect(-36, 4, 72, 32); g.lineWidth = 4; g.strokeRect(-36, 4, 72, 32);
   g.fillStyle = '#7a1a2e'; g.font = 'bold 21px sans-serif'; g.textAlign = 'center'; g.fillText('JUICE', 0, 28);
   g.restore(); };
+const hat2d = (g, x, y) => { g.save(); g.translate(x - 48, y + 6);   // topi jerami dipegang di depan perut (petani memohon ke Farm Board)
+  g.lineWidth = 6; g.strokeStyle = C.INK;
+  g.beginPath(); g.ellipse(0, 6, 118, 30, 0, 0, Math.PI * 2); g.fillStyle = '#d9b86a'; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-74, 2); g.lineTo(-68, -62); g.quadraticCurveTo(0, -74, 68, -62); g.lineTo(74, 2); g.quadraticCurveTo(0, 14, -74, 2); g.closePath(); g.fillStyle = '#e2c47a'; g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-72, -14); g.quadraticCurveTo(0, -4, 72, -14); g.lineTo(70, -34); g.quadraticCurveTo(0, -24, -70, -34); g.closePath(); g.fillStyle = '#8c2f2f'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(0, -64, 68, 11, 0, 0, Math.PI * 2); g.fillStyle = '#e8cc86'; g.fill(); g.stroke();
+  g.restore(); };
 const bottle2d = (g, x, y) => { g.save(); g.translate(x, y - 30);   // dark wine bottle with a cream label
   g.lineWidth = 6; g.strokeStyle = C.INK;
   g.beginPath(); g.roundRect(-20, -30, 40, 96, 8); g.fillStyle = '#23402a'; g.fill(); g.stroke();
@@ -113,8 +120,8 @@ function pose(nm, acts, t, T) {
     else if (k === 'innocent') { o.gaze = [-0.55, -0.95]; o.expr = o.expr || 'smile'; o.headTilt = (o.headTilt || 0) + 7 * M.ease.sm(t / 0.4); }
     else if (k === 'shakejug') {                      // both hands on the jug, shaken hard, with a grin
       const sh = 16 * Math.sin(t * 27) * M.clamp(t / 0.2);
-      arms.L = { ik: [-62, 430 + sh, 150], pole: [-1, 0.6, -0.2], hand: 'grip' };     // jug di depan dada (terlihat di close-up)
-      arms.R = { ik: [62, 430 + sh, 150], pole: [1, 0.6, -0.2], hand: 'grip', prop: jug2d };
+      arms.L = { ik: [-62, 400 + sh, 150], pole: [-1, 0.6, -0.2], hand: 'grip' };     // jug di depan dada (label JUICE di atas subtitle, mulut tetap terlihat)
+      arms.R = { ik: [62, 400 + sh, 150], pole: [1, 0.6, -0.2], hand: 'grip', prop: jug2d };
       o.shift = (o.shift || 0) + 4 * Math.sin(t * 27); o.expr = o.expr || 'grin'; o.busy = true; }
     else if (k === 'holdbottle') {                    // raise a bottle to the light and examine it
       const u = M.ease.back(M.clamp((t - 0.05) / 0.6), 1.1);
@@ -124,7 +131,7 @@ function pose(nm, acts, t, T) {
     else if (k === 'filter') { set('R', R.hold(1, funnel2d)); arms.R = { ...arms.R, prop: funnel2d }; set('L', R.hold(-1)); o.lean = (o.lean || 0) + 8; o.busy = true; }
     else if (k === 'crossarms') { set('L', R.cross(-1)); set('R', R.cross(1)); o.expr = o.expr || 'doubt'; o.busy = true; }
     else if (k === 'sniff') { o.lean = (o.lean || 0) + 12 * M.ease.sm(t / 0.5); o.blink = t > 0.3 ? 0.85 : undefined; o.expr = o.expr || 'smile'; }
-    else if (k === 'hatinhand') { set('L', R.hold(-1)); set('R', R.hold(1)); o.hat = undefined; o.expr = o.expr || 'worried'; o.busy = true; }
+    else if (k === 'hatinhand') { set('L', R.hold(-1)); set('R', R.hold(1, hat2d)); o.hat = undefined; o.expr = o.expr || 'worried'; o.busy = true; }
   }
   o.arms = arms;
   return o;

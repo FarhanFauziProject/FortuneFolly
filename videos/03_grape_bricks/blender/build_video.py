@@ -482,6 +482,10 @@ for s in SHOTS:
                 L_.data.energy = e; L_.data.keyframe_insert('energy', frame=f_)
             for fc in FC(L_.data):
                 for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
+            gl = obj('CHI_lamp_globe')                         # bola lampu ikut padam-nyala (material emisi tidak terpengaruh energi lampu)
+            if gl:
+                for f_, e in ((max(1, f0 - 1), e0_), (fk(0.47), 0.0), (fk(0.52), e0_), (fk(0.6), 0.0), (fk(0.64), e0_), (fk(0.7), 0.0), (f1 + 1, e0_)):
+                    vis(gl, f_, e > 0.3 * e0_)
         elif kind == 'tex':
             base = obj(args[0]); alt = {img: obj(args[0] + '_' + img) for img in ('cal_day2.png', 'cal_day3.png')}
             want = args[1]

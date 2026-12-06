@@ -452,6 +452,16 @@ def heatball_label():
     ctext(d, (1010, 560), 'HEATING ELEMENT', F(ANTON, 110), (255, 244, 220))
     return im
 
+def memo():
+    """kertas kerja polos di meja Farm Board (v4: menggantikan kertas grafik harga yang tidak bersumber)"""
+    W, H = 1000, 1300; im = paper(W, H, (240, 236, 224)); d = ImageDraw.Draw(im)
+    ctext(d, (W // 2, 110), 'MEMORANDUM', F(ANTON, 90), (50, 44, 38))
+    d.line((90, 190, W - 90, 190), fill=(80, 70, 60), width=5)
+    for i in range(16):
+        y = 260 + i * 60; x1 = W - 110 - (i * 53 % 230)
+        d.line((110, y, x1, y), fill=(150, 144, 134), width=10)
+    return aged(im, 10, 18)
+
 def pitch_card():
     W, H = 1000, 700
     im = Image.new('RGB', (W, H), (246, 240, 222)); d = ImageDraw.Draw(im)
@@ -497,7 +507,7 @@ def extras_v4():
     law_page25().save(os.path.join(OUT, 'law_page25.png'))
     calendar('Week', 1, None).save(os.path.join(OUT, 'cal_week1.png'))
     calendar('Week', 2, None).save(os.path.join(OUT, 'cal_week2.png'))
-    stamp('UNPROVEN', (44, 44, 48)).save(os.path.join(OUT, 'stamp_unproven.png'))
+    stamp('UNPROVEN', (238, 230, 210)).save(os.path.join(OUT, 'stamp_unproven.png'))   # krem: dipakai di adegan malam (abu tua tidak terlihat)
     brick_front_warn().save(os.path.join(OUT, 'brick_front_warn.png'))
     heatball_label().save(os.path.join(OUT, 'heatball_label.png'))
     pitch_card().save(os.path.join(OUT, 'pitch_card.png'))
@@ -513,4 +523,7 @@ if __name__ == '__main__':
         for w_ in (1, 2, 3): calendar('Week', w_, None).save(os.path.join(OUT, f'cal_week{w_}.png'))
         for k_, dd in enumerate([1, 30, 60]): calendar('Day', dd, None).save(os.path.join(OUT, f'cal_day{k_ + 1}.png'))
         pitch_card().save(os.path.join(OUT, 'pitch_card.png')); brick_front_warn().save(os.path.join(OUT, 'brick_front_warn.png'))
+        memo().save(os.path.join(OUT, 'memo.png'))
+        stamp('UNPROVEN', (238, 230, 210)).save(os.path.join(OUT, 'stamp_unproven.png'))
+        stamp('INTENT').save(os.path.join(OUT, 'stamp_intent_red.png'))          # merah: di atas meja bukti yang gelap
     else: all_extra(); extras2(); extras_v4()

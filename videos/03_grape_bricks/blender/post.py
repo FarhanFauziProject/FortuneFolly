@@ -59,6 +59,13 @@ def subtitle(img, lines):
         f = ImageFont.truetype(SUBFONT, max(10, int(H * 0.047)))
         out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(2, int(H * 0.0058)); lh = H * 0.06
         y0 = H * 0.905 - (len(lines) - 1) * lh
+    # V4: kotak gelap tembus pandang di belakang teks supaya tetap terbaca di atas latar terang (taplak, kertas, langit)
+    box = Image.new('RGBA', out.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(box); fs = f.size
+    for i, l in enumerate(lines):
+        x0, y0_, x1, y1 = d.textbbox((W / 2, y0 + i * lh), l, font=f, anchor='mm', stroke_width=sw)
+        bd.rounded_rectangle((x0 - fs * 0.32, y0_ - fs * 0.12, x1 + fs * 0.32, y1 + fs * 0.12), radius=int(fs * 0.28), fill=(8, 8, 10, 255))
+    box.putalpha(box.getchannel('A').point(lambda v: int(v * 0.42)))
+    out = Image.alpha_composite(out, box); d = ImageDraw.Draw(out)
     for i, l in enumerate(lines):
         d.text((W / 2, y0 + i * lh), l, font=f, fill=(255, 255, 255, 255), anchor='mm', stroke_width=sw, stroke_fill=(12, 12, 14, 255))
     return out.convert('RGB')
@@ -139,7 +146,7 @@ def apply(img, shot, k, n):
         elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
         elif kind == 'end': img = endcard(img, ov[1])
         elif kind == 'tag': img = tag(img, ov[1])
-        elif kind == 'links' and len(ov) > 2 and isinstance(ov[2], list) and ov[2] and isinstance(ov[2][0], list): img = links(img, 'stamp_intent.png', ov[2], k, n)
+        elif kind == 'links' and len(ov) > 2 and isinstance(ov[2], list) and ov[2] and isinstance(ov[2][0], list): img = links(img, 'stamp_intent_red.png', ov[2], k, n)
     return img
 
 def load_meta(folder):

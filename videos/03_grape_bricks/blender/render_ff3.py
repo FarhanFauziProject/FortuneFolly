@@ -145,7 +145,7 @@ def main(mode):
         if os.path.exists(prev) and not os.path.exists(keep): shutil.copy2(prev, keep)
         free = shutil.disk_usage(OUT).free / 1e9
         if free < 30:   # 1920 butuh ~17 GB frame mentah; frame sementara versi lama (bisa dibuat ulang) dihapus dulu
-            for old in ('preview_raw', 'preview_ov', 'clip_raw', 'clip_ov', 'shorts_ov'):
+            for old in ('preview_raw', 'preview_ov', 'clip_raw', 'clip_ov', 'shorts_ov', 'gate_raw', 'gate_ov'):
                 shutil.rmtree(os.path.join(OUT, old), ignore_errors=True)
         ok = blender('anim', raw, '1920', '1', log=log)
         note(f'ruang kosong sebelum render {free:.0f} GB')

@@ -8,9 +8,9 @@ shot,in,out,dur_s,set,vo_anchor,camera,lens_mm,dof,actions,overlays,v4
 6,0:08.23,0:11.39,3.16,CAP (Capitol),sold in America while,right,30,,,cap WINE: ILLEGAL · 1920–1933,CHANGED
 7,0:11.39,0:13.05,1.66,KIT (kitchen 1930),A block of pressed grapes,orbit,45,0.45,,,
 8,0:13.05,0:14.89,1.84,KIT (kitchen 1930),with a warning on the box,still,65,0.36,,stamp stamp_warning.png,CHANGED
-9,0:14.89,0:16.89,2.0,KIT (kitchen 1930),Don't dissolve,still,28,1.0,show KIT_crock; hideo hero_brick; drop KIT_dropbrick 0.5 0.15 0.45; hidek KIT_crock_water 0.62; showk KIT_crock_juice 0.62; innocent customer,,CHANGED
+9,0:14.89,0:16.89,2.0,KIT (kitchen 1930),Don't dissolve,still,28,1.0,show KIT_crock; hideo hero_brick; drop KIT_dropbrick 0.3 0.1 0.3; hidek KIT_crock_water 0.45; showk KIT_crock_juice 0.45; innocent customer,,CHANGED
 10,0:16.89,0:18.13,1.24,KIT (kitchen 1930),Don't add sugar,still,35,0.75,show KIT_crock; hideo hero_brick; show KIT_spoon; tilt KIT_spoon 0 110 0.15 0.55; hidek KIT_spoon_sugar 0.5,,CHANGED
-11,0:18.13,0:19.75,1.62,KIT (kitchen 1930),Don't shake it,still,32,,show KIT_crock; hideo hero_brick; hideo KIT_jug; shakejug customer,,CHANGED
+11,0:18.13,0:19.75,1.62,KIT (kitchen 1930),Don't shake it,still,28,,show KIT_crock; hideo hero_brick; hideo KIT_jug; shakejug customer,,CHANGED
 12,0:19.75,0:21.91,2.16,KIT (kitchen 1930),And don't pour it off,still,40,,"flip ['KIT_cal_w1', 'KIT_cal_w2', 'KIT_cal']",,CHANGED
 13,0:21.91,0:24.35,2.44,KIT (kitchen 1930),because then you'd have wine,still,42,0.58,show KIT_glass; show KIT_glass2; show KIT_pour; fill KIT_glass 0.1 0.75,,CHANGED
 14,0:24.35,0:27.59,3.24,STR (street / drugstore),Within a few years,up,26,,,,
@@ -49,8 +49,8 @@ shot,in,out,dur_s,set,vo_anchor,camera,lens_mm,dof,actions,overlays,v4
 47,1:31.92,1:33.62,1.7,VIN (vineyard / co-op),and prices were collapsing,still,28,,show VIN_spill; slump grower; expr grower sad,,CHANGED
 48,1:33.62,1:35.98,2.36,VIN (vineyard / co-op),"So in 1929, seven grape",still,32,,"show VIN_coop0; show VIN_coop1; show VIN_coop2; show VIN_coop3; show VIN_coop4; show VIN_coop5; show VIN_coop6; slidefrom VIN_coop0 (-2.6, -0.6, 0) 0.05 0.7; slidefrom VIN_coop1 (-1.2, 1.2, 0) 0.05 0.7; slidefrom VIN_coop2 (1.3, 1.0, 0) 0.05 0.7; slidefrom VIN_coop3 (2.7, -0.5, 0) 0.05 0.7; slidefrom VIN_coop4 (-2.2, 1.6, 0) 0.05 0.7; slidefrom VIN_coop5 (0.2, -1.8, 0) 0.05 0.7; slidefrom VIN_coop6 (2.4, 1.5, 0) 0.05 0.7",big 7 CO-OPS 0.2,CHANGED
 49,1:35.98,1:39.26,3.28,VIN (vineyard / co-op),merged into one giant,push,30,,showk VIN_fisign 0.0,,CHANGED
-50,1:39.26,1:42.48,3.22,FRM (Farm Board),Then the federal government stepped in,still,28,,hatinhand grower_frm,cap FEDERAL FARM BOARD,CHANGED
-51,1:42.48,1:45.06,2.58,FRM (Farm Board),President Hoover's new Farm Board,still,50,1.0,arm board2 R 60; smile board2; nod board2,,CHANGED
+50,1:39.26,1:42.48,3.22,FRM (Farm Board),Then the federal government stepped in,still,35,,hatinhand grower_frm,cap FEDERAL FARM BOARD,CHANGED
+51,1:42.48,1:45.06,2.58,FRM (Farm Board),President Hoover's new Farm Board,still,50,1.0,hide grower_frm; arm board2 R 60; smile board2; nod board2,,CHANGED
 52,1:45.06,1:47.18,2.12,FRM (Farm Board),one point three million,still,45,,"slidefrom FRM_check (0, 0.45, 0) 0.05 0.45","big $1,300,000; tag ILLUSTRATION",CHANGED
 53,1:47.18,1:49.78,2.6,VIN (vineyard / co-op),But their smartest move,still,50,1.0,expr grower scheme; nod grower,,CHANGED
 54,1:49.78,1:51.20,1.42,OFF (office (DOJ / Fruit Industries)),It was the lawyer,push,45,,,,
@@ -86,7 +86,7 @@ shot,in,out,dur_s,set,vo_anchor,camera,lens_mm,dof,actions,overlays,v4
 84,2:56.45,2:58.79,2.34,DESK (desk inserts),The dry movement was furious,left,50,,,tag HEADLINE RECONSTRUCTED,CHANGED
 85,2:58.79,3:01.70,2.91,CAP (Capitol),Someone asked Willebrandt,push,32,,,,
 86,3:01.70,3:03.63,1.93,CAP (Capitol),D:d08_willebrandt,still,50,1.1,talk wb_cap; expr wb_cap deadpan,,CHANGED
-87,3:03.63,3:05.11,1.48,CEL (cellar),Of course they were,push,50,0.8,hide serviceman; hide homeowner,,CHANGED
+87,3:03.63,3:05.11,1.48,CEL (cellar),Of course they were,push,50,0.45,hide serviceman; hide homeowner,,CHANGED
 88,3:05.11,3:06.77,1.66,CAP (Capitol),Even the head of the Prohibition,still,35,,,cap AMOS W. W. WOODCOCK · PROHIBITION DIRECTOR,CHANGED
 89,3:06.77,3:08.36,1.59,CAP (Capitol),couldn't give a straight answer,still,50,1.3,expr woodcock thinking; look woodcock 0.02 0,,CHANGED
 90,3:08.36,3:11.44,3.09,CAP (Capitol),D:d10_woodcock,still,50,0.9,talk woodcock; expr woodcock doubt,,CHANGED
@@ -96,8 +96,8 @@ shot,in,out,dur_s,set,vo_anchor,camera,lens_mm,dof,actions,overlays,v4
 94,3:18.28,3:20.22,1.94,CHI (Chicago night),Al Capone sold alcohol,still,40,,,cap AL CAPONE,CHANGED
 95,3:20.22,3:21.48,1.26,CHI (Chicago night),The illegal kind,left,35,,,,
 96,3:21.48,3:23.10,1.62,DESK (desk inserts),And according to press reports,push,55,,,tag HEADLINE RECONSTRUCTED,CHANGED
-97,3:23.10,3:25.08,1.98,CHI (Chicago night),any Chicago druggist,still,35,,nervous druggist_chi; sweep CHI_headlight -75 -32 900.0,,CHANGED
-98,3:25.08,3:26.88,1.8,CHI (Chicago night),would be killed,push,50,1.0,nervous druggist_chi; sweep CHI_headlight -60 -40 700.0,,CHANGED
+97,3:23.10,3:25.08,1.98,CHI (Chicago night),any Chicago druggist,still,35,,nervous druggist_chi; sweep CHI_headlight -75 -32 1600.0,,CHANGED
+98,3:25.08,3:26.88,1.8,CHI (Chicago night),would be killed,push,50,1.0,nervous druggist_chi; sweep CHI_headlight -60 -40 1200.0,,CHANGED
 99,3:26.88,3:30.88,4.0,STR (street / drugstore),Fruit Industries answered in public,up,28,,,,CHANGED
 100,3:30.88,3:32.34,1.46,CHI (Chicago night),Was the threat real,orbit,40,,,big ?,
 101,3:32.34,3:33.78,1.44,CHI (Chicago night),Nobody ever proved it,still,30,,flicker CHI_lampL,stamp stamp_unproven.png 6,CHANGED

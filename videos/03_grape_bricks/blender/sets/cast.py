@@ -173,11 +173,11 @@ def v4():
     B.cyl('KIT_crock_band', 0.108, 0.025, (0, 0, 0.11), T.toon('crockband', '#6a4a2e'), ink=0.0, coll=kc, parent=crock)
     B.cyl('KIT_crock_water', 0.096, 0.01, (0, 0, 0.135), T.toon('water', '#7fa2b6'), ink=0.0, coll=kc, parent=crock)
     hidden(B.cyl('KIT_crock_juice', 0.097, 0.012, (0, 0, 0.136), T.toon('juice', '#4b1838'), ink=0.0, coll=kc, parent=crock))
-    hidden(P.brick('KIT_dropbrick', 'port', WD.W('KIT', 0.0, 0.55, TOP + 0.55), (0, 0, 0.4), kc, scale=0.8))
+    hidden(P.brick('KIT_dropbrick', 'port', WD.W('KIT', 0.0, 0.55, TOP + 0.33), (0, 0, 0.4), kc, scale=0.8))   # mulai tepat di atas tempayan (bukan melayang di depan wajah)
     sp = B.empty('KIT_spoon', WD.W('KIT', -0.03, 0.52, TOP + 0.24), kc); sp.rotation_euler = (0, 0, 0.2)
     B.cyl('KIT_spoon_handle', 0.006, 0.18, (-0.09, 0, 0), T.toon('silver', '#c8c8cc'), rot=(0, math.pi / 2, 0), ink=0.002, coll=kc, parent=sp)
     B.ball('KIT_spoon_bowl', 0.03, (0.02, 0, 0), T.toon('silver', '#c8c8cc'), scale=(1.2, 0.8, 0.35), ink=0.002, coll=kc, parent=sp)
-    B.ball('KIT_spoon_sugar', 0.024, (0.02, 0, 0.012), T.toon('sugar', '#ffffff'), scale=(1.1, 0.8, 0.45), ink=0.0, coll=kc, parent=sp)
+    B.ball('KIT_spoon_sugar', 0.027, (0.02, 0, 0.016), T.toon('sugar', '#ffffff'), scale=(1.25, 0.95, 0.7), ink=0.0015, coll=kc, parent=sp)   # gundukan gula terlihat
     hidden(sp)
     pour = B.cyl('KIT_pour', 0.0045, 0.34, WD.W('KIT', -0.1, 0.0, TOP + 0.3), T.flat('pourwine', '#6e1428'), ink=0.0, coll=kc); hidden(pour)
     for i, img in enumerate(('cal_week1.png', 'cal_week2.png')):
