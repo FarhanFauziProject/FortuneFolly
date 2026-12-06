@@ -108,6 +108,11 @@ def main(mode):
         shots, _ = timing.resolve()
         rng = lambda nm: [(shots[a]['f0'], shots[b]['f1']) for a, b in shorts3.segs(nm)]
         allr = sorted({r for nm in shorts3.SHORTS for r in rng(nm)})
+        merged = []   # gabung rentang yang tumpang-tindih supaya tidak dirender dua kali
+        for a, b in allr:
+            if merged and a <= merged[-1][1] + 1: merged[-1] = (merged[-1][0], max(merged[-1][1], b))
+            else: merged.append((a, b))
+        allr = merged
         raw = os.path.join(OUT, 'shorts_raw'); fin = os.path.join(OUT, 'shorts_ov')
         for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
         # semua frame yang dibutuhkan ketiga Short dirender sekali (rentang yang tumpang-tindih tidak dirender dua kali)
