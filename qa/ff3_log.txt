@@ -1,959 +1,1650 @@
-13:41:01 | INFO: Data are loaded, start creating Blender stuff
-13:41:01 | INFO: Blender create Mesh node stove_Material.002_0
-13:41:01 | INFO: glTF import finished in 0.43s
-13:41:02 | INFO: Data are loaded, start creating Blender stuff
-13:41:02 | INFO: Blender create Mesh node Plane.021
-13:41:02 | INFO: Blender create Mesh node Plane.001
-13:41:03 | INFO: glTF import finished in 0.47s
-13:41:03 | INFO: Data are loaded, start creating Blender stuff
-13:41:03 | INFO: Blender create Mesh node Object_0
-13:41:03 | INFO: Blender create Mesh node Object_1
-13:41:04 | INFO: Blender create Mesh node Object_2
-13:41:04 | INFO: Blender create Mesh node Object_3
-13:41:04 | INFO: Blender create Mesh node Object_4
-13:41:04 | INFO: glTF import finished in 0.53s
-13:41:05 | INFO: Data are loaded, start creating Blender stuff
-13:41:05 | INFO: Blender create Mesh node Object_0
-13:41:05 | INFO: Blender create Mesh node Object_1
-13:41:05 | INFO: Blender create Mesh node Object_2
-13:41:05 | INFO: Blender create Mesh node Object_3
-13:41:05 | INFO: glTF import finished in 0.53s
-13:41:06 | INFO: Data are loaded, start creating Blender stuff
-13:41:06 | INFO: Blender create Mesh node Cylinder.001
-13:41:06 | INFO: Blender create Mesh node Cylinder.008
-13:41:06 | INFO: Blender create Mesh node Cylinder.007
-13:41:06 | INFO: glTF import finished in 0.44s
-13:41:07 | INFO: Data are loaded, start creating Blender stuff
-13:41:07 | INFO: Blender create Mesh node Object_0
-13:41:07 | INFO: Blender create Mesh node Object_1
-13:41:07 | INFO: Blender create Mesh node Object_2
-13:41:07 | INFO: Blender create Mesh node Object_3
-13:41:07 | INFO: Blender create Mesh node Object_4
-13:41:07 | INFO: Blender create Mesh node Object_5
-13:41:07 | INFO: Blender create Mesh node Object_6
-13:41:07 | INFO: Blender create Mesh node Object_7
-13:41:07 | INFO: Blender create Mesh node Object_8
-13:41:07 | INFO: Blender create Mesh node Object_9
-13:41:07 | INFO: Blender create Mesh node Object_10
-13:41:07 | INFO: Blender create Mesh node Object_11
-13:41:07 | INFO: Blender create Mesh node Object_12
-13:41:07 | INFO: Blender create Mesh node Object_13
-13:41:07 | INFO: Blender create Mesh node Object_14
-13:41:08 | INFO: Blender create Mesh node Object_15
-13:41:08 | INFO: Blender create Mesh node Object_16
-13:41:08 | INFO: Blender create Mesh node Object_17
-13:41:08 | INFO: Blender create Mesh node Object_18
-13:41:08 | INFO: Blender create Mesh node Object_19
-13:41:08 | INFO: Blender create Mesh node Object_20
-13:41:08 | INFO: Blender create Mesh node Object_21
-13:41:08 | INFO: Blender create Mesh node Object_22
-13:41:08 | INFO: Blender create Mesh node Object_23
-13:41:08 | INFO: Blender create Mesh node Object_24
-13:41:08 | INFO: Blender create Mesh node Object_25
-13:41:08 | INFO: Blender create Mesh node Object_26
-13:41:08 | INFO: Blender create Mesh node Object_27
-13:41:08 | INFO: Blender create Mesh node Object_28
-13:41:08 | INFO: Blender create Mesh node Object_29
-13:41:08 | INFO: Blender create Mesh node Object_30
-13:41:08 | INFO: Blender create Mesh node Object_31
-13:41:08 | INFO: Blender create Mesh node Object_32
-13:41:08 | INFO: Blender create Mesh node Object_33
-13:41:08 | INFO: Blender create Mesh node Object_34
-13:41:08 | INFO: Blender create Mesh node Object_35
-13:41:08 | INFO: Blender create Mesh node Object_36
-13:41:08 | INFO: Blender create Mesh node Object_37
-13:41:08 | INFO: Blender create Mesh node Object_38
-13:41:08 | INFO: Blender create Mesh node Object_39
-13:41:08 | INFO: Blender create Mesh node Object_40
-13:41:08 | INFO: Blender create Mesh node Object_41
-13:41:08 | INFO: Blender create Mesh node Object_42
-13:41:08 | INFO: Blender create Mesh node Object_43
-13:41:08 | INFO: Blender create Mesh node Object_44
-13:41:08 | INFO: Blender create Mesh node Object_45
-13:41:08 | INFO: Blender create Mesh node Object_46
-13:41:08 | INFO: Blender create Mesh node Object_47
-13:41:08 | INFO: Blender create Mesh node Object_48
-13:41:08 | INFO: Blender create Mesh node Object_49
-13:41:08 | INFO: Blender create Mesh node Object_50
-13:41:08 | INFO: glTF import finished in 1.05s
-13:41:09 | INFO: Data are loaded, start creating Blender stuff
-13:41:09 | INFO: Blender create Mesh node Plane.018
-13:41:09 | INFO: Blender create Mesh node Plane.025
-13:41:09 | INFO: Blender create Mesh node Plane.026
-13:41:09 | INFO: Blender create Mesh node Plane.020
-13:41:09 | INFO: Blender create Mesh node Plane.028
-13:41:09 | INFO: Blender create Mesh node Plane.024
-13:41:09 | INFO: Blender create Mesh node Plane.027
-13:41:09 | INFO: Blender create Mesh node Plane.029
-13:41:09 | INFO: Blender create Mesh node Plane.021
-13:41:09 | INFO: Blender create Mesh node DiameterSmall.012
-13:41:09 | INFO: Blender create Mesh node DiameterSmall.030
-13:41:09 | INFO: Blender create Mesh node DiameterSmall.035
-13:41:09 | INFO: Blender create Mesh node DiameterSmall.004
-13:41:10 | INFO: Blender create Mesh node DiameterSmall.032
-13:41:10 | INFO: Blender create Mesh node DiameterSmall.034
-13:41:10 | INFO: Blender create Mesh node DiameterSmall.033
-13:41:10 | INFO: Blender create Mesh node Ring.077
-13:41:10 | INFO: Blender create Mesh node Ring.080
-13:41:10 | INFO: Blender create Mesh node Ring.061
-13:41:10 | INFO: glTF import finished in 0.74s
-13:41:11 | INFO: Data are loaded, start creating Blender stuff
-13:41:11 | INFO: Blender create Mesh node Circle
-13:41:11 | INFO: Blender create Mesh node Circle.005
-13:41:11 | INFO: Blender create Mesh node Circle.008
-13:41:11 | INFO: Blender create Mesh node Circle.012
-13:41:12 | INFO: glTF import finished in 0.66s
-13:41:12 | INFO: Data are loaded, start creating Blender stuff
-13:41:12 | INFO: Blender create Mesh node hand_truck
-13:41:13 | INFO: glTF import finished in 0.52s
-13:41:14 | INFO: Data are loaded, start creating Blender stuff
-13:41:14 | INFO: Blender create Mesh node box1_box_0
-13:41:14 | INFO: Blender create Mesh node box2_box_0
-13:41:14 | INFO: Blender create Mesh node box_box_0
-13:41:14 | INFO: glTF import finished in 0.52s
-13:41:15 | INFO: Data are loaded, start creating Blender stuff
-13:41:15 | INFO: Blender create Mesh node Object_0
-13:41:15 | INFO: Blender create Mesh node Object_1
-13:41:15 | INFO: Blender create Mesh node Object_2
-13:41:15 | INFO: Blender create Mesh node Object_3
-13:41:15 | INFO: Blender create Mesh node Object_4
-13:41:15 | INFO: Blender create Mesh node Object_5
-13:41:15 | INFO: Blender create Mesh node Object_6
-13:41:16 | INFO: Blender create Mesh node Object_7
-13:41:16 | INFO: Blender create Mesh node Object_8
-13:41:16 | INFO: Blender create Mesh node Object_9
-13:41:16 | INFO: Blender create Mesh node Object_10
-13:41:16 | INFO: Blender create Mesh node Object_11
-13:41:16 | INFO: Blender create Mesh node Object_12
-13:41:16 | INFO: Blender create Mesh node Object_13
-13:41:16 | INFO: Blender create Mesh node Object_14
-13:41:16 | INFO: Blender create Mesh node Object_15
-13:41:16 | INFO: Blender create Mesh node Object_16
-13:41:16 | INFO: Blender create Mesh node Object_17
-13:41:16 | INFO: Blender create Mesh node Object_18
-13:41:16 | INFO: Blender create Mesh node Object_19
-13:41:16 | INFO: Blender create Mesh node Object_20
-13:41:16 | INFO: Blender create Mesh node Object_21
-13:41:16 | INFO: Blender create Mesh node Object_22
-13:41:16 | INFO: Blender create Mesh node Object_23
-13:41:16 | INFO: Blender create Mesh node Object_24
-13:41:16 | INFO: Blender create Mesh node Object_25
-13:41:16 | INFO: Blender create Mesh node Object_26
-13:41:16 | INFO: Blender create Mesh node Object_27
-13:41:16 | INFO: Blender create Mesh node Object_28
-13:41:16 | INFO: Blender create Mesh node Object_29
-13:41:16 | INFO: Blender create Mesh node Object_30
-13:41:16 | INFO: Blender create Mesh node Object_31
-13:41:16 | INFO: Blender create Mesh node Object_32
-13:41:16 | INFO: Blender create Mesh node Object_33
-13:41:16 | INFO: Blender create Mesh node Object_34
-13:41:16 | INFO: Blender create Mesh node Object_35
-13:41:16 | INFO: Blender create Mesh node Object_36
-13:41:16 | INFO: Blender create Mesh node Object_37
-13:41:16 | INFO: Blender create Mesh node Object_38
-13:41:16 | INFO: Blender create Mesh node Object_39
-13:41:16 | INFO: Blender create Mesh node Object_40
-13:41:16 | INFO: Blender create Mesh node Object_41
-13:41:16 | INFO: Blender create Mesh node Object_42
-13:41:16 | INFO: Blender create Mesh node Object_43
-13:41:16 | INFO: Blender create Mesh node Object_44
-13:41:16 | INFO: Blender create Mesh node Object_45
-13:41:16 | INFO: Blender create Mesh node Object_46
-13:41:16 | INFO: Blender create Mesh node Object_47
-13:41:16 | INFO: Blender create Mesh node Object_48
-13:41:16 | INFO: Blender create Mesh node Object_49
-13:41:16 | INFO: Blender create Mesh node Object_50
-13:41:16 | INFO: Blender create Mesh node Object_51
-13:41:16 | INFO: Blender create Mesh node Object_52
-13:41:16 | INFO: Blender create Mesh node Object_53
-13:41:16 | INFO: Blender create Mesh node Object_54
-13:41:16 | INFO: Blender create Mesh node Object_55
-13:41:16 | INFO: Blender create Mesh node Object_56
-13:41:16 | INFO: Blender create Mesh node Object_57
-13:41:16 | INFO: Blender create Mesh node Object_58
-13:41:16 | INFO: Blender create Mesh node Object_59
-13:41:16 | INFO: Blender create Mesh node Object_60
-13:41:16 | INFO: Blender create Mesh node Object_61
-13:41:17 | INFO: Blender create Mesh node Object_62
-13:41:17 | INFO: Blender create Mesh node Object_63
-13:41:17 | INFO: Blender create Mesh node Object_64
-13:41:17 | INFO: Blender create Mesh node Object_65
-13:41:17 | INFO: Blender create Mesh node Object_66
-13:41:17 | INFO: Blender create Mesh node Object_67
-13:41:17 | INFO: Blender create Mesh node Object_68
-13:41:17 | INFO: Blender create Mesh node Object_69
-13:41:17 | INFO: Blender create Mesh node Object_70
-13:41:17 | INFO: Blender create Mesh node Object_71
-13:41:17 | INFO: Blender create Mesh node Object_72
-13:41:17 | INFO: Blender create Mesh node Object_73
-13:41:17 | INFO: Blender create Mesh node Object_74
-13:41:17 | INFO: Blender create Mesh node Object_75
-13:41:17 | INFO: Blender create Mesh node Object_76
-13:41:17 | INFO: Blender create Mesh node Object_77
-13:41:17 | INFO: Blender create Mesh node Object_78
-13:41:17 | INFO: Blender create Mesh node Object_79
-13:41:17 | INFO: Blender create Mesh node Object_80
-13:41:17 | INFO: Blender create Mesh node Object_81
-13:41:17 | INFO: Blender create Mesh node Object_82
-13:41:17 | INFO: Blender create Mesh node Object_83
-13:41:17 | INFO: Blender create Mesh node Object_84
-13:41:17 | INFO: Blender create Mesh node Object_85
-13:41:17 | INFO: Blender create Mesh node Object_86
-13:41:17 | INFO: Blender create Mesh node Object_87
-13:41:17 | INFO: Blender create Mesh node Object_88
-13:41:17 | INFO: Blender create Mesh node Object_89
-13:41:17 | INFO: Blender create Mesh node Object_90
-13:41:17 | INFO: Blender create Mesh node Object_91
-13:41:17 | INFO: Blender create Mesh node Object_92
-13:41:17 | INFO: Blender create Mesh node Object_93
-13:41:17 | INFO: Blender create Mesh node Object_94
-13:41:17 | INFO: Blender create Mesh node Object_95
-13:41:17 | INFO: Blender create Mesh node Object_96
-13:41:17 | INFO: Blender create Mesh node Object_97
-13:41:17 | INFO: Blender create Mesh node Object_98
-13:41:17 | INFO: Blender create Mesh node Object_99
-13:41:17 | INFO: Blender create Mesh node Object_100
-13:41:17 | INFO: Blender create Mesh node Object_101
-13:41:17 | INFO: Blender create Mesh node Object_102
-13:41:17 | INFO: Blender create Mesh node Object_103
-13:41:17 | INFO: Blender create Mesh node Object_104
-13:41:17 | INFO: Blender create Mesh node Object_105
-13:41:17 | INFO: Blender create Mesh node Object_106
-13:41:17 | INFO: Blender create Mesh node Object_107
-13:41:17 | INFO: Blender create Mesh node Object_108
-13:41:17 | INFO: Blender create Mesh node Object_109
-13:41:17 | INFO: Blender create Mesh node Object_110
-13:41:17 | INFO: Blender create Mesh node Object_111
-13:41:17 | INFO: Blender create Mesh node Object_112
-13:41:18 | INFO: Blender create Mesh node Object_113
-13:41:18 | INFO: Blender create Mesh node Object_114
-13:41:18 | INFO: Blender create Mesh node Object_115
-13:41:18 | INFO: Blender create Mesh node Object_116
-13:41:18 | INFO: Blender create Mesh node Object_117
-13:41:18 | INFO: glTF import finished in 2.76s
-13:41:19 | INFO: Data are loaded, start creating Blender stuff
-13:41:19 | INFO: Blender create Mesh node fenders_body 1_0
-13:41:19 | INFO: Blender create Mesh node fenders_metal_0
-13:41:19 | INFO: Blender create Mesh node door left_body 2_0
-13:41:19 | INFO: Blender create Mesh node door left_body 1_0
-13:41:19 | INFO: Blender create Mesh node door left_interior_0
-13:41:19 | INFO: Blender create Mesh node door left_metal_0
-13:41:19 | INFO: Blender create Mesh node door left_Glass_0
-13:41:19 | INFO: Blender create Mesh node light left_body 1_0
-13:41:19 | INFO: Blender create Mesh node light left_light_0
-13:41:19 | INFO: Blender create Mesh node light left_Glass_0
-13:41:19 | INFO: Blender create Mesh node light right_Glass_0
-13:41:19 | INFO: Blender create Mesh node light right_body 1_0
-13:41:19 | INFO: Blender create Mesh node light right_light_0
-13:41:19 | INFO: Blender create Mesh node frame_body 1_0
-13:41:19 | INFO: Blender create Mesh node wheel front left_grille_0
-13:41:19 | INFO: Blender create Mesh node wheel front left_white wall_0
-13:41:19 | INFO: Blender create Mesh node wheel front left_rims_0
-13:41:19 | INFO: Blender create Mesh node wheel front left_metal_0
-13:41:20 | INFO: Blender create Mesh node wheel back left_grille_0
-13:41:20 | INFO: Blender create Mesh node wheel back left_white wall_0
-13:41:20 | INFO: Blender create Mesh node wheel back left_rims_0
-13:41:20 | INFO: Blender create Mesh node wheel back left_metal_0
-13:41:20 | INFO: Blender create Mesh node bumper front_metal_0
-13:41:20 | INFO: Blender create Mesh node wheel front right_grille_0
-13:41:20 | INFO: Blender create Mesh node wheel front right_white wall_0
-13:41:20 | INFO: Blender create Mesh node wheel front right_rims_0
-13:41:20 | INFO: Blender create Mesh node wheel front right_metal_0
-13:41:20 | INFO: Blender create Mesh node wheel back  right_grille_0
-13:41:20 | INFO: Blender create Mesh node wheel back  right_white wall_0
-13:41:20 | INFO: Blender create Mesh node wheel back  right_rims_0
-13:41:20 | INFO: Blender create Mesh node wheel back  right_metal_0
-13:41:20 | INFO: Blender create Mesh node bumper rear_metal_0
-13:41:20 | INFO: Blender create Mesh node spare_grille_0
-13:41:20 | INFO: Blender create Mesh node spare_white wall_0
-13:41:20 | INFO: Blender create Mesh node spare_rims_0
-13:41:20 | INFO: Blender create Mesh node spare_metal_0
-13:41:20 | INFO: Blender create Mesh node license plate and rear light_number plate_0
-13:41:20 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
-13:41:20 | INFO: Blender create Mesh node license plate and rear light_body 1_0
-13:41:20 | INFO: Blender create Mesh node license plate and rear light_tail light_0
-13:41:20 | INFO: Blender create Mesh node body_metal_0
-13:41:20 | INFO: Blender create Mesh node body_Material.002_0
-13:41:20 | INFO: Blender create Mesh node body_grille_0
-13:41:20 | INFO: Blender create Mesh node body_body 2_0
-13:41:20 | INFO: Blender create Mesh node body_body_0
-13:41:20 | INFO: Blender create Mesh node body_body 1_0
-13:41:20 | INFO: Blender create Mesh node body_interior_0
-13:41:20 | INFO: Blender create Mesh node body_mirror_0
-13:41:20 | INFO: Blender create Mesh node body_Glass_0
-13:41:20 | INFO: Blender create Mesh node seat front_interior_0
-13:41:20 | INFO: Blender create Mesh node seat rear_interior_0
-13:41:20 | INFO: Blender create Mesh node steering wheel_body 1_0
-13:41:20 | INFO: Blender create Mesh node door right_body 2_0
-13:41:20 | INFO: Blender create Mesh node door right_body 1_0
-13:41:20 | INFO: Blender create Mesh node door right_interior_0
-13:41:20 | INFO: Blender create Mesh node door right_metal_0
-13:41:20 | INFO: Blender create Mesh node door right_Glass_0
-13:41:20 | INFO: Blender create Mesh node Plane_Glass_0
-13:41:20 | INFO: Blender create Mesh node Plane.001_Glass_0
-13:41:21 | INFO: glTF import finished in 1.43s
-13:41:22 | INFO: Data are loaded, start creating Blender stuff
-13:41:22 | INFO: Blender create Mesh node Plane.079_Body_0
-13:41:22 | INFO: Blender create Mesh node Plane.081_Details_0
-13:41:22 | INFO: Blender create Mesh node WFL_Wheels_0
-13:41:22 | INFO: Blender create Mesh node WFR_Wheels_0
-13:41:22 | INFO: Blender create Mesh node WRR_Wheels_0
-13:41:22 | INFO: Blender create Mesh node WRL_Wheels_0
-13:41:22 | INFO: glTF import finished in 0.63s
-13:41:23 | INFO: Data are loaded, start creating Blender stuff
-13:41:23 | INFO: Blender create Mesh node street_lamp_01_post_mesh
-13:41:24 | INFO: glTF import finished in 0.54s
-13:41:25 | INFO: Data are loaded, start creating Blender stuff
-13:41:25 | INFO: Blender create Mesh node Cylinder.001
-13:41:25 | INFO: Blender create Mesh node Cylinder.024
-13:41:25 | INFO: Blender create Mesh node Cylinder.026
-13:41:25 | INFO: Blender create Mesh node Cylinder.025
-13:41:25 | INFO: Blender create Mesh node BezierCurve.040
-13:41:25 | INFO: Blender create Mesh node Cylinder.006
-13:41:25 | INFO: Blender create Mesh node Cylinder.007
-13:41:25 | INFO: Blender create Mesh node Cylinder.009
-13:41:25 | INFO: Blender create Mesh node Cylinder.008
-13:41:25 | INFO: Blender create Mesh node BezierCurve.002
-13:41:26 | INFO: glTF import finished in 0.85s
-13:41:27 | INFO: Data are loaded, start creating Blender stuff
-13:41:27 | INFO: Blender create Mesh node Cylinder.003
-13:41:27 | INFO: Blender create Mesh node Cylinder.002
-13:41:27 | INFO: Blender create Mesh node Cylinder
-13:41:27 | INFO: Blender create Mesh node Cylinder.001
-13:41:27 | INFO: Blender create Mesh node Cylinder.005
-13:41:27 | INFO: Blender create Mesh node Cylinder.007
-13:41:27 | INFO: Blender create Mesh node Cylinder.008
-13:41:27 | INFO: Blender create Mesh node Cylinder.006
-13:41:28 | INFO: glTF import finished in 0.79s
-13:41:28 | INFO: Data are loaded, start creating Blender stuff
-13:41:28 | INFO: Blender create Mesh node Object_0
-13:41:28 | INFO: Blender create Mesh node Object_1
-13:41:29 | INFO: Blender create Mesh node Object_2
-13:41:29 | INFO: Blender create Mesh node Object_3
-13:41:29 | INFO: Blender create Mesh node Object_4
-13:41:29 | INFO: glTF import finished in 0.61s
+13:59:27 | INFO: Data are loaded, start creating Blender stuff
+13:59:27 | INFO: Blender create Mesh node stove_Material.002_0
+13:59:28 | INFO: glTF import finished in 1.04s
+13:59:30 | INFO: Data are loaded, start creating Blender stuff
+13:59:30 | INFO: Blender create Mesh node Plane.021
+13:59:30 | INFO: Blender create Mesh node Plane.001
+13:59:31 | INFO: glTF import finished in 0.90s
+13:59:32 | INFO: Data are loaded, start creating Blender stuff
+13:59:32 | INFO: Blender create Mesh node Object_0
+13:59:32 | INFO: Blender create Mesh node Object_1
+13:59:32 | INFO: Blender create Mesh node Object_2
+13:59:32 | INFO: Blender create Mesh node Object_3
+13:59:32 | INFO: Blender create Mesh node Object_4
+13:59:33 | INFO: glTF import finished in 0.95s
+13:59:34 | INFO: Data are loaded, start creating Blender stuff
+13:59:34 | INFO: Blender create Mesh node Object_0
+13:59:34 | INFO: Blender create Mesh node Object_1
+13:59:34 | INFO: Blender create Mesh node Object_2
+13:59:34 | INFO: Blender create Mesh node Object_3
+13:59:35 | INFO: glTF import finished in 0.74s
+13:59:36 | INFO: Data are loaded, start creating Blender stuff
+13:59:36 | INFO: Blender create Mesh node Cylinder.001
+13:59:36 | INFO: Blender create Mesh node Cylinder.008
+13:59:36 | INFO: Blender create Mesh node Cylinder.007
+13:59:36 | INFO: glTF import finished in 0.61s
+13:59:37 | INFO: Data are loaded, start creating Blender stuff
+13:59:37 | INFO: Blender create Mesh node Object_0
+13:59:37 | INFO: Blender create Mesh node Object_1
+13:59:38 | INFO: Blender create Mesh node Object_2
+13:59:38 | INFO: Blender create Mesh node Object_3
+13:59:38 | INFO: Blender create Mesh node Object_4
+13:59:38 | INFO: Blender create Mesh node Object_5
+13:59:38 | INFO: Blender create Mesh node Object_6
+13:59:38 | INFO: Blender create Mesh node Object_7
+13:59:38 | INFO: Blender create Mesh node Object_8
+13:59:38 | INFO: Blender create Mesh node Object_9
+13:59:38 | INFO: Blender create Mesh node Object_10
+13:59:38 | INFO: Blender create Mesh node Object_11
+13:59:38 | INFO: Blender create Mesh node Object_12
+13:59:38 | INFO: Blender create Mesh node Object_13
+13:59:38 | INFO: Blender create Mesh node Object_14
+13:59:38 | INFO: Blender create Mesh node Object_15
+13:59:38 | INFO: Blender create Mesh node Object_16
+13:59:38 | INFO: Blender create Mesh node Object_17
+13:59:38 | INFO: Blender create Mesh node Object_18
+13:59:38 | INFO: Blender create Mesh node Object_19
+13:59:38 | INFO: Blender create Mesh node Object_20
+13:59:38 | INFO: Blender create Mesh node Object_21
+13:59:38 | INFO: Blender create Mesh node Object_22
+13:59:38 | INFO: Blender create Mesh node Object_23
+13:59:38 | INFO: Blender create Mesh node Object_24
+13:59:38 | INFO: Blender create Mesh node Object_25
+13:59:38 | INFO: Blender create Mesh node Object_26
+13:59:38 | INFO: Blender create Mesh node Object_27
+13:59:38 | INFO: Blender create Mesh node Object_28
+13:59:38 | INFO: Blender create Mesh node Object_29
+13:59:38 | INFO: Blender create Mesh node Object_30
+13:59:38 | INFO: Blender create Mesh node Object_31
+13:59:38 | INFO: Blender create Mesh node Object_32
+13:59:38 | INFO: Blender create Mesh node Object_33
+13:59:38 | INFO: Blender create Mesh node Object_34
+13:59:38 | INFO: Blender create Mesh node Object_35
+13:59:38 | INFO: Blender create Mesh node Object_36
+13:59:38 | INFO: Blender create Mesh node Object_37
+13:59:38 | INFO: Blender create Mesh node Object_38
+13:59:38 | INFO: Blender create Mesh node Object_39
+13:59:38 | INFO: Blender create Mesh node Object_40
+13:59:38 | INFO: Blender create Mesh node Object_41
+13:59:38 | INFO: Blender create Mesh node Object_42
+13:59:38 | INFO: Blender create Mesh node Object_43
+13:59:38 | INFO: Blender create Mesh node Object_44
+13:59:38 | INFO: Blender create Mesh node Object_45
+13:59:38 | INFO: Blender create Mesh node Object_46
+13:59:38 | INFO: Blender create Mesh node Object_47
+13:59:38 | INFO: Blender create Mesh node Object_48
+13:59:38 | INFO: Blender create Mesh node Object_49
+13:59:38 | INFO: Blender create Mesh node Object_50
+13:59:39 | INFO: glTF import finished in 1.33s
+13:59:40 | INFO: Data are loaded, start creating Blender stuff
+13:59:40 | INFO: Blender create Mesh node Plane.018
+13:59:40 | INFO: Blender create Mesh node Plane.025
+13:59:40 | INFO: Blender create Mesh node Plane.026
+13:59:40 | INFO: Blender create Mesh node Plane.020
+13:59:40 | INFO: Blender create Mesh node Plane.028
+13:59:40 | INFO: Blender create Mesh node Plane.024
+13:59:40 | INFO: Blender create Mesh node Plane.027
+13:59:40 | INFO: Blender create Mesh node Plane.029
+13:59:40 | INFO: Blender create Mesh node Plane.021
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.012
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.030
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.035
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.004
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.032
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.034
+13:59:40 | INFO: Blender create Mesh node DiameterSmall.033
+13:59:40 | INFO: Blender create Mesh node Ring.077
+13:59:40 | INFO: Blender create Mesh node Ring.080
+13:59:40 | INFO: Blender create Mesh node Ring.061
+13:59:41 | INFO: glTF import finished in 1.05s
+13:59:42 | INFO: Data are loaded, start creating Blender stuff
+13:59:42 | INFO: Blender create Mesh node Circle
+13:59:42 | INFO: Blender create Mesh node Circle.005
+13:59:42 | INFO: Blender create Mesh node Circle.008
+13:59:42 | INFO: Blender create Mesh node Circle.012
+13:59:43 | INFO: glTF import finished in 0.77s
+13:59:44 | INFO: Data are loaded, start creating Blender stuff
+13:59:44 | INFO: Blender create Mesh node hand_truck
+13:59:44 | INFO: glTF import finished in 0.58s
+13:59:45 | INFO: Data are loaded, start creating Blender stuff
+13:59:45 | INFO: Blender create Mesh node box1_box_0
+13:59:45 | INFO: Blender create Mesh node box2_box_0
+13:59:45 | INFO: Blender create Mesh node box_box_0
+13:59:46 | INFO: glTF import finished in 0.60s
+13:59:47 | INFO: Data are loaded, start creating Blender stuff
+13:59:47 | INFO: Blender create Mesh node Object_0
+13:59:47 | INFO: Blender create Mesh node Object_1
+13:59:47 | INFO: Blender create Mesh node Object_2
+13:59:47 | INFO: Blender create Mesh node Object_3
+13:59:47 | INFO: Blender create Mesh node Object_4
+13:59:47 | INFO: Blender create Mesh node Object_5
+13:59:47 | INFO: Blender create Mesh node Object_6
+13:59:47 | INFO: Blender create Mesh node Object_7
+13:59:47 | INFO: Blender create Mesh node Object_8
+13:59:47 | INFO: Blender create Mesh node Object_9
+13:59:47 | INFO: Blender create Mesh node Object_10
+13:59:47 | INFO: Blender create Mesh node Object_11
+13:59:47 | INFO: Blender create Mesh node Object_12
+13:59:47 | INFO: Blender create Mesh node Object_13
+13:59:47 | INFO: Blender create Mesh node Object_14
+13:59:47 | INFO: Blender create Mesh node Object_15
+13:59:47 | INFO: Blender create Mesh node Object_16
+13:59:47 | INFO: Blender create Mesh node Object_17
+13:59:47 | INFO: Blender create Mesh node Object_18
+13:59:48 | INFO: Blender create Mesh node Object_19
+13:59:48 | INFO: Blender create Mesh node Object_20
+13:59:48 | INFO: Blender create Mesh node Object_21
+13:59:48 | INFO: Blender create Mesh node Object_22
+13:59:48 | INFO: Blender create Mesh node Object_23
+13:59:48 | INFO: Blender create Mesh node Object_24
+13:59:48 | INFO: Blender create Mesh node Object_25
+13:59:48 | INFO: Blender create Mesh node Object_26
+13:59:48 | INFO: Blender create Mesh node Object_27
+13:59:48 | INFO: Blender create Mesh node Object_28
+13:59:48 | INFO: Blender create Mesh node Object_29
+13:59:48 | INFO: Blender create Mesh node Object_30
+13:59:48 | INFO: Blender create Mesh node Object_31
+13:59:48 | INFO: Blender create Mesh node Object_32
+13:59:48 | INFO: Blender create Mesh node Object_33
+13:59:48 | INFO: Blender create Mesh node Object_34
+13:59:48 | INFO: Blender create Mesh node Object_35
+13:59:48 | INFO: Blender create Mesh node Object_36
+13:59:48 | INFO: Blender create Mesh node Object_37
+13:59:48 | INFO: Blender create Mesh node Object_38
+13:59:48 | INFO: Blender create Mesh node Object_39
+13:59:48 | INFO: Blender create Mesh node Object_40
+13:59:48 | INFO: Blender create Mesh node Object_41
+13:59:48 | INFO: Blender create Mesh node Object_42
+13:59:48 | INFO: Blender create Mesh node Object_43
+13:59:48 | INFO: Blender create Mesh node Object_44
+13:59:48 | INFO: Blender create Mesh node Object_45
+13:59:48 | INFO: Blender create Mesh node Object_46
+13:59:48 | INFO: Blender create Mesh node Object_47
+13:59:48 | INFO: Blender create Mesh node Object_48
+13:59:48 | INFO: Blender create Mesh node Object_49
+13:59:48 | INFO: Blender create Mesh node Object_50
+13:59:48 | INFO: Blender create Mesh node Object_51
+13:59:48 | INFO: Blender create Mesh node Object_52
+13:59:48 | INFO: Blender create Mesh node Object_53
+13:59:48 | INFO: Blender create Mesh node Object_54
+13:59:48 | INFO: Blender create Mesh node Object_55
+13:59:48 | INFO: Blender create Mesh node Object_56
+13:59:48 | INFO: Blender create Mesh node Object_57
+13:59:48 | INFO: Blender create Mesh node Object_58
+13:59:48 | INFO: Blender create Mesh node Object_59
+13:59:48 | INFO: Blender create Mesh node Object_60
+13:59:48 | INFO: Blender create Mesh node Object_61
+13:59:48 | INFO: Blender create Mesh node Object_62
+13:59:48 | INFO: Blender create Mesh node Object_63
+13:59:48 | INFO: Blender create Mesh node Object_64
+13:59:48 | INFO: Blender create Mesh node Object_65
+13:59:48 | INFO: Blender create Mesh node Object_66
+13:59:48 | INFO: Blender create Mesh node Object_67
+13:59:48 | INFO: Blender create Mesh node Object_68
+13:59:48 | INFO: Blender create Mesh node Object_69
+13:59:48 | INFO: Blender create Mesh node Object_70
+13:59:48 | INFO: Blender create Mesh node Object_71
+13:59:48 | INFO: Blender create Mesh node Object_72
+13:59:48 | INFO: Blender create Mesh node Object_73
+13:59:48 | INFO: Blender create Mesh node Object_74
+13:59:48 | INFO: Blender create Mesh node Object_75
+13:59:48 | INFO: Blender create Mesh node Object_76
+13:59:48 | INFO: Blender create Mesh node Object_77
+13:59:48 | INFO: Blender create Mesh node Object_78
+13:59:49 | INFO: Blender create Mesh node Object_79
+13:59:49 | INFO: Blender create Mesh node Object_80
+13:59:49 | INFO: Blender create Mesh node Object_81
+13:59:49 | INFO: Blender create Mesh node Object_82
+13:59:49 | INFO: Blender create Mesh node Object_83
+13:59:49 | INFO: Blender create Mesh node Object_84
+13:59:49 | INFO: Blender create Mesh node Object_85
+13:59:49 | INFO: Blender create Mesh node Object_86
+13:59:49 | INFO: Blender create Mesh node Object_87
+13:59:49 | INFO: Blender create Mesh node Object_88
+13:59:49 | INFO: Blender create Mesh node Object_89
+13:59:49 | INFO: Blender create Mesh node Object_90
+13:59:49 | INFO: Blender create Mesh node Object_91
+13:59:49 | INFO: Blender create Mesh node Object_92
+13:59:49 | INFO: Blender create Mesh node Object_93
+13:59:49 | INFO: Blender create Mesh node Object_94
+13:59:49 | INFO: Blender create Mesh node Object_95
+13:59:49 | INFO: Blender create Mesh node Object_96
+13:59:49 | INFO: Blender create Mesh node Object_97
+13:59:49 | INFO: Blender create Mesh node Object_98
+13:59:49 | INFO: Blender create Mesh node Object_99
+13:59:49 | INFO: Blender create Mesh node Object_100
+13:59:49 | INFO: Blender create Mesh node Object_101
+13:59:49 | INFO: Blender create Mesh node Object_102
+13:59:49 | INFO: Blender create Mesh node Object_103
+13:59:49 | INFO: Blender create Mesh node Object_104
+13:59:49 | INFO: Blender create Mesh node Object_105
+13:59:49 | INFO: Blender create Mesh node Object_106
+13:59:49 | INFO: Blender create Mesh node Object_107
+13:59:49 | INFO: Blender create Mesh node Object_108
+13:59:49 | INFO: Blender create Mesh node Object_109
+13:59:49 | INFO: Blender create Mesh node Object_110
+13:59:49 | INFO: Blender create Mesh node Object_111
+13:59:49 | INFO: Blender create Mesh node Object_112
+13:59:49 | INFO: Blender create Mesh node Object_113
+13:59:49 | INFO: Blender create Mesh node Object_114
+13:59:49 | INFO: Blender create Mesh node Object_115
+13:59:49 | INFO: Blender create Mesh node Object_116
+13:59:49 | INFO: Blender create Mesh node Object_117
+13:59:50 | INFO: glTF import finished in 2.63s
+13:59:51 | INFO: Data are loaded, start creating Blender stuff
+13:59:51 | INFO: Blender create Mesh node fenders_body 1_0
+13:59:51 | INFO: Blender create Mesh node fenders_metal_0
+13:59:51 | INFO: Blender create Mesh node door left_body 2_0
+13:59:51 | INFO: Blender create Mesh node door left_body 1_0
+13:59:51 | INFO: Blender create Mesh node door left_interior_0
+13:59:51 | INFO: Blender create Mesh node door left_metal_0
+13:59:51 | INFO: Blender create Mesh node door left_Glass_0
+13:59:51 | INFO: Blender create Mesh node light left_body 1_0
+13:59:51 | INFO: Blender create Mesh node light left_light_0
+13:59:51 | INFO: Blender create Mesh node light left_Glass_0
+13:59:51 | INFO: Blender create Mesh node light right_Glass_0
+13:59:51 | INFO: Blender create Mesh node light right_body 1_0
+13:59:51 | INFO: Blender create Mesh node light right_light_0
+13:59:51 | INFO: Blender create Mesh node frame_body 1_0
+13:59:51 | INFO: Blender create Mesh node wheel front left_grille_0
+13:59:51 | INFO: Blender create Mesh node wheel front left_white wall_0
+13:59:51 | INFO: Blender create Mesh node wheel front left_rims_0
+13:59:51 | INFO: Blender create Mesh node wheel front left_metal_0
+13:59:51 | INFO: Blender create Mesh node wheel back left_grille_0
+13:59:51 | INFO: Blender create Mesh node wheel back left_white wall_0
+13:59:51 | INFO: Blender create Mesh node wheel back left_rims_0
+13:59:51 | INFO: Blender create Mesh node wheel back left_metal_0
+13:59:51 | INFO: Blender create Mesh node bumper front_metal_0
+13:59:51 | INFO: Blender create Mesh node wheel front right_grille_0
+13:59:51 | INFO: Blender create Mesh node wheel front right_white wall_0
+13:59:51 | INFO: Blender create Mesh node wheel front right_rims_0
+13:59:51 | INFO: Blender create Mesh node wheel front right_metal_0
+13:59:51 | INFO: Blender create Mesh node wheel back  right_grille_0
+13:59:51 | INFO: Blender create Mesh node wheel back  right_white wall_0
+13:59:52 | INFO: Blender create Mesh node wheel back  right_rims_0
+13:59:52 | INFO: Blender create Mesh node wheel back  right_metal_0
+13:59:52 | INFO: Blender create Mesh node bumper rear_metal_0
+13:59:52 | INFO: Blender create Mesh node spare_grille_0
+13:59:52 | INFO: Blender create Mesh node spare_white wall_0
+13:59:52 | INFO: Blender create Mesh node spare_rims_0
+13:59:52 | INFO: Blender create Mesh node spare_metal_0
+13:59:52 | INFO: Blender create Mesh node license plate and rear light_number plate_0
+13:59:52 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
+13:59:52 | INFO: Blender create Mesh node license plate and rear light_body 1_0
+13:59:52 | INFO: Blender create Mesh node license plate and rear light_tail light_0
+13:59:52 | INFO: Blender create Mesh node body_metal_0
+13:59:52 | INFO: Blender create Mesh node body_Material.002_0
+13:59:52 | INFO: Blender create Mesh node body_grille_0
+13:59:52 | INFO: Blender create Mesh node body_body 2_0
+13:59:52 | INFO: Blender create Mesh node body_body_0
+13:59:52 | INFO: Blender create Mesh node body_body 1_0
+13:59:52 | INFO: Blender create Mesh node body_interior_0
+13:59:52 | INFO: Blender create Mesh node body_mirror_0
+13:59:52 | INFO: Blender create Mesh node body_Glass_0
+13:59:52 | INFO: Blender create Mesh node seat front_interior_0
+13:59:52 | INFO: Blender create Mesh node seat rear_interior_0
+13:59:52 | INFO: Blender create Mesh node steering wheel_body 1_0
+13:59:52 | INFO: Blender create Mesh node door right_body 2_0
+13:59:52 | INFO: Blender create Mesh node door right_body 1_0
+13:59:52 | INFO: Blender create Mesh node door right_interior_0
+13:59:52 | INFO: Blender create Mesh node door right_metal_0
+13:59:52 | INFO: Blender create Mesh node door right_Glass_0
+13:59:52 | INFO: Blender create Mesh node Plane_Glass_0
+13:59:52 | INFO: Blender create Mesh node Plane.001_Glass_0
+13:59:53 | INFO: glTF import finished in 1.60s
+13:59:54 | INFO: Data are loaded, start creating Blender stuff
+13:59:54 | INFO: Blender create Mesh node Plane.079_Body_0
+13:59:54 | INFO: Blender create Mesh node Plane.081_Details_0
+13:59:54 | INFO: Blender create Mesh node WFL_Wheels_0
+13:59:54 | INFO: Blender create Mesh node WFR_Wheels_0
+13:59:54 | INFO: Blender create Mesh node WRR_Wheels_0
+13:59:54 | INFO: Blender create Mesh node WRL_Wheels_0
+13:59:54 | INFO: glTF import finished in 0.74s
+13:59:56 | INFO: Data are loaded, start creating Blender stuff
+13:59:56 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+13:59:56 | INFO: glTF import finished in 0.75s
+13:59:58 | INFO: Data are loaded, start creating Blender stuff
+13:59:58 | INFO: Blender create Mesh node Cylinder.001
+13:59:58 | INFO: Blender create Mesh node Cylinder.024
+13:59:58 | INFO: Blender create Mesh node Cylinder.026
+13:59:58 | INFO: Blender create Mesh node Cylinder.025
+13:59:58 | INFO: Blender create Mesh node BezierCurve.040
+13:59:58 | INFO: Blender create Mesh node Cylinder.006
+13:59:58 | INFO: Blender create Mesh node Cylinder.007
+13:59:58 | INFO: Blender create Mesh node Cylinder.009
+13:59:58 | INFO: Blender create Mesh node Cylinder.008
+13:59:58 | INFO: Blender create Mesh node BezierCurve.002
+13:59:59 | INFO: glTF import finished in 1.02s
+14:00:00 | INFO: Data are loaded, start creating Blender stuff
+14:00:00 | INFO: Blender create Mesh node Cylinder.003
+14:00:00 | INFO: Blender create Mesh node Cylinder.002
+14:00:00 | INFO: Blender create Mesh node Cylinder
+14:00:00 | INFO: Blender create Mesh node Cylinder.001
+14:00:00 | INFO: Blender create Mesh node Cylinder.005
+14:00:00 | INFO: Blender create Mesh node Cylinder.007
+14:00:00 | INFO: Blender create Mesh node Cylinder.008
+14:00:00 | INFO: Blender create Mesh node Cylinder.006
+14:00:00 | INFO: glTF import finished in 0.75s
+14:00:01 | INFO: Data are loaded, start creating Blender stuff
+14:00:01 | INFO: Blender create Mesh node Object_0
+14:00:01 | INFO: Blender create Mesh node Object_1
+14:00:01 | INFO: Blender create Mesh node Object_2
+14:00:02 | INFO: Blender create Mesh node Object_3
+14:00:02 | INFO: Blender create Mesh node Object_4
+14:00:02 | INFO: glTF import finished in 0.77s
 JOBS 105 grup frame
-RAKIT selesai 65.9 dtk, 139 shot, 7574 frame, 6892 objek
-SELESAI total 65.9 dtk
+RAKIT selesai 87.9 dtk, 139 shot, 7574 frame, 6892 objek
+SELESAI total 87.9 dtk
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
 
 Blender quit
-kartu: grup 12/105, digambar 20, 3 dtk
-KARTU selesai: 251 gambar unik, 251 pemakaian, 9 dtk
-13:42:19 | INFO: Data are loaded, start creating Blender stuff
-13:42:19 | INFO: Blender create Mesh node stove_Material.002_0
-13:42:20 | INFO: glTF import finished in 0.39s
-13:42:21 | INFO: Data are loaded, start creating Blender stuff
-13:42:21 | INFO: Blender create Mesh node Plane.021
-13:42:21 | INFO: Blender create Mesh node Plane.001
-13:42:21 | INFO: glTF import finished in 0.50s
-13:42:22 | INFO: Data are loaded, start creating Blender stuff
-13:42:22 | INFO: Blender create Mesh node Object_0
-13:42:22 | INFO: Blender create Mesh node Object_1
-13:42:22 | INFO: Blender create Mesh node Object_2
-13:42:22 | INFO: Blender create Mesh node Object_3
-13:42:22 | INFO: Blender create Mesh node Object_4
-13:42:22 | INFO: glTF import finished in 0.61s
-13:42:23 | INFO: Data are loaded, start creating Blender stuff
-13:42:23 | INFO: Blender create Mesh node Object_0
-13:42:23 | INFO: Blender create Mesh node Object_1
-13:42:23 | INFO: Blender create Mesh node Object_2
-13:42:23 | INFO: Blender create Mesh node Object_3
-13:42:24 | INFO: glTF import finished in 0.53s
-13:42:25 | INFO: Data are loaded, start creating Blender stuff
-13:42:25 | INFO: Blender create Mesh node Cylinder.001
-13:42:25 | INFO: Blender create Mesh node Cylinder.008
-13:42:25 | INFO: Blender create Mesh node Cylinder.007
-13:42:25 | INFO: glTF import finished in 0.47s
-13:42:26 | INFO: Data are loaded, start creating Blender stuff
-13:42:26 | INFO: Blender create Mesh node Object_0
-13:42:26 | INFO: Blender create Mesh node Object_1
-13:42:26 | INFO: Blender create Mesh node Object_2
-13:42:26 | INFO: Blender create Mesh node Object_3
-13:42:26 | INFO: Blender create Mesh node Object_4
-13:42:26 | INFO: Blender create Mesh node Object_5
-13:42:26 | INFO: Blender create Mesh node Object_6
-13:42:26 | INFO: Blender create Mesh node Object_7
-13:42:26 | INFO: Blender create Mesh node Object_8
-13:42:26 | INFO: Blender create Mesh node Object_9
-13:42:26 | INFO: Blender create Mesh node Object_10
-13:42:26 | INFO: Blender create Mesh node Object_11
-13:42:26 | INFO: Blender create Mesh node Object_12
-13:42:26 | INFO: Blender create Mesh node Object_13
-13:42:26 | INFO: Blender create Mesh node Object_14
-13:42:26 | INFO: Blender create Mesh node Object_15
-13:42:26 | INFO: Blender create Mesh node Object_16
-13:42:26 | INFO: Blender create Mesh node Object_17
-13:42:26 | INFO: Blender create Mesh node Object_18
-13:42:26 | INFO: Blender create Mesh node Object_19
-13:42:26 | INFO: Blender create Mesh node Object_20
-13:42:26 | INFO: Blender create Mesh node Object_21
-13:42:26 | INFO: Blender create Mesh node Object_22
-13:42:26 | INFO: Blender create Mesh node Object_23
-13:42:26 | INFO: Blender create Mesh node Object_24
-13:42:26 | INFO: Blender create Mesh node Object_25
-13:42:26 | INFO: Blender create Mesh node Object_26
-13:42:26 | INFO: Blender create Mesh node Object_27
-13:42:26 | INFO: Blender create Mesh node Object_28
-13:42:26 | INFO: Blender create Mesh node Object_29
-13:42:26 | INFO: Blender create Mesh node Object_30
-13:42:26 | INFO: Blender create Mesh node Object_31
-13:42:26 | INFO: Blender create Mesh node Object_32
-13:42:26 | INFO: Blender create Mesh node Object_33
-13:42:26 | INFO: Blender create Mesh node Object_34
-13:42:26 | INFO: Blender create Mesh node Object_35
-13:42:26 | INFO: Blender create Mesh node Object_36
-13:42:26 | INFO: Blender create Mesh node Object_37
-13:42:26 | INFO: Blender create Mesh node Object_38
-13:42:26 | INFO: Blender create Mesh node Object_39
-13:42:26 | INFO: Blender create Mesh node Object_40
-13:42:26 | INFO: Blender create Mesh node Object_41
-13:42:26 | INFO: Blender create Mesh node Object_42
-13:42:27 | INFO: Blender create Mesh node Object_43
-13:42:27 | INFO: Blender create Mesh node Object_44
-13:42:27 | INFO: Blender create Mesh node Object_45
-13:42:27 | INFO: Blender create Mesh node Object_46
-13:42:27 | INFO: Blender create Mesh node Object_47
-13:42:27 | INFO: Blender create Mesh node Object_48
-13:42:27 | INFO: Blender create Mesh node Object_49
-13:42:27 | INFO: Blender create Mesh node Object_50
-13:42:27 | INFO: glTF import finished in 1.08s
-13:42:28 | INFO: Data are loaded, start creating Blender stuff
-13:42:28 | INFO: Blender create Mesh node Plane.018
-13:42:28 | INFO: Blender create Mesh node Plane.025
-13:42:28 | INFO: Blender create Mesh node Plane.026
-13:42:28 | INFO: Blender create Mesh node Plane.020
-13:42:28 | INFO: Blender create Mesh node Plane.028
-13:42:28 | INFO: Blender create Mesh node Plane.024
-13:42:28 | INFO: Blender create Mesh node Plane.027
-13:42:28 | INFO: Blender create Mesh node Plane.029
-13:42:28 | INFO: Blender create Mesh node Plane.021
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.012
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.030
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.035
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.004
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.032
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.034
-13:42:28 | INFO: Blender create Mesh node DiameterSmall.033
-13:42:28 | INFO: Blender create Mesh node Ring.077
-13:42:28 | INFO: Blender create Mesh node Ring.080
-13:42:28 | INFO: Blender create Mesh node Ring.061
-13:42:29 | INFO: glTF import finished in 0.74s
-13:42:29 | INFO: Data are loaded, start creating Blender stuff
-13:42:29 | INFO: Blender create Mesh node Circle
-13:42:30 | INFO: Blender create Mesh node Circle.005
-13:42:30 | INFO: Blender create Mesh node Circle.008
-13:42:30 | INFO: Blender create Mesh node Circle.012
-13:42:30 | INFO: glTF import finished in 0.55s
-13:42:31 | INFO: Data are loaded, start creating Blender stuff
-13:42:31 | INFO: Blender create Mesh node hand_truck
-13:42:32 | INFO: glTF import finished in 0.59s
-13:42:33 | INFO: Data are loaded, start creating Blender stuff
-13:42:33 | INFO: Blender create Mesh node box1_box_0
-13:42:33 | INFO: Blender create Mesh node box2_box_0
-13:42:33 | INFO: Blender create Mesh node box_box_0
-13:42:34 | INFO: glTF import finished in 0.60s
-13:42:35 | INFO: Data are loaded, start creating Blender stuff
-13:42:35 | INFO: Blender create Mesh node Object_0
-13:42:35 | INFO: Blender create Mesh node Object_1
-13:42:35 | INFO: Blender create Mesh node Object_2
-13:42:35 | INFO: Blender create Mesh node Object_3
-13:42:35 | INFO: Blender create Mesh node Object_4
-13:42:35 | INFO: Blender create Mesh node Object_5
-13:42:35 | INFO: Blender create Mesh node Object_6
-13:42:35 | INFO: Blender create Mesh node Object_7
-13:42:35 | INFO: Blender create Mesh node Object_8
-13:42:35 | INFO: Blender create Mesh node Object_9
-13:42:35 | INFO: Blender create Mesh node Object_10
-13:42:35 | INFO: Blender create Mesh node Object_11
-13:42:35 | INFO: Blender create Mesh node Object_12
-13:42:35 | INFO: Blender create Mesh node Object_13
-13:42:35 | INFO: Blender create Mesh node Object_14
-13:42:35 | INFO: Blender create Mesh node Object_15
-13:42:35 | INFO: Blender create Mesh node Object_16
-13:42:35 | INFO: Blender create Mesh node Object_17
-13:42:35 | INFO: Blender create Mesh node Object_18
-13:42:35 | INFO: Blender create Mesh node Object_19
-13:42:35 | INFO: Blender create Mesh node Object_20
-13:42:35 | INFO: Blender create Mesh node Object_21
-13:42:35 | INFO: Blender create Mesh node Object_22
-13:42:35 | INFO: Blender create Mesh node Object_23
-13:42:35 | INFO: Blender create Mesh node Object_24
-13:42:35 | INFO: Blender create Mesh node Object_25
-13:42:35 | INFO: Blender create Mesh node Object_26
-13:42:35 | INFO: Blender create Mesh node Object_27
-13:42:35 | INFO: Blender create Mesh node Object_28
-13:42:35 | INFO: Blender create Mesh node Object_29
-13:42:35 | INFO: Blender create Mesh node Object_30
-13:42:35 | INFO: Blender create Mesh node Object_31
-13:42:35 | INFO: Blender create Mesh node Object_32
-13:42:35 | INFO: Blender create Mesh node Object_33
-13:42:35 | INFO: Blender create Mesh node Object_34
-13:42:35 | INFO: Blender create Mesh node Object_35
-13:42:35 | INFO: Blender create Mesh node Object_36
-13:42:35 | INFO: Blender create Mesh node Object_37
-13:42:35 | INFO: Blender create Mesh node Object_38
-13:42:35 | INFO: Blender create Mesh node Object_39
-13:42:35 | INFO: Blender create Mesh node Object_40
-13:42:35 | INFO: Blender create Mesh node Object_41
-13:42:35 | INFO: Blender create Mesh node Object_42
-13:42:35 | INFO: Blender create Mesh node Object_43
-13:42:35 | INFO: Blender create Mesh node Object_44
-13:42:35 | INFO: Blender create Mesh node Object_45
-13:42:35 | INFO: Blender create Mesh node Object_46
-13:42:35 | INFO: Blender create Mesh node Object_47
-13:42:35 | INFO: Blender create Mesh node Object_48
-13:42:35 | INFO: Blender create Mesh node Object_49
-13:42:35 | INFO: Blender create Mesh node Object_50
-13:42:35 | INFO: Blender create Mesh node Object_51
-13:42:35 | INFO: Blender create Mesh node Object_52
-13:42:35 | INFO: Blender create Mesh node Object_53
-13:42:35 | INFO: Blender create Mesh node Object_54
-13:42:35 | INFO: Blender create Mesh node Object_55
-13:42:35 | INFO: Blender create Mesh node Object_56
-13:42:35 | INFO: Blender create Mesh node Object_57
-13:42:35 | INFO: Blender create Mesh node Object_58
-13:42:35 | INFO: Blender create Mesh node Object_59
-13:42:35 | INFO: Blender create Mesh node Object_60
-13:42:35 | INFO: Blender create Mesh node Object_61
-13:42:35 | INFO: Blender create Mesh node Object_62
-13:42:35 | INFO: Blender create Mesh node Object_63
-13:42:36 | INFO: Blender create Mesh node Object_64
-13:42:36 | INFO: Blender create Mesh node Object_65
-13:42:36 | INFO: Blender create Mesh node Object_66
-13:42:36 | INFO: Blender create Mesh node Object_67
-13:42:36 | INFO: Blender create Mesh node Object_68
-13:42:36 | INFO: Blender create Mesh node Object_69
-13:42:36 | INFO: Blender create Mesh node Object_70
-13:42:36 | INFO: Blender create Mesh node Object_71
-13:42:36 | INFO: Blender create Mesh node Object_72
-13:42:36 | INFO: Blender create Mesh node Object_73
-13:42:36 | INFO: Blender create Mesh node Object_74
-13:42:36 | INFO: Blender create Mesh node Object_75
-13:42:36 | INFO: Blender create Mesh node Object_76
-13:42:36 | INFO: Blender create Mesh node Object_77
-13:42:36 | INFO: Blender create Mesh node Object_78
-13:42:36 | INFO: Blender create Mesh node Object_79
-13:42:36 | INFO: Blender create Mesh node Object_80
-13:42:36 | INFO: Blender create Mesh node Object_81
-13:42:36 | INFO: Blender create Mesh node Object_82
-13:42:36 | INFO: Blender create Mesh node Object_83
-13:42:36 | INFO: Blender create Mesh node Object_84
-13:42:36 | INFO: Blender create Mesh node Object_85
-13:42:36 | INFO: Blender create Mesh node Object_86
-13:42:36 | INFO: Blender create Mesh node Object_87
-13:42:36 | INFO: Blender create Mesh node Object_88
-13:42:36 | INFO: Blender create Mesh node Object_89
-13:42:36 | INFO: Blender create Mesh node Object_90
-13:42:36 | INFO: Blender create Mesh node Object_91
-13:42:36 | INFO: Blender create Mesh node Object_92
-13:42:36 | INFO: Blender create Mesh node Object_93
-13:42:36 | INFO: Blender create Mesh node Object_94
-13:42:36 | INFO: Blender create Mesh node Object_95
-13:42:36 | INFO: Blender create Mesh node Object_96
-13:42:36 | INFO: Blender create Mesh node Object_97
-13:42:36 | INFO: Blender create Mesh node Object_98
-13:42:36 | INFO: Blender create Mesh node Object_99
-13:42:36 | INFO: Blender create Mesh node Object_100
-13:42:36 | INFO: Blender create Mesh node Object_101
-13:42:36 | INFO: Blender create Mesh node Object_102
-13:42:36 | INFO: Blender create Mesh node Object_103
-13:42:36 | INFO: Blender create Mesh node Object_104
-13:42:36 | INFO: Blender create Mesh node Object_105
-13:42:36 | INFO: Blender create Mesh node Object_106
-13:42:36 | INFO: Blender create Mesh node Object_107
-13:42:36 | INFO: Blender create Mesh node Object_108
-13:42:36 | INFO: Blender create Mesh node Object_109
-13:42:36 | INFO: Blender create Mesh node Object_110
-13:42:36 | INFO: Blender create Mesh node Object_111
-13:42:36 | INFO: Blender create Mesh node Object_112
-13:42:36 | INFO: Blender create Mesh node Object_113
-13:42:36 | INFO: Blender create Mesh node Object_114
-13:42:36 | INFO: Blender create Mesh node Object_115
-13:42:36 | INFO: Blender create Mesh node Object_116
-13:42:36 | INFO: Blender create Mesh node Object_117
-13:42:37 | INFO: glTF import finished in 2.19s
-13:42:38 | INFO: Data are loaded, start creating Blender stuff
-13:42:38 | INFO: Blender create Mesh node fenders_body 1_0
-13:42:38 | INFO: Blender create Mesh node fenders_metal_0
-13:42:38 | INFO: Blender create Mesh node door left_body 2_0
-13:42:38 | INFO: Blender create Mesh node door left_body 1_0
-13:42:38 | INFO: Blender create Mesh node door left_interior_0
-13:42:38 | INFO: Blender create Mesh node door left_metal_0
-13:42:38 | INFO: Blender create Mesh node door left_Glass_0
-13:42:38 | INFO: Blender create Mesh node light left_body 1_0
-13:42:38 | INFO: Blender create Mesh node light left_light_0
-13:42:38 | INFO: Blender create Mesh node light left_Glass_0
-13:42:38 | INFO: Blender create Mesh node light right_Glass_0
-13:42:38 | INFO: Blender create Mesh node light right_body 1_0
-13:42:38 | INFO: Blender create Mesh node light right_light_0
-13:42:38 | INFO: Blender create Mesh node frame_body 1_0
-13:42:38 | INFO: Blender create Mesh node wheel front left_grille_0
-13:42:38 | INFO: Blender create Mesh node wheel front left_white wall_0
-13:42:38 | INFO: Blender create Mesh node wheel front left_rims_0
-13:42:38 | INFO: Blender create Mesh node wheel front left_metal_0
-13:42:38 | INFO: Blender create Mesh node wheel back left_grille_0
-13:42:38 | INFO: Blender create Mesh node wheel back left_white wall_0
-13:42:38 | INFO: Blender create Mesh node wheel back left_rims_0
-13:42:38 | INFO: Blender create Mesh node wheel back left_metal_0
-13:42:38 | INFO: Blender create Mesh node bumper front_metal_0
-13:42:38 | INFO: Blender create Mesh node wheel front right_grille_0
-13:42:38 | INFO: Blender create Mesh node wheel front right_white wall_0
-13:42:38 | INFO: Blender create Mesh node wheel front right_rims_0
-13:42:38 | INFO: Blender create Mesh node wheel front right_metal_0
-13:42:38 | INFO: Blender create Mesh node wheel back  right_grille_0
-13:42:38 | INFO: Blender create Mesh node wheel back  right_white wall_0
-13:42:38 | INFO: Blender create Mesh node wheel back  right_rims_0
-13:42:38 | INFO: Blender create Mesh node wheel back  right_metal_0
-13:42:38 | INFO: Blender create Mesh node bumper rear_metal_0
-13:42:38 | INFO: Blender create Mesh node spare_grille_0
-13:42:38 | INFO: Blender create Mesh node spare_white wall_0
-13:42:38 | INFO: Blender create Mesh node spare_rims_0
-13:42:38 | INFO: Blender create Mesh node spare_metal_0
-13:42:38 | INFO: Blender create Mesh node license plate and rear light_number plate_0
-13:42:38 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
-13:42:38 | INFO: Blender create Mesh node license plate and rear light_body 1_0
-13:42:38 | INFO: Blender create Mesh node license plate and rear light_tail light_0
-13:42:39 | INFO: Blender create Mesh node body_metal_0
-13:42:39 | INFO: Blender create Mesh node body_Material.002_0
-13:42:39 | INFO: Blender create Mesh node body_grille_0
-13:42:39 | INFO: Blender create Mesh node body_body 2_0
-13:42:39 | INFO: Blender create Mesh node body_body_0
-13:42:39 | INFO: Blender create Mesh node body_body 1_0
-13:42:39 | INFO: Blender create Mesh node body_interior_0
-13:42:39 | INFO: Blender create Mesh node body_mirror_0
-13:42:39 | INFO: Blender create Mesh node body_Glass_0
-13:42:39 | INFO: Blender create Mesh node seat front_interior_0
-13:42:39 | INFO: Blender create Mesh node seat rear_interior_0
-13:42:39 | INFO: Blender create Mesh node steering wheel_body 1_0
-13:42:39 | INFO: Blender create Mesh node door right_body 2_0
-13:42:39 | INFO: Blender create Mesh node door right_body 1_0
-13:42:39 | INFO: Blender create Mesh node door right_interior_0
-13:42:39 | INFO: Blender create Mesh node door right_metal_0
-13:42:39 | INFO: Blender create Mesh node door right_Glass_0
-13:42:39 | INFO: Blender create Mesh node Plane_Glass_0
-13:42:39 | INFO: Blender create Mesh node Plane.001_Glass_0
-13:42:39 | INFO: glTF import finished in 1.26s
-13:42:40 | INFO: Data are loaded, start creating Blender stuff
-13:42:40 | INFO: Blender create Mesh node Plane.079_Body_0
-13:42:40 | INFO: Blender create Mesh node Plane.081_Details_0
-13:42:40 | INFO: Blender create Mesh node WFL_Wheels_0
-13:42:40 | INFO: Blender create Mesh node WFR_Wheels_0
-13:42:40 | INFO: Blender create Mesh node WRR_Wheels_0
-13:42:40 | INFO: Blender create Mesh node WRL_Wheels_0
-13:42:41 | INFO: glTF import finished in 0.61s
-13:42:42 | INFO: Data are loaded, start creating Blender stuff
-13:42:42 | INFO: Blender create Mesh node street_lamp_01_post_mesh
-13:42:42 | INFO: glTF import finished in 0.57s
-13:42:43 | INFO: Data are loaded, start creating Blender stuff
-13:42:43 | INFO: Blender create Mesh node Cylinder.001
-13:42:44 | INFO: Blender create Mesh node Cylinder.024
-13:42:44 | INFO: Blender create Mesh node Cylinder.026
-13:42:44 | INFO: Blender create Mesh node Cylinder.025
-13:42:44 | INFO: Blender create Mesh node BezierCurve.040
-13:42:44 | INFO: Blender create Mesh node Cylinder.006
-13:42:44 | INFO: Blender create Mesh node Cylinder.007
-13:42:44 | INFO: Blender create Mesh node Cylinder.009
-13:42:44 | INFO: Blender create Mesh node Cylinder.008
-13:42:44 | INFO: Blender create Mesh node BezierCurve.002
-13:42:44 | INFO: glTF import finished in 0.82s
-13:42:45 | INFO: Data are loaded, start creating Blender stuff
-13:42:45 | INFO: Blender create Mesh node Cylinder.003
-13:42:46 | INFO: Blender create Mesh node Cylinder.002
-13:42:46 | INFO: Blender create Mesh node Cylinder
-13:42:46 | INFO: Blender create Mesh node Cylinder.001
-13:42:46 | INFO: Blender create Mesh node Cylinder.005
-13:42:46 | INFO: Blender create Mesh node Cylinder.007
-13:42:46 | INFO: Blender create Mesh node Cylinder.008
-13:42:46 | INFO: Blender create Mesh node Cylinder.006
-13:42:46 | INFO: glTF import finished in 0.63s
-13:42:47 | INFO: Data are loaded, start creating Blender stuff
-13:42:47 | INFO: Blender create Mesh node Object_0
-13:42:47 | INFO: Blender create Mesh node Object_1
-13:42:47 | INFO: Blender create Mesh node Object_2
-13:42:47 | INFO: Blender create Mesh node Object_3
-13:42:47 | INFO: Blender create Mesh node Object_4
-13:42:48 | INFO: glTF import finished in 0.64s
-01:18.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s000.png'
-RAKIT selesai 66.3 dtk, 139 shot, 7574 frame, 6892 objek
-STILL 0 f17 10.1 dtk
-01:24.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s001.png'
-STILL 1 f62 5.3 dtk
-01:29.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s002.png'
-STILL 2 f105 4.9 dtk
-01:34.079  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s003.png'
-STILL 3 f127 4.8 dtk
-01:39.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s004.png'
-STILL 4 f143 4.8 dtk
-01:44.063  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s005.png'
-STILL 5 f174 5.1 dtk
-01:50.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s006.png'
-STILL 6 f236 5.9 dtk
-01:56.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s007.png'
-STILL 7 f293 5.8 dtk
-02:02.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s008.png'
-STILL 8 f335 5.9 dtk
-02:08.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s009.png'
-STILL 9 f382 6.2 dtk
-02:14.672  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s010.png'
-STILL 10 f421 6.0 dtk
-02:20.954  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s011.png'
-STILL 11 f455 6.2 dtk
-02:26.094  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s012.png'
-STILL 12 f503 5.0 dtk
-02:31.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s013.png'
-STILL 13 f557 4.9 dtk
-02:36.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s014.png'
-STILL 14 f622 4.8 dtk
-02:41.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s015.png'
-STILL 15 f688 4.9 dtk
-02:47.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s016.png'
-STILL 16 f740 5.5 dtk
-02:52.829  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s017.png'
-STILL 17 f822 4.8 dtk
-02:57.782  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s018.png'
-STILL 18 f914 5.0 dtk
-03:03.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s019.png'
-STILL 19 f981 4.9 dtk
-03:08.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s020.png'
-STILL 20 f1053 4.9 dtk
-03:13.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s021.png'
-STILL 21 f1115 5.0 dtk
-03:18.141  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s022.png'
-STILL 22 f1150 4.8 dtk
-03:23.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s023.png'
-STILL 23 f1186 4.8 dtk
-03:27.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s024.png'
-STILL 24 f1239 4.8 dtk
-03:32.532  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s025.png'
-STILL 25 f1309 4.6 dtk
-03:37.641  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s026.png'
-STILL 26 f1379 4.7 dtk
-03:42.735  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s027.png'
-STILL 27 f1438 5.0 dtk
-03:47.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s028.png'
-STILL 28 f1488 4.8 dtk
-03:52.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s029.png'
-STILL 29 f1524 4.9 dtk
-03:57.454  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s030.png'
-STILL 30 f1566 4.8 dtk
-04:02.360  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s031.png'
-STILL 31 f1603 4.8 dtk
-04:07.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s032.png'
-STILL 32 f1624 4.9 dtk
-04:12.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s033.png'
-STILL 33 f1642 5.0 dtk
-04:17.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s034.png'
-STILL 34 f1662 5.2 dtk
-04:22.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s035.png'
-STILL 35 f1699 5.1 dtk
-04:27.704  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s036.png'
-STILL 36 f1755 4.9 dtk
-04:32.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s037.png'
-STILL 37 f1803 4.7 dtk
-04:37.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s038.png'
-STILL 38 f1835 4.6 dtk
-04:41.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s039.png'
-STILL 39 f1867 4.7 dtk
-04:46.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s040.png'
-STILL 40 f1917 4.9 dtk
-04:51.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s041.png'
-STILL 41 f1971 5.0 dtk
-04:57.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s042.png'
-STILL 42 f2014 5.1 dtk
-05:02.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s043.png'
-STILL 43 f2061 4.9 dtk
-05:07.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s044.png'
-STILL 44 f2108 4.9 dtk
-05:12.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s045.png'
-STILL 45 f2169 4.8 dtk
-05:17.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s046.png'
-STILL 46 f2236 5.0 dtk
-05:23.079  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s047.png'
-STILL 47 f2276 6.1 dtk
-05:30.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s048.png'
-STILL 48 f2325 7.1 dtk
-05:37.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s049.png'
-STILL 49 f2401 6.8 dtk
-05:45.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s050.png'
-STILL 50 f2482 7.3 dtk
-05:53.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s051.png'
-STILL 51 f2550 7.5 dtk
-05:59.079  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s052.png'
-STILL 52 f2608 5.8 dtk
-06:04.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s053.png'
-STILL 53 f2665 5.0 dtk
-06:08.813  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s054.png'
-STILL 54 f2709 4.7 dtk
-06:13.954  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s055.png'
-STILL 55 f2752 4.8 dtk
-06:18.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s056.png'
-STILL 56 f2819 4.7 dtk
-06:23.532  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s057.png'
-STILL 57 f2892 4.7 dtk
-06:28.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s058.png'
-STILL 58 f2951 4.7 dtk
-06:32.938  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s059.png'
-STILL 59 f3011 4.7 dtk
-06:38.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s060.png'
-STILL 60 f3065 5.1 dtk
-06:43.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s061.png'
-STILL 61 f3111 4.7 dtk
-06:47.782  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s062.png'
-STILL 62 f3157 4.7 dtk
-06:52.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s063.png'
-STILL 63 f3204 4.8 dtk
-06:57.329  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s064.png'
-STILL 64 f3274 4.7 dtk
-07:02.032  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s065.png'
-STILL 65 f3329 4.6 dtk
-07:07.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s066.png'
-STILL 66 f3371 4.8 dtk
-07:12.032  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s067.png'
-STILL 67 f3420 4.6 dtk
-07:16.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s068.png'
-STILL 68 f3457 4.7 dtk
-07:21.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s069.png'
-STILL 69 f3487 4.7 dtk
-07:26.297  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s070.png'
-STILL 70 f3513 4.6 dtk
-07:31.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s071.png'
-STILL 71 f3546 4.8 dtk
-07:36.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s072.png'
-STILL 72 f3596 4.9 dtk
-07:40.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s073.png'
-STILL 73 f3651 4.8 dtk
-07:45.657  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s074.png'
-STILL 74 f3714 4.6 dtk
-07:50.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s075.png'
-STILL 75 f3794 4.7 dtk
-07:55.079  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s076.png'
-STILL 76 f3853 4.6 dtk
-07:59.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s077.png'
-STILL 77 f3886 4.6 dtk
-08:04.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s078.png'
-STILL 78 f3916 4.8 dtk
-08:09.188  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s079.png'
-STILL 79 f3975 4.7 dtk
-08:13.907  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s080.png'
-STILL 80 f4064 4.7 dtk
-08:18.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s081.png'
-STILL 81 f4146 4.8 dtk
-08:23.657  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s082.png'
-STILL 82 f4198 4.8 dtk
-08:28.391  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s083.png'
-STILL 83 f4252 4.7 dtk
-08:33.438  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s084.png'
-STILL 84 f4320 4.9 dtk
-08:38.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s085.png'
-STILL 85 f4383 4.7 dtk
-08:43.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s086.png'
-STILL 86 f4441 4.7 dtk
-08:47.782  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s087.png'
-STILL 87 f4482 4.7 dtk
-08:52.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s088.png'
-STILL 88 f4519 4.7 dtk
-08:57.157  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s089.png'
-STILL 89 f4558 4.6 dtk
-09:02.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s090.png'
-STILL 90 f4614 4.8 dtk
-09:06.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s091.png'
-STILL 91 f4684 4.8 dtk
-09:11.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s092.png'
-STILL 92 f4743 4.8 dtk
-09:16.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s093.png'
-STILL 93 f4793 4.8 dtk
-09:21.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s094.png'
-STILL 94 f4839 4.6 dtk
-09:26.391  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s095.png'
-STILL 95 f4878 4.7 dtk
-09:31.141  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s096.png'
-STILL 96 f4912 4.7 dtk
-09:35.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s097.png'
-STILL 97 f4955 4.7 dtk
-09:40.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s098.png'
-STILL 98 f5001 4.7 dtk
-09:45.391  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s099.png'
-STILL 99 f5070 4.7 dtk
-09:50.204  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s100.png'
-STILL 100 f5136 4.7 dtk
-09:54.907  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s101.png'
-STILL 101 f5171 4.6 dtk
-09:59.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s102.png'
-STILL 102 f5240 4.8 dtk
-10:04.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s103.png'
-STILL 103 f5335 4.7 dtk
-10:09.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s104.png'
-STILL 104 f5412 4.7 dtk
-10:14.016  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s105.png'
-STILL 105 f5468 4.7 dtk
-10:18.735  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s106.png'
-STILL 106 f5520 4.7 dtk
-10:24.032  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s107.png'
-STILL 107 f5559 4.9 dtk
-10:29.188  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s108.png'
-STILL 108 f5613 4.8 dtk
-10:33.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s109.png'
-STILL 109 f5671 4.7 dtk
-10:38.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s110.png'
-STILL 110 f5697 4.7 dtk
-10:43.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s111.png'
-STILL 111 f5736 4.7 dtk
-10:48.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s112.png'
-STILL 112 f5790 4.7 dtk
-10:53.141  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s113.png'
-STILL 113 f5839 4.9 dtk
-10:57.969  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s114.png'
-STILL 114 f5886 4.7 dtk
-11:02.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s115.png'
-STILL 115 f5963 4.7 dtk
-11:07.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s116.png'
-STILL 116 f6044 4.7 dtk
-11:12.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s117.png'
-STILL 117 f6106 4.6 dtk
-11:16.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s118.png'
-STILL 118 f6162 4.3 dtk
-11:20.907  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s119.png'
-STILL 119 f6210 4.2 dtk
-11:25.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s120.png'
-STILL 120 f6257 4.4 dtk
-11:30.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s121.png'
-STILL 121 f6315 4.3 dtk
-11:34.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s122.png'
-STILL 122 f6382 4.4 dtk
-11:38.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s123.png'
-STILL 123 f6440 4.4 dtk
-11:43.407  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s124.png'
-STILL 124 f6489 4.3 dtk
-11:47.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s125.png'
-STILL 125 f6551 4.3 dtk
-11:52.204  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s126.png'
-STILL 126 f6629 4.3 dtk
-11:56.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s127.png'
-STILL 127 f6679 4.3 dtk
-12:01.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s128.png'
-STILL 128 f6713 4.3 dtk
-12:05.391  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s129.png'
-STILL 129 f6758 4.3 dtk
-12:09.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s130.png'
-STILL 130 f6836 4.4 dtk
-12:14.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s131.png'
-STILL 131 f6923 4.7 dtk
-12:20.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s132.png'
-STILL 132 f6995 5.4 dtk
-12:24.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s133.png'
-STILL 133 f7072 4.8 dtk
-12:29.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s134.png'
-STILL 134 f7134 4.8 dtk
-12:34.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s135.png'
-STILL 135 f7186 4.9 dtk
-12:39.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s136.png'
-STILL 136 f7256 4.8 dtk
-12:44.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s137.png'
-STILL 137 f7341 4.9 dtk
-12:49.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s138.png'
-STILL 138 f7477 4.7 dtk
-SELESAI total 768.1 dtk
+kartu: grup 12/105, digambar 24, 4 dtk
+KARTU selesai: 251 gambar unik, 251 pemakaian, 15 dtk
+14:01:14 | INFO: Data are loaded, start creating Blender stuff
+14:01:14 | INFO: Blender create Mesh node stove_Material.002_0
+14:01:14 | INFO: glTF import finished in 0.59s
+14:01:15 | INFO: Data are loaded, start creating Blender stuff
+14:01:15 | INFO: Blender create Mesh node Plane.021
+14:01:15 | INFO: Blender create Mesh node Plane.001
+14:01:16 | INFO: glTF import finished in 0.72s
+14:01:17 | INFO: Data are loaded, start creating Blender stuff
+14:01:17 | INFO: Blender create Mesh node Object_0
+14:01:17 | INFO: Blender create Mesh node Object_1
+14:01:17 | INFO: Blender create Mesh node Object_2
+14:01:17 | INFO: Blender create Mesh node Object_3
+14:01:17 | INFO: Blender create Mesh node Object_4
+14:01:18 | INFO: glTF import finished in 0.78s
+14:01:19 | INFO: Data are loaded, start creating Blender stuff
+14:01:19 | INFO: Blender create Mesh node Object_0
+14:01:19 | INFO: Blender create Mesh node Object_1
+14:01:19 | INFO: Blender create Mesh node Object_2
+14:01:19 | INFO: Blender create Mesh node Object_3
+14:01:20 | INFO: glTF import finished in 0.58s
+14:01:21 | INFO: Data are loaded, start creating Blender stuff
+14:01:21 | INFO: Blender create Mesh node Cylinder.001
+14:01:21 | INFO: Blender create Mesh node Cylinder.008
+14:01:21 | INFO: Blender create Mesh node Cylinder.007
+14:01:22 | INFO: glTF import finished in 1.15s
+14:01:23 | INFO: Data are loaded, start creating Blender stuff
+14:01:23 | INFO: Blender create Mesh node Object_0
+14:01:23 | INFO: Blender create Mesh node Object_1
+14:01:23 | INFO: Blender create Mesh node Object_2
+14:01:23 | INFO: Blender create Mesh node Object_3
+14:01:23 | INFO: Blender create Mesh node Object_4
+14:01:23 | INFO: Blender create Mesh node Object_5
+14:01:23 | INFO: Blender create Mesh node Object_6
+14:01:23 | INFO: Blender create Mesh node Object_7
+14:01:23 | INFO: Blender create Mesh node Object_8
+14:01:23 | INFO: Blender create Mesh node Object_9
+14:01:23 | INFO: Blender create Mesh node Object_10
+14:01:23 | INFO: Blender create Mesh node Object_11
+14:01:23 | INFO: Blender create Mesh node Object_12
+14:01:23 | INFO: Blender create Mesh node Object_13
+14:01:24 | INFO: Blender create Mesh node Object_14
+14:01:24 | INFO: Blender create Mesh node Object_15
+14:01:24 | INFO: Blender create Mesh node Object_16
+14:01:24 | INFO: Blender create Mesh node Object_17
+14:01:24 | INFO: Blender create Mesh node Object_18
+14:01:24 | INFO: Blender create Mesh node Object_19
+14:01:24 | INFO: Blender create Mesh node Object_20
+14:01:24 | INFO: Blender create Mesh node Object_21
+14:01:24 | INFO: Blender create Mesh node Object_22
+14:01:24 | INFO: Blender create Mesh node Object_23
+14:01:24 | INFO: Blender create Mesh node Object_24
+14:01:24 | INFO: Blender create Mesh node Object_25
+14:01:24 | INFO: Blender create Mesh node Object_26
+14:01:24 | INFO: Blender create Mesh node Object_27
+14:01:24 | INFO: Blender create Mesh node Object_28
+14:01:24 | INFO: Blender create Mesh node Object_29
+14:01:24 | INFO: Blender create Mesh node Object_30
+14:01:24 | INFO: Blender create Mesh node Object_31
+14:01:24 | INFO: Blender create Mesh node Object_32
+14:01:24 | INFO: Blender create Mesh node Object_33
+14:01:24 | INFO: Blender create Mesh node Object_34
+14:01:24 | INFO: Blender create Mesh node Object_35
+14:01:24 | INFO: Blender create Mesh node Object_36
+14:01:24 | INFO: Blender create Mesh node Object_37
+14:01:24 | INFO: Blender create Mesh node Object_38
+14:01:24 | INFO: Blender create Mesh node Object_39
+14:01:24 | INFO: Blender create Mesh node Object_40
+14:01:24 | INFO: Blender create Mesh node Object_41
+14:01:24 | INFO: Blender create Mesh node Object_42
+14:01:24 | INFO: Blender create Mesh node Object_43
+14:01:24 | INFO: Blender create Mesh node Object_44
+14:01:24 | INFO: Blender create Mesh node Object_45
+14:01:24 | INFO: Blender create Mesh node Object_46
+14:01:24 | INFO: Blender create Mesh node Object_47
+14:01:24 | INFO: Blender create Mesh node Object_48
+14:01:24 | INFO: Blender create Mesh node Object_49
+14:01:24 | INFO: Blender create Mesh node Object_50
+14:01:25 | INFO: glTF import finished in 1.99s
+14:01:27 | INFO: Data are loaded, start creating Blender stuff
+14:01:27 | INFO: Blender create Mesh node Plane.018
+14:01:27 | INFO: Blender create Mesh node Plane.025
+14:01:27 | INFO: Blender create Mesh node Plane.026
+14:01:27 | INFO: Blender create Mesh node Plane.020
+14:01:27 | INFO: Blender create Mesh node Plane.028
+14:01:27 | INFO: Blender create Mesh node Plane.024
+14:01:27 | INFO: Blender create Mesh node Plane.027
+14:01:27 | INFO: Blender create Mesh node Plane.029
+14:01:27 | INFO: Blender create Mesh node Plane.021
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.012
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.030
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.035
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.004
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.032
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.034
+14:01:27 | INFO: Blender create Mesh node DiameterSmall.033
+14:01:27 | INFO: Blender create Mesh node Ring.077
+14:01:27 | INFO: Blender create Mesh node Ring.080
+14:01:27 | INFO: Blender create Mesh node Ring.061
+14:01:28 | INFO: glTF import finished in 1.46s
+14:01:29 | INFO: Data are loaded, start creating Blender stuff
+14:01:29 | INFO: Blender create Mesh node Circle
+14:01:29 | INFO: Blender create Mesh node Circle.005
+14:01:29 | INFO: Blender create Mesh node Circle.008
+14:01:30 | INFO: Blender create Mesh node Circle.012
+14:01:30 | INFO: glTF import finished in 1.04s
+14:01:32 | INFO: Data are loaded, start creating Blender stuff
+14:01:32 | INFO: Blender create Mesh node hand_truck
+14:01:33 | INFO: glTF import finished in 0.75s
+14:01:34 | INFO: Data are loaded, start creating Blender stuff
+14:01:34 | INFO: Blender create Mesh node box1_box_0
+14:01:34 | INFO: Blender create Mesh node box2_box_0
+14:01:34 | INFO: Blender create Mesh node box_box_0
+14:01:35 | INFO: glTF import finished in 0.57s
+14:01:36 | INFO: Data are loaded, start creating Blender stuff
+14:01:36 | INFO: Blender create Mesh node Object_0
+14:01:36 | INFO: Blender create Mesh node Object_1
+14:01:36 | INFO: Blender create Mesh node Object_2
+14:01:37 | INFO: Blender create Mesh node Object_3
+14:01:37 | INFO: Blender create Mesh node Object_4
+14:01:37 | INFO: Blender create Mesh node Object_5
+14:01:37 | INFO: Blender create Mesh node Object_6
+14:01:37 | INFO: Blender create Mesh node Object_7
+14:01:37 | INFO: Blender create Mesh node Object_8
+14:01:37 | INFO: Blender create Mesh node Object_9
+14:01:37 | INFO: Blender create Mesh node Object_10
+14:01:37 | INFO: Blender create Mesh node Object_11
+14:01:37 | INFO: Blender create Mesh node Object_12
+14:01:37 | INFO: Blender create Mesh node Object_13
+14:01:37 | INFO: Blender create Mesh node Object_14
+14:01:37 | INFO: Blender create Mesh node Object_15
+14:01:37 | INFO: Blender create Mesh node Object_16
+14:01:37 | INFO: Blender create Mesh node Object_17
+14:01:37 | INFO: Blender create Mesh node Object_18
+14:01:37 | INFO: Blender create Mesh node Object_19
+14:01:37 | INFO: Blender create Mesh node Object_20
+14:01:37 | INFO: Blender create Mesh node Object_21
+14:01:37 | INFO: Blender create Mesh node Object_22
+14:01:37 | INFO: Blender create Mesh node Object_23
+14:01:37 | INFO: Blender create Mesh node Object_24
+14:01:37 | INFO: Blender create Mesh node Object_25
+14:01:37 | INFO: Blender create Mesh node Object_26
+14:01:37 | INFO: Blender create Mesh node Object_27
+14:01:37 | INFO: Blender create Mesh node Object_28
+14:01:37 | INFO: Blender create Mesh node Object_29
+14:01:37 | INFO: Blender create Mesh node Object_30
+14:01:37 | INFO: Blender create Mesh node Object_31
+14:01:37 | INFO: Blender create Mesh node Object_32
+14:01:37 | INFO: Blender create Mesh node Object_33
+14:01:37 | INFO: Blender create Mesh node Object_34
+14:01:37 | INFO: Blender create Mesh node Object_35
+14:01:37 | INFO: Blender create Mesh node Object_36
+14:01:37 | INFO: Blender create Mesh node Object_37
+14:01:37 | INFO: Blender create Mesh node Object_38
+14:01:37 | INFO: Blender create Mesh node Object_39
+14:01:38 | INFO: Blender create Mesh node Object_40
+14:01:38 | INFO: Blender create Mesh node Object_41
+14:01:38 | INFO: Blender create Mesh node Object_42
+14:01:38 | INFO: Blender create Mesh node Object_43
+14:01:38 | INFO: Blender create Mesh node Object_44
+14:01:38 | INFO: Blender create Mesh node Object_45
+14:01:38 | INFO: Blender create Mesh node Object_46
+14:01:38 | INFO: Blender create Mesh node Object_47
+14:01:38 | INFO: Blender create Mesh node Object_48
+14:01:38 | INFO: Blender create Mesh node Object_49
+14:01:38 | INFO: Blender create Mesh node Object_50
+14:01:38 | INFO: Blender create Mesh node Object_51
+14:01:38 | INFO: Blender create Mesh node Object_52
+14:01:38 | INFO: Blender create Mesh node Object_53
+14:01:38 | INFO: Blender create Mesh node Object_54
+14:01:38 | INFO: Blender create Mesh node Object_55
+14:01:38 | INFO: Blender create Mesh node Object_56
+14:01:38 | INFO: Blender create Mesh node Object_57
+14:01:38 | INFO: Blender create Mesh node Object_58
+14:01:38 | INFO: Blender create Mesh node Object_59
+14:01:38 | INFO: Blender create Mesh node Object_60
+14:01:38 | INFO: Blender create Mesh node Object_61
+14:01:38 | INFO: Blender create Mesh node Object_62
+14:01:38 | INFO: Blender create Mesh node Object_63
+14:01:38 | INFO: Blender create Mesh node Object_64
+14:01:38 | INFO: Blender create Mesh node Object_65
+14:01:38 | INFO: Blender create Mesh node Object_66
+14:01:38 | INFO: Blender create Mesh node Object_67
+14:01:38 | INFO: Blender create Mesh node Object_68
+14:01:38 | INFO: Blender create Mesh node Object_69
+14:01:38 | INFO: Blender create Mesh node Object_70
+14:01:38 | INFO: Blender create Mesh node Object_71
+14:01:38 | INFO: Blender create Mesh node Object_72
+14:01:38 | INFO: Blender create Mesh node Object_73
+14:01:38 | INFO: Blender create Mesh node Object_74
+14:01:38 | INFO: Blender create Mesh node Object_75
+14:01:38 | INFO: Blender create Mesh node Object_76
+14:01:38 | INFO: Blender create Mesh node Object_77
+14:01:38 | INFO: Blender create Mesh node Object_78
+14:01:38 | INFO: Blender create Mesh node Object_79
+14:01:38 | INFO: Blender create Mesh node Object_80
+14:01:38 | INFO: Blender create Mesh node Object_81
+14:01:38 | INFO: Blender create Mesh node Object_82
+14:01:38 | INFO: Blender create Mesh node Object_83
+14:01:38 | INFO: Blender create Mesh node Object_84
+14:01:38 | INFO: Blender create Mesh node Object_85
+14:01:38 | INFO: Blender create Mesh node Object_86
+14:01:38 | INFO: Blender create Mesh node Object_87
+14:01:38 | INFO: Blender create Mesh node Object_88
+14:01:39 | INFO: Blender create Mesh node Object_89
+14:01:39 | INFO: Blender create Mesh node Object_90
+14:01:39 | INFO: Blender create Mesh node Object_91
+14:01:39 | INFO: Blender create Mesh node Object_92
+14:01:39 | INFO: Blender create Mesh node Object_93
+14:01:39 | INFO: Blender create Mesh node Object_94
+14:01:39 | INFO: Blender create Mesh node Object_95
+14:01:39 | INFO: Blender create Mesh node Object_96
+14:01:39 | INFO: Blender create Mesh node Object_97
+14:01:39 | INFO: Blender create Mesh node Object_98
+14:01:39 | INFO: Blender create Mesh node Object_99
+14:01:39 | INFO: Blender create Mesh node Object_100
+14:01:39 | INFO: Blender create Mesh node Object_101
+14:01:39 | INFO: Blender create Mesh node Object_102
+14:01:39 | INFO: Blender create Mesh node Object_103
+14:01:39 | INFO: Blender create Mesh node Object_104
+14:01:39 | INFO: Blender create Mesh node Object_105
+14:01:39 | INFO: Blender create Mesh node Object_106
+14:01:39 | INFO: Blender create Mesh node Object_107
+14:01:39 | INFO: Blender create Mesh node Object_108
+14:01:39 | INFO: Blender create Mesh node Object_109
+14:01:39 | INFO: Blender create Mesh node Object_110
+14:01:39 | INFO: Blender create Mesh node Object_111
+14:01:39 | INFO: Blender create Mesh node Object_112
+14:01:39 | INFO: Blender create Mesh node Object_113
+14:01:39 | INFO: Blender create Mesh node Object_114
+14:01:39 | INFO: Blender create Mesh node Object_115
+14:01:39 | INFO: Blender create Mesh node Object_116
+14:01:39 | INFO: Blender create Mesh node Object_117
+14:01:40 | INFO: glTF import finished in 3.57s
+14:01:42 | INFO: Data are loaded, start creating Blender stuff
+14:01:42 | INFO: Blender create Mesh node fenders_body 1_0
+14:01:42 | INFO: Blender create Mesh node fenders_metal_0
+14:01:42 | INFO: Blender create Mesh node door left_body 2_0
+14:01:42 | INFO: Blender create Mesh node door left_body 1_0
+14:01:42 | INFO: Blender create Mesh node door left_interior_0
+14:01:42 | INFO: Blender create Mesh node door left_metal_0
+14:01:42 | INFO: Blender create Mesh node door left_Glass_0
+14:01:42 | INFO: Blender create Mesh node light left_body 1_0
+14:01:42 | INFO: Blender create Mesh node light left_light_0
+14:01:42 | INFO: Blender create Mesh node light left_Glass_0
+14:01:42 | INFO: Blender create Mesh node light right_Glass_0
+14:01:42 | INFO: Blender create Mesh node light right_body 1_0
+14:01:42 | INFO: Blender create Mesh node light right_light_0
+14:01:42 | INFO: Blender create Mesh node frame_body 1_0
+14:01:42 | INFO: Blender create Mesh node wheel front left_grille_0
+14:01:42 | INFO: Blender create Mesh node wheel front left_white wall_0
+14:01:42 | INFO: Blender create Mesh node wheel front left_rims_0
+14:01:42 | INFO: Blender create Mesh node wheel front left_metal_0
+14:01:42 | INFO: Blender create Mesh node wheel back left_grille_0
+14:01:42 | INFO: Blender create Mesh node wheel back left_white wall_0
+14:01:42 | INFO: Blender create Mesh node wheel back left_rims_0
+14:01:42 | INFO: Blender create Mesh node wheel back left_metal_0
+14:01:42 | INFO: Blender create Mesh node bumper front_metal_0
+14:01:43 | INFO: Blender create Mesh node wheel front right_grille_0
+14:01:43 | INFO: Blender create Mesh node wheel front right_white wall_0
+14:01:43 | INFO: Blender create Mesh node wheel front right_rims_0
+14:01:43 | INFO: Blender create Mesh node wheel front right_metal_0
+14:01:43 | INFO: Blender create Mesh node wheel back  right_grille_0
+14:01:43 | INFO: Blender create Mesh node wheel back  right_white wall_0
+14:01:43 | INFO: Blender create Mesh node wheel back  right_rims_0
+14:01:43 | INFO: Blender create Mesh node wheel back  right_metal_0
+14:01:43 | INFO: Blender create Mesh node bumper rear_metal_0
+14:01:43 | INFO: Blender create Mesh node spare_grille_0
+14:01:43 | INFO: Blender create Mesh node spare_white wall_0
+14:01:43 | INFO: Blender create Mesh node spare_rims_0
+14:01:43 | INFO: Blender create Mesh node spare_metal_0
+14:01:43 | INFO: Blender create Mesh node license plate and rear light_number plate_0
+14:01:43 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
+14:01:43 | INFO: Blender create Mesh node license plate and rear light_body 1_0
+14:01:43 | INFO: Blender create Mesh node license plate and rear light_tail light_0
+14:01:43 | INFO: Blender create Mesh node body_metal_0
+14:01:43 | INFO: Blender create Mesh node body_Material.002_0
+14:01:43 | INFO: Blender create Mesh node body_grille_0
+14:01:43 | INFO: Blender create Mesh node body_body 2_0
+14:01:43 | INFO: Blender create Mesh node body_body_0
+14:01:43 | INFO: Blender create Mesh node body_body 1_0
+14:01:43 | INFO: Blender create Mesh node body_interior_0
+14:01:43 | INFO: Blender create Mesh node body_mirror_0
+14:01:43 | INFO: Blender create Mesh node body_Glass_0
+14:01:43 | INFO: Blender create Mesh node seat front_interior_0
+14:01:43 | INFO: Blender create Mesh node seat rear_interior_0
+14:01:43 | INFO: Blender create Mesh node steering wheel_body 1_0
+14:01:43 | INFO: Blender create Mesh node door right_body 2_0
+14:01:43 | INFO: Blender create Mesh node door right_body 1_0
+14:01:43 | INFO: Blender create Mesh node door right_interior_0
+14:01:43 | INFO: Blender create Mesh node door right_metal_0
+14:01:43 | INFO: Blender create Mesh node door right_Glass_0
+14:01:43 | INFO: Blender create Mesh node Plane_Glass_0
+14:01:43 | INFO: Blender create Mesh node Plane.001_Glass_0
+14:01:44 | INFO: glTF import finished in 2.31s
+14:01:46 | INFO: Data are loaded, start creating Blender stuff
+14:01:46 | INFO: Blender create Mesh node Plane.079_Body_0
+14:01:46 | INFO: Blender create Mesh node Plane.081_Details_0
+14:01:46 | INFO: Blender create Mesh node WFL_Wheels_0
+14:01:46 | INFO: Blender create Mesh node WFR_Wheels_0
+14:01:46 | INFO: Blender create Mesh node WRR_Wheels_0
+14:01:46 | INFO: Blender create Mesh node WRL_Wheels_0
+14:01:47 | INFO: glTF import finished in 1.19s
+14:01:49 | INFO: Data are loaded, start creating Blender stuff
+14:01:49 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+14:01:50 | INFO: glTF import finished in 0.68s
+14:01:52 | INFO: Data are loaded, start creating Blender stuff
+14:01:52 | INFO: Blender create Mesh node Cylinder.001
+14:01:52 | INFO: Blender create Mesh node Cylinder.024
+14:01:52 | INFO: Blender create Mesh node Cylinder.026
+14:01:52 | INFO: Blender create Mesh node Cylinder.025
+14:01:52 | INFO: Blender create Mesh node BezierCurve.040
+14:01:52 | INFO: Blender create Mesh node Cylinder.006
+14:01:52 | INFO: Blender create Mesh node Cylinder.007
+14:01:52 | INFO: Blender create Mesh node Cylinder.009
+14:01:52 | INFO: Blender create Mesh node Cylinder.008
+14:01:52 | INFO: Blender create Mesh node BezierCurve.002
+14:01:53 | INFO: glTF import finished in 1.36s
+14:01:54 | INFO: Data are loaded, start creating Blender stuff
+14:01:54 | INFO: Blender create Mesh node Cylinder.003
+14:01:54 | INFO: Blender create Mesh node Cylinder.002
+14:01:54 | INFO: Blender create Mesh node Cylinder
+14:01:54 | INFO: Blender create Mesh node Cylinder.001
+14:01:55 | INFO: Blender create Mesh node Cylinder.005
+14:01:55 | INFO: Blender create Mesh node Cylinder.007
+14:01:55 | INFO: Blender create Mesh node Cylinder.008
+14:01:55 | INFO: Blender create Mesh node Cylinder.006
+14:01:56 | INFO: glTF import finished in 1.44s
+14:01:57 | INFO: Data are loaded, start creating Blender stuff
+14:01:57 | INFO: Blender create Mesh node Object_0
+14:01:57 | INFO: Blender create Mesh node Object_1
+14:01:57 | INFO: Blender create Mesh node Object_2
+14:01:57 | INFO: Blender create Mesh node Object_3
+14:01:58 | INFO: Blender create Mesh node Object_4
+14:01:58 | INFO: glTF import finished in 1.16s
+01:40.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s000.png'
+RAKIT selesai 93.8 dtk, 139 shot, 7574 frame, 6892 objek
+STILL 0 f17 3.8 dtk
+01:42.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s001.png'
+STILL 1 f62 1.6 dtk
+01:44.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s002.png'
+STILL 2 f105 1.3 dtk
+01:45.672  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s003.png'
+STILL 3 f127 1.3 dtk
+01:47.188  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s004.png'
+STILL 4 f143 1.4 dtk
+01:48.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s005.png'
+STILL 5 f174 1.5 dtk
+01:51.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s006.png'
+STILL 6 f236 2.1 dtk
+01:53.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s007.png'
+STILL 7 f293 1.4 dtk
+01:54.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s008.png'
+STILL 8 f335 1.4 dtk
+01:56.188  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s009.png'
+STILL 9 f382 1.4 dtk
+01:57.844  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s010.png'
+STILL 10 f421 1.6 dtk
+01:59.313  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s011.png'
+STILL 11 f455 1.4 dtk
+02:00.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s012.png'
+STILL 12 f503 1.2 dtk
+02:02.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s013.png'
+STILL 13 f557 1.4 dtk
+02:03.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s014.png'
+STILL 14 f622 1.4 dtk
+02:05.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s015.png'
+STILL 15 f688 1.4 dtk
+02:07.360  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s016.png'
+STILL 16 f740 1.5 dtk
+02:09.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s017.png'
+STILL 17 f822 1.3 dtk
+02:10.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s018.png'
+STILL 18 f914 1.3 dtk
+02:12.860  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s019.png'
+STILL 19 f981 1.6 dtk
+02:14.813  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s020.png'
+STILL 20 f1053 1.5 dtk
+02:16.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s021.png'
+STILL 21 f1115 1.3 dtk
+02:18.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s022.png'
+STILL 22 f1150 1.5 dtk
+02:20.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s023.png'
+STILL 23 f1186 1.3 dtk
+02:22.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s024.png'
+STILL 24 f1239 1.5 dtk
+02:23.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s025.png'
+STILL 25 f1309 1.4 dtk
+02:26.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s026.png'
+STILL 26 f1379 3.0 dtk
+02:28.781  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s027.png'
+STILL 27 f1438 1.4 dtk
+02:30.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s028.png'
+STILL 28 f1488 1.3 dtk
+02:31.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s029.png'
+STILL 29 f1524 1.3 dtk
+02:33.016  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s030.png'
+STILL 30 f1566 1.3 dtk
+02:34.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s031.png'
+STILL 31 f1603 1.3 dtk
+02:35.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s032.png'
+STILL 32 f1624 1.3 dtk
+02:37.156  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s033.png'
+STILL 33 f1642 1.3 dtk
+02:38.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s034.png'
+STILL 34 f1662 1.3 dtk
+02:40.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s035.png'
+STILL 35 f1699 1.9 dtk
+02:42.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s036.png'
+STILL 36 f1755 1.5 dtk
+02:43.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s037.png'
+STILL 37 f1803 1.5 dtk
+02:45.656  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s038.png'
+STILL 38 f1835 1.3 dtk
+02:46.906  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s039.png'
+STILL 39 f1867 1.2 dtk
+02:48.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s040.png'
+STILL 40 f1917 1.3 dtk
+02:50.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s041.png'
+STILL 41 f1971 1.5 dtk
+02:51.781  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s042.png'
+STILL 42 f2014 1.6 dtk
+02:53.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s043.png'
+STILL 43 f2061 1.4 dtk
+03:00.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s044.png'
+STILL 44 f2108 6.1 dtk
+03:03.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s045.png'
+STILL 45 f2169 3.3 dtk
+03:07.110  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s046.png'
+STILL 46 f2236 3.1 dtk
+03:08.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s047.png'
+STILL 47 f2276 1.3 dtk
+03:12.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s048.png'
+STILL 48 f2325 3.2 dtk
+03:15.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s049.png'
+STILL 49 f2401 3.1 dtk
+03:17.719  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s050.png'
+STILL 50 f2482 1.4 dtk
+03:19.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s051.png'
+STILL 51 f2550 1.4 dtk
+03:20.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s052.png'
+STILL 52 f2608 1.3 dtk
+03:24.125  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s053.png'
+STILL 53 f2665 3.3 dtk
+03:26.188  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s054.png'
+STILL 54 f2709 1.5 dtk
+03:28.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s055.png'
+STILL 55 f2752 1.9 dtk
+03:30.360  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s056.png'
+STILL 56 f2819 1.8 dtk
+03:32.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s057.png'
+STILL 57 f2892 1.3 dtk
+03:34.438  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s058.png'
+STILL 58 f2951 1.7 dtk
+03:36.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s059.png'
+STILL 59 f3011 1.9 dtk
+03:38.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s060.png'
+STILL 60 f3065 2.1 dtk
+03:40.860  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s061.png'
+STILL 61 f3111 1.7 dtk
+03:42.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s062.png'
+STILL 62 f3157 1.6 dtk
+03:44.656  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s063.png'
+STILL 63 f3204 1.6 dtk
+03:46.547  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s064.png'
+STILL 64 f3274 2.0 dtk
+03:49.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s065.png'
+STILL 65 f3329 2.4 dtk
+03:52.563  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s066.png'
+STILL 66 f3371 2.0 dtk
+03:54.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s067.png'
+STILL 67 f3420 1.7 dtk
+03:56.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s068.png'
+STILL 68 f3457 2.0 dtk
+03:58.328  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s069.png'
+STILL 69 f3487 1.7 dtk
+03:59.860  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s070.png'
+STILL 70 f3513 1.5 dtk
+04:01.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s071.png'
+STILL 71 f3546 1.6 dtk
+04:03.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s072.png'
+STILL 72 f3596 1.6 dtk
+04:05.938  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s073.png'
+STILL 73 f3651 1.8 dtk
+04:08.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s074.png'
+STILL 74 f3714 1.6 dtk
+04:10.953  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s075.png'
+STILL 75 f3794 2.1 dtk
+04:12.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s076.png'
+STILL 76 f3853 1.9 dtk
+04:14.610  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s077.png'
+STILL 77 f3886 1.8 dtk
+04:16.860  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s078.png'
+STILL 78 f3916 1.6 dtk
+04:19.735  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s079.png'
+STILL 79 f3975 1.8 dtk
+04:21.516  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s080.png'
+STILL 80 f4064 1.7 dtk
+04:23.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s081.png'
+STILL 81 f4146 1.7 dtk
+04:25.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s082.png'
+STILL 82 f4198 2.2 dtk
+04:28.000  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s083.png'
+STILL 83 f4252 2.3 dtk
+04:30.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s084.png'
+STILL 84 f4320 2.1 dtk
+04:34.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s085.png'
+STILL 85 f4383 2.5 dtk
+04:36.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s086.png'
+STILL 86 f4441 1.9 dtk
+04:38.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s087.png'
+STILL 87 f4482 1.6 dtk
+04:40.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s088.png'
+STILL 88 f4519 1.8 dtk
+04:42.406  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s089.png'
+STILL 89 f4558 1.7 dtk
+04:44.750  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s090.png'
+STILL 90 f4614 2.2 dtk
+04:46.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s091.png'
+STILL 91 f4684 1.6 dtk
+04:48.500  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s092.png'
+STILL 92 f4743 1.5 dtk
+04:51.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s093.png'
+STILL 93 f4793 2.5 dtk
+04:53.813  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s094.png'
+STILL 94 f4839 2.2 dtk
+04:56.063  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s095.png'
+STILL 95 f4878 2.2 dtk
+04:58.250  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s096.png'
+STILL 96 f4912 1.5 dtk
+05:00.781  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s097.png'
+STILL 97 f4955 2.1 dtk
+05:03.313  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s098.png'
+STILL 98 f5001 1.9 dtk
+05:05.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s099.png'
+STILL 99 f5070 2.0 dtk
+05:08.344  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s100.png'
+STILL 100 f5136 2.0 dtk
+05:10.485  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s101.png'
+STILL 101 f5171 1.6 dtk
+05:13.641  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s102.png'
+STILL 102 f5240 2.6 dtk
+05:15.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s103.png'
+STILL 103 f5335 2.1 dtk
+05:18.828  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s104.png'
+STILL 104 f5412 2.5 dtk
+05:21.313  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s105.png'
+STILL 105 f5468 1.8 dtk
+05:23.625  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s106.png'
+STILL 106 f5520 1.8 dtk
+05:27.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s107.png'
+STILL 107 f5559 3.1 dtk
+05:30.016  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s108.png'
+STILL 108 f5613 2.0 dtk
+05:32.875  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s109.png'
+STILL 109 f5671 2.2 dtk
+05:35.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s110.png'
+STILL 110 f5697 2.5 dtk
+05:38.063  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s111.png'
+STILL 111 f5736 2.6 dtk
+05:40.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s112.png'
+STILL 112 f5790 2.1 dtk
+05:42.375  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s113.png'
+STILL 113 f5839 1.8 dtk
+05:45.422  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s114.png'
+STILL 114 f5886 2.6 dtk
+05:47.797  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s115.png'
+STILL 115 f5963 2.3 dtk
+05:50.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s116.png'
+STILL 116 f6044 2.6 dtk
+05:52.766  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s117.png'
+STILL 117 f6106 2.0 dtk
+05:55.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s118.png'
+STILL 118 f6162 1.7 dtk
+05:57.203  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s119.png'
+STILL 119 f6210 1.5 dtk
+05:59.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s120.png'
+STILL 120 f6257 1.5 dtk
+06:01.047  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s121.png'
+STILL 121 f6315 1.6 dtk
+06:02.656  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s122.png'
+STILL 122 f6382 1.5 dtk
+06:04.235  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s123.png'
+STILL 123 f6440 1.5 dtk
+06:05.985  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s124.png'
+STILL 124 f6489 1.7 dtk
+06:07.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s125.png'
+STILL 125 f6551 1.5 dtk
+06:09.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s126.png'
+STILL 126 f6629 1.6 dtk
+06:11.531  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s127.png'
+STILL 127 f6679 1.4 dtk
+06:13.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s128.png'
+STILL 128 f6713 1.6 dtk
+06:14.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s129.png'
+STILL 129 f6758 1.6 dtk
+06:16.469  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s130.png'
+STILL 130 f6836 1.4 dtk
+06:17.922  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s131.png'
+STILL 131 f6923 1.4 dtk
+06:19.703  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s132.png'
+STILL 132 f6995 1.3 dtk
+06:21.594  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s133.png'
+STILL 133 f7072 1.4 dtk
+06:23.453  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s134.png'
+STILL 134 f7134 1.3 dtk
+06:25.219  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s135.png'
+STILL 135 f7186 1.3 dtk
+06:26.578  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s136.png'
+STILL 136 f7256 1.3 dtk
+06:28.063  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s137.png'
+STILL 137 f7341 1.4 dtk
+06:30.031  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\sheet\s138.png'
+STILL 138 f7477 1.5 dtk
+SELESAI total 387.5 dtk
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+14:07:49 | INFO: Data are loaded, start creating Blender stuff
+14:07:49 | INFO: Blender create Mesh node stove_Material.002_0
+14:07:50 | INFO: glTF import finished in 0.50s
+14:07:51 | INFO: Data are loaded, start creating Blender stuff
+14:07:51 | INFO: Blender create Mesh node Plane.021
+14:07:51 | INFO: Blender create Mesh node Plane.001
+14:07:51 | INFO: glTF import finished in 0.48s
+14:07:52 | INFO: Data are loaded, start creating Blender stuff
+14:07:52 | INFO: Blender create Mesh node Object_0
+14:07:52 | INFO: Blender create Mesh node Object_1
+14:07:52 | INFO: Blender create Mesh node Object_2
+14:07:52 | INFO: Blender create Mesh node Object_3
+14:07:52 | INFO: Blender create Mesh node Object_4
+14:07:53 | INFO: glTF import finished in 0.65s
+14:07:54 | INFO: Data are loaded, start creating Blender stuff
+14:07:54 | INFO: Blender create Mesh node Object_0
+14:07:54 | INFO: Blender create Mesh node Object_1
+14:07:54 | INFO: Blender create Mesh node Object_2
+14:07:54 | INFO: Blender create Mesh node Object_3
+14:07:54 | INFO: glTF import finished in 0.53s
+14:07:55 | INFO: Data are loaded, start creating Blender stuff
+14:07:55 | INFO: Blender create Mesh node Cylinder.001
+14:07:55 | INFO: Blender create Mesh node Cylinder.008
+14:07:55 | INFO: Blender create Mesh node Cylinder.007
+14:07:55 | INFO: glTF import finished in 0.50s
+14:07:56 | INFO: Data are loaded, start creating Blender stuff
+14:07:56 | INFO: Blender create Mesh node Object_0
+14:07:56 | INFO: Blender create Mesh node Object_1
+14:07:56 | INFO: Blender create Mesh node Object_2
+14:07:56 | INFO: Blender create Mesh node Object_3
+14:07:56 | INFO: Blender create Mesh node Object_4
+14:07:56 | INFO: Blender create Mesh node Object_5
+14:07:56 | INFO: Blender create Mesh node Object_6
+14:07:56 | INFO: Blender create Mesh node Object_7
+14:07:56 | INFO: Blender create Mesh node Object_8
+14:07:56 | INFO: Blender create Mesh node Object_9
+14:07:56 | INFO: Blender create Mesh node Object_10
+14:07:56 | INFO: Blender create Mesh node Object_11
+14:07:56 | INFO: Blender create Mesh node Object_12
+14:07:56 | INFO: Blender create Mesh node Object_13
+14:07:56 | INFO: Blender create Mesh node Object_14
+14:07:56 | INFO: Blender create Mesh node Object_15
+14:07:56 | INFO: Blender create Mesh node Object_16
+14:07:56 | INFO: Blender create Mesh node Object_17
+14:07:56 | INFO: Blender create Mesh node Object_18
+14:07:56 | INFO: Blender create Mesh node Object_19
+14:07:57 | INFO: Blender create Mesh node Object_20
+14:07:57 | INFO: Blender create Mesh node Object_21
+14:07:57 | INFO: Blender create Mesh node Object_22
+14:07:57 | INFO: Blender create Mesh node Object_23
+14:07:57 | INFO: Blender create Mesh node Object_24
+14:07:57 | INFO: Blender create Mesh node Object_25
+14:07:57 | INFO: Blender create Mesh node Object_26
+14:07:57 | INFO: Blender create Mesh node Object_27
+14:07:57 | INFO: Blender create Mesh node Object_28
+14:07:57 | INFO: Blender create Mesh node Object_29
+14:07:57 | INFO: Blender create Mesh node Object_30
+14:07:57 | INFO: Blender create Mesh node Object_31
+14:07:57 | INFO: Blender create Mesh node Object_32
+14:07:57 | INFO: Blender create Mesh node Object_33
+14:07:57 | INFO: Blender create Mesh node Object_34
+14:07:57 | INFO: Blender create Mesh node Object_35
+14:07:57 | INFO: Blender create Mesh node Object_36
+14:07:57 | INFO: Blender create Mesh node Object_37
+14:07:57 | INFO: Blender create Mesh node Object_38
+14:07:57 | INFO: Blender create Mesh node Object_39
+14:07:57 | INFO: Blender create Mesh node Object_40
+14:07:57 | INFO: Blender create Mesh node Object_41
+14:07:57 | INFO: Blender create Mesh node Object_42
+14:07:57 | INFO: Blender create Mesh node Object_43
+14:07:57 | INFO: Blender create Mesh node Object_44
+14:07:57 | INFO: Blender create Mesh node Object_45
+14:07:57 | INFO: Blender create Mesh node Object_46
+14:07:57 | INFO: Blender create Mesh node Object_47
+14:07:57 | INFO: Blender create Mesh node Object_48
+14:07:57 | INFO: Blender create Mesh node Object_49
+14:07:57 | INFO: Blender create Mesh node Object_50
+14:07:57 | INFO: glTF import finished in 1.13s
+14:07:58 | INFO: Data are loaded, start creating Blender stuff
+14:07:58 | INFO: Blender create Mesh node Plane.018
+14:07:58 | INFO: Blender create Mesh node Plane.025
+14:07:58 | INFO: Blender create Mesh node Plane.026
+14:07:58 | INFO: Blender create Mesh node Plane.020
+14:07:58 | INFO: Blender create Mesh node Plane.028
+14:07:58 | INFO: Blender create Mesh node Plane.024
+14:07:58 | INFO: Blender create Mesh node Plane.027
+14:07:58 | INFO: Blender create Mesh node Plane.029
+14:07:58 | INFO: Blender create Mesh node Plane.021
+14:07:58 | INFO: Blender create Mesh node DiameterSmall.012
+14:07:58 | INFO: Blender create Mesh node DiameterSmall.030
+14:07:58 | INFO: Blender create Mesh node DiameterSmall.035
+14:07:58 | INFO: Blender create Mesh node DiameterSmall.004
+14:07:59 | INFO: Blender create Mesh node DiameterSmall.032
+14:07:59 | INFO: Blender create Mesh node DiameterSmall.034
+14:07:59 | INFO: Blender create Mesh node DiameterSmall.033
+14:07:59 | INFO: Blender create Mesh node Ring.077
+14:07:59 | INFO: Blender create Mesh node Ring.080
+14:07:59 | INFO: Blender create Mesh node Ring.061
+14:07:59 | INFO: glTF import finished in 0.77s
+14:08:00 | INFO: Data are loaded, start creating Blender stuff
+14:08:00 | INFO: Blender create Mesh node Circle
+14:08:00 | INFO: Blender create Mesh node Circle.005
+14:08:00 | INFO: Blender create Mesh node Circle.008
+14:08:00 | INFO: Blender create Mesh node Circle.012
+14:08:00 | INFO: glTF import finished in 0.61s
+14:08:01 | INFO: Data are loaded, start creating Blender stuff
+14:08:01 | INFO: Blender create Mesh node hand_truck
+14:08:02 | INFO: glTF import finished in 0.45s
+14:08:03 | INFO: Data are loaded, start creating Blender stuff
+14:08:03 | INFO: Blender create Mesh node box1_box_0
+14:08:03 | INFO: Blender create Mesh node box2_box_0
+14:08:03 | INFO: Blender create Mesh node box_box_0
+14:08:03 | INFO: glTF import finished in 0.46s
+14:08:04 | INFO: Data are loaded, start creating Blender stuff
+14:08:04 | INFO: Blender create Mesh node Object_0
+14:08:04 | INFO: Blender create Mesh node Object_1
+14:08:04 | INFO: Blender create Mesh node Object_2
+14:08:04 | INFO: Blender create Mesh node Object_3
+14:08:04 | INFO: Blender create Mesh node Object_4
+14:08:04 | INFO: Blender create Mesh node Object_5
+14:08:04 | INFO: Blender create Mesh node Object_6
+14:08:04 | INFO: Blender create Mesh node Object_7
+14:08:04 | INFO: Blender create Mesh node Object_8
+14:08:04 | INFO: Blender create Mesh node Object_9
+14:08:04 | INFO: Blender create Mesh node Object_10
+14:08:04 | INFO: Blender create Mesh node Object_11
+14:08:04 | INFO: Blender create Mesh node Object_12
+14:08:04 | INFO: Blender create Mesh node Object_13
+14:08:04 | INFO: Blender create Mesh node Object_14
+14:08:04 | INFO: Blender create Mesh node Object_15
+14:08:04 | INFO: Blender create Mesh node Object_16
+14:08:04 | INFO: Blender create Mesh node Object_17
+14:08:04 | INFO: Blender create Mesh node Object_18
+14:08:04 | INFO: Blender create Mesh node Object_19
+14:08:04 | INFO: Blender create Mesh node Object_20
+14:08:04 | INFO: Blender create Mesh node Object_21
+14:08:04 | INFO: Blender create Mesh node Object_22
+14:08:04 | INFO: Blender create Mesh node Object_23
+14:08:04 | INFO: Blender create Mesh node Object_24
+14:08:04 | INFO: Blender create Mesh node Object_25
+14:08:04 | INFO: Blender create Mesh node Object_26
+14:08:04 | INFO: Blender create Mesh node Object_27
+14:08:04 | INFO: Blender create Mesh node Object_28
+14:08:04 | INFO: Blender create Mesh node Object_29
+14:08:04 | INFO: Blender create Mesh node Object_30
+14:08:04 | INFO: Blender create Mesh node Object_31
+14:08:04 | INFO: Blender create Mesh node Object_32
+14:08:04 | INFO: Blender create Mesh node Object_33
+14:08:04 | INFO: Blender create Mesh node Object_34
+14:08:04 | INFO: Blender create Mesh node Object_35
+14:08:04 | INFO: Blender create Mesh node Object_36
+14:08:04 | INFO: Blender create Mesh node Object_37
+14:08:04 | INFO: Blender create Mesh node Object_38
+14:08:04 | INFO: Blender create Mesh node Object_39
+14:08:04 | INFO: Blender create Mesh node Object_40
+14:08:05 | INFO: Blender create Mesh node Object_41
+14:08:05 | INFO: Blender create Mesh node Object_42
+14:08:05 | INFO: Blender create Mesh node Object_43
+14:08:05 | INFO: Blender create Mesh node Object_44
+14:08:05 | INFO: Blender create Mesh node Object_45
+14:08:05 | INFO: Blender create Mesh node Object_46
+14:08:05 | INFO: Blender create Mesh node Object_47
+14:08:05 | INFO: Blender create Mesh node Object_48
+14:08:05 | INFO: Blender create Mesh node Object_49
+14:08:05 | INFO: Blender create Mesh node Object_50
+14:08:05 | INFO: Blender create Mesh node Object_51
+14:08:05 | INFO: Blender create Mesh node Object_52
+14:08:05 | INFO: Blender create Mesh node Object_53
+14:08:05 | INFO: Blender create Mesh node Object_54
+14:08:05 | INFO: Blender create Mesh node Object_55
+14:08:05 | INFO: Blender create Mesh node Object_56
+14:08:05 | INFO: Blender create Mesh node Object_57
+14:08:05 | INFO: Blender create Mesh node Object_58
+14:08:05 | INFO: Blender create Mesh node Object_59
+14:08:05 | INFO: Blender create Mesh node Object_60
+14:08:05 | INFO: Blender create Mesh node Object_61
+14:08:05 | INFO: Blender create Mesh node Object_62
+14:08:05 | INFO: Blender create Mesh node Object_63
+14:08:05 | INFO: Blender create Mesh node Object_64
+14:08:05 | INFO: Blender create Mesh node Object_65
+14:08:05 | INFO: Blender create Mesh node Object_66
+14:08:05 | INFO: Blender create Mesh node Object_67
+14:08:05 | INFO: Blender create Mesh node Object_68
+14:08:05 | INFO: Blender create Mesh node Object_69
+14:08:05 | INFO: Blender create Mesh node Object_70
+14:08:05 | INFO: Blender create Mesh node Object_71
+14:08:05 | INFO: Blender create Mesh node Object_72
+14:08:05 | INFO: Blender create Mesh node Object_73
+14:08:05 | INFO: Blender create Mesh node Object_74
+14:08:05 | INFO: Blender create Mesh node Object_75
+14:08:05 | INFO: Blender create Mesh node Object_76
+14:08:05 | INFO: Blender create Mesh node Object_77
+14:08:05 | INFO: Blender create Mesh node Object_78
+14:08:05 | INFO: Blender create Mesh node Object_79
+14:08:05 | INFO: Blender create Mesh node Object_80
+14:08:05 | INFO: Blender create Mesh node Object_81
+14:08:05 | INFO: Blender create Mesh node Object_82
+14:08:05 | INFO: Blender create Mesh node Object_83
+14:08:05 | INFO: Blender create Mesh node Object_84
+14:08:05 | INFO: Blender create Mesh node Object_85
+14:08:05 | INFO: Blender create Mesh node Object_86
+14:08:05 | INFO: Blender create Mesh node Object_87
+14:08:05 | INFO: Blender create Mesh node Object_88
+14:08:05 | INFO: Blender create Mesh node Object_89
+14:08:05 | INFO: Blender create Mesh node Object_90
+14:08:05 | INFO: Blender create Mesh node Object_91
+14:08:05 | INFO: Blender create Mesh node Object_92
+14:08:05 | INFO: Blender create Mesh node Object_93
+14:08:05 | INFO: Blender create Mesh node Object_94
+14:08:05 | INFO: Blender create Mesh node Object_95
+14:08:05 | INFO: Blender create Mesh node Object_96
+14:08:05 | INFO: Blender create Mesh node Object_97
+14:08:05 | INFO: Blender create Mesh node Object_98
+14:08:05 | INFO: Blender create Mesh node Object_99
+14:08:05 | INFO: Blender create Mesh node Object_100
+14:08:05 | INFO: Blender create Mesh node Object_101
+14:08:05 | INFO: Blender create Mesh node Object_102
+14:08:05 | INFO: Blender create Mesh node Object_103
+14:08:05 | INFO: Blender create Mesh node Object_104
+14:08:05 | INFO: Blender create Mesh node Object_105
+14:08:05 | INFO: Blender create Mesh node Object_106
+14:08:05 | INFO: Blender create Mesh node Object_107
+14:08:05 | INFO: Blender create Mesh node Object_108
+14:08:05 | INFO: Blender create Mesh node Object_109
+14:08:05 | INFO: Blender create Mesh node Object_110
+14:08:05 | INFO: Blender create Mesh node Object_111
+14:08:05 | INFO: Blender create Mesh node Object_112
+14:08:05 | INFO: Blender create Mesh node Object_113
+14:08:05 | INFO: Blender create Mesh node Object_114
+14:08:05 | INFO: Blender create Mesh node Object_115
+14:08:05 | INFO: Blender create Mesh node Object_116
+14:08:05 | INFO: Blender create Mesh node Object_117
+14:08:06 | INFO: glTF import finished in 1.98s
+14:08:07 | INFO: Data are loaded, start creating Blender stuff
+14:08:07 | INFO: Blender create Mesh node fenders_body 1_0
+14:08:07 | INFO: Blender create Mesh node fenders_metal_0
+14:08:07 | INFO: Blender create Mesh node door left_body 2_0
+14:08:07 | INFO: Blender create Mesh node door left_body 1_0
+14:08:07 | INFO: Blender create Mesh node door left_interior_0
+14:08:07 | INFO: Blender create Mesh node door left_metal_0
+14:08:07 | INFO: Blender create Mesh node door left_Glass_0
+14:08:07 | INFO: Blender create Mesh node light left_body 1_0
+14:08:07 | INFO: Blender create Mesh node light left_light_0
+14:08:07 | INFO: Blender create Mesh node light left_Glass_0
+14:08:07 | INFO: Blender create Mesh node light right_Glass_0
+14:08:07 | INFO: Blender create Mesh node light right_body 1_0
+14:08:07 | INFO: Blender create Mesh node light right_light_0
+14:08:07 | INFO: Blender create Mesh node frame_body 1_0
+14:08:07 | INFO: Blender create Mesh node wheel front left_grille_0
+14:08:07 | INFO: Blender create Mesh node wheel front left_white wall_0
+14:08:07 | INFO: Blender create Mesh node wheel front left_rims_0
+14:08:07 | INFO: Blender create Mesh node wheel front left_metal_0
+14:08:07 | INFO: Blender create Mesh node wheel back left_grille_0
+14:08:07 | INFO: Blender create Mesh node wheel back left_white wall_0
+14:08:07 | INFO: Blender create Mesh node wheel back left_rims_0
+14:08:07 | INFO: Blender create Mesh node wheel back left_metal_0
+14:08:07 | INFO: Blender create Mesh node bumper front_metal_0
+14:08:07 | INFO: Blender create Mesh node wheel front right_grille_0
+14:08:07 | INFO: Blender create Mesh node wheel front right_white wall_0
+14:08:07 | INFO: Blender create Mesh node wheel front right_rims_0
+14:08:07 | INFO: Blender create Mesh node wheel front right_metal_0
+14:08:07 | INFO: Blender create Mesh node wheel back  right_grille_0
+14:08:07 | INFO: Blender create Mesh node wheel back  right_white wall_0
+14:08:07 | INFO: Blender create Mesh node wheel back  right_rims_0
+14:08:07 | INFO: Blender create Mesh node wheel back  right_metal_0
+14:08:07 | INFO: Blender create Mesh node bumper rear_metal_0
+14:08:07 | INFO: Blender create Mesh node spare_grille_0
+14:08:07 | INFO: Blender create Mesh node spare_white wall_0
+14:08:07 | INFO: Blender create Mesh node spare_rims_0
+14:08:07 | INFO: Blender create Mesh node spare_metal_0
+14:08:07 | INFO: Blender create Mesh node license plate and rear light_number plate_0
+14:08:07 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
+14:08:07 | INFO: Blender create Mesh node license plate and rear light_body 1_0
+14:08:07 | INFO: Blender create Mesh node license plate and rear light_tail light_0
+14:08:07 | INFO: Blender create Mesh node body_metal_0
+14:08:07 | INFO: Blender create Mesh node body_Material.002_0
+14:08:07 | INFO: Blender create Mesh node body_grille_0
+14:08:07 | INFO: Blender create Mesh node body_body 2_0
+14:08:07 | INFO: Blender create Mesh node body_body_0
+14:08:07 | INFO: Blender create Mesh node body_body 1_0
+14:08:07 | INFO: Blender create Mesh node body_interior_0
+14:08:07 | INFO: Blender create Mesh node body_mirror_0
+14:08:08 | INFO: Blender create Mesh node body_Glass_0
+14:08:08 | INFO: Blender create Mesh node seat front_interior_0
+14:08:08 | INFO: Blender create Mesh node seat rear_interior_0
+14:08:08 | INFO: Blender create Mesh node steering wheel_body 1_0
+14:08:08 | INFO: Blender create Mesh node door right_body 2_0
+14:08:08 | INFO: Blender create Mesh node door right_body 1_0
+14:08:08 | INFO: Blender create Mesh node door right_interior_0
+14:08:08 | INFO: Blender create Mesh node door right_metal_0
+14:08:08 | INFO: Blender create Mesh node door right_Glass_0
+14:08:08 | INFO: Blender create Mesh node Plane_Glass_0
+14:08:08 | INFO: Blender create Mesh node Plane.001_Glass_0
+14:08:08 | INFO: glTF import finished in 1.30s
+14:08:09 | INFO: Data are loaded, start creating Blender stuff
+14:08:09 | INFO: Blender create Mesh node Plane.079_Body_0
+14:08:09 | INFO: Blender create Mesh node Plane.081_Details_0
+14:08:09 | INFO: Blender create Mesh node WFL_Wheels_0
+14:08:09 | INFO: Blender create Mesh node WFR_Wheels_0
+14:08:09 | INFO: Blender create Mesh node WRR_Wheels_0
+14:08:09 | INFO: Blender create Mesh node WRL_Wheels_0
+14:08:10 | INFO: glTF import finished in 0.58s
+14:08:11 | INFO: Data are loaded, start creating Blender stuff
+14:08:11 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+14:08:11 | INFO: glTF import finished in 0.54s
+14:08:12 | INFO: Data are loaded, start creating Blender stuff
+14:08:12 | INFO: Blender create Mesh node Cylinder.001
+14:08:12 | INFO: Blender create Mesh node Cylinder.024
+14:08:12 | INFO: Blender create Mesh node Cylinder.026
+14:08:12 | INFO: Blender create Mesh node Cylinder.025
+14:08:12 | INFO: Blender create Mesh node BezierCurve.040
+14:08:12 | INFO: Blender create Mesh node Cylinder.006
+14:08:12 | INFO: Blender create Mesh node Cylinder.007
+14:08:12 | INFO: Blender create Mesh node Cylinder.009
+14:08:12 | INFO: Blender create Mesh node Cylinder.008
+14:08:12 | INFO: Blender create Mesh node BezierCurve.002
+14:08:13 | INFO: glTF import finished in 0.80s
+14:08:14 | INFO: Data are loaded, start creating Blender stuff
+14:08:14 | INFO: Blender create Mesh node Cylinder.003
+14:08:14 | INFO: Blender create Mesh node Cylinder.002
+14:08:14 | INFO: Blender create Mesh node Cylinder
+14:08:14 | INFO: Blender create Mesh node Cylinder.001
+14:08:14 | INFO: Blender create Mesh node Cylinder.005
+14:08:14 | INFO: Blender create Mesh node Cylinder.007
+14:08:14 | INFO: Blender create Mesh node Cylinder.008
+14:08:14 | INFO: Blender create Mesh node Cylinder.006
+14:08:14 | INFO: glTF import finished in 0.58s
+14:08:15 | INFO: Data are loaded, start creating Blender stuff
+14:08:15 | INFO: Blender create Mesh node Object_0
+14:08:15 | INFO: Blender create Mesh node Object_1
+14:08:15 | INFO: Blender create Mesh node Object_2
+14:08:15 | INFO: Blender create Mesh node Object_3
+14:08:15 | INFO: Blender create Mesh node Object_4
+14:08:16 | INFO: glTF import finished in 0.58s
+JOBS 5 grup frame
+RAKIT selesai 68.4 dtk, 139 shot, 7574 frame, 6892 objek
+SELESAI total 68.4 dtk
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+kartu: grup 5/5, digambar 7, 3 dtk
+KARTU selesai: 7 gambar unik, 7 pemakaian, 3 dtk
+14:09:07 | INFO: Data are loaded, start creating Blender stuff
+14:09:07 | INFO: Blender create Mesh node stove_Material.002_0
+14:09:07 | INFO: glTF import finished in 0.54s
+14:09:08 | INFO: Data are loaded, start creating Blender stuff
+14:09:08 | INFO: Blender create Mesh node Plane.021
+14:09:08 | INFO: Blender create Mesh node Plane.001
+14:09:09 | INFO: glTF import finished in 0.47s
+14:09:09 | INFO: Data are loaded, start creating Blender stuff
+14:09:09 | INFO: Blender create Mesh node Object_0
+14:09:09 | INFO: Blender create Mesh node Object_1
+14:09:10 | INFO: Blender create Mesh node Object_2
+14:09:10 | INFO: Blender create Mesh node Object_3
+14:09:10 | INFO: Blender create Mesh node Object_4
+14:09:10 | INFO: glTF import finished in 0.59s
+14:09:11 | INFO: Data are loaded, start creating Blender stuff
+14:09:11 | INFO: Blender create Mesh node Object_0
+14:09:11 | INFO: Blender create Mesh node Object_1
+14:09:11 | INFO: Blender create Mesh node Object_2
+14:09:11 | INFO: Blender create Mesh node Object_3
+14:09:11 | INFO: glTF import finished in 0.58s
+14:09:12 | INFO: Data are loaded, start creating Blender stuff
+14:09:12 | INFO: Blender create Mesh node Cylinder.001
+14:09:12 | INFO: Blender create Mesh node Cylinder.008
+14:09:12 | INFO: Blender create Mesh node Cylinder.007
+14:09:13 | INFO: glTF import finished in 0.71s
+14:09:14 | INFO: Data are loaded, start creating Blender stuff
+14:09:14 | INFO: Blender create Mesh node Object_0
+14:09:14 | INFO: Blender create Mesh node Object_1
+14:09:14 | INFO: Blender create Mesh node Object_2
+14:09:14 | INFO: Blender create Mesh node Object_3
+14:09:14 | INFO: Blender create Mesh node Object_4
+14:09:14 | INFO: Blender create Mesh node Object_5
+14:09:14 | INFO: Blender create Mesh node Object_6
+14:09:14 | INFO: Blender create Mesh node Object_7
+14:09:14 | INFO: Blender create Mesh node Object_8
+14:09:14 | INFO: Blender create Mesh node Object_9
+14:09:14 | INFO: Blender create Mesh node Object_10
+14:09:14 | INFO: Blender create Mesh node Object_11
+14:09:14 | INFO: Blender create Mesh node Object_12
+14:09:14 | INFO: Blender create Mesh node Object_13
+14:09:14 | INFO: Blender create Mesh node Object_14
+14:09:14 | INFO: Blender create Mesh node Object_15
+14:09:14 | INFO: Blender create Mesh node Object_16
+14:09:14 | INFO: Blender create Mesh node Object_17
+14:09:14 | INFO: Blender create Mesh node Object_18
+14:09:14 | INFO: Blender create Mesh node Object_19
+14:09:14 | INFO: Blender create Mesh node Object_20
+14:09:14 | INFO: Blender create Mesh node Object_21
+14:09:14 | INFO: Blender create Mesh node Object_22
+14:09:14 | INFO: Blender create Mesh node Object_23
+14:09:14 | INFO: Blender create Mesh node Object_24
+14:09:14 | INFO: Blender create Mesh node Object_25
+14:09:14 | INFO: Blender create Mesh node Object_26
+14:09:14 | INFO: Blender create Mesh node Object_27
+14:09:14 | INFO: Blender create Mesh node Object_28
+14:09:14 | INFO: Blender create Mesh node Object_29
+14:09:14 | INFO: Blender create Mesh node Object_30
+14:09:14 | INFO: Blender create Mesh node Object_31
+14:09:14 | INFO: Blender create Mesh node Object_32
+14:09:14 | INFO: Blender create Mesh node Object_33
+14:09:14 | INFO: Blender create Mesh node Object_34
+14:09:14 | INFO: Blender create Mesh node Object_35
+14:09:14 | INFO: Blender create Mesh node Object_36
+14:09:14 | INFO: Blender create Mesh node Object_37
+14:09:14 | INFO: Blender create Mesh node Object_38
+14:09:14 | INFO: Blender create Mesh node Object_39
+14:09:14 | INFO: Blender create Mesh node Object_40
+14:09:14 | INFO: Blender create Mesh node Object_41
+14:09:14 | INFO: Blender create Mesh node Object_42
+14:09:14 | INFO: Blender create Mesh node Object_43
+14:09:14 | INFO: Blender create Mesh node Object_44
+14:09:15 | INFO: Blender create Mesh node Object_45
+14:09:15 | INFO: Blender create Mesh node Object_46
+14:09:15 | INFO: Blender create Mesh node Object_47
+14:09:15 | INFO: Blender create Mesh node Object_48
+14:09:15 | INFO: Blender create Mesh node Object_49
+14:09:15 | INFO: Blender create Mesh node Object_50
+14:09:15 | INFO: glTF import finished in 1.36s
+14:09:16 | INFO: Data are loaded, start creating Blender stuff
+14:09:16 | INFO: Blender create Mesh node Plane.018
+14:09:17 | INFO: Blender create Mesh node Plane.025
+14:09:17 | INFO: Blender create Mesh node Plane.026
+14:09:17 | INFO: Blender create Mesh node Plane.020
+14:09:17 | INFO: Blender create Mesh node Plane.028
+14:09:17 | INFO: Blender create Mesh node Plane.024
+14:09:17 | INFO: Blender create Mesh node Plane.027
+14:09:17 | INFO: Blender create Mesh node Plane.029
+14:09:17 | INFO: Blender create Mesh node Plane.021
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.012
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.030
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.035
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.004
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.032
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.034
+14:09:17 | INFO: Blender create Mesh node DiameterSmall.033
+14:09:17 | INFO: Blender create Mesh node Ring.077
+14:09:17 | INFO: Blender create Mesh node Ring.080
+14:09:17 | INFO: Blender create Mesh node Ring.061
+14:09:17 | INFO: glTF import finished in 0.85s
+14:09:18 | INFO: Data are loaded, start creating Blender stuff
+14:09:18 | INFO: Blender create Mesh node Circle
+14:09:18 | INFO: Blender create Mesh node Circle.005
+14:09:18 | INFO: Blender create Mesh node Circle.008
+14:09:18 | INFO: Blender create Mesh node Circle.012
+14:09:19 | INFO: glTF import finished in 0.57s
+14:09:20 | INFO: Data are loaded, start creating Blender stuff
+14:09:20 | INFO: Blender create Mesh node hand_truck
+14:09:20 | INFO: glTF import finished in 0.50s
+14:09:21 | INFO: Data are loaded, start creating Blender stuff
+14:09:21 | INFO: Blender create Mesh node box1_box_0
+14:09:21 | INFO: Blender create Mesh node box2_box_0
+14:09:21 | INFO: Blender create Mesh node box_box_0
+14:09:21 | INFO: glTF import finished in 0.47s
+14:09:22 | INFO: Data are loaded, start creating Blender stuff
+14:09:22 | INFO: Blender create Mesh node Object_0
+14:09:22 | INFO: Blender create Mesh node Object_1
+14:09:22 | INFO: Blender create Mesh node Object_2
+14:09:22 | INFO: Blender create Mesh node Object_3
+14:09:22 | INFO: Blender create Mesh node Object_4
+14:09:22 | INFO: Blender create Mesh node Object_5
+14:09:22 | INFO: Blender create Mesh node Object_6
+14:09:22 | INFO: Blender create Mesh node Object_7
+14:09:22 | INFO: Blender create Mesh node Object_8
+14:09:22 | INFO: Blender create Mesh node Object_9
+14:09:22 | INFO: Blender create Mesh node Object_10
+14:09:23 | INFO: Blender create Mesh node Object_11
+14:09:23 | INFO: Blender create Mesh node Object_12
+14:09:23 | INFO: Blender create Mesh node Object_13
+14:09:23 | INFO: Blender create Mesh node Object_14
+14:09:23 | INFO: Blender create Mesh node Object_15
+14:09:23 | INFO: Blender create Mesh node Object_16
+14:09:23 | INFO: Blender create Mesh node Object_17
+14:09:23 | INFO: Blender create Mesh node Object_18
+14:09:23 | INFO: Blender create Mesh node Object_19
+14:09:23 | INFO: Blender create Mesh node Object_20
+14:09:23 | INFO: Blender create Mesh node Object_21
+14:09:23 | INFO: Blender create Mesh node Object_22
+14:09:23 | INFO: Blender create Mesh node Object_23
+14:09:23 | INFO: Blender create Mesh node Object_24
+14:09:23 | INFO: Blender create Mesh node Object_25
+14:09:23 | INFO: Blender create Mesh node Object_26
+14:09:23 | INFO: Blender create Mesh node Object_27
+14:09:23 | INFO: Blender create Mesh node Object_28
+14:09:23 | INFO: Blender create Mesh node Object_29
+14:09:23 | INFO: Blender create Mesh node Object_30
+14:09:23 | INFO: Blender create Mesh node Object_31
+14:09:23 | INFO: Blender create Mesh node Object_32
+14:09:23 | INFO: Blender create Mesh node Object_33
+14:09:23 | INFO: Blender create Mesh node Object_34
+14:09:23 | INFO: Blender create Mesh node Object_35
+14:09:23 | INFO: Blender create Mesh node Object_36
+14:09:23 | INFO: Blender create Mesh node Object_37
+14:09:23 | INFO: Blender create Mesh node Object_38
+14:09:23 | INFO: Blender create Mesh node Object_39
+14:09:23 | INFO: Blender create Mesh node Object_40
+14:09:23 | INFO: Blender create Mesh node Object_41
+14:09:23 | INFO: Blender create Mesh node Object_42
+14:09:23 | INFO: Blender create Mesh node Object_43
+14:09:23 | INFO: Blender create Mesh node Object_44
+14:09:23 | INFO: Blender create Mesh node Object_45
+14:09:23 | INFO: Blender create Mesh node Object_46
+14:09:23 | INFO: Blender create Mesh node Object_47
+14:09:23 | INFO: Blender create Mesh node Object_48
+14:09:23 | INFO: Blender create Mesh node Object_49
+14:09:23 | INFO: Blender create Mesh node Object_50
+14:09:23 | INFO: Blender create Mesh node Object_51
+14:09:23 | INFO: Blender create Mesh node Object_52
+14:09:23 | INFO: Blender create Mesh node Object_53
+14:09:23 | INFO: Blender create Mesh node Object_54
+14:09:23 | INFO: Blender create Mesh node Object_55
+14:09:23 | INFO: Blender create Mesh node Object_56
+14:09:23 | INFO: Blender create Mesh node Object_57
+14:09:23 | INFO: Blender create Mesh node Object_58
+14:09:23 | INFO: Blender create Mesh node Object_59
+14:09:23 | INFO: Blender create Mesh node Object_60
+14:09:23 | INFO: Blender create Mesh node Object_61
+14:09:23 | INFO: Blender create Mesh node Object_62
+14:09:23 | INFO: Blender create Mesh node Object_63
+14:09:23 | INFO: Blender create Mesh node Object_64
+14:09:23 | INFO: Blender create Mesh node Object_65
+14:09:23 | INFO: Blender create Mesh node Object_66
+14:09:23 | INFO: Blender create Mesh node Object_67
+14:09:24 | INFO: Blender create Mesh node Object_68
+14:09:24 | INFO: Blender create Mesh node Object_69
+14:09:24 | INFO: Blender create Mesh node Object_70
+14:09:24 | INFO: Blender create Mesh node Object_71
+14:09:24 | INFO: Blender create Mesh node Object_72
+14:09:24 | INFO: Blender create Mesh node Object_73
+14:09:24 | INFO: Blender create Mesh node Object_74
+14:09:24 | INFO: Blender create Mesh node Object_75
+14:09:24 | INFO: Blender create Mesh node Object_76
+14:09:24 | INFO: Blender create Mesh node Object_77
+14:09:24 | INFO: Blender create Mesh node Object_78
+14:09:24 | INFO: Blender create Mesh node Object_79
+14:09:24 | INFO: Blender create Mesh node Object_80
+14:09:24 | INFO: Blender create Mesh node Object_81
+14:09:24 | INFO: Blender create Mesh node Object_82
+14:09:24 | INFO: Blender create Mesh node Object_83
+14:09:24 | INFO: Blender create Mesh node Object_84
+14:09:24 | INFO: Blender create Mesh node Object_85
+14:09:24 | INFO: Blender create Mesh node Object_86
+14:09:24 | INFO: Blender create Mesh node Object_87
+14:09:24 | INFO: Blender create Mesh node Object_88
+14:09:24 | INFO: Blender create Mesh node Object_89
+14:09:24 | INFO: Blender create Mesh node Object_90
+14:09:24 | INFO: Blender create Mesh node Object_91
+14:09:24 | INFO: Blender create Mesh node Object_92
+14:09:24 | INFO: Blender create Mesh node Object_93
+14:09:24 | INFO: Blender create Mesh node Object_94
+14:09:24 | INFO: Blender create Mesh node Object_95
+14:09:24 | INFO: Blender create Mesh node Object_96
+14:09:24 | INFO: Blender create Mesh node Object_97
+14:09:24 | INFO: Blender create Mesh node Object_98
+14:09:24 | INFO: Blender create Mesh node Object_99
+14:09:24 | INFO: Blender create Mesh node Object_100
+14:09:24 | INFO: Blender create Mesh node Object_101
+14:09:24 | INFO: Blender create Mesh node Object_102
+14:09:24 | INFO: Blender create Mesh node Object_103
+14:09:24 | INFO: Blender create Mesh node Object_104
+14:09:24 | INFO: Blender create Mesh node Object_105
+14:09:24 | INFO: Blender create Mesh node Object_106
+14:09:24 | INFO: Blender create Mesh node Object_107
+14:09:24 | INFO: Blender create Mesh node Object_108
+14:09:24 | INFO: Blender create Mesh node Object_109
+14:09:24 | INFO: Blender create Mesh node Object_110
+14:09:24 | INFO: Blender create Mesh node Object_111
+14:09:24 | INFO: Blender create Mesh node Object_112
+14:09:24 | INFO: Blender create Mesh node Object_113
+14:09:24 | INFO: Blender create Mesh node Object_114
+14:09:24 | INFO: Blender create Mesh node Object_115
+14:09:24 | INFO: Blender create Mesh node Object_116
+14:09:24 | INFO: Blender create Mesh node Object_117
+14:09:25 | INFO: glTF import finished in 2.41s
+14:09:26 | INFO: Data are loaded, start creating Blender stuff
+14:09:26 | INFO: Blender create Mesh node fenders_body 1_0
+14:09:26 | INFO: Blender create Mesh node fenders_metal_0
+14:09:26 | INFO: Blender create Mesh node door left_body 2_0
+14:09:26 | INFO: Blender create Mesh node door left_body 1_0
+14:09:26 | INFO: Blender create Mesh node door left_interior_0
+14:09:26 | INFO: Blender create Mesh node door left_metal_0
+14:09:26 | INFO: Blender create Mesh node door left_Glass_0
+14:09:26 | INFO: Blender create Mesh node light left_body 1_0
+14:09:26 | INFO: Blender create Mesh node light left_light_0
+14:09:26 | INFO: Blender create Mesh node light left_Glass_0
+14:09:26 | INFO: Blender create Mesh node light right_Glass_0
+14:09:26 | INFO: Blender create Mesh node light right_body 1_0
+14:09:26 | INFO: Blender create Mesh node light right_light_0
+14:09:26 | INFO: Blender create Mesh node frame_body 1_0
+14:09:26 | INFO: Blender create Mesh node wheel front left_grille_0
+14:09:26 | INFO: Blender create Mesh node wheel front left_white wall_0
+14:09:26 | INFO: Blender create Mesh node wheel front left_rims_0
+14:09:26 | INFO: Blender create Mesh node wheel front left_metal_0
+14:09:26 | INFO: Blender create Mesh node wheel back left_grille_0
+14:09:26 | INFO: Blender create Mesh node wheel back left_white wall_0
+14:09:26 | INFO: Blender create Mesh node wheel back left_rims_0
+14:09:26 | INFO: Blender create Mesh node wheel back left_metal_0
+14:09:26 | INFO: Blender create Mesh node bumper front_metal_0
+14:09:26 | INFO: Blender create Mesh node wheel front right_grille_0
+14:09:26 | INFO: Blender create Mesh node wheel front right_white wall_0
+14:09:26 | INFO: Blender create Mesh node wheel front right_rims_0
+14:09:26 | INFO: Blender create Mesh node wheel front right_metal_0
+14:09:26 | INFO: Blender create Mesh node wheel back  right_grille_0
+14:09:26 | INFO: Blender create Mesh node wheel back  right_white wall_0
+14:09:26 | INFO: Blender create Mesh node wheel back  right_rims_0
+14:09:26 | INFO: Blender create Mesh node wheel back  right_metal_0
+14:09:26 | INFO: Blender create Mesh node bumper rear_metal_0
+14:09:26 | INFO: Blender create Mesh node spare_grille_0
+14:09:26 | INFO: Blender create Mesh node spare_white wall_0
+14:09:26 | INFO: Blender create Mesh node spare_rims_0
+14:09:27 | INFO: Blender create Mesh node spare_metal_0
+14:09:27 | INFO: Blender create Mesh node license plate and rear light_number plate_0
+14:09:27 | INFO: Blender create Mesh node license plate and rear light_rear glass_0
+14:09:27 | INFO: Blender create Mesh node license plate and rear light_body 1_0
+14:09:27 | INFO: Blender create Mesh node license plate and rear light_tail light_0
+14:09:27 | INFO: Blender create Mesh node body_metal_0
+14:09:27 | INFO: Blender create Mesh node body_Material.002_0
+14:09:27 | INFO: Blender create Mesh node body_grille_0
+14:09:27 | INFO: Blender create Mesh node body_body 2_0
+14:09:27 | INFO: Blender create Mesh node body_body_0
+14:09:27 | INFO: Blender create Mesh node body_body 1_0
+14:09:27 | INFO: Blender create Mesh node body_interior_0
+14:09:27 | INFO: Blender create Mesh node body_mirror_0
+14:09:27 | INFO: Blender create Mesh node body_Glass_0
+14:09:27 | INFO: Blender create Mesh node seat front_interior_0
+14:09:27 | INFO: Blender create Mesh node seat rear_interior_0
+14:09:27 | INFO: Blender create Mesh node steering wheel_body 1_0
+14:09:27 | INFO: Blender create Mesh node door right_body 2_0
+14:09:27 | INFO: Blender create Mesh node door right_body 1_0
+14:09:27 | INFO: Blender create Mesh node door right_interior_0
+14:09:27 | INFO: Blender create Mesh node door right_metal_0
+14:09:27 | INFO: Blender create Mesh node door right_Glass_0
+14:09:27 | INFO: Blender create Mesh node Plane_Glass_0
+14:09:27 | INFO: Blender create Mesh node Plane.001_Glass_0
+14:09:28 | INFO: glTF import finished in 1.70s
+14:09:29 | INFO: Data are loaded, start creating Blender stuff
+14:09:29 | INFO: Blender create Mesh node Plane.079_Body_0
+14:09:29 | INFO: Blender create Mesh node Plane.081_Details_0
+14:09:29 | INFO: Blender create Mesh node WFL_Wheels_0
+14:09:29 | INFO: Blender create Mesh node WFR_Wheels_0
+14:09:29 | INFO: Blender create Mesh node WRR_Wheels_0
+14:09:29 | INFO: Blender create Mesh node WRL_Wheels_0
+14:09:30 | INFO: glTF import finished in 0.84s
+14:09:31 | INFO: Data are loaded, start creating Blender stuff
+14:09:31 | INFO: Blender create Mesh node street_lamp_01_post_mesh
+14:09:32 | INFO: glTF import finished in 0.60s
+14:09:33 | INFO: Data are loaded, start creating Blender stuff
+14:09:33 | INFO: Blender create Mesh node Cylinder.001
+14:09:33 | INFO: Blender create Mesh node Cylinder.024
+14:09:33 | INFO: Blender create Mesh node Cylinder.026
+14:09:33 | INFO: Blender create Mesh node Cylinder.025
+14:09:33 | INFO: Blender create Mesh node BezierCurve.040
+14:09:33 | INFO: Blender create Mesh node Cylinder.006
+14:09:33 | INFO: Blender create Mesh node Cylinder.007
+14:09:33 | INFO: Blender create Mesh node Cylinder.009
+14:09:33 | INFO: Blender create Mesh node Cylinder.008
+14:09:33 | INFO: Blender create Mesh node BezierCurve.002
+14:09:34 | INFO: glTF import finished in 0.97s
+14:09:35 | INFO: Data are loaded, start creating Blender stuff
+14:09:35 | INFO: Blender create Mesh node Cylinder.003
+14:09:35 | INFO: Blender create Mesh node Cylinder.002
+14:09:35 | INFO: Blender create Mesh node Cylinder
+14:09:35 | INFO: Blender create Mesh node Cylinder.001
+14:09:35 | INFO: Blender create Mesh node Cylinder.005
+14:09:35 | INFO: Blender create Mesh node Cylinder.007
+14:09:35 | INFO: Blender create Mesh node Cylinder.008
+14:09:35 | INFO: Blender create Mesh node Cylinder.006
+14:09:35 | INFO: glTF import finished in 0.75s
+14:09:37 | INFO: Data are loaded, start creating Blender stuff
+14:09:37 | INFO: Blender create Mesh node Object_0
+14:09:37 | INFO: Blender create Mesh node Object_1
+14:09:37 | INFO: Blender create Mesh node Object_2
+14:09:37 | INFO: Blender create Mesh node Object_3
+14:09:37 | INFO: Blender create Mesh node Object_4
+14:09:37 | INFO: glTF import finished in 0.68s
+01:24.891  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\thumb_raw\s000.png'
+RAKIT selesai 77.4 dtk, 139 shot, 7574 frame, 6892 objek
+STILL 0 f17 4.9 dtk
+01:28.172  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\thumb_raw\s003.png'
+STILL 3 f127 2.7 dtk
+01:30.688  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\thumb_raw\s008.png'
+STILL 8 f335 2.4 dtk
+01:33.407  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\thumb_raw\s013.png'
+STILL 13 f557 2.6 dtk
+01:36.266  render           | Saved: 'C:\Users\fauzi\Documents\FortuneFolly\out\ff3\thumb_raw\s017.png'
+STILL 17 f822 2.3 dtk
+SELESAI total 94.4 dtk
 Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
 
 Blender quit
