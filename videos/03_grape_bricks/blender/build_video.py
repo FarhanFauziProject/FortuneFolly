@@ -40,7 +40,7 @@ scn.frame_start = 1; scn.frame_end = SHOTS[-1]['f1']
 if os.environ.get('FF3_THUMBD') == '1':   # shot khusus thumbnail D (sesudah akhir video, tidak pernah ikut render animasi)
     fz = SHOTS[-1]['f1'] + 24
     SHOTS.append(dict(at='THUMB_D', set='KIT', eye=(0.0, -0.65, 0.9), tgt=(0.03, 0.1, 0.95), lens=36, mv='still', dof=0.45,
-                      act=[('show', 'THB_brick'), ('show', 'THB_glass'), ('hideo', 'hero_brick'), ('hideo', 'KIT_brick2'), ('hide', 'customer'), ('hide', 'salesman')],
+                      act=[('show', 'THB_brick'), ('show', 'THB_glass'), ('hideo', 'hero_brick'), ('hideo', 'KIT_brick2'), ('hideo', 'KIT_jug'), ('hide', 'customer'), ('hide', 'salesman')],
                       ov=[], i=999, t0=fz / FPS, t1=(fz + 6) / FPS, f0=fz, f1=fz + 6))
 ENV = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_env24.json')))['env']
 VOT = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_timeline.json'), encoding='utf8'))

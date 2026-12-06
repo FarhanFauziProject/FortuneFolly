@@ -41,7 +41,8 @@ def barrel(name, loc=(0, 0, 0), h=0.55, r=0.2, label=True, coll=None, parent=Non
 def crate(name, size=(0.5, 0.35, 0.3), loc=(0, 0, 0), stencil=True, coll=None, parent=None, rot=(0, 0, 0)):
     o = B.box(name, size, Vector(loc) + Vector((0, 0, size[2] / 2)), None, ink=0.008, coll=coll, parent=parent, rot=rot)
     B.uv_box_project(o)
-    m = T.toon('crate_st', '#be9664', image=tex('stencil_vinosano.png')) if stencil else T.toon('crate', '#b88e5c')
+    # peti polos (v4): papan kayu gelap, bukan warna rata yang sama dengan tanah (dulu terbaca sebagai dinding kardus)
+    m = T.toon('crate_st', '#be9664', image=tex('stencil_vinosano.png')) if stencil else T.toon('crate_planks', '#8e623a', image=tex('floorboards.png'))
     o.data.materials.append(m)
     for p in o.data.polygons: p.material_index = len(o.data.materials) - 1
     return o

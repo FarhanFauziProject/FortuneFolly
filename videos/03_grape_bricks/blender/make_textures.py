@@ -99,7 +99,7 @@ def brick_top():
     im = Image.new('RGB', (W, H), (233, 214, 160)); d = ImageDraw.Draw(im)
     d.rectangle((40, 40, W - 40, H - 40), outline=(178, 52, 40), width=14)
     ctext(d, (W // 2, H // 2 - 50), 'VINO SANO', F(ANTON, 170), (178, 52, 40))
-    ctext(d, (W // 2, H // 2 + 110), 'FOR MEDICINAL PURPOSES CONSULT YOUR PHYSICIAN', F(POP, 38), (60, 42, 32))
+    ctext(d, (W // 2, H // 2 + 110), 'FOR MEDICINAL PURPOSES CONSULT YOUR PHYSICIAN', F(POP, 38), (60, 42, 32))   # teks label asli (FDA NJ 15830)
     grapes(d, 190, 170, 95); grapes(d, W - 190, 170, 95, -1)
     return aged(im)
 
