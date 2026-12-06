@@ -168,6 +168,30 @@ def frames(src, dst):
         if sl: im = subtitle(im, sl)
         im.save(os.path.join(dst, os.path.basename(fp)))
 
+def encode(src, out, fps=24, crf=16, preset='medium'):
+    """overlay + subtitle per frame langsung dialirkan ke ffmpeg (tanpa folder frame kedua: hemat ~16 GB di 1920).
+    Audio VO dipanjangkan dengan hening supaya video tidak terpotong di kartu akhir."""
+    meta = load_meta(src); shots = meta['shots']; idx = {}
+    for s in shots:
+        for f in range(s['f0'], s['f1'] + 1): idx[f] = s
+    files = sorted(glob.glob(os.path.join(src, 'f*.png')))
+    first = int(os.path.basename(files[0])[1:6]); W, H = Image.open(files[0]).size
+    p = subprocess.Popen([FF, '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
+                          '-ss', f'{(first - 1) / 24:.3f}', '-i', VO, '-map', '0:v', '-map', '1:a', '-af', 'apad',
+                          '-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-tune', 'animation', '-pix_fmt', 'yuv420p',
+                          '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    for n, fp in enumerate(files):
+        f = int(os.path.basename(fp)[1:6]); s = idx.get(f)
+        im = Image.open(fp).convert('RGB')
+        if s: im = apply(im, s, f - s['f0'], s['f1'] - s['f0'] + 1)
+        sl = subs_at((f - 1) / 24.0)
+        if sl: im = subtitle(im, sl)
+        p.stdin.write(im.tobytes())
+        if n % 500 == 0: print(f'encode {n}/{len(files)}', flush=True)
+    p.stdin.close(); p.wait()
+    if p.returncode: raise RuntimeError('ffmpeg gagal saat encode')
+    print('video:', out, len(files), 'frame')
+
 def video(src, out, fps=24, crf=18, preset='veryfast'):
     files = sorted(glob.glob(os.path.join(src, 'f*.png')))
     first = int(os.path.basename(files[0])[1:6])

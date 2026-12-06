@@ -109,28 +109,43 @@ def main(mode):
                             '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, f'ff3_short_{name}.mp4')], check=True)
             print('short:', mp4, n, 'frame')
         return ok
-    if mode in ('preview', 'full'):
-        w, step, fps = ('960', '1', 24) if mode == 'preview' else ('1920', '1', 24)   # preview = versi kerja 960, gerak mulut tetap mulus
+    if mode == 'full':
+        log = os.path.join(QA, 'ff3_log.txt')
+        def note(m):
+            print(m, flush=True)
+            with open(log, 'a', encoding='utf-8') as fh: fh.write(m + '\n')
+        raw = os.path.join(OUT, 'full_raw'); shutil.rmtree(raw, ignore_errors=True); os.makedirs(OUT, exist_ok=True)
+        free = shutil.disk_usage(OUT).free / 1e9
+        if free < 30:   # 1920 butuh ~17 GB frame mentah; frame sementara versi lama (bisa dibuat ulang) dihapus dulu
+            for old in ('preview_raw', 'preview_ov', 'clip_raw', 'clip_ov', 'shorts_ov'):
+                shutil.rmtree(os.path.join(OUT, old), ignore_errors=True)
+        ok = blender('anim', raw, '1920', '1', log=log)
+        note(f'ruang kosong sebelum render {free:.0f} GB')
+        sys.path.insert(0, HERE); import timing
+        shots, _ = timing.resolve(); need = shots[-1]['f1']; have = len(glob.glob(os.path.join(raw, 'f*.png')))
+        note(f'frame {have}/{need}')
+        if not ok or have < need: return False
+        mp4 = os.path.join(OUT, 'video3_full.mp4'); post.encode(raw, mp4, 24, 16, 'medium')   # master upload
+        th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
+        sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
+        if blender('sheet', th, '1920', log=log, env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+            thumbs3.make(th, QA)
+        # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
+        final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True)
+        subprocess.run([FF, '-y', '-v', 'error', '-i', final, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
+                        '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
+        note('FULL selesai: ' + final)
+        return True
+    if mode == 'preview':
+        w, step, fps = '960', '1', 24   # versi kerja 960, gerak mulut tetap mulus
         raw = os.path.join(OUT, mode + '_raw'); fin = os.path.join(OUT, mode + '_ov')
         for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
         ok = blender('anim', raw, w, step, log=os.path.join(QA, 'ff3_log.txt'))
         post.frames(raw, fin)
         shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
-        mp4 = os.path.join(OUT, f'video3_{mode}.mp4')
-        post.video(fin, mp4, fps, *((16, 'medium') if mode == 'full' else (18, 'veryfast')))   # master upload: kualitas lebih tinggi
-        if mode == 'full':
-            th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
-            sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
-            if blender('sheet', th, '1920', log=os.path.join(QA, 'ff3_log.txt'), env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
-                thumbs3.make(th, QA)
-        if mode == 'preview':
-            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
-                            '-c:a', 'aac', '-b:a', '128k', os.path.join(QA, 'ff3_preview.mp4')], check=True)
-        else:
-            # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
-            final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True); mp4 = final
-            subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
-                            '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
+        mp4 = os.path.join(OUT, 'video3_preview.mp4'); post.video(fin, mp4, fps)
+        subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
+                        '-c:a', 'aac', '-b:a', '128k', os.path.join(QA, 'ff3_preview.mp4')], check=True)
         return ok
 
 if __name__ == '__main__':
