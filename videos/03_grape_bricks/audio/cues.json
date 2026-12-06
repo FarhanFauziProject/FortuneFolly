@@ -101,8 +101,14 @@
 },
 {
 "t": 8.25,
-"sfx": "real/amb-gudang",
-"gain": 0.12,
+"sfx": "real/angin",
+"gain": 0.07,
+"dur": 3.17
+},
+{
+"t": 8.25,
+"sfx": "real/gumam-ruang",
+"gain": 0.06,
 "dur": 3.17
 },
 {
@@ -222,15 +228,19 @@
 },
 {
 "t": 42.333,
-"sfx": "real/angin",
-"gain": 0.07,
+"sfx": "real/amb-rumah",
+"gain": 0.1,
 "dur": 3.12
 },
 {
 "t": 42.333,
-"sfx": "real/gumam-ruang",
-"gain": 0.06,
-"dur": 3.12
+"sfx": "real/whoosh",
+"gain": 0.16
+},
+{
+"t": 42.5,
+"sfx": "real/stempel",
+"gain": 0.55
 },
 {
 "t": 45.55,
@@ -307,11 +317,6 @@
 "dur": 6.08
 },
 {
-"t": 71.958,
-"sfx": "real/whoosh",
-"gain": 0.22
-},
-{
 "t": 75.917,
 "sfx": "real/amb-rumah",
 "gain": 0.1,
@@ -339,23 +344,23 @@
 "t": 88.75,
 "sfx": "real/angin",
 "gain": 0.09,
-"dur": 6.58
+"dur": 5.54
 },
 {
-"t": 95.425,
+"t": 94.383,
 "sfx": "real/kertas",
 "gain": 0.32
+},
+{
+"t": 95.375,
+"sfx": "real/angin",
+"gain": 0.09,
+"dur": 6.29
 },
 {
 "t": 95.458,
 "sfx": "real/whoosh",
 "gain": 0.22
-},
-{
-"t": 98.417,
-"sfx": "real/angin",
-"gain": 0.09,
-"dur": 3.25
 },
 {
 "t": 101.708,

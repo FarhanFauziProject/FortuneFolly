@@ -96,7 +96,7 @@ window.drawBatch = (groups) => {
       const o = { ...base, ...pose(A.n, A.acts || [], A.t, A.T) };
       if (A.speaking) { o.talk = A.talk; o.emph = A.emph; o.speaking = true; o.line = A.line; }
       const a = { o, x: A.x, z: A.z, yaw: A.yaw, s: 1 };
-      if (o.lookCam) a.lookCam = o.lookCam;
+      if (o.lookCam) a.lookAt = [G.cam[0], G.cam[1]];   // glance: look straight into the lens
       if (A.walk) { const w = M.walk(A.t, A.walk.t0, A.walk.t1, A.walk.P0, A.walk.P1, {}); a.gait = w; a.x = w.x; a.z = w.z; }
       return a;
     });
