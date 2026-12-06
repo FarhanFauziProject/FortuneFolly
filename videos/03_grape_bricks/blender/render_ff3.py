@@ -13,18 +13,19 @@ except Exception:
 
 import post
 
-def blender(*args, log):
+def blender(*args, log, env_extra=None, append=False):
     """3 langkah: (1) Blender tulis jobs.json, (2) Chrome gambar kartu karakter 2D, (3) Blender render dengan kartu itu"""
     t = time.time(); mode, out = args[0], args[1]
-    spr = os.path.join(OUT, 'sprites_' + mode); shutil.rmtree(spr, ignore_errors=True)
-    with open(log, 'w', encoding='utf-8', errors='replace') as fh:
-        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', 'prep_' + mode, *args[1:]], stdout=fh, stderr=subprocess.STDOUT)
+    spr = os.path.join(out, 'sprites'); shutil.rmtree(spr, ignore_errors=True)
+    envx = dict(os.environ, **(env_extra or {}))
+    with open(log, 'a' if append else 'w', encoding='utf-8', errors='replace') as fh:
+        r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', 'prep_' + mode, *args[1:]], stdout=fh, stderr=subprocess.STDOUT, env=envx)
         if r.returncode: return False
         fh.flush()
         r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'sprites', 'make_sprites.py'), os.path.join(out, 'jobs.json'), spr], stdout=fh, stderr=subprocess.STDOUT)
         if r.returncode: return False
         fh.flush()
-        env = dict(os.environ, FF3_SPRITES=spr)
+        env = dict(envx, FF3_SPRITES=spr)
         r = subprocess.run([BL, '-b', '--factory-startup', '-P', os.path.join(HERE, 'build_video.py'), '--', *args], stdout=fh, stderr=subprocess.STDOUT, env=env)
     print(f'blender {mode} selesai {time.time() - t:.0f} dtk, kode {r.returncode}')
     return r.returncode == 0
@@ -36,6 +37,11 @@ def main(mode):
         ok = blender('sheet', d, '960', log=os.path.join(QA, 'ff3_log.txt'))
         for old in glob.glob(os.path.join(QA, 'ff3_sheet_*.jpg')): os.remove(old)
         post.sheet(d, os.path.join(QA, 'ff3_sheet.jpg'))
+        # thumbnail: beberapa shot dirender penuh 1920 lalu disusun (videos/03_grape_bricks/tools/thumbs3.py)
+        th = os.path.join(OUT, 'thumb_raw'); shutil.rmtree(th, ignore_errors=True)
+        sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import thumbs3
+        if blender('sheet', th, '1920', log=os.path.join(QA, 'ff3_log.txt'), env_extra={'FF3_SHOTS': ','.join(map(str, thumbs3.SHOTS))}, append=True):
+            thumbs3.make(th, QA)
         return ok
     if mode == 'clip':   # klip pendek shot a..b untuk menilai gerak: python render_ff3.py clip 7 10
         import json

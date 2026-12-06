@@ -17,6 +17,7 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else ['blend', os
 MODE, OUTDIR, WIDTH = argv[0], argv[1], int(argv[2])
 STEP = int(argv[3]) if len(argv) > 3 else 1
 RANGE = (int(argv[4]), int(argv[5])) if len(argv) > 5 else None
+SEL = [int(x) for x in os.environ.get('FF3_SHOTS', '').split(',') if x.strip()]   # mode sheet: hanya shot ini (thumbnail)
 FPS = timing.FPS
 os.makedirs(OUTDIR, exist_ok=True)
 t_start = time.time()
@@ -408,6 +409,7 @@ def talk_info(nm, s, f):
 def frames_for(s):
     if MODE.endswith('sheet'):
         lo, hi = RANGE or (0, len(SHOTS) - 1)
+        if SEL: return [(s['f0'] + s['f1']) // 2] if s['i'] in SEL else []
         return [(s['f0'] + s['f1']) // 2] if lo <= s['i'] <= hi else []
     f_lo, f_hi = RANGE if RANGE else (1, SHOTS[-1]['f1'])
     return [f for f in range(max(s['f0'], f_lo), min(s['f1'], f_hi) + 1) if (f - f_lo) % STEP == 0]
@@ -428,7 +430,7 @@ if MODE == 'blend':
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUTDIR, 'video3.blend'))
 elif MODE == 'sheet':
     lo, hi = RANGE or (0, len(SHOTS) - 1)
-    for s in SHOTS[lo:hi + 1]:
+    for s in ([x for x in SHOTS if x['i'] in SEL] if SEL else SHOTS[lo:hi + 1]):
         f = (s['f0'] + s['f1']) // 2
         scn.frame_set(f); scn.render.filepath = os.path.join(OUTDIR, f"s{s['i']:03d}.png")
         t = time.time(); bpy.ops.render.render(write_still=True); print(f"STILL {s['i']} f{f} {time.time() - t:.1f} dtk", flush=True)
