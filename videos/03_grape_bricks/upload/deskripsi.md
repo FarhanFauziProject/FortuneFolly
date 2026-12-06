@@ -10,29 +10,30 @@ cukup diunggah sebagai subtitle EN kalau mau teks bisa dicari Google; jangan din
 - 3. Prohibition's Legal Wine Loophole: Grape Bricks (46)
 
 ## Test & Compare (YouTube Studio di komputer, "Title and thumbnail")
-1. `ff3_thumb_C.jpg` (THEY FUNDED IT?) + judul 1
-2. `ff3_thumb_B.jpg` (DON'T DO IT.) + judul 2
-3. `ff3_thumb_A.jpg` (100% LEGAL?) + judul 3
+Judul utama tetap (judul 1); yang dites hanya thumbnail (V4: thumbnail D sesuai perintah revisi).
+1. `ff3_thumb_D.jpg` (LEGAL WINE?! — bata WARNING + gelas wine)
+2. `ff3_thumb_C.jpg` (THEY FUNDED IT?)
+3. `ff3_thumb_B.jpg` (DON'T DO IT.)
 Jangan ubah judul/thumbnail selama tes. Pemenang dipilih YouTube dari watch time, maksimal 2 minggu.
 
 ## Deskripsi (baris pertama = yang tampil di hasil pencarian)
 During Prohibition, wine was illegal. A block of pressed grapes with a warning label was not.
 
-"Don't dissolve it in a gallon of water. Don't add sugar. Don't leave it for three weeks... because then you'd have wine." That warning was printed on a real product, sold all over America in the 1920s. Within a few years the trick was on billboards, the woman who had led the government's Prohibition cases was working for the grape growers, and the federal government had lent the industry $1.3 million.
+"Don't dissolve it in a gallon of water. Don't add sugar. Don't leave it for three weeks... because then you'd have wine." That warning was printed on a real product, sold all over America in the 1920s. Within a few years the trick was on billboards, and the federal government had lent the industry $1.3 million.
 
 Everyone knew what customers were doing with it. Proving it in court was a different story.
 
 Chapters
 0:00 The brick with a warning
-0:42 The soft spot in the law
-1:28 Too many grapes
-2:12 Legal in your home
-3:16 A threat from Chicago
-4:15 The judge
-4:56 After Prohibition
+0:41 The soft spot in the law
+1:26 Too many grapes
+2:09 Legal in your home
+3:14 A threat from Chicago
+4:16 The judge
+4:53 After Prohibition
 
 About this video
-The characters are cartoons, not likenesses of the real people. Mabel Walker Willebrandt and Prohibition director Amos W. W. Woodcock only say lines that TIME magazine reported them saying; the judge's ruling is paraphrased by the narrator. The salesman, customers, inspector, clerk, druggist and agents are dramatized everyday characters. The Capone threat is presented the way newspapers reported it in 1930: it was never proven.
+The characters are cartoons, not likenesses of the real people. Graphics marked ILLUSTRATION or RECONSTRUCTED are rebuilt from written descriptions, not copies of original documents. Mabel Walker Willebrandt and Prohibition director Amos W. W. Woodcock only say lines that TIME magazine reported them saying; the judge's ruling is paraphrased by the narrator. The salesman, customers, inspector, clerk, druggist and agents are dramatized everyday characters. The Capone threat is presented the way newspapers reported it in 1930: it was never proven.
 
 Sources
 - TIME, "National Affairs: Simply Remove the Bung", Nov 24, 1930
@@ -40,7 +41,8 @@ Sources
 - TIME, "Old Vine-Glo in New Bottles", Nov 16, 1931
 - United States v. Brunett, 53 F.2d 219 (W.D. Mo. 1931)
 - U.S. Food and Drug Administration, Notice of Judgment 15830 (Vino Sano, 1927-1928)
-- National Prohibition Act (Volstead Act), Section 29
+- National Prohibition Act (Volstead Act), Title II, Sections 25 and 29
+- United States v. Berkeness, 275 U.S. 149 (1927) (search warrants for private homes)
 - Chicago Tribune, "Reported Capone threat", Nov 14, 1930
 - National Archives and the American Presidency Project on Mabel Walker Willebrandt
 - Thomas Pinney, A History of Wine in America

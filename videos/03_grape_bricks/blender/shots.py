@@ -141,7 +141,7 @@ SHOTS = [
     P('The dry movement was furious', 'DESK', desk('news_vineglo', 50, 'left', 0.45), ov=[('tag', 'HEADLINE RECONSTRUCTED')]),
     S('Someone asked Willebrandt', 'CAP', (-2.8, -12.6, 1.75), (-1.2, -10.0, 1.5), 32, 'push'),
     P('D:d08_willebrandt', 'CAP', face('wb_cap', side=0.3, d=1.1, mv='still'), act=[('talk', 'wb_cap'), ('expr', 'wb_cap', 'deadpan')]),
-    S('Of course they were', 'CEL', (-0.2, 0.9, 0.75), (-0.2, 1.7, 0.6), 50, 'push', act=[('hide', 'serviceman'), ('hide', 'homeowner')], dof=0.8),
+    S('Of course they were', 'CEL', (-0.2, 0.9, 0.75), (-0.2, 1.48, 0.6), 50, 'push', act=[('hide', 'serviceman'), ('hide', 'homeowner')], dof=0.45),   # fokus di label (punchline), bukan di tengah tong
     S('Even the head of the Prohibition', 'CAP', (2.6, -13.4, 1.6), (2.0, -10.4, 1.6), 35, 'still', ov=[('cap', 'AMOS W. W. WOODCOCK · PROHIBITION DIRECTOR')]),
     P("couldn't give a straight answer", 'CAP', face('woodcock', side=0.35, d=1.3, mv='still'), act=[('expr', 'woodcock', 'thinking'), ('look', 'woodcock', 0.02, 0)]),
     P('D:d10_woodcock', 'CAP', face('woodcock', side=0.1, d=0.9, mv='still'), act=[('talk', 'woodcock'), ('expr', 'woodcock', 'doubt')]),
