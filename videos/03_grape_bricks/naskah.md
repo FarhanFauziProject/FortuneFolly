@@ -1,4 +1,4 @@
-# They Banned Wine, So California Sold It as a Brick (naskah v3 — revisi audit 65/100)
+# They Banned Wine, So California Sold It as a Brick (naskah v4 — revisi audit luar 79/100)
 
 Format sama dengan v2: narasi = teks biasa (tag ElevenLabs v3), dialog = `>> TOKOH:`, `LAYAR:` = wajib tampil.
 Target 5:15–5:45. Fakta: riset.md (semua kalimat di bawah sudah dicek ke riset; tidak ada fakta baru).
@@ -7,6 +7,12 @@ Dialog penjual/pelanggan/agen/apoteker = dramatisasi tokoh umum, bukan kutipan s
 
 Koreksi fakta saat menyusun v3: "more than two thousand cases" (v2) dihapus — angka itu dari masa Willebrandt jadi public defender di Los Angeles, bukan kasus Prohibition. "kicked in the door" diganti "raided" (TIME hanya menyebut penggerebekan). Gelas di iklan Vine-Glo: merah dan kuning (TIME), bukan disebut wine.
 
+Koreksi v4 (perintah revisi 79/100), audio diedit tanpa membuat ulang narasi panjang (tools/vo_edit_v4.py):
+- Hook tidak lagi membocorkan twist pengacara (kalimat Willebrandt di hook dibuang; twist tetap di 1:49).
+- "And nobody came to check..." (klaim absolut) diganti fakta hukum: Volstead Act Title II §25 melarang surat geledah
+  rumah pribadi kecuali dipakai untuk menjual minuman keras (dikutip di United States v. Berkeness, 275 U.S. 149, 1927).
+- "The company asked Willebrandt" -> "Vino Sano asked Willebrandt" (tiga perusahaan dibedakan jelas).
+- Kutipan Willebrandt tanpa kata karangan: "Sorry, but" dibuang; tinggal "I never take Prohibition cases" (TIME 1931).
 Perubahan dari v2:
 - 15 detik pertama = lelucon yang diperagakan (penjual menunjuk "peringatan", pelanggan paham, langsung wine dituang),
   lalu satu kalimat yang menanam semua taruhan.
@@ -33,8 +39,8 @@ LAYAR: bata di atas meja, empat larangan muncul satu-satu (galon air, gula, koco
 Don't dissolve it in a gallon of water. Don't add sugar. Don't shake it every day. And don't pour it off after three weeks... because then you'd have wine.
 LAYAR: tiap larangan dicap "NO"; di akhir, toples berubah jadi gelas wine, teks "≈13% ALCOHOL".
 
-[curious] Within a few years, this trick was on billboards. The woman who had led the government's Prohibition cases became the industry's lawyer. And the United States government had lent the industry one point three million dollars.
-LAYAR: tiga panel cepat: billboard Vine-Glo, siluet Willebrandt, cek "$1,300,000 — FEDERAL FARM BOARD".
+[curious] Within a few years, this trick was on billboards. And the United States government had lent the industry one point three million dollars.
+LAYAR: billboard Vine-Glo, lalu cek "$1,300,000 — FEDERAL FARM BOARD" (twist pengacara disimpan untuk 1:49).
 
 [pause] Everyone knew what customers were doing with it. Proving it in court... was a different story.
 LAYAR: label bata disorot senter; tanda tanya kecil di atas palu hakim.
@@ -44,7 +50,8 @@ LAYAR: label bata disorot senter; tanda tanya kecil di atas palu hakim.
 In 1920, America banned the sale of alcohol. But the law had a soft spot. Families could still make "non-intoxicating" fruit juice... at home, for their own use.
 LAYAR: Capitol + "PROHIBITION 1920–1933"; halaman undang-undang, kalimat Section 29 menyala.
 
-[sarcastic] And nobody came to check how long that juice sat in the basement.
+[knowingly] And unless liquor was being sold there, agents couldn't even get a warrant to search a home.
+LAYAR: halaman undang-undang, kalimat §25 menyala: "NO SEARCH WARRANT SHALL ISSUE TO SEARCH ANY PRIVATE DWELLING"; pintu ruang bawah tanah tertutup.
 
 So a California company called Vino Sano pressed grapes into solid bricks. The size of a pound of butter. Two dollars each.
 LAYAR: bata di samping sebongkah mentega 1 pon; label "$2"; bata pindah tangan, kasir berbunyi.
@@ -136,9 +143,9 @@ LAYAR: pintu terbuka keras (SFX), agen masuk, tangan terangkat; angka bata naik 
 >> AGENT: [sniffing] Smells like grape juice.
 >> PARTNER: That's the problem.
 
-The company asked Willebrandt to defend its salesmen.
+Vino Sano asked Willebrandt to defend its salesmen.
 
->> WILLEBRANDT: Sorry, but I never take Prohibition cases.
+>> WILLEBRANDT: I never take Prohibition cases.
 
 [pause] [sarcastic] The lawyer for America's biggest wine-kit company... didn't take Prohibition cases.
 
