@@ -156,6 +156,8 @@ def hook(img, lines, k):
     """teks hook Shorts: besar, kuning-putih bergaris hitam, di zona aman atas-tengah, muncul dengan pop"""
     W, H = img.size; px = int(W * 0.095 * pop(k)); f = ImageFont.truetype(FONT, max(8, px))
     out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(3, int(W * 0.012))
+    while px > 8 and max(d.textlength(l, font=f) for l in lines) > W * 0.86:   # baris panjang: kecilkan supaya tidak menabrak tepi
+        px -= 2; f = ImageFont.truetype(FONT, px)
     for i, l in enumerate(lines):
         d.text((W / 2, H * 0.215 + i * W * 0.115), l, font=f, fill=(246, 211, 60, 255) if i == 0 else (255, 255, 255, 255),
                anchor='mm', stroke_width=sw, stroke_fill=(14, 14, 16, 255))

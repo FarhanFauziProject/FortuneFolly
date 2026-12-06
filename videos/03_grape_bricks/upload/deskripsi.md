@@ -87,3 +87,11 @@ business stories, money stories, grape juice concentrate
 ## Layar akhir (end screen)
 Kotak kuning di kartu terakhir (5:07-5:15, 8 detik) = tempat elemen "Video" → pilih video Heatball
 ("The Man Who Sold Banned Light Bulbs as Heaters").
+
+## Shorts (terjadwal lewat Zernio, jam Amerika)
+| WIB | Jam New York | Short | Zernio post |
+|---|---|---|---|
+| Sen 7 Des 04.00 | Min 4 PM | They Sold Wine Bricks During Prohibition | 6b15bb1694dd26f600d6401d |
+| Sen 7 Des 07.00 | Min 7 PM | Prohibition's Top Prosecutor Switched Sides | 6b15bb18c219c5a962f49640 |
+| Sen 7 Des 21.00 | Sen 9 AM | The Judge Who Ended the Wine Brick Loophole | 6b15bb19c219c5a962f49646 |
+Short "lawyer": teks hook kepanjangan (menabrak tepi layar). Diperbaiki di cloud dengan pita gelap + teks 87 px selama 62 frame pertama. `post.hook` sekarang mengecilkan teks otomatis.
