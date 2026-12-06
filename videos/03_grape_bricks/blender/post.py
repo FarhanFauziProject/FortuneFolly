@@ -18,6 +18,26 @@ try:
 except Exception:
     FF = 'ffmpeg'
 VO = os.path.join(HERE, '..', 'audio', 'vo.mp3')
+SUBFONT = os.path.join(HERE, '..', '..', '..', 'assets', 'fonts', 'Poppins-Bold.ttf')
+_SUBS = None
+
+def subs_at(t):
+    global _SUBS
+    if _SUBS is None:
+        p = os.path.join(HERE, '..', 'audio', 'subs.json')
+        _SUBS = json.load(open(p, encoding='utf8')) if os.path.exists(p) else []
+    for c in _SUBS:
+        if c['a'] <= t < c['b']: return c['lines']
+    return None
+
+def subtitle(img, lines):
+    """subtitle dibakar: putih bergaris hitam tebal, maks 2 baris, di zona aman bawah (label kuning pindah ke atas)"""
+    W, H = img.size; f = ImageFont.truetype(SUBFONT, max(10, int(H * 0.047)))
+    out = img.convert('RGBA'); d = ImageDraw.Draw(out); sw = max(2, int(H * 0.0058)); lh = H * 0.06
+    y0 = H * 0.905 - (len(lines) - 1) * lh
+    for i, l in enumerate(lines):
+        d.text((W / 2, y0 + i * lh), l, font=f, fill=(255, 255, 255, 255), anchor='mm', stroke_width=sw, stroke_fill=(12, 12, 14, 255))
+    return out.convert('RGB')
 
 def pop(k):
     """skala animasi muncul: 0 -> 1.12 -> 1.0 dalam ~6 frame"""
@@ -64,7 +84,7 @@ def apply(img, shot, k, n):
     """k = nomor frame di dalam shot (0..n-1). Label muncul sesudah 4 frame."""
     for ov in shot['ov']:
         kind = ov[0]
-        if kind == 'cap' and k >= 3: img = caption(img, ov[1], cx=0.5, cy=0.86, size=0.055 * pop(k - 3))
+        if kind == 'cap' and k >= 3: img = caption(img, ov[1], cx=0.5, cy=0.115, size=0.05 * pop(k - 3))
         elif kind == 'big' and k >= 2: img = big(img, ov[1], k - 2)
         elif kind == 'stamp' and k >= 4: img = stamp(img, ov[1], k - 4)
         elif kind == 'count': img = count(img, ov[1], ov[2], k, n)
@@ -84,7 +104,10 @@ def sheet(folder, out, cols=6, w=480):
         fnt = ImageFont.truetype(FONT, 18)
         for j, fp in enumerate(chunk):
             i = int(os.path.basename(fp)[1:4]); s = shots[i]
-            im = Image.open(fp).convert('RGB'); im = apply(im, s, 20, 40).resize((w, h))
+            im = Image.open(fp).convert('RGB'); im = apply(im, s, 20, 40)
+            sl = subs_at(((s['f0'] + s['f1']) // 2 - 1) / 24.0)
+            if sl: im = subtitle(im, sl)
+            im = im.resize((w, h))
             x, y = (j % cols) * w, (j // cols) * (h + 26)
             S.paste(im, (x, y + 26)); d.text((x + 6, y + 3), f"{i}  {s['t0']:.1f}s  {s['set']}  {s['at'][:34]}", font=fnt, fill=(240, 220, 120))
         pth = out.replace('.jpg', f'_{p // per + 1}.jpg'); S.save(pth, quality=82); pages.append(pth)
@@ -100,6 +123,8 @@ def frames(src, dst):
         f = int(os.path.basename(fp)[1:6]); s = idx.get(f)
         im = Image.open(fp).convert('RGB')
         if s: im = apply(im, s, f - s['f0'], s['f1'] - s['f0'] + 1)
+        sl = subs_at((f - 1) / 24.0)
+        if sl: im = subtitle(im, sl)
         im.save(os.path.join(dst, os.path.basename(fp)))
 
 def video(src, out, fps=24):
