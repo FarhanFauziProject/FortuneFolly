@@ -45,6 +45,7 @@ flt.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:dropout_transiti
 mix = os.path.join(OUT, 'suara3.m4a')
 subprocess.run([FF, '-y', '-loglevel', 'error', *ins, '-filter_complex', ';'.join(flt), '-map', '[out]', '-c:a', 'aac', '-b:a', '192k', mix], check=True)
 print(f'Suara: VO + {len(mlabs)} musik + {len(sfx)} SFX, {TOTAL:.1f} dtk ->', mix)
+if len(sys.argv) > 1 and sys.argv[1] == '--suara': sys.exit(0)          # hanya bikin suara3.m4a (dipakai klip uji)
 
 if len(sys.argv) > 1: src = sys.argv[1]
 else:

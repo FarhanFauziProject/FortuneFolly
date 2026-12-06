@@ -12,6 +12,14 @@ except Exception:
     FF = 'ffmpeg'
 
 import post
+CAMPUR = os.path.join(HERE, '..', 'tools', 'campur3.py')
+
+def suara_campur(src, dst, start=0.0):
+    """ganti audio VO-saja dengan campuran lengkap (VO + musik + SFX, -14 LUFS) mulai detik start"""
+    subprocess.run([sys.executable, CAMPUR, '--suara'], check=True)
+    mix = os.path.join(OUT, 'suara3.m4a')
+    subprocess.run([FF, '-y', '-v', 'error', '-i', src, '-ss', f'{start:.3f}', '-i', mix, '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', dst], check=True)
 
 def blender(*args, log, env_extra=None, append=False):
     """3 langkah: (1) Blender tulis jobs.json, (2) Chrome gambar kartu karakter 2D, (3) Blender render dengan kartu itu"""
@@ -52,7 +60,8 @@ def main(mode):
         for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
         ok = blender('anim', raw, '960', '1', str(fa), str(fb), log=os.path.join(QA, 'ff3_log.txt'))
         post.frames(raw, fin); shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
-        post.video(fin, os.path.join(QA, 'ff3_clip.mp4'), 24)
+        tmp = os.path.join(OUT, 'clip_vo.mp4'); post.video(fin, tmp, 24)
+        suara_campur(tmp, os.path.join(QA, 'ff3_clip.mp4'), (fa - 1) / 24)
         return ok
     if mode in ('preview', 'full'):
         w, step, fps = ('960', '1', 24) if mode == 'preview' else ('1920', '1', 24)   # preview = versi kerja 960, gerak mulut tetap mulus
@@ -66,6 +75,8 @@ def main(mode):
             subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-c:v', 'libx264', '-crf', '28', '-preset', 'veryfast',
                             '-c:a', 'aac', '-b:a', '128k', os.path.join(QA, 'ff3_preview.mp4')], check=True)
         else:
+            # versi final = gambar + VO + musik + SFX; salinan kecil untuk dicek Claude dibuat dari versi final
+            final = os.path.join(OUT, 'video3_final.mp4'); subprocess.run([sys.executable, CAMPUR, mp4, final], check=True); mp4 = final
             subprocess.run([FF, '-y', '-v', 'error', '-i', mp4, '-vf', 'scale=960:-2', '-c:v', 'libx264', '-crf', '30', '-preset', 'veryfast',
                             '-c:a', 'aac', '-b:a', '96k', os.path.join(QA, 'video_kecil.mp4')], check=True)
         return ok
