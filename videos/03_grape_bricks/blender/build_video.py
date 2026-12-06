@@ -39,7 +39,7 @@ SHOTS, DUR = timing.resolve()
 scn.frame_start = 1; scn.frame_end = SHOTS[-1]['f1']
 if os.environ.get('FF3_THUMBD') == '1':   # shot khusus thumbnail D (sesudah akhir video, tidak pernah ikut render animasi)
     fz = SHOTS[-1]['f1'] + 24
-    SHOTS.append(dict(at='THUMB_D', set='KIT', eye=(0.04, -0.46, 0.9), tgt=(0.03, 0.1, 0.84), lens=36, mv='still', dof=0.55,
+    SHOTS.append(dict(at='THUMB_D', set='KIT', eye=(0.0, -0.65, 0.9), tgt=(0.03, 0.1, 0.95), lens=36, mv='still', dof=0.45,
                       act=[('show', 'THB_brick'), ('show', 'THB_glass'), ('hideo', 'hero_brick'), ('hideo', 'KIT_brick2'), ('hide', 'customer'), ('hide', 'salesman')],
                       ov=[], i=999, t0=fz / FPS, t1=(fz + 6) / FPS, f0=fz, f1=fz + 6))
 ENV = json.load(open(os.path.join(HERE, '..', 'audio', 'vo_env24.json')))['env']
@@ -61,9 +61,16 @@ def FC(o):
     except Exception:
         return list(getattr(ad.action, 'fcurves', []) or [])
 
+CONST_OBJS = set()   # objek yang punya kunci CONSTANT (selain visibilitas)
 def key(obj, path, frame, interp='LINEAR'):
     obj.keyframe_insert(path, frame=frame)
-    if interp == 'LINEAR': return        # kunci baru Blender sudah halus (bezier); yang perlu diubah hanya CONSTANT
+    if interp == 'LINEAR':
+        # kunci baru biasanya halus (bezier), TETAPI Blender 5 mewarisi interpolasi kunci sebelumnya:
+        # sesudah kunci CONSTANT (fill/slidefrom), kunci berikutnya ikut CONSTANT -> gerak loncat di akhir. Paksa BEZIER.
+        if obj.name not in CONST_OBJS: return
+        interp = 'BEZIER'
+    elif interp == 'CONSTANT' and path != 'hide_render':
+        CONST_OBJS.add(obj.name)
     ad = obj.animation_data
     if ad and ad.action:
         for fc in FC(obj):
@@ -116,7 +123,8 @@ DEFAULT_HIDDEN = ['KIT_flav_port', 'KIT_flav_sherry', 'KIT_flav_burgundy', 'KIT_
                   # v4
                   'KIT_crock', 'KIT_crock_juice', 'KIT_dropbrick', 'KIT_spoon', 'KIT_pour', 'KIT_cal_w1', 'KIT_cal_w2', 'KIT_heatball',
                   'OFF_plate_fi', 'OFF_poster_fi', 'OFF_keg_fi', 'CEL_shelfbottles_a', 'CEL_shelfbottles_b', 'VIN_spill',
-                  'VIN_coop0', 'VIN_coop1', 'VIN_coop2', 'VIN_coop3', 'VIN_coop4', 'VIN_coop5', 'VIN_coop6', 'THB_brick', 'THB_glass']
+                  'VIN_coop0', 'VIN_coop1', 'VIN_coop2', 'VIN_coop3', 'VIN_coop4', 'VIN_coop5', 'VIN_coop6', 'THB_brick', 'THB_glass',
+                  'VIN_fisign']   # papan FRUIT INDUSTRIES baru muncul saat merger 1929 (shot 'merged into one giant')
 for n in DEFAULT_HIDDEN:
     o = obj(n)
     if o: vis(o, 1, False)
@@ -376,6 +384,11 @@ for s in SHOTS:
             C.pose_arm(r, 'R', math.radians(75), 0.1, elbow=1.2); at, et = r['arm_R'].rotation_euler.copy(), r['el_R'].rotation_euler.copy()
             r['arm_R'].rotation_euler = a0; r['el_R'].rotation_euler = e0_
             pose_keys(r['arm_R'], 'rotation_euler', f0 + 3, at); pose_keys(r['el_R'], 'rotation_euler', f0 + 3, et)
+        elif kind == 'place' and r:                      # ('place', nama, (x, y), arah): posisi khusus selama shot ini saja
+            (x_, y_), yaw_ = args[1], args[2]
+            r['root'].location = Vector(WD.W(RIG_SET[args[0]], x_, y_, 0)); r['root'].rotation_euler.z = yaw_
+            for f_ in (f0, f1):
+                key(r['root'], 'location', f_); key(r['root'], 'rotation_euler', f_)
         elif kind == 'walk' and r:
             (x0, y0), (x1, y1) = args[1], args[2]
             p0 = Vector(WD.W(RIG_SET[args[0]], x0, y0, 0)); p1 = Vector(WD.W(RIG_SET[args[0]], x1, y1, 0))

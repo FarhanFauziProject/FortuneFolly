@@ -84,13 +84,21 @@ def thumb_c(d):
 
 
 def thumb_d(d):
-    """D (perintah revisi): bata besar berlabel WARNING merah + gelas wine besar, kontras kuat, teks LEGAL WINE?!"""
-    c = cover(load(d, HERO), W, H, cx=0.5, cy=0.56, zoom=1.12).convert('RGBA')
-    c = vignette(c, 0.62)
-    dk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(dk)
-    for y in range(int(H * 0.34)): dd.line((0, y, W, y), fill=(0, 0, 0, int(150 * (1 - y / (H * 0.34)))))   # langit gelap di belakang teks
+    """D (perintah revisi): bata besar berlabel WARNING merah (kiri bawah) + gelas wine besar (kanan),
+    teks LEGAL WINE?! dua baris di kiri atas di atas latar gelap -> kontras kuat, terbaca di 160x90"""
+    c = cover(load(d, HERO), W, H, cx=0.5, cy=0.5, zoom=1.0).convert('RGBA')
+    c = vignette(c, 0.55)
+    dk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); px = dk.load()
+    for y in range(int(H * 0.6)):                      # gelap di kiri atas, memudar ke kanan & ke bawah
+        for x in range(0, int(W * 0.66), 2):
+            a_ = int(185 * (1 - y / (H * 0.6)) ** 0.8 * (1 - x / (W * 0.66)) ** 0.6)
+            px[x, y] = (0, 0, 0, a_)
+            if x + 1 < W: px[x + 1, y] = (0, 0, 0, a_)
     c.alpha_composite(dk)
-    text(c, 'LEGAL WINE?!', (W / 2, H * 0.16), 168, rot=-3, stroke=14)
+    size = 240
+    while size > 120 and max(ImageFont.truetype(FONT, size).getlength(w) for w in ('LEGAL', 'WINE?!')) > W * 0.47: size -= 6
+    text(c, 'LEGAL', (W * 0.28, H * 0.17), size, rot=-4, stroke=14)
+    text(c, 'WINE?!', (W * 0.29, H * 0.41), size, rot=-4, stroke=14)
     return c
 
 

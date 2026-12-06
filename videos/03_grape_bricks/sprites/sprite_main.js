@@ -30,13 +30,16 @@ const brickProp = (g, x, y) => { g.save(); g.translate(x - 20, y - 40); g.scale(
   g.fillStyle = '#b5372c'; g.fillRect(-74, -42, 148, 30); g.fillStyle = '#f4ead0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('VINO SANO', 0, -19);
   g.fillStyle = '#b5372c'; g.font = 'bold 15px sans-serif'; g.fillText('WARNING', 0, 12); g.fillStyle = '#6b6257'; for (let i = 0; i < 3; i++) g.fillRect(-52, 20 + i * 8, 104 - i * 18, 4);
   g.restore(); };
-const jug2d = (g, x, y) => { g.save(); g.translate(x - 4, y + 52);   // stoneware jug of "juice" (v4: shaken by the customer)
-  g.lineWidth = 6; g.strokeStyle = C.INK;
-  g.beginPath(); g.ellipse(0, 20, 52, 62, 0, 0, Math.PI * 2); g.fillStyle = '#d6c7a0'; g.fill(); g.stroke();
-  g.beginPath(); g.ellipse(0, 34, 46, 44, 0, 0, Math.PI * 2); g.fillStyle = '#5b1f4a'; g.fill();
-  g.beginPath(); g.rect(-14, -62, 28, 26); g.fillStyle = '#d6c7a0'; g.fill(); g.stroke();
-  g.beginPath(); g.rect(-12, -76, 24, 14); g.fillStyle = '#b0844f'; g.fill(); g.stroke();
-  g.beginPath(); g.arc(44, -6, 22, -1.2, 1.4); g.stroke(); g.restore(); };
+const jug2d = (g, x, y) => { g.save(); g.translate(x - 4, y + 64); g.scale(1.6, 1.6);   // stoneware jug of "juice" (v4: shaken by the customer)
+  g.lineWidth = 5; g.strokeStyle = C.INK;
+  g.beginPath(); g.arc(42, -8, 21, -1.25, 1.25); g.lineWidth = 8; g.stroke(); g.lineWidth = 5;            // pegangan
+  g.beginPath(); g.ellipse(0, 18, 50, 58, 0, 0, Math.PI * 2); g.fillStyle = '#d9c9a2'; g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(0, -26, 30, 12, 0, 0, Math.PI * 2); g.fillStyle = '#8a5a3a'; g.fill(); g.stroke();   // glasir atas
+  g.beginPath(); g.rect(-13, -60, 26, 30); g.fillStyle = '#d9c9a2'; g.fill(); g.stroke();
+  g.beginPath(); g.rect(-11, -74, 22, 15); g.fillStyle = '#b0844f'; g.fill(); g.stroke();                       // gabus
+  g.fillStyle = '#f4ead0'; g.fillRect(-36, 4, 72, 32); g.lineWidth = 4; g.strokeRect(-36, 4, 72, 32);
+  g.fillStyle = '#7a1a2e'; g.font = 'bold 21px sans-serif'; g.textAlign = 'center'; g.fillText('JUICE', 0, 28);
+  g.restore(); };
 const bottle2d = (g, x, y) => { g.save(); g.translate(x, y - 30);   // dark wine bottle with a cream label
   g.lineWidth = 6; g.strokeStyle = C.INK;
   g.beginPath(); g.roundRect(-20, -30, 40, 96, 8); g.fillStyle = '#23402a'; g.fill(); g.stroke();
@@ -110,8 +113,8 @@ function pose(nm, acts, t, T) {
     else if (k === 'innocent') { o.gaze = [-0.55, -0.95]; o.expr = o.expr || 'smile'; o.headTilt = (o.headTilt || 0) + 7 * M.ease.sm(t / 0.4); }
     else if (k === 'shakejug') {                      // both hands on the jug, shaken hard, with a grin
       const sh = 16 * Math.sin(t * 27) * M.clamp(t / 0.2);
-      arms.L = { ik: [-58, 560 + sh, 150], pole: [-1, 0.6, -0.2], hand: 'grip' };
-      arms.R = { ik: [58, 560 + sh, 150], pole: [1, 0.6, -0.2], hand: 'grip', prop: jug2d };
+      arms.L = { ik: [-62, 430 + sh, 150], pole: [-1, 0.6, -0.2], hand: 'grip' };     // jug di depan dada (terlihat di close-up)
+      arms.R = { ik: [62, 430 + sh, 150], pole: [1, 0.6, -0.2], hand: 'grip', prop: jug2d };
       o.shift = (o.shift || 0) + 4 * Math.sin(t * 27); o.expr = o.expr || 'grin'; o.busy = true; }
     else if (k === 'holdbottle') {                    // raise a bottle to the light and examine it
       const u = M.ease.back(M.clamp((t - 0.05) / 0.6), 1.1);

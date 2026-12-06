@@ -77,6 +77,23 @@ def main(mode):
         tmp = os.path.join(OUT, 'clip_vo.mp4'); post.video(fin, tmp, 24)
         suara_campur(tmp, os.path.join(QA, 'ff3_clip.mp4'), (fa - 1) / 24)
         return ok
+    if mode == 'gates':   # klip uji kualitas sebelum master: beberapa rentang shot, satu kali render (render_ff3.py gates 0-19,46-63)
+        sys.path.insert(0, HERE); import timing
+        shots, _ = timing.resolve(); log = os.path.join(QA, 'ff3_log.txt')
+        rr = [tuple(int(v) for v in r.split('-')) for r in sys.argv[2].split(',') if r.strip()]
+        frames = ','.join(f"{shots[a]['f0']}-{shots[b]['f1']}" for a, b in rr)
+        raw = os.path.join(OUT, 'gate_raw'); fin = os.path.join(OUT, 'gate_ov')
+        for d in (raw, fin): shutil.rmtree(d, ignore_errors=True)
+        ok = blender('anim', raw, '960', '1', log=log, env_extra={'FF3_FRAMES': frames}, append=True)
+        if not ok: return False
+        post.frames(raw, fin); shutil.copy(os.path.join(raw, 'shots.json'), os.path.join(fin, 'shots.json'))
+        for old in glob.glob(os.path.join(QA, 'ff3_gate_*.mp4')): os.remove(old)
+        for k, (a, b) in enumerate(rr, 1):
+            fa, fb = shots[a]['f0'], shots[b]['f1']
+            tmp = os.path.join(OUT, f'gate_vo_{k}.mp4'); post.video(fin, tmp, 24, crf=23, frange=(fa, fb))
+            suara_campur(tmp, os.path.join(QA, f'ff3_gate_{k}.mp4'), (fa - 1) / 24)
+            print(f'gate {k}: shot {a}-{b}, {(fb - fa + 1) / 24:.1f} dtk', flush=True)
+        return True
     if mode in ('shorts_sheet', 'shorts'):
         sys.path.insert(0, os.path.join(HERE, '..', 'tools')); import shorts3, timing
         log = os.path.join(QA, 'ff3_log.txt'); portrait = {'FF3_PORTRAIT': '1'}

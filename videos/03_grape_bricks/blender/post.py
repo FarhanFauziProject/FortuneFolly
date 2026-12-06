@@ -217,10 +217,11 @@ def encode(src, out, fps=24, crf=16, preset='medium'):
     if p.returncode: raise RuntimeError('ffmpeg gagal saat encode')
     print('video:', out, len(files), 'frame')
 
-def video(src, out, fps=24, crf=18, preset='veryfast'):
+def video(src, out, fps=24, crf=18, preset='veryfast', frange=None):
     files = sorted(glob.glob(os.path.join(src, 'f*.png')))
+    if frange: files = [fp for fp in files if frange[0] <= int(os.path.basename(fp)[1:6]) <= frange[1]]
     first = int(os.path.basename(files[0])[1:6])
-    lst = os.path.join(src, 'list.txt')
+    lst = os.path.join(src, f'list_{first}.txt')
     with open(lst, 'w') as fh:
         for fp in files: fh.write(f"file '{os.path.abspath(fp)}'\nduration {1 / fps:.6f}\n")
     subprocess.run([FF, '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-ss', f'{(first - 1) / 24:.3f}', '-i', VO,

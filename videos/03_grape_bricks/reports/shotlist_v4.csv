@@ -1,0 +1,142 @@
+shot,in,out,dur_s,set,vo_anchor,camera,lens_mm,dof,actions,overlays,v4
+0,0:00.00,0:01.42,1.42,KIT (kitchen 1930),D:d01_salesman,push,60,0.36,,stamp stamp_warning.png,
+1,0:01.42,0:03.77,2.35,KIT (kitchen 1930),D:d01_salesman@1.45,still,38,,present salesman; talk salesman; leanin salesman; shifty salesman,,CHANGED
+2,0:03.77,0:04.96,1.2,KIT (kitchen 1930),D:d02_customer,still,50,1.2,talk customer; expr customer deadpan; glance customer; slowblink customer 0.0,,CHANGED
+3,0:04.96,0:05.57,0.6,KIT (kitchen 1930),D:d02_customer@1.2,still,45,1.5,wink salesman 0.12; present salesman; glance salesman,,CHANGED
+4,0:05.57,0:06.31,0.74,KIT (kitchen 1930),D:d02_customer@1.8,still,55,0.3,show KIT_glass; show KIT_pour; fill KIT_glass 0.0 0.8,,CHANGED
+5,0:06.31,0:08.23,1.92,KIT (kitchen 1930),This was a real product,pull,32,,present salesman; toast customer; nod customer,,CHANGED
+6,0:08.23,0:11.39,3.16,CAP (Capitol),sold in America while,right,30,,,cap WINE: ILLEGAL · 1920–1933,CHANGED
+7,0:11.39,0:13.05,1.66,KIT (kitchen 1930),A block of pressed grapes,orbit,45,0.45,,,
+8,0:13.05,0:14.89,1.84,KIT (kitchen 1930),with a warning on the box,still,65,0.36,,stamp stamp_warning.png,CHANGED
+9,0:14.89,0:16.89,2.0,KIT (kitchen 1930),Don't dissolve,still,28,1.0,show KIT_crock; hideo hero_brick; drop KIT_dropbrick 0.5 0.15 0.45; hidek KIT_crock_water 0.62; showk KIT_crock_juice 0.62; innocent customer,,CHANGED
+10,0:16.89,0:18.13,1.24,KIT (kitchen 1930),Don't add sugar,still,35,0.75,show KIT_crock; hideo hero_brick; show KIT_spoon; tilt KIT_spoon 0 110 0.15 0.55; hidek KIT_spoon_sugar 0.5,,CHANGED
+11,0:18.13,0:19.75,1.62,KIT (kitchen 1930),Don't shake it,still,32,,show KIT_crock; hideo hero_brick; hideo KIT_jug; shakejug customer,,CHANGED
+12,0:19.75,0:21.91,2.16,KIT (kitchen 1930),And don't pour it off,still,40,,"flip ['KIT_cal_w1', 'KIT_cal_w2', 'KIT_cal']",,CHANGED
+13,0:21.91,0:24.35,2.44,KIT (kitchen 1930),because then you'd have wine,still,42,0.58,show KIT_glass; show KIT_glass2; show KIT_pour; fill KIT_glass 0.1 0.75,,CHANGED
+14,0:24.35,0:27.59,3.24,STR (street / drugstore),Within a few years,up,26,,,,
+15,0:27.59,0:28.55,0.96,CAP (Capitol),And the United States government,push,35,,,,CHANGED
+16,0:28.55,0:32.23,3.68,FRM (Farm Board),had lent the industry,still,40,,"slidefrom FRM_check (0, 0.45, 0) 0.05 0.4","big $1,300,000; tag ILLUSTRATION",NEW
+17,0:32.23,0:35.19,2.96,KIT (kitchen 1930),Everyone knew what customers,still,35,,toast customer; smile customer; wink customer 0.7,,CHANGED
+18,0:35.19,0:38.15,2.96,CRT (courtroom),Proving it in court,push,28,,hide judge,big ?,
+19,0:38.15,0:41.29,3.14,KIT (kitchen 1930),"In 1920, America banned",still,55,0.3,show KIT_glass,stamp stamp_no.png,CHANGED
+20,0:41.29,0:43.39,2.1,DESK (desk inserts),But the law had a soft spot,push,35,,,tag NATIONAL PROHIBITION ACT · 1919,CHANGED
+21,0:43.39,0:44.19,0.8,KIT (kitchen 1930),Families could still make,right,28,,smile customer; show KIT_crock,,CHANGED
+22,0:44.19,0:46.21,2.02,DESK (desk inserts),non-intoxicating,still,60,,,tag NATIONAL PROHIBITION ACT · SECTION 29,CHANGED
+23,0:46.21,0:48.61,2.4,CEL (cellar),"at home, for their own use",right,30,,hide serviceman; hide homeowner,,CHANGED
+24,0:48.61,0:50.79,2.18,DESK (desk inserts),And unless liquor was being sold,still,38,,,tag NATIONAL PROHIBITION ACT · SECTION 25,NEW
+25,0:50.79,0:53.85,3.06,DESK (desk inserts),agents couldn't even get,still,70,,,tag NATIONAL PROHIBITION ACT · SECTION 25,NEW
+26,0:53.85,0:56.21,2.36,VIN (vineyard / co-op),So a California company,right,28,,,cap VINO SANO · CALIFORNIA,CHANGED
+27,0:56.21,0:58.71,2.5,KIT (kitchen 1930),pressed grapes into solid,orbit,45,0.45,,,
+28,0:58.71,1:00.37,1.66,KIT (kitchen 1930),The size of a pound,still,45,0.45,show KIT_butter,,CHANGED
+29,1:00.37,1:01.79,1.42,KIT (kitchen 1930),Two dollars each,still,50,0.28,show KIT_price2,,CHANGED
+30,1:01.79,1:04.31,2.52,KIT (kitchen 1930),The flavors were printed,right,45,0.6,flav,,
+31,1:04.31,1:04.95,0.64,KIT (kitchen 1930),Port.,still,60,0.25,flav,,CHANGED
+32,1:04.95,1:05.65,0.7,KIT (kitchen 1930),Sherry.,still,60,0.25,flav,,CHANGED
+33,1:05.65,1:06.41,0.76,KIT (kitchen 1930),Burgundy.,still,60,0.25,flav,,CHANGED
+34,1:06.41,1:07.35,0.94,KIT (kitchen 1930),Muscatel.,still,60,0.25,flav,,CHANGED
+35,1:07.35,1:09.43,2.08,WARE (FDA warehouse),"In 1927, federal inspectors",up,26,,expr inspector stern,cap NEW YORK · 1927,
+36,1:09.43,1:11.87,2.44,WARE (FDA warehouse),seized more than a thousand,push,40,,,,CHANGED
+37,1:11.87,1:13.41,1.54,WARE (FDA warehouse),Not for making wine,still,50,1.0,headshake inspector,,CHANGED
+38,1:13.41,1:14.55,1.14,KIT (kitchen 1930),for the label,push,50,0.3,,,
+39,1:14.55,1:16.11,1.56,KIT (kitchen 1930),It promised vitamins,left,55,0.25,,"cap VITAMINS A, B & E",
+40,1:16.11,1:18.84,2.73,KIT (kitchen 1930),It promised to fight,right,55,0.25,,,CHANGED
+41,1:18.84,1:20.69,1.85,WARE (FDA warehouse),D:d03_inspector,still,50,1.0,talk inspector; expr inspector doubt; look inspector 0.015 0,,CHANGED
+42,1:20.69,1:22.44,1.75,WARE (FDA warehouse),D:d04_clerk,still,50,1.0,talk clerk; shrug clerk,,CHANGED
+43,1:22.44,1:24.54,2.1,KIT (kitchen 1930),So Vino Sano fixed the label,pull,50,0.36,,,CHANGED
+44,1:24.54,1:26.36,1.82,RAID (Vino Sano office raid),and kept selling bricks,left,28,,hide agent; hide partner; smile manager; smile sales1,,
+45,1:26.36,1:29.52,3.16,VIN (vineyard / co-op),"And a different, much bigger",left,35,,look grower2 -0.01 0,,CHANGED
+46,1:29.52,1:31.92,2.4,VIN (vineyard / co-op),California had planted too many,still,30,,react grower worried 0.25; headshake grower,,CHANGED
+47,1:31.92,1:33.62,1.7,VIN (vineyard / co-op),and prices were collapsing,still,28,,show VIN_spill; slump grower; expr grower sad,,CHANGED
+48,1:33.62,1:35.98,2.36,VIN (vineyard / co-op),"So in 1929, seven grape",still,32,,"show VIN_coop0; show VIN_coop1; show VIN_coop2; show VIN_coop3; show VIN_coop4; show VIN_coop5; show VIN_coop6; slidefrom VIN_coop0 (-2.6, -0.6, 0) 0.05 0.7; slidefrom VIN_coop1 (-1.2, 1.2, 0) 0.05 0.7; slidefrom VIN_coop2 (1.3, 1.0, 0) 0.05 0.7; slidefrom VIN_coop3 (2.7, -0.5, 0) 0.05 0.7; slidefrom VIN_coop4 (-2.2, 1.6, 0) 0.05 0.7; slidefrom VIN_coop5 (0.2, -1.8, 0) 0.05 0.7; slidefrom VIN_coop6 (2.4, 1.5, 0) 0.05 0.7",big 7 CO-OPS 0.2,CHANGED
+49,1:35.98,1:39.26,3.28,VIN (vineyard / co-op),merged into one giant,push,30,,showk VIN_fisign 0.0,,CHANGED
+50,1:39.26,1:42.48,3.22,FRM (Farm Board),Then the federal government stepped in,still,28,,hatinhand grower_frm,cap FEDERAL FARM BOARD,CHANGED
+51,1:42.48,1:45.06,2.58,FRM (Farm Board),President Hoover's new Farm Board,still,50,1.0,arm board2 R 60; smile board2; nod board2,,CHANGED
+52,1:45.06,1:47.18,2.12,FRM (Farm Board),one point three million,still,45,,"slidefrom FRM_check (0, 0.45, 0) 0.05 0.45","big $1,300,000; tag ILLUSTRATION",CHANGED
+53,1:47.18,1:49.78,2.6,VIN (vineyard / co-op),But their smartest move,still,50,1.0,expr grower scheme; nod grower,,CHANGED
+54,1:49.78,1:51.20,1.42,OFF (office (DOJ / Fruit Industries)),It was the lawyer,push,45,,,,
+55,1:51.20,1:53.38,2.18,OFF (office (DOJ / Fruit Industries)),"For eight years, Mabel",still,35,,expr willebrandt determined,cap MABEL WALKER WILLEBRANDT,CHANGED
+56,1:53.38,1:56.36,2.98,OFF (office (DOJ / Fruit Industries)),had led the government's Prohibition,up,30,,grow OFF_stack,cap PROHIBITION PROSECUTOR · 1921–1929,
+57,1:56.36,1:59.52,3.16,CAP (Capitol),She argued them all the way,up,35,,,cap U.S. SUPREME COURT,CHANGED
+58,1:59.52,2:02.32,2.8,OFF (office (DOJ / Fruit Industries)),The highest-ranking woman,still,50,1.1,expr willebrandt determined,,CHANGED
+59,2:02.32,2:04.50,2.18,OFF (office (DOJ / Fruit Industries)),In 1929 she resigned,still,35,,expr willebrandt determined,,CHANGED
+60,2:04.50,2:06.17,1.67,OFF (office (DOJ / Fruit Industries)),and went to work for the grape,still,35,,"swapgroup ['OFF_plate_doj', 'OFF_plaque_doj', 'OFF_stack', 'OFF_flag'] ['OFF_plate_fi', 'OFF_poster_fi', 'OFF_keg_fi']; swap OFF_door_text; expr willebrandt smug",,CHANGED
+61,2:06.17,2:08.34,2.17,STR (street / drugstore),D:d05_neighbor,still,35,,talk neighbor; react neighbor shock 0.15,,
+62,2:08.34,2:10.00,1.66,STR (street / drugstore),D:d06_friend,still,40,,talk friend; expr friend deadpan,,
+63,2:10.00,2:12.22,2.22,CEL (cellar),Their product was Vine-Glo,push,45,0.85,hide serviceman; hide homeowner,cap VINE-GLO · BY FRUIT INDUSTRIES,CHANGED
+64,2:12.22,2:15.88,3.66,CEL (cellar),Not a brick,pull,40,1.0,hide serviceman; hide homeowner,,CHANGED
+65,2:15.88,2:16.86,0.98,STR (street / drugstore),You ordered it,still,40,,"walk cust_str (0.9, 3.6) (0.4, 5.0)",,CHANGED
+66,2:16.86,2:19.34,2.48,CEL (cellar),a man carried the keg,left,30,,"hide_obj CEL_stair_side; walk serviceman (-1.8, -0.4) (-0.6, 0.9); carry serviceman; place homeowner (0.0, -0.2) 2.4; arm homeowner R 70",,CHANGED
+67,2:19.34,2:20.92,1.58,CEL (cellar),Then he kept coming back,still,30,,"walk serviceman (-1.8, -0.4) (0.3, 0.9); tex CEL_calendar cal_day1.png; place homeowner (-1.1, 1.3) 0.6; crossarms homeowner",,CHANGED
+68,2:20.92,2:22.42,1.5,CEL (cellar),To check on it,still,35,,bend serviceman; tex CEL_calendar cal_day1.png; crossarms homeowner,,CHANGED
+69,2:22.42,2:23.40,0.98,CEL (cellar),To filter it,still,35,,filter serviceman; tex CEL_calendar cal_day2.png; showk CEL_shelfbottles_a 0.0; sniff homeowner,,CHANGED
+70,2:23.40,2:24.66,1.26,CEL (cellar),To bottle it,still,35,,bottle serviceman; tex CEL_calendar cal_day3.png; showk CEL_shelfbottles_b 0.0; smile homeowner,,CHANGED
+71,2:24.66,2:26.12,1.46,CEL (cellar),After about sixty days,push,30,,tex CEL_calendar cal_day3.png,,CHANGED
+72,2:26.12,2:28.84,2.72,CEL (cellar),it was roughly fifteen percent,still,35,,toast homeowner; smile homeowner; hide serviceman,big ≈15% 0.22,CHANGED
+73,2:28.84,2:30.64,1.8,CEL (cellar),They weren't selling grape juice,still,50,1.3,expr serviceman smug; wink serviceman 0.9,,CHANGED
+74,2:30.64,2:34.10,3.46,CEL (cellar),They were selling what everyone,still,30,,toast homeowner; toast serviceman; smile serviceman,,CHANGED
+75,2:34.10,2:37.30,3.2,STR (street / drugstore),In November 1930 they launched,push,28,,,cap MILWAUKEE · NOVEMBER 1930,
+76,2:37.30,2:39.08,1.78,STR (street / drugstore),and they did not whisper,up,24,,,,
+77,2:39.08,2:40.04,0.96,STR (street / drugstore),Billboards.,push,35,,,tag AD RECONSTRUCTED FROM 1930 REPORTS,CHANGED
+78,2:40.04,2:41.52,1.48,DESK (desk inserts),Full-page ads,still,40,,,tag AD RECONSTRUCTED FROM 1930 REPORTS,CHANGED
+79,2:41.52,2:45.00,3.48,STR (street / drugstore),Two glowing glasses,still,40,,,tag AD RECONSTRUCTED FROM 1930 REPORTS,CHANGED
+80,2:45.00,2:48.90,3.9,STR (street / drugstore),And in huge black letters,right,40,,,tag AD RECONSTRUCTED FROM 1930 REPORTS,CHANGED
+81,2:48.90,2:51.88,2.98,STR (street / drugstore),A five-gallon keg,push,45,1.2,hide druggist; hide cust_str,,CHANGED
+82,2:51.88,2:53.19,1.31,STR (street / drugstore),Order it at your local,still,30,,smile druggist; smile cust_str,,CHANGED
+83,2:53.19,2:56.45,3.26,STR (street / drugstore),D:d07_druggist,still,50,1.0,talk druggist; expr druggist excited; arm druggist R 50,,CHANGED
+84,2:56.45,2:58.79,2.34,DESK (desk inserts),The dry movement was furious,left,50,,,tag HEADLINE RECONSTRUCTED,CHANGED
+85,2:58.79,3:01.70,2.91,CAP (Capitol),Someone asked Willebrandt,push,32,,,,
+86,3:01.70,3:03.63,1.93,CAP (Capitol),D:d08_willebrandt,still,50,1.1,talk wb_cap; expr wb_cap deadpan,,CHANGED
+87,3:03.63,3:05.11,1.48,CEL (cellar),Of course they were,push,50,0.8,hide serviceman; hide homeowner,,CHANGED
+88,3:05.11,3:06.77,1.66,CAP (Capitol),Even the head of the Prohibition,still,35,,,cap AMOS W. W. WOODCOCK · PROHIBITION DIRECTOR,CHANGED
+89,3:06.77,3:08.36,1.59,CAP (Capitol),couldn't give a straight answer,still,50,1.3,expr woodcock thinking; look woodcock 0.02 0,,CHANGED
+90,3:08.36,3:11.44,3.09,CAP (Capitol),D:d10_woodcock,still,50,0.9,talk woodcock; expr woodcock doubt,,CHANGED
+91,3:11.44,3:14.09,2.65,DESK (desk inserts),Remember that word,push,45,,,stamp stamp_intent.png,
+92,3:14.09,3:16.32,2.23,DESK (desk inserts),Then the newspapers reported,still,40,,,tag HEADLINE RECONSTRUCTED,CHANGED
+93,3:16.32,3:18.28,1.96,CHI (Chicago night),from Chicago,pull,24,,,cap CHICAGO · 1930,
+94,3:18.28,3:20.22,1.94,CHI (Chicago night),Al Capone sold alcohol,still,40,,,cap AL CAPONE,CHANGED
+95,3:20.22,3:21.48,1.26,CHI (Chicago night),The illegal kind,left,35,,,,
+96,3:21.48,3:23.10,1.62,DESK (desk inserts),And according to press reports,push,55,,,tag HEADLINE RECONSTRUCTED,CHANGED
+97,3:23.10,3:25.08,1.98,CHI (Chicago night),any Chicago druggist,still,35,,nervous druggist_chi; sweep CHI_headlight -75 -32 900.0,,CHANGED
+98,3:25.08,3:26.88,1.8,CHI (Chicago night),would be killed,push,50,1.0,nervous druggist_chi; sweep CHI_headlight -60 -40 700.0,,CHANGED
+99,3:26.88,3:30.88,4.0,STR (street / drugstore),Fruit Industries answered in public,up,28,,,,CHANGED
+100,3:30.88,3:32.34,1.46,CHI (Chicago night),Was the threat real,orbit,40,,,big ?,
+101,3:32.34,3:33.78,1.44,CHI (Chicago night),Nobody ever proved it,still,30,,flicker CHI_lampL,stamp stamp_unproven.png 6,CHANGED
+102,3:33.78,3:38.07,4.29,STR (street / drugstore),Some historians think,still,35,,smile cust_str; smile druggist,,CHANGED
+103,3:38.07,3:41.70,3.63,STR (street / drugstore),D:d11_customer,still,50,1.0,talk cust_str; expr cust_str grin,,CHANGED
+104,3:41.70,3:44.48,2.78,CHI (Chicago night),But the real danger,pull,26,,,,
+105,3:44.48,3:46.44,1.96,CAP (Capitol),It was coming from Washington,push,30,,,,
+106,3:46.44,3:48.78,2.34,DESK (desk inserts),In August 1931,still,50,,,,CHANGED
+107,3:48.78,3:49.68,0.9,RAID (Vino Sano office raid),federal agents raided,still,30,,door RAID_door 100,,
+108,3:49.68,3:53.26,3.58,NYC (Fifth Avenue exterior),Vino Sano's sales office,up,26,,,"cap VINO SANO · FIFTH AVENUE, MANHATTAN",CHANGED
+109,3:53.26,3:54.48,1.22,RAID (Vino Sano office raid),They arrested the manager,still,35,,hands_up manager; react manager shock 0.1,,CHANGED
+110,3:54.48,3:55.52,1.04,RAID (Vino Sano office raid),and two salesmen,right,35,,hands_up sales1; hands_up sales2; hands_up manager,,
+111,3:55.52,3:57.67,2.15,RAID (Vino Sano office raid),and seized three thousand,still,30,,,count 3000 BRICKS SEIZED,CHANGED
+112,3:57.67,4:00.02,2.35,RAID (Vino Sano office raid),D:d12_agent,still,50,1.0,talk agent; arm agent R 80,,CHANGED
+113,4:00.02,4:01.74,1.72,RAID (Vino Sano office raid),D:d13_partner,still,50,1.0,talk partner; expr partner deadpan,,CHANGED
+114,4:01.74,4:04.51,2.77,OFF (office (DOJ / Fruit Industries)),Vino Sano asked Willebrandt,still,35,,phone willebrandt,,NEW
+115,4:04.51,4:07.53,3.02,OFF (office (DOJ / Fruit Industries)),D:d14_willebrandt,still,50,1.0,talk willebrandt; phone willebrandt; expr willebrandt smug,,CHANGED
+116,4:07.53,4:10.09,2.56,OFF (office (DOJ / Fruit Industries)),The lawyer for America's biggest,pull,28,,,cap COUNSEL FOR FRUIT INDUSTRIES,CHANGED
+117,4:10.09,4:12.51,2.42,OFF (office (DOJ / Fruit Industries)),didn't take Prohibition cases,still,50,0.9,wink willebrandt 0.5,,CHANGED
+118,4:12.51,4:14.79,2.28,RAID (Vino Sano office raid),But a raid only takes bricks,still,28,,empty RAID_stacks,,CHANGED
+119,4:14.79,4:16.69,1.9,KIT (kitchen 1930),It doesn't kill the idea,pull,40,0.36,,,
+120,4:16.69,4:18.57,1.88,CRT (courtroom),That took a judge,push,30,,,,
+121,4:18.57,4:21.85,3.28,CRT (courtroom),"October 1931, Kansas City",left,26,,,cap KANSAS CITY · OCTOBER 1931,
+122,4:21.85,4:24.17,2.32,CRT (courtroom),"Another grape company, Ukiah",still,35,,nervous defendant1,cap UKIAH GRAPE PRODUCTS CO.,CHANGED
+123,4:24.17,4:26.51,2.34,CRT (courtroom),was on trial for the same,still,35,,expr defendant2 worried,,CHANGED
+124,4:26.51,4:28.31,1.8,CRT (courtroom),Juice sold unfermented,still,40,1.25,,,CHANGED
+125,4:28.31,4:31.55,3.24,CRT (courtroom),Salesmen promising,push,50,0.48,,tag EXHIBIT RECONSTRUCTED,CHANGED
+126,4:31.55,4:34.83,3.28,CEL (cellar),Men visiting homes,still,35,,bend serviceman; crossarms homeowner,,CHANGED
+127,4:34.83,4:35.77,0.94,CRT (courtroom),Judge Merrill Otis,still,50,1.6,expr judge stern,cap JUDGE MERRILL E. OTIS,CHANGED
+128,4:35.77,4:37.63,1.86,CRT (courtroom),didn't care what the label said,still,45,,rack 0.99 1.33,,CHANGED
+129,4:37.63,4:39.45,1.82,CRT (courtroom),He looked at the result,still,50,1.6,holdbottle judge,,CHANGED
+130,4:39.45,4:44.17,4.72,CRT (courtroom),If your whole business,still,35,,,"links INTENT [('CRT_keg', 0.24), ('CRT_pitch', 0.0), ('CRT_book', 0.0), ('CRT_bottle1', 0.16)]",CHANGED
+131,4:44.17,4:46.53,2.36,CRT (courtroom),then you meant to make wine,still,40,0.95,gavel CRT_gavel; expr judge determined; slump defendant1; slump defendant2,,
+132,4:46.53,4:50.21,3.68,DESK (desk inserts),Fruit Industries read the ruling,push,40,,,tag HEADLINE RECONSTRUCTED,CHANGED
+133,4:50.21,4:53.03,2.82,CEL (cellar),"A month later, it stopped selling",still,45,0.85,hide serviceman; hide homeowner,stamp stamp_discontinued.png,CHANGED
+134,4:53.03,4:55.41,2.38,DESK (desk inserts),"Two years later, Prohibition ended",still,50,,,,CHANGED
+135,4:55.41,4:57.35,1.94,KIT (kitchen 1930),and wine was legal again,still,28,,show KIT_glass; toast customer; smile customer,,CHANGED
+136,4:57.35,5:01.33,3.98,STR (street / drugstore),But for more than a decade,left,40,,,,CHANGED
+137,5:01.33,5:04.45,3.12,KIT (kitchen 1930),if the label says juice,still,75,0.32,,stamp stamp_recipe.png 10,CHANGED
+138,5:04.45,5:08.13,3.68,KIT (kitchen 1930),Eighty years later,still,75,0.32,hideo hero_brick; show KIT_heatball,,CHANGED
+139,5:08.13,5:10.17,2.04,CEL (cellar),with banned light bulbs,push,45,0.5,hide serviceman; hide homeowner,,NEW
+140,5:10.17,5:17.58,7.41,DESK (desk inserts),That story's right here,still,28,,,end WATCH NEXT: THE MAN WHO SOLD BANNED LIGHT BULBS AS HEATERS,NEW

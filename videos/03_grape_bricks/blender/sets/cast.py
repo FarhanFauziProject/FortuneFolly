@@ -189,12 +189,12 @@ def v4():
     hide_obj('DESK_graphfull')
     WD.OBJ['DESK.law25'] = Q.paper_prop('DESK_law25', 'law_page25.png', 0.36, WD.W('DESK', 0.98, 0.0, 0.795), (0, 0, 0.02), col('DESK'))
     # ---- thumbnail D (tidak dipakai di video): bata besar berlabel WARNING merah + gelas wine besar
-    tb = P.brick('THB_brick', 'port', WD.W('KIT', -0.1, 0.02, TOP), (0, 0, math.radians(16)), kc, scale=1.35)
+    tb = P.brick('THB_brick', 'port', WD.W('KIT', -0.12, 0.0, TOP), (0, 0, math.radians(10)), kc, scale=2.0)
     warn = T.toon('brick_front_warn', '#e9d6a0', image=P.tex('brick_front_warn.png'))
     for i_, m_ in enumerate(tb.data.materials):
         if m_ and m_.name.startswith('brick_front'): tb.data.materials[i_] = warn
     hidden(tb)
-    tg = B.empty('THB_glass', WD.W('KIT', 0.14, 0.14, TOP), kc); tg.scale = (1.9, 1.9, 1.9)
+    tg = B.empty('THB_glass', WD.W('KIT', 0.21, 0.25, TOP), kc); tg.scale = (2.1, 2.1, 2.1)
     for ch in bpy.data.objects['KIT_glass'].children:
         cp = ch.copy(); cp.data = ch.data; kc.objects.link(cp); cp.parent = tg
     hidden(tg)
@@ -207,17 +207,20 @@ def v4():
     hidden(Q.barrel('OFF_keg_fi', (0.6, 0.15, 0.81), 0.36, 0.13, coll=oc, parent=desk))
     # ---- VIN: anggur dibuang (harga jatuh) + tujuh peti koperasi bergabung
     vc = col('VIN'); rg = random.Random(4)
-    spill = B.empty('VIN_spill', WD.W('VIN', 4.95, -4.5, 0), vc)
+    spill = B.empty('VIN_spill', WD.W('VIN', 5.2, -3.4, 0), vc)
     for k in range(70):
         a = rg.uniform(0, 6.28); rr = rg.uniform(0, 1) ** 0.6
         B.ball(f'VIN_spg{k}', rg.uniform(0.035, 0.06), (0.75 * rr * math.cos(a), 0.45 * rr * math.sin(a), 0.03), T.toon('grapes', '#4b1d4c'), seg=8, ink=0.004, coll=vc, parent=spill)
-    for k, (x, y, rz) in enumerate(((-0.55, 0.35, 0.3), (0.5, 0.45, -0.5), (0.05, 0.75, 1.2))):
+    for k, (x, y, rz) in enumerate(((0.55, 0.3, 0.3), (0.8, -0.15, -0.5), (0.3, 0.55, 1.2))):
         Q.crate(f'VIN_tip{k}', (0.6, 0.4, 0.3), (x, y, 0.0), False, vc, spill, rot=(math.radians(90), 0, rz))
     COOP = ['#7a3a2a', '#3a5a7a', '#5a7a3a', '#8a6a2a', '#5a3a6a', '#2a6a6a', '#8a3a5a']
     for k in range(7):
         x, z = ((k % 4) - 1.5) * 0.66 + (0.33 if k >= 4 else 0), (0.31 if k >= 4 else 0.0)
         cr = Q.crate(f'VIN_coop{k}', (0.6, 0.4, 0.3), WD.W('VIN', 5.9 + x, -4.4, z), False, vc)
         B.box(f'VIN_coopband{k}', (0.61, 0.41, 0.07), (0, 0, 0.0), T.toon('coop' + str(k), COOP[k]), ink=0.0, coll=vc, parent=cr)
+    for n_ in ('CEL_calendar', 'CEL_calendar_cal_day2.png', 'CEL_calendar_cal_day3.png'):
+        o_ = bpy.data.objects.get(n_)
+        if o_: o_.location = (0.2, 2.225, 1.6) if o_.parent else WD.W('CEL', 0.2, 2.225, 1.6)
     # ---- CEL: rak botol terisi bertahap (hari 1 kosong, hari 30 satu rak, hari 60 penuh)
     cc = col('CEL')
     for row, z in (('a', 0.8), ('b', 1.4)):

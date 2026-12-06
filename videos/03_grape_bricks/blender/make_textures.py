@@ -257,6 +257,9 @@ def calendar(month, day, year):
     if day is None:   # tanggal pasti tidak tercatat di sumber: tampilkan bulan saja
         ctext(d, (W // 2, 130), str(year), F(ANTON, 150), (250, 240, 220))
         ctext(d, (W // 2, 620), month[:3].upper(), F(ANTON, 430), (30, 26, 24))
+    elif year is None:   # penghitung hari/minggu (v4): tanpa tahun, karena tahunnya tidak tercatat di sumber
+        ctext(d, (W // 2, 130), month.upper(), F(ANTON, 150), (250, 240, 220))
+        ctext(d, (W // 2, 660), str(day), F(ANTON, 560), (30, 26, 24))
     else:
         ctext(d, (W // 2, 90), month.upper(), F(ANTON, 110), (250, 240, 220))
         ctext(d, (W // 2, 205), str(year), F(ANTON, 70), (250, 220, 200))
@@ -409,7 +412,7 @@ def all_extra():
         calendar(m, dd, y).save(os.path.join(OUT, f'cal_{y}_{m[:3].lower()}.png'))
     for y in range(1921, 1930): year_card(y).save(os.path.join(OUT, f'year_{y}.png'))
     for k in range(1, 4):
-        calendar('Day', [1, 30, 60][k - 1], 1930).save(os.path.join(OUT, f'cal_day{k}.png'))
+        calendar('Day', [1, 30, 60][k - 1], None).save(os.path.join(OUT, f'cal_day{k}.png'))
     print('tekstur tambahan selesai')
 
 def graph_full():
@@ -423,8 +426,8 @@ def extras2():
     im = Image.new('RGB', (600, 300), (246, 224, 120)); d = ImageDraw.Draw(im)
     d.rectangle((0, 120, 600, 180), fill=(236, 236, 226)); ctext(d, (300, 150), 'BUTTER  1 LB', F(ANTON, 50), (40, 60, 120)); im.save(os.path.join(OUT, 'butter.png'))
     for k, (dd) in enumerate([1, 30, 60]):
-        calendar('Day', dd, 1930).save(os.path.join(OUT, f'cal_day{k + 1}.png'))
-    calendar('Week', 3, 1928).save(os.path.join(OUT, 'cal_week3.png'))
+        calendar('Day', dd, None).save(os.path.join(OUT, f'cal_day{k + 1}.png'))
+    calendar('Week', 3, None).save(os.path.join(OUT, 'cal_week3.png'))
 
 def brick_front_warn():
     """thumbnail D: label bata dengan pita WARNING merah raksasa (terbaca di 160x90)"""
@@ -432,9 +435,8 @@ def brick_front_warn():
     im = Image.new('RGB', (W, H), (236, 218, 166)); d = ImageDraw.Draw(im)
     d.rectangle((0, 0, W, 190), fill=(178, 52, 40)); ctext(d, (W // 2, 98), 'VINO  SANO', F(ANTON, 140), (246, 228, 180))
     grapes(d, 150, 120, 75, 1); grapes(d, W - 150, 120, 75, -1)
-    d.rectangle((60, 300, W - 60, 640), fill=(196, 28, 30), outline=(110, 12, 14), width=14)
-    ctext(d, (W // 2, 470), 'WARNING', F(ANTON, 300), (255, 244, 220))
-    ctext(d, (W // 2, 740), 'DO NOT ADD WATER · SUGAR · TIME', F(POP, 54), (90, 30, 24))
+    d.rectangle((50, 270, W - 50, 760), fill=(196, 28, 30), outline=(110, 12, 14), width=16)
+    ctext(d, (W // 2, 515), 'WARNING', F(ANTON, 400), (255, 244, 220))
     return im
 
 def heatball_label():
@@ -456,8 +458,8 @@ def pitch_card():
     d.rectangle((16, 16, W - 16, H - 16), outline=(60, 50, 40), width=8)
     ctext(d, (W // 2, 110), "SALESMAN'S PITCH", F(ANTON, 90), (40, 34, 30))
     d.line((80, 190, W - 80, 190), fill=(150, 40, 36), width=6)
-    ctext(d, (W // 2, 330), '"TASTES LIKE', F(ANTON, 110), (150, 36, 32))
-    ctext(d, (W // 2, 470), 'PRE-WAR WINE"', F(ANTON, 110), (150, 36, 32))
+    ctext(d, (W // 2, 330), 'TASTES LIKE', F(ANTON, 110), (150, 36, 32))
+    ctext(d, (W // 2, 470), 'PRE-WAR WINE', F(ANTON, 110), (150, 36, 32))
     ctext(d, (W // 2, 610), 'EXHIBIT B', F(POP, 50), (60, 50, 40))
     return aged(im, 14, 20)
 
@@ -493,8 +495,8 @@ def law_page25():
 
 def extras_v4():
     law_page25().save(os.path.join(OUT, 'law_page25.png'))
-    calendar('Week', 1, 1928).save(os.path.join(OUT, 'cal_week1.png'))
-    calendar('Week', 2, 1928).save(os.path.join(OUT, 'cal_week2.png'))
+    calendar('Week', 1, None).save(os.path.join(OUT, 'cal_week1.png'))
+    calendar('Week', 2, None).save(os.path.join(OUT, 'cal_week2.png'))
     stamp('UNPROVEN', (44, 44, 48)).save(os.path.join(OUT, 'stamp_unproven.png'))
     brick_front_warn().save(os.path.join(OUT, 'brick_front_warn.png'))
     heatball_label().save(os.path.join(OUT, 'heatball_label.png'))
@@ -507,4 +509,8 @@ def extras_v4():
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1 and sys.argv[1] == 'v4': extras_v4()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'v4b':   # koreksi v4 putaran 2: kalender tanpa tahun, kartu tanpa kutip, label WARNING
+        for w_ in (1, 2, 3): calendar('Week', w_, None).save(os.path.join(OUT, f'cal_week{w_}.png'))
+        for k_, dd in enumerate([1, 30, 60]): calendar('Day', dd, None).save(os.path.join(OUT, f'cal_day{k_ + 1}.png'))
+        pitch_card().save(os.path.join(OUT, 'pitch_card.png')); brick_front_warn().save(os.path.join(OUT, 'brick_front_warn.png'))
     else: all_extra(); extras2(); extras_v4()
